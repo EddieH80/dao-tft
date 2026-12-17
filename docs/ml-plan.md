@@ -46,11 +46,62 @@ engine decides, stop and raise it.
 | 3. Data: synthetic generator, plus a hand-written real-world test set | In progress: synthetic generator done (`npm run ml:data`, data v1); real-world test set: format and checker done (`npm run ml:check-real`), 162 confirmed examples |
 | 4. Eval harness and rule-based baseline | Done: `scripts/ml/eval/` (`npm run ml:predict`, `ml:score`, `ml:baseline`), formats in `ml-evals/README.md`, scorer v1; baseline results in `ml-evals/results/` |
 | 5. Base model with prompting | Done: prompt builder `src/assistant/prompt.ts` (prompt-v1, tested), prompt export (`npm run ml:prompts`), Colab runner `scripts/ml/eval/predict_hf.py` (cells in `ml-evals/README.md`). Done 2026-11-19: base model run on Colab and scored. Exact 19.8% on real and 8.9% on synthetic, below `quickbar`; micro F1 24.2% and 37.8% (experiment log) |
-| 6. Fine-tune, error analysis, iterate | In progress (pass bar in the decision log, 2026-11-22): pipeline written (`scripts/ml/train/finetune.py` plus `finetune.config.json`; train prompts from `npm run ml:prompts`; Colab cells in `ml-evals/README.md`). ft-v1 is trained and merged on Colab. On 2026-11-23 it was converted to q4f16_1 on a Mac (`scripts/ml/train/conda_env.yml`; steps in `ml-evals/README.md`) and uploaded to Hugging Face. Its predictions are downloaded but not yet scored against the pass bar. WebLLM loading and browser timing haven't run |
+| 6. Fine-tune, error analysis, iterate | In progress (pass bar in the decision log, 2026-11-22): pipeline written (`scripts/ml/train/finetune.py` plus `finetune.config.json`; train prompts from `npm run ml:prompts`; Colab cells in `ml-evals/README.md`). ft-v1 is trained and merged on Colab. On 2026-11-23 it was converted to q4f16_1 on a Mac (`scripts/ml/train/conda_env.yml`; steps in `ml-evals/README.md`) and uploaded to Hugging Face. Scored on 2026-11-24, it **misses the pass bar**: exact 52.5% on real (bar 1 passed), precision 64.5% (bar 2 passed), but schema-valid only 91.4% on real and 91.2% on synthetic (bar 3 failed). Error analysis and the proposed next round are in `docs/ml-error-analysis.md`; the player approved them on 2026-11-25, starting with constrained decoding. That is built (`predict_hf.py --json-schema`, schema from `src/assistant/json-schema.ts`, Colab cells in `ml-evals/README.md`) and checked on CPU; the GPU runs for ft-v1 and the base model are pending. WebLLM loading and browser timing haven't run |
 | 7. App integration: assistant module, then UI | Not started |
 | 8. Write-up and model card | Not started |
 
 ## Decision log
+
+**2026-11-25: Schema-constrained decoding uses one JSON Schema, generated from the contract and
+shared by Python and the browser** (the player approved the next round, starting with this).
+- `src/assistant/json-schema.ts` builds it from `StateUpdateSchema` with zod's JSON Schema export.
+  Limits, enums and the stage form can't drift from the contract. `npm run ml:prompts` writes it
+  to `ml-data/prompts/state-update.schema.json`. In step 7 the app passes the same schema to
+  WebLLM's `response_format`.
+- The zod refinements are written out as `anyOf` / `enum` alternatives, so constrained output
+  passes the contract apart from one rule JSON Schema can't express, a repeated name in a list:
+  - undo alone and newGame alone;
+  - one variant per gold/goldChange and hp/hpChange pairing;
+  - non-zero changes;
+  - a mention gets count, stars or at, at most one;
+  - `clear` gets every order of distinct categories (64 lists).
+- Names get a pattern of 1–40 characters, with no control characters, `"` or `\`. xgrammar's
+  default string rule let raw control characters through, which isn't valid JSON (found in a CPU
+  random walk; experiment log).
+- Python: `predict_hf.py --json-schema` uses xgrammar through a small logits processor of our own
+  (one matcher per batch row), not xgrammar's contrib integration, whose API varies between
+  versions.
+  - Output is compact JSON with keys in contract order, the training-target form, with no free
+    whitespace.
+  - A constrained run must use a system name ending in `-json`, so it's never confused with a free
+    run.
+- Known effect: the grammar fixes key order. 31 of ft-v1's 2,162 valid outputs had keys out of
+  contract order (e.g. `gold` before `level`), so constrained decoding can change those replies,
+  not only the invalid ones.
+- The browser's grammar settings (separators, whitespace) must match these; check in step 7.
+
+**2026-11-24: ft-v1 misses the pass bar (schema-valid); error analysis done, next round proposed,
+not approved yet.** Details are in `docs/ml-error-analysis.md`.
+- Real-set mismatches were read for the first time, at the player's request; earlier runs kept them
+  unread. They are reported, but generator changes come only from the synthetic set and from gaps
+  already listed in the open questions before any fine-tune result. Real-only failure categories
+  (questions, item sources, slam onto a unit, reforge, partial board: 36 rows) are left for the
+  player to decide.
+- Main finding: 797 of 809 synthetic failures involve a held-out test-pool phrasing. The train pools
+  have only 2–4 forms per slot, and ft-v1 memorized them: val loss was 0.004 by step 250, on val
+  rows from the train pool.
+- One conflict between the pools: in train, `on S` is a stage; in test, `picked X on S` is an
+  augment's `at`.
+- Proposed order (not run):
+  1. schema-constrained decoding for ft-v1 and the base model, which the bar-miss rule requires
+     first;
+  2. data v2 with much wider train pools, both preposition roles, and a third held-out val pool,
+     keeping synthetic-v1's test pool frozen;
+  3. data v2 coverage of the gaps already listed (`goldChange` and the others);
+  4. choosing the checkpoint by val exact match, with a shorter run;
+  5. scoping the quick-bar extension comparison.
+- No contract rule changes. A prompt-v2 listing all cue forms isn't proposed, because it would void
+  synthetic-v1 as a held-out measure.
 
 **2026-11-22: Pass bar for a fine-tune, set before any fine-tune result is seen** (player's call;
 numbers proposed by Claude). A fine-tune ships to step 7 only if it meets all four. It isn't moved
@@ -577,7 +628,67 @@ Batches of 16 ran out of memory and split to 8 (the pre-`318a23a` runner), so th
       "Built with Llama"), LICENSE.txt, USE_POLICY.md and `dao-training.json`.
     - WebLLM loading and browser evals haven't run yet.
 
+**2026-11-24: `llama-3.2-1b-ft-v1` scored (Colab T4 run by the player on 2026-11-22; scored
+locally).**
+- Merged bf16 model, prompt-v1 (git `fd766db`), greedy decoding, max_new_tokens 256, batch 8,
+  transformers 5.24.0. Prediction time: 343 s real, 4,629 s synthetic; 0 outputs hit
+  max_new_tokens.
+- Training (`training.json`): 1,234 steps in 24,220 s (6.7 h), peak 7.73 GiB, final train loss
+  0.0001. Val loss by step: 0.334 (0), 0.0040 (250), 0.0068 (500), 0.0007 (750), 0.0006 (1000),
+  0.0004 (1234).
+- `merge_check.json`: 16 of 16 held-out train rows exact.
+- Scorer v1. Results: `ml-evals/results/{real,synthetic-v1}/llama-3.2-1b-ft-v1.scorer-v1.20261124T061022.json`.
+
+| System | Test set | n | Exact | Verbatim exact | Schema-valid | Micro P | Micro R | Micro F1 |
+|---|---|---|---|---|---|---|---|---|
+| `llama-3.2-1b-ft-v1` | synthetic-v1 | 2000 | 59.6% | 59.5% | 91.2% | 87.7% | 77.2% | 82.1% |
+| `llama-3.2-1b-ft-v1` | real (confirmed) | 162 | 52.5% | 52.5% | 91.4% | 64.5% | 70.4% | 67.3% |
+
+- Pass bar: 1 passed (52.5% ≥ 35%), 2 passed (64.5% ≥ 36.7%), **3 failed** (91.4% and 91.2%,
+  under 95%), 4 not measured.
+- Quick-bar lines: exact on 96% of synthetic and 6 of 6 real.
+- Weakest areas:
+  - `goldChange`: 0 of 20 real, all predicted as `gold`;
+  - `clear` recall 34.6% on synthetic;
+  - board-scenario rows: 0% exact on synthetic.
+- Error analysis: `docs/ml-error-analysis.md`.
+- These are bf16 Hugging Face results, not WebLLM `q4f16_1`.
+
+**2026-11-25: Constrained decoding, CPU checks (local; no GPU or browser run).**
+- Setup: scratch venv with Python 3.14, xgrammar 0.2.9, torch 2.15.0, transformers 5.24.1. The
+  real Llama 3.2 tokenizer and stop tokens come from `mlc-ai/Llama-3.2-1B-Instruct-q4f16_1-MLC`.
+- Grammar against data, checked with xgrammar's matcher, both as a whole string and token by token
+  (the two agree):
+  - accepts all 2,162 gold labels (162 real, 2,000 synthetic), canonically serialized;
+  - rejects all 190 of ft-v1's schema-invalid outputs;
+  - accepts 1,941 of its 1,972 valid outputs. The other 31 differ from contract key order only;
+    each is accepted once its keys are reordered.
+- So xgrammar 0.2.9 enforces `pattern` (stage), integer min/max, enums, `anyOf` and
+  `additionalProperties: false` in Python. WebLLM 0.2.88 hasn't been checked.
+- Random walks (random logits, greedy, batches of 8 through our logits processor; 100 batches):
+  - All 800 walks finished, and every field appeared in valid walks.
+  - With the first schema (zod's plain export), only 379 of 489 walks passed zod: 64 had raw
+    control characters inside a string, and the rest broke refinements. That led to the
+    `anyOf` / pattern schema above.
+  - With the final schema, 798 of 800 pass zod. The other 2 have names over 40 characters as JS
+    counts them: invalid UTF-8 byte runs that xgrammar treats as one character, decoded as several
+    U+FFFD. A trained model is very unlikely to produce these, and the scorer counts them if it
+    does.
+  - The mask costs about 13 ms per batch-of-8 step on the laptop CPU.
+- End to end through `predict_hf.py` and `generate()`: a tiny random Llama (2 layers, hidden 64,
+  real tokenizer), plain and with noisy embeddings, on 24 real and 24 synthetic prompts each,
+  batch 8. All 96 outputs pass zod. A free run still works, and a constrained run without a
+  `-json` name is refused.
+- Tests: 306 passing (4 new in `scripts/ml/eval/schema.test.ts`); typecheck and lint clean.
+- **ft-v1 and base model, constrained, on Colab: not run yet.** Cells are in `ml-evals/README.md`.
+
 ## Open questions
+
+- Does WebLLM 0.2.88's `response_format` build the same grammar from this schema (compact
+  separators, `anyOf`, `pattern`)? Python's xgrammar 0.2.9 does (experiment log 2026-11-25).
+  Check in step 7.
+- Real-only failure categories (questions, sources, slam onto a unit, reforge, partial board): fix
+  them in data, in app code, or with a new real batch? This is the player's call.
 
 - Settled: the fine-tune trains on prompt-v1 as is (decision log). Still open: once a fine-tune
   works, would a prompt-v2 without the 14 example turns do as well? It would cut training time about

@@ -14,6 +14,13 @@ Usage (Colab, a T4 is enough; the cells are in ml-evals/README.md):
   python predict_hf.py prompts/real.jsonl prompts/synthetic-v1.jsonl
   python predict_hf.py prompts/real.jsonl --limit 5              # smoke test, not scorable
   python predict_hf.py prompts/real.jsonl --model ./merged --system llama-3.2-1b-ft-v1
+  python predict_hf.py prompts/real.jsonl --json-schema prompts/state-update.schema.json \
+      --system llama-3.2-1b-prompted-json                         # schema-constrained (xgrammar)
+
+With --json-schema, every token is masked to what the contract's JSON Schema allows next, as
+WebLLM's response_format does in the browser. Outputs are still raw text: one cut off by
+max_new_tokens is still invalid, and the zod rules JSON Schema can't express (see
+src/assistant/json-schema.ts) are still checked by the scorer.
 
 Then, locally: npm run ml:score -- ml-data/predictions/<system>.<testSet>.jsonl
 """
@@ -77,6 +84,54 @@ def render(conv, messages):
     return conv["system_prefix_token_ids"], text
 
 
+def load_grammar(schema_path, tok, vocab_size, stop_ids):
+    """Compiles the contract's JSON Schema (npm run ml:prompts writes it) into an xgrammar grammar.
+
+    Compact separators, no free whitespace: the form training targets use. Returns
+    (compiled grammar, a description for the predictions notes).
+    """
+    import hashlib
+
+    import xgrammar as xgr
+    from importlib.metadata import version
+
+    text = Path(schema_path).read_text()
+    info = xgr.TokenizerInfo.from_huggingface(tok, vocab_size=vocab_size, stop_token_ids=stop_ids)
+    compiled = xgr.GrammarCompiler(info).compile_json_schema(text, any_whitespace=False, separators=(",", ":"), strict_mode=True)
+    sha = hashlib.sha256(text.encode()).hexdigest()[:12]
+    return compiled, f"JSON-schema constrained (xgrammar {version('xgrammar')}, {Path(schema_path).name} sha256 {sha}, compact)"
+
+
+class GrammarConstraint:
+    """A transformers logits processor: masks every token the grammar doesn't allow next, per row.
+
+    One matcher per row of the batch. `width` is the padded prompt length, so the first call (no
+    token generated yet) only fills the mask. A row whose matcher has finished (it accepted a stop
+    token) is left unmasked; generate pads it from then on.
+    """
+
+    def __init__(self, compiled, rows, width, vocab_size):
+        import xgrammar as xgr
+
+        self.xgr = xgr
+        self.matchers = [xgr.GrammarMatcher(compiled) for _ in range(rows)]
+        self.width = width
+        self.bitmask = xgr.allocate_token_bitmask(rows, vocab_size)
+
+    def __call__(self, input_ids, scores):
+        if input_ids.shape[1] > self.width:
+            for i, m in enumerate(self.matchers):
+                if not m.is_terminated() and not m.accept_token(int(input_ids[i, -1])):
+                    raise RuntimeError(f"row {i}: generated a token the grammar rejects (the mask wasn't applied?)")
+        for i, m in enumerate(self.matchers):
+            if m.is_terminated():
+                self.bitmask[i] = -1  # all bits set: every token allowed
+            else:
+                m.fill_next_token_bitmask(self.bitmask, i)
+        self.xgr.apply_token_bitmask_inplace(scores, self.bitmask.to(scores.device))
+        return scores
+
+
 def write_predictions(out_path, system, prompts_header, rows, outputs, notes):
     """A predictions file (ml-evals/README.md): a header, then one {id, output} per prompt row."""
     header = {
@@ -105,7 +160,12 @@ def main():
     ap.add_argument("--batch-size", type=int, default=8, help="starting batch size; halved for the rest of the run on out-of-memory")
     ap.add_argument("--dtype", choices=["auto", "bfloat16", "float16", "float32"], default="auto")
     ap.add_argument("--limit", type=int, default=0, help="first N rows only: a smoke test the scorer will refuse")
+    ap.add_argument("--json-schema", help="constrain decoding to this JSON Schema (prompts/state-update.schema.json) with xgrammar; "
+                    "use a system name ending in -json")
     args = ap.parse_args()
+    if args.json_schema and not args.system.endswith("-json"):
+        sys.exit("--json-schema: give the run its own system name ending in -json (e.g. llama-3.2-1b-ft-v1-json), "
+                 "so constrained and free predictions are never mixed up.")
 
     import torch
     import transformers
@@ -127,6 +187,11 @@ def main():
     pad_id = tok.pad_token_id if tok.pad_token_id is not None else stop_ids[0]
     model = AutoModelForCausalLM.from_pretrained(args.model, dtype=dtype).to(device).eval()
     log(f"Model {args.model} on {gpu}, {dtype}; transformers {transformers.__version__}, torch {torch.__version__}")
+    grammar, decoding = None, "greedy"
+    if args.json_schema:
+        grammar, constraint = load_grammar(args.json_schema, tok, model.config.vocab_size, stop_ids)
+        decoding = f"greedy, {constraint}"
+        log(f"Decoding: {decoding}")
 
     out_dir = Path(args.out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -164,6 +229,9 @@ def main():
             try:
                 ids = torch.tensor([[pad_id] * (width - lengths[i]) + encoded[i] for i in batch], device=device)
                 mask = torch.tensor([[0] * (width - lengths[i]) + [1] * lengths[i] for i in batch], device=device)
+                processors = None
+                if grammar is not None:
+                    processors = transformers.LogitsProcessorList([GrammarConstraint(grammar, len(batch), width, model.config.vocab_size)])
                 with torch.no_grad():
                     out = model.generate(
                         input_ids=ids, attention_mask=mask, max_new_tokens=args.max_new_tokens,
@@ -172,6 +240,7 @@ def main():
                         # Only the last position's logits: the full prefill logits are
                         # batch x prompt length x 128k vocab, several GiB at batch 16.
                         logits_to_keep=1,
+                        logits_processor=processors,
                     )
             except torch.OutOfMemoryError:
                 if len(batch) == 1:
@@ -179,7 +248,7 @@ def main():
                 oom = True
             if oom:
                 # Outside the except block, so the traceback no longer holds the failed batch's tensors.
-                ids = mask = None
+                ids = mask = processors = None
                 torch.cuda.empty_cache()
                 half = len(batch) // 2
                 size = min(size, half)
@@ -218,7 +287,7 @@ def main():
         notes = (
             f"{args.model}, prompt {header['promptVersion']} (git {header['git']['commit'][:12]}"
             f"{', dirty' if header['git']['dirty'] else ''}), WebLLM llama-3_1 template from {PREBUILT_REPO}; "
-            f"greedy, max_new_tokens {args.max_new_tokens}, starting batch {args.batch_size}, sizes run {batches} (left-padded); "
+            f"{decoding}, max_new_tokens {args.max_new_tokens}, starting batch {args.batch_size}, sizes run {batches} (left-padded); "
             f"{str(dtype).replace('torch.', '')} on {gpu}, transformers {transformers.__version__}, torch {torch.__version__}; "
             f"{truncated} hit max_new_tokens; {seconds:.0f}s"
         )

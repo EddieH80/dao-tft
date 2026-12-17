@@ -308,6 +308,87 @@ A config change that would alter training (anything but `work_dir`, logging, `pr
 memory trade-off at the same effective batch) is refused for an existing run: use a new `run_name`. Out of GPU
 memory in training: halve `train.micro_batch_size`, double `train.grad_accum_steps` and rerun; it resumes.
 
+## Schema-constrained decoding
+
+`predict_hf.py --json-schema prompts/state-update.schema.json` masks every token the contract's JSON Schema
+doesn't allow next, with xgrammar, the engine WebLLM's `response_format` uses. The schema comes from
+`src/assistant/json-schema.ts`, and `npm run ml:prompts` writes it next to the prompts. Output is
+compact, with keys in contract order, as training targets are. Everything else is the same as a free run:
+- the same prompts and greedy decoding;
+- raw output, so a reply cut off at `--max-new-tokens` is still invalid;
+- the scorer still checks the one rule the schema can't express, a repeated name in a list.
+
+A constrained run gets its own system name ending in `-json`; the runner refuses otherwise.
+
+### Colab cells (T4): ft-v1 and the base model
+
+These reuse the ft-v1 run directory and the prompts on Drive from its run, which are the exact prompts it
+was trained on. Times are estimates: the free runs took 6 + 77 min (ft-v1) and 6 + 91 min (base). The
+mask adds about 13 ms per batch-of-8 step on a laptop CPU.
+
+```python
+# 1. GPU, Drive, xgrammar (~2 min)
+!nvidia-smi --query-gpu=name,memory.total --format=csv
+!pip -q install -U "transformers>=4.56" accelerate huggingface_hub xgrammar
+!python -c "import importlib.metadata as m; print('xgrammar', m.version('xgrammar'), 'transformers', m.version('transformers'))"
+from google.colab import drive
+drive.mount("/content/drive")
+CODE = "/content/drive/MyDrive/dao-tft/code"
+RUN = "/content/drive/MyDrive/dao-tft/finetune/ft-v1"
+BASE = "/content/drive/MyDrive/dao-tft/base"
+%cd {CODE}
+```
+
+```python
+# 2. Hugging Face login: a read token with access to meta-llama/Llama-3.2-1B-Instruct (for the base model)
+from huggingface_hub import login
+login()
+```
+
+```python
+# 3. Upload the new scripts/ml/eval/predict_hf.py and ml-data/prompts/state-update.schema.json (~1 min).
+#    The prompts already on Drive stay: they're what ft-v1 trained on.
+import shutil
+from google.colab import files
+for name in files.upload():
+    shutil.move(name, f"{CODE}/prompts/{name}" if name.endswith(".json") else f"{CODE}/{name}")
+!ls -la predict_hf.py prompts/
+```
+
+```python
+# 4. Smoke test (~1 min): 8 real prompts through ft-v1. Expect "Decoding: greedy, JSON-schema constrained ..."
+#    and 8 of 8 parsing as JSON.
+!python predict_hf.py prompts/real.jsonl --limit 8 --model {RUN}/merged --system llama-3.2-1b-ft-v1-json --json-schema prompts/state-update.schema.json --out-dir /content/smoke
+```
+
+```python
+# 5. ft-v1, constrained (~6 min real, ~80 min synthetic). One test set per command, so a disconnect
+#    loses at most the one in progress.
+for t in ["real", "synthetic-v1"]:
+    !python predict_hf.py prompts/{t}.jsonl --model {RUN}/merged --system llama-3.2-1b-ft-v1-json --json-schema prompts/state-update.schema.json --out-dir {RUN}/predictions
+```
+
+```python
+# 6. Base model, constrained (~7 min real, ~95 min synthetic): the cheaper option the decision log
+#    compares a fine-tune against.
+for t in ["real", "synthetic-v1"]:
+    !python predict_hf.py prompts/{t}.jsonl --system llama-3.2-1b-prompted-json --json-schema prompts/state-update.schema.json --out-dir {BASE}/predictions
+```
+
+```python
+# 7. Download the four predictions files
+from google.colab import files
+for d, s in [(RUN, "llama-3.2-1b-ft-v1-json"), (BASE, "llama-3.2-1b-prompted-json")]:
+    for t in ["real", "synthetic-v1"]:
+        files.download(f"{d}/predictions/{s}.{t}.jsonl")
+```
+
+Then, locally, move them into `ml-data/predictions/` and score them:
+
+```
+npm run ml:score -- ml-data/predictions/llama-3.2-1b-ft-v1-json.real.jsonl ml-data/predictions/llama-3.2-1b-ft-v1-json.synthetic-v1.jsonl ml-data/predictions/llama-3.2-1b-prompted-json.real.jsonl ml-data/predictions/llama-3.2-1b-prompted-json.synthetic-v1.jsonl
+```
+
 ## Baselines
 
 The quick-bar parser (`src/engine/quick.ts`'s `parseQuick`), read as a contract label by rules 22–25:

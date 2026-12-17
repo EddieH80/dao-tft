@@ -8,11 +8,13 @@
  * (scripts/ml/train/finetune.py), so training sees exactly the prompt the app sends.
  *
  * Usage: npm run ml:prompts            (train split and both test sets)
- * Writes ml-data/prompts/<testSet>.jsonl and train.synthetic-<dataVersion>.jsonl (gitignored: regenerable).
+ * Writes ml-data/prompts/<testSet>.jsonl, train.synthetic-<dataVersion>.jsonl and the contract's JSON
+ * Schema, state-update.schema.json, for constrained decoding (gitignored: regenerable).
  */
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { relative, resolve } from "node:path";
 import { StateUpdateSchema, type StateUpdate } from "../../../src/assistant/contract";
+import { stateUpdateJsonSchema } from "../../../src/assistant/json-schema";
 import { PROMPT_VERSION, buildPrompt, findCandidates, promptPreamble, type ChatMessage } from "../../../src/assistant/prompt";
 import { normalize, type QuickLexicon } from "../../../src/engine/quick";
 import { DATA_VERSION } from "../generate";
@@ -20,6 +22,9 @@ import { serialize } from "../labels";
 import { buildVocab } from "../vocab";
 import { gitInfo } from "./predictions";
 import { ROOT, loadTestSet, sha256, type TestSetKey } from "./testsets";
+
+/** The contract as a JSON Schema, written next to the prompts (src/assistant/json-schema.ts). */
+export const SCHEMA_FILE = "state-update.schema.json";
 
 export interface PromptsHeader {
   prompts: 1;
@@ -169,6 +174,13 @@ function main() {
       `Wrote ${rows.length} training prompts to ${relative(ROOT, path)} (${PROMPT_VERSION}, data ${DATA_VERSION}); ` +
         `${normalized.length} targets normalized by the schema${normalized.length ? `: ${normalized.join(", ")}` : ""}`,
     );
+  }
+  {
+    // For schema-constrained decoding (predict_hf.py --json-schema): uploaded with the prompts.
+    const path = resolve(dir, SCHEMA_FILE);
+    const content = JSON.stringify(stateUpdateJsonSchema(), null, 2) + "\n";
+    writeFileSync(path, content);
+    console.log(`Wrote ${relative(ROOT, path)} (sha256 ${sha256(content).slice(0, 12)})`);
   }
   for (const test of ["synthetic", "real"] as const) {
     const { header, rows, stats } = exportPrompts(test);
