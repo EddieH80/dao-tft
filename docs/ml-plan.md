@@ -681,6 +681,10 @@ locally).**
   `-json` name is refused.
 - Tests: 306 passing (4 new in `scripts/ml/eval/schema.test.ts`); typecheck and lint clean.
 - **ft-v1 and base model, constrained, on Colab: not run yet.** Cells are in `ml-evals/README.md`.
+- 2026-12-17: the player started the Colab run (Tesla T4). Cell 1's pip install upgraded
+  huggingface-hub to 2.8.0, and pip warned that Colab's preinstalled `datasets` 5.0.1 wants a version
+  below 2.0. Nothing here imports `datasets`, so the warning is harmless, and the README now says so.
+  No predictions yet.
 
 ## Open questions
 

@@ -328,6 +328,8 @@ mask adds about 13 ms per batch-of-8 step on a laptop CPU.
 
 ```python
 # 1. GPU, Drive, xgrammar (~2 min)
+# pip may warn that Colab's preinstalled `datasets` wants huggingface-hub<2.0. Ignore it: nothing here
+# imports `datasets`.
 !nvidia-smi --query-gpu=name,memory.total --format=csv
 !pip -q install -U "transformers>=4.56" accelerate huggingface_hub xgrammar
 !python -c "import importlib.metadata as m; print('xgrammar', m.version('xgrammar'), 'transformers', m.version('transformers'))"
