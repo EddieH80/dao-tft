@@ -46,7 +46,7 @@ engine decides, stop and raise it.
 | 3. Data: synthetic generator, plus a hand-written real-world test set | In progress: synthetic generator done (`npm run ml:data`, data v1); real-world test set: format and checker done (`npm run ml:check-real`), 162 confirmed examples |
 | 4. Eval harness and rule-based baseline | Done: `scripts/ml/eval/` (`npm run ml:predict`, `ml:score`, `ml:baseline`), formats in `ml-evals/README.md`, scorer v1; baseline results in `ml-evals/results/` |
 | 5. Base model with prompting | Done: prompt builder `src/assistant/prompt.ts` (prompt-v1, tested), prompt export (`npm run ml:prompts`), Colab runner `scripts/ml/eval/predict_hf.py` (cells in `ml-evals/README.md`). Done 2026-11-19: base model run on Colab and scored. Exact 19.8% on real and 8.9% on synthetic, below `quickbar`; micro F1 24.2% and 37.8% (experiment log) |
-| 6. Fine-tune, error analysis, iterate | In progress (pass bar in the decision log, 2026-11-22): pipeline written (`scripts/ml/train/finetune.py` plus `finetune.config.json`; train prompts from `npm run ml:prompts`; Colab cells in `ml-evals/README.md`). ft-v1 is trained and merged on Colab. On 2026-11-23 it was converted to q4f16_1 on a Mac (`scripts/ml/train/conda_env.yml`; steps in `ml-evals/README.md`) and uploaded to Hugging Face. Scored on 2026-11-24, it **misses the pass bar**: exact 52.5% on real (bar 1 passed), precision 64.5% (bar 2 passed), but schema-valid only 91.4% on real and 91.2% on synthetic (bar 3 failed). Error analysis and the proposed next round are in `docs/ml-error-analysis.md`; the player approved them on 2026-11-25, starting with constrained decoding. That is built (`predict_hf.py --json-schema`, schema from `src/assistant/json-schema.ts`, Colab cells in `ml-evals/README.md`) and checked on CPU; the GPU runs for ft-v1 and the base model are pending. WebLLM loading and browser timing haven't run |
+| 6. Fine-tune, error analysis, iterate | In progress (pass bar in the decision log, 2026-11-22): pipeline written (`scripts/ml/train/finetune.py` plus `finetune.config.json`; train prompts from `npm run ml:prompts`; Colab cells in `ml-evals/README.md`). ft-v1 is trained and merged on Colab. On 2026-11-23 it was converted to q4f16_1 on a Mac (`scripts/ml/train/conda_env.yml`; steps in `ml-evals/README.md`) and uploaded to Hugging Face. Scored on 2026-11-24, it **misses the pass bar**: exact 52.5% on real (bar 1 passed), precision 64.5% (bar 2 passed), but schema-valid only 91.4% on real and 91.2% on synthetic (bar 3 failed). Error analysis and the proposed next round are in `docs/ml-error-analysis.md`; the player approved them on 2026-11-25, starting with constrained decoding. That is built (`predict_hf.py --json-schema`, schema from `src/assistant/json-schema.ts`, Colab cells in `ml-evals/README.md`). Run on Colab 2026-12-17 and scored 2026-12-18: **`llama-3.2-1b-ft-v1-json` passes bars 1–3 provisionally** (real exact 52.5%, precision 59.5%, schema-valid 100% on both sets). The constrained base model stays far below it (19.1% exact on real). Bar 4 (browser speed), WebLLM loading and WebLLM's own grammar haven't run. Rest of the approved round (data v2, checkpoint choice, quick-bar comparison) not started |
 | 7. App integration: assistant module, then UI | Not started |
 | 8. Write-up and model card | Not started |
 
@@ -684,9 +684,82 @@ locally).**
 - 2026-12-17: the player started the Colab run (Tesla T4). Cell 1's pip install upgraded
   huggingface-hub to 2.8.0, and pip warned that Colab's preinstalled `datasets` 5.0.1 wants a version
   below 2.0. Nothing here imports `datasets`, so the warning is harmless, and the README now says so.
-  No predictions yet.
+  No constrained predictions yet.
+- 2026-12-17, provenance check (local, CPU): `npm run ml:prompts` at `d1a54b3` wrote a byte-identical
+  `state-update.schema.json` (sha256 `2cf204564321…`) and prompt rows identical to the `fd766db`
+  exports on Drive. Only the headers differed, so the original clean `fd766db` files were put back.
+- 2026-12-17, also found: a new **free** (unconstrained) base-model run on Colab (T4, transformers
+  5.27.1; 399 s real, 5,660 s synthetic), scored as
+  `ml-evals/results/{real,synthetic-v1}/llama-3.2-1b-prompted.scorer-v1.20261217T211856.json`. Its
+  scores are identical to the 2026-11-19 run: exact 19.8% / 8.9%, schema-valid 88.3% / 87.6%. So the
+  greedy base run reproduces across transformers 5.23 → 5.27. It isn't the constrained run (system
+  name has no `-json`).
+- 2026-12-17: the fine-tune section's cell 9 (MLC on Colab, Python 3.13) was run again by mistake. It
+  failed the same way as on 2026-11-21/22: `OSError: libtvm_runtime_extra.so` when importing
+  `mlc_llm`. Nothing needed converting (ft-v1 is on Hugging Face). The README now says at the top
+  of cell 9 to skip cells 9–10.
+- 2026-12-17: constrained cell 4 (smoke test) failed with `unrecognized arguments: --json-schema`.
+  Drive still had the old `predict_hf.py`. Likely cause: cell 3 uploads into CODE, which already has
+  the file, so Colab saves the new copy under another name ("predict_hf (1).py"), and the move kept
+  the old file. Cell 3 now writes the uploaded bytes under the clean name and greps for the flag.
+  The fix hasn't been confirmed on Colab yet. (The runs below used the new runner, so the upload
+  worked in the end.)
+
+**2026-12-18: Constrained runs scored (Colab T4 run by the player on 2026-12-17; scored locally).**
+- Both runs:
+  - prompts from the clean `fd766db` exports (prompt-v1);
+  - greedy decoding, JSON-schema constrained: xgrammar 0.2.9, `state-update.schema.json` sha256
+    `2cf204564321`, compact output;
+  - max_new_tokens 256, batch 8, bf16 on a Tesla T4;
+  - transformers 5.27.1, torch 2.14.1+cu130;
+  - 0 outputs hit max_new_tokens.
+- ft-v1 is the same merged model as the free run. Prediction time: ft-v1 370 s real and 5,040 s
+  synthetic; base 401 s and 5,306 s.
+- Scorer v1. Results: `ml-evals/results/{real,synthetic-v1}/llama-3.2-1b-{ft-v1,prompted}-json.scorer-v1.20261218T14024*.json`.
+
+| System | Test set | n | Exact | Verbatim exact | Schema-valid | Micro P | Micro R | Micro F1 |
+|---|---|---|---|---|---|---|---|---|
+| `llama-3.2-1b-ft-v1-json` | synthetic-v1 | 2000 | 60.8% | 60.7% | 100% | 85.9% | 85.1% | 85.5% |
+| `llama-3.2-1b-ft-v1-json` | real (confirmed) | 162 | 52.5% | 52.5% | 100% | 59.5% | 72.1% | 65.2% |
+| `llama-3.2-1b-prompted-json` | synthetic-v1 | 2000 | 7.3% | 7.0% | 98.6% | 34.7% | 36.8% | 35.7% |
+| `llama-3.2-1b-prompted-json` | real (confirmed) | 162 | 19.1% | 19.1% | 97.5% | 17.8% | 32.1% | 22.9% |
+| `llama-3.2-1b-ft-v1` (free, for comparison) | synthetic-v1 | 2000 | 59.6% | 59.5% | 91.2% | 87.7% | 77.2% | 82.1% |
+| `llama-3.2-1b-ft-v1` (free, for comparison) | real (confirmed) | 162 | 52.5% | 52.5% | 91.4% | 64.5% | 70.4% | 67.3% |
+
+- **Pass bar for `ft-v1-json`:** 1 passed (52.5% ≥ 35%), 2 passed (59.5% ≥ 36.7%), 3 passed (100% on
+  both sets), 4 not measured. So it passes 1–3 provisionally. These are bf16 Hugging Face results
+  with xgrammar, not WebLLM `q4f16_1` with WebLLM's grammar.
+- The base model's invalid outputs (4 real, 28 synthetic) all break the one rule the schema can't
+  express, a repeated name in a list. Constraining doesn't rescue the base model: it stays below
+  `quickbar` on exact match on both sets. That settles the bar-miss rule's comparison with the
+  constrained base model in the fine-tune's favour. The quick-bar extension comparison hasn't been
+  done.
+- ft-v1's outputs are identical free vs constrained on 148 of 162 real rows and 1,793 of 2,000
+  synthetic rows.
+  - The 14 real rows that changed were all invalid before, and none of them became exact. Its exact
+    match on real is unchanged at 52.5%.
+  - Synthetic exact rose from 59.6% to 60.8%.
+  - Real precision fell from 64.5% to 59.5%. Outputs that used to be invalid, and so scored as `{}`,
+    are now valid but wrong, which adds false positives.
+- **Risk found: the grammar forces out-of-range values into wrong in-range ones.** All from the real
+  set:
+  - "hp 2000" → hp 2 plus a craft of "hp 2000";
+  - "800 gold" → gold 80;
+  - "lvl 23 50 zyra2" → level 7;
+  - "I'm at 45" → level 5, gold 45;
+  - "galio 4" and "azir 4" → ★2;
+  - "only stage 1" → stage 2-1.
+
+  Free decoding made these invalid, which in the app means the quick-bar fallback, with nothing
+  wrong applied. Constrained, they would be applied as wrong state. See open questions.
 
 ## Open questions
+
+- Constrained decoding turns out-of-range input ("hp 2000", "800 gold", "galio 4") into wrong in-range
+  values that would be applied, where free decoding gave invalid output and the quick-bar fallback
+  (experiment log 2026-12-18). Accept this, or handle it? Options: an app-side check that numbers in
+  the output appear in the message, or training data for out-of-range values (A24 is already a listed
+  gap). This is the player's call.
 
 - Does WebLLM 0.2.88's `response_format` build the same grammar from this schema (compact
   separators, `anyOf`, `pattern`)? Python's xgrammar 0.2.9 does (experiment log 2026-11-25).

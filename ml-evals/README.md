@@ -232,6 +232,9 @@ for name in ["predictions/llama-3.2-1b-ft-v1.real.jsonl", "predictions/llama-3.2
 ```
 
 ```python
+# SKIP cells 9-10. They never got MLC working on Colab (`libtvm_runtime_extra.so` missing on import, then
+# other failures; docs/ml-plan.md). Convert on a Mac instead (next section); ft-v1 is already converted
+# and uploaded. Kept for reference.
 # 9. MLC-LLM (~3 min), in Colab's own Python. The Python 3.12 venv (export test step 3b) couldn't load
 #    MLC (libtvm_runtime_extra.so missing), and a mixed install gave the same error, so this removes every
 #    MLC/TVM package and installs one matching pair. CU: the highest tag at or below nvidia-smi's CUDA Version.
@@ -349,11 +352,19 @@ login()
 
 ```python
 # 3. Upload the new scripts/ml/eval/predict_hf.py and ml-data/prompts/state-update.schema.json (~1 min).
-#    The prompts already on Drive stay: they're what ft-v1 trained on.
-import shutil
+#    The prompts already on Drive stay: they're what ft-v1 trained on. Uploads land in the current folder
+#    (CODE), where Colab saves a re-upload as "predict_hf (1).py" and keeps the old file, so this writes the
+#    bytes under the clean name itself.
+import os, re
 from google.colab import files
-for name in files.upload():
-    shutil.move(name, f"{CODE}/prompts/{name}" if name.endswith(".json") else f"{CODE}/{name}")
+for name, data in files.upload().items():
+    clean = re.sub(r" \(\d+\)(?=\.[^.]+$)", "", name)  # Colab names a re-upload "x (1).py"
+    if name != clean and os.path.exists(name):
+        os.remove(name)
+    dest = f"{CODE}/prompts/{clean}" if clean.endswith(".json") else f"{CODE}/{clean}"
+    with open(dest, "wb") as f:
+        f.write(data)
+!grep -c -- "--json-schema" predict_hf.py   # must print a number above 0: the new runner
 !ls -la predict_hf.py prompts/
 ```
 
