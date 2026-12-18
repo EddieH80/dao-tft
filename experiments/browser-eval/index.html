@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dao TFT browser eval</title>
+<style>
+  :root {
+    --bg: #f6f7f9; --surface: #ffffff; --text: #1d2430; --muted: #5d6675;
+    --line: #d6dbe3; --accent: #2457c5; --pass: #1f7a45; --fail: #b3261e;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      color-scheme: dark;
+      --bg: #14181f; --surface: #1c222b; --text: #e6e9ee; --muted: #9aa3b1;
+      --line: #333c49; --accent: #7aa2ff; --pass: #5cc98a; --fail: #ff8a80;
+    }
+  }
+  body { margin: 0; background: var(--bg); color: var(--text);
+         font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 32px 20px 64px; }
+  h1 { font-size: 22px; margin: 0 0 4px; }
+  p.lede { color: var(--muted); margin: 0 0 24px; }
+  section { background: var(--surface); border: 1px solid var(--line); border-radius: 8px;
+            padding: 16px 18px; margin-bottom: 16px; }
+  label { display: block; font-weight: 600; margin: 10px 0 4px; }
+  label small { font-weight: 400; color: var(--muted); }
+  input, select { width: 100%; box-sizing: border-box; padding: 8px 10px; font: inherit;
+                  background: var(--bg); color: var(--text); border: 1px solid var(--line); border-radius: 6px; }
+  input[type=file] { padding: 6px; }
+  button { margin: 14px 8px 0 0; padding: 9px 16px; font: inherit; font-weight: 600; border: 0; border-radius: 6px;
+           background: var(--accent); color: var(--surface); cursor: pointer; }
+  button.secondary { background: transparent; color: var(--accent); border: 1px solid var(--accent); }
+  button:disabled { opacity: .5; cursor: default; }
+  button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  #status { color: var(--muted); white-space: pre-wrap; }
+  dl { display: grid; grid-template-columns: max-content 1fr; gap: 4px 16px; margin: 0; }
+  dt { color: var(--muted); } dd { margin: 0; font-variant-numeric: tabular-nums; }
+  .pass { color: var(--pass); font-weight: 600; } .fail { color: var(--fail); font-weight: 600; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Browser eval</h1>
+  <p class="lede">Runs a prompts file through a model in WebLLM, writes a predictions file for
+    <code>npm run ml:score</code>, and times every message (pass bar 4).</p>
+
+  <section>
+    <label for="repo">Weights repo <small>blank: the untouched base model</small></label>
+    <input id="repo" value="https://huggingface.co/edhu8045/Llama-3.2-1B-dao-tft-ft-v1-q4f16_1-MLC">
+    <label for="system">System name <small>in the predictions header; ends in -json when constrained</small></label>
+    <input id="system" value="llama-3.2-1b-ft-v1-webllm-json">
+    <label for="mode">Decoding</label>
+    <select id="mode">
+      <option value="json">Constrained: the schema as a compact grammar (as on Colab)</option>
+      <option value="free">Free</option>
+    </select>
+    <label for="prompts">Prompts file <small>ml-data/prompts/real.jsonl or synthetic-v1.jsonl</small></label>
+    <input id="prompts" type="file" accept=".jsonl">
+    <label for="schema">Schema <small>ml-data/prompts/state-update.schema.json (constrained only)</small></label>
+    <input id="schema" type="file" accept=".json">
+    <label for="limit">Limit <small>first N prompts; blank for all</small></label>
+    <input id="limit" type="number" min="1" placeholder="all">
+    <button id="run">Load model and run</button>
+    <button id="stop" class="secondary" disabled>Stop</button>
+  </section>
+
+  <section>
+    <div id="status">Not started. Needs a browser with WebGPU (recent Chrome or Edge). Close other GPU-heavy
+tabs: timings are only meaningful on an otherwise idle machine.</div>
+  </section>
+
+  <section id="summary" hidden>
+    <dl id="stats"></dl>
+    <button id="download">Download predictions</button>
+    <button id="download-timing" class="secondary">Download timings</button>
+  </section>
+</main>
+
+<!-- The grammar engine WebLLM 0.2.88 bundles (UMD, wasm inlined; sets window.xgrammar). Used only to
+     turn the schema into a compact EBNF grammar; see run(). -->
+<script src="https://cdn.jsdelivr.net/npm/@mlc-ai/web-xgrammar@0.1.27/lib/index.js"></script>
+<script type="module">
+// Pinned so a result can be reproduced; worker.js imports the same version.
+const WEBLLM_VERSION = "0.2.88";
+const BASE_MODEL = "Llama-3.2-1B-Instruct-q4f16_1-MLC";
+const MAX_TOKENS = 256;            // as predict_hf.py's --max-new-tokens default
+const BAR_MS = 2000;               // pass bar 4: median ≤ 2 s per message
+
+const webllm = await import(`https://esm.run/@mlc-ai/web-llm@${WEBLLM_VERSION}`);
+const $ = (id) => document.getElementById(id);
+const status = (msg) => { $("status").textContent = msg; };
+let engine = null, stopRequested = false, result = null, stage = "starting";
+
+// WebLLM's worker client rejects with a plain string (the worker's err.toString()), not an Error,
+// and a failed worker load gives an Event, so format whatever arrives.
+const describe = (e) =>
+  typeof e === "string" ? e
+  : e instanceof Error ? `${e.name}: ${e.message}`
+  : e instanceof ErrorEvent ? `${e.message} (${e.filename}:${e.lineno})`
+  : e instanceof Event ? `${e.type} event from ${e.target?.constructor?.name ?? "unknown"}`
+  : (() => { try { return JSON.stringify(e); } catch { return String(e); } })();
+
+const readJsonl = async (file) => (await file.text()).split("\n").filter((l) => l.trim()).map((l) => JSON.parse(l));
+const quantile = (xs, q) => {
+  const s = [...xs].sort((a, b) => a - b);
+  const i = (s.length - 1) * q, lo = Math.floor(i), hi = Math.ceil(i);
+  return s[lo] + (s[hi] - s[lo]) * (i - lo);
+};
+const fmt = (ms) => `${(ms / 1000).toFixed(2)} s`;
+
+$("stop").addEventListener("click", () => { stopRequested = true; status("Stopping after the current message…"); });
+
+$("run").addEventListener("click", async () => {
+  if (!navigator.gpu) return status("This browser has no WebGPU. Try a recent Chrome or Edge on desktop.");
+  const mode = $("mode").value, system = $("system").value.trim();
+  const repo = $("repo").value.trim().replace(/\/$/, "");
+  const promptsFile = $("prompts").files[0], schemaFile = $("schema").files[0];
+  if (!system) return status("Give the run a system name.");
+  if ((mode === "json") !== system.endsWith("-json"))
+    return status("A constrained run's system name must end in -json, and a free run's must not (as in predict_hf.py).");
+  if (!promptsFile) return status("Choose a prompts file.");
+  if (mode === "json" && !schemaFile) return status("Choose the schema file for a constrained run.");
+
+  let header, rows, schemaText;
+  try {
+    [header, ...rows] = await readJsonl(promptsFile);
+    if (header.prompts !== 1 || !Array.isArray(header.preamble)) throw new Error("not a prompts file from npm run ml:prompts");
+    if (header.chatTemplate !== "llama-3_1") throw new Error(`chat template ${header.chatTemplate}, expected llama-3_1`);
+    if (mode === "json") { schemaText = await schemaFile.text(); JSON.parse(schemaText); }
+  } catch (e) {
+    return status(`Couldn't read the input files: ${e.message}`);
+  }
+  const limit = parseInt($("limit").value, 10);
+  if (limit > 0) rows = rows.slice(0, limit);
+
+  const prebuilt = webllm.prebuiltAppConfig.model_list.find((m) => m.model_id === BASE_MODEL);
+  if (!prebuilt) return status(`WebLLM ${WEBLLM_VERSION} has no prebuilt ${BASE_MODEL}.`);
+
+  $("run").disabled = true; $("stop").disabled = false; $("summary").hidden = true;
+  stopRequested = false;
+  try {
+    result = await run({ mode, system, repo, header, rows, schemaText, prebuilt });
+    showSummary(result);
+  } catch (e) {
+    console.error("browser eval failed while", stage, e);
+    status(`Stopped with an error while ${stage}.\n${describe(e)}\n\nThe browser console (DevTools) may have more detail.`);
+  } finally {
+    $("run").disabled = false; $("stop").disabled = true;
+  }
+});
+
+async function gpuInfo() {
+  const adapter = await navigator.gpu.requestAdapter();
+  const i = adapter?.info ?? {};
+  return [i.vendor, i.architecture, i.device, i.description].filter(Boolean).join(" ") || "unknown GPU";
+}
+
+async function run({ mode, system, repo, header, rows, schemaText, prebuilt }) {
+  // Copy the prebuilt record (compiled library, 4k context override) and swap in our weights, as the
+  // export test does, so only the weights differ from WebLLM's known-good setup.
+  const modelId = repo ? "dao-eval-model" : prebuilt.model_id;
+  const appConfig = { model_list: [repo ? { ...prebuilt, model: repo, model_id: modelId } : prebuilt] };
+  const cached = await webllm.hasModelInCache(modelId, appConfig);
+
+  if (engine) { await engine.unload(); engine = null; }
+  stage = "loading the model";
+  const worker = new Worker(new URL("./worker.js", import.meta.url), { type: "module" });
+  // A worker that fails to start (e.g. its WebLLM import) would otherwise hang the load silently.
+  const workerFailed = new Promise((_, reject) => worker.addEventListener("error", reject, { once: true }));
+  const t0 = performance.now();
+  engine = await Promise.race([workerFailed, webllm.CreateWebWorkerMLCEngine(worker, modelId,
+    { appConfig, initProgressCallback: (p) => status(`Loading${cached ? " from the browser cache" : ""} (WebLLM ${WEBLLM_VERSION})\n${p.text}`) },
+  )]);
+  const loadMs = performance.now() - t0;
+
+  // Constrained: not response_format json_object. WebLLM compiles that with free whitespace (up to 16)
+  // and indent 2, and for our schema the compile aborts (out of wasm memory; reproduced in Node). So
+  // the schema becomes a compact grammar here, with no whitespace, no indent (-1) and "," / ":", as
+  // the Python runs used, and goes to WebLLM as {type: "grammar"}.
+  let grammar;
+  if (mode === "json") {
+    stage = "converting the schema to a grammar";
+    if (!window.xgrammar) throw new Error("web-xgrammar didn't load (check the network tab for jsdelivr)");
+    const g = await window.xgrammar.Grammar.fromJSONSchema(schemaText, false, -1, [",", ":"], true);
+    grammar = g.toString();
+    g.dispose?.();
+    if (grammar.includes('"\\n')) throw new Error("the grammar has newlines in it: expected the compact form");
+  }
+  const request = (user) => ({
+    messages: [...header.preamble, { role: "user", content: user }],
+    temperature: 0, top_p: 1, max_tokens: MAX_TOKENS, stream: false,
+    ...(mode === "json" ? { response_format: { type: "grammar", grammar } } : {}),
+  });
+
+  // Warm-up, not timed: the first request pays for shader setup and, constrained, the grammar compile
+  // (bar 4 is measured with the model already loaded).
+  stage = `warming up (${mode === "json" ? "constrained, so this compiles the grammar" : "free"})`;
+  status(`Loaded in ${fmt(loadMs)}. Warming up…`);
+  const w0 = performance.now();
+  const warm = await engine.chat.completions.create(request(rows[0].user));
+  const warmMs = performance.now() - w0;
+
+  const outputs = [], timing = [];
+  for (const [i, row] of rows.entries()) {
+    if (stopRequested) break;
+    stage = `running ${row.id}`;
+    const s = performance.now();
+    const reply = await engine.chat.completions.create(request(row.user));
+    const ms = performance.now() - s;
+    const choice = reply.choices[0];
+    outputs.push({ id: row.id, output: choice.message.content ?? "" });
+    const u = reply.usage ?? {}, x = u.extra ?? {};
+    timing.push({ id: row.id, ms: Math.round(ms), promptTokens: u.prompt_tokens, completionTokens: u.completion_tokens,
+                  finish: choice.finish_reason, ttftS: x.time_to_first_token_s, prefillTokS: x.prefill_tokens_per_s,
+                  decodeTokS: x.decode_tokens_per_s });
+    const med = quantile(timing.map((t) => t.ms), 0.5);
+    status(`Running ${i + 1}/${rows.length}: ${row.id} took ${fmt(ms)}. Median so far ${fmt(med)}.`);
+  }
+  return { mode, system, repo, header, rows, outputs, timing, loadMs, warmMs, cached,
+           grammarInitS: warm.usage?.extra?.grammar_init_s, gpu: await gpuInfo(), complete: outputs.length === rows.length };
+}
+
+function summarize(r) {
+  const ms = r.timing.map((t) => t.ms);
+  const pick = (k) => r.timing.map((t) => t[k]).filter((v) => typeof v === "number");
+  const median = quantile(ms, 0.5);
+  return {
+    n: ms.length, medianMs: Math.round(median), p90Ms: Math.round(quantile(ms, 0.9)), maxMs: Math.max(...ms),
+    over2s: ms.filter((m) => m > BAR_MS).length, hitMaxTokens: r.timing.filter((t) => t.finish === "length").length,
+    medianPromptTokens: Math.round(quantile(pick("promptTokens"), 0.5)),
+    medianTtftS: +quantile(pick("ttftS"), 0.5).toFixed(3),
+    medianPrefillTokS: Math.round(quantile(pick("prefillTokS"), 0.5)),
+    medianDecodeTokS: Math.round(quantile(pick("decodeTokS"), 0.5)),
+    bar4: median <= BAR_MS ? "pass" : "fail",
+  };
+}
+
+function notes(r, s) {
+  return [
+    `${r.repo || BASE_MODEL} (q4f16_1), prompt ${r.header.promptVersion} (git ${r.header.git.commit.slice(0, 12)})`,
+    `WebLLM ${WEBLLM_VERSION} in a Web Worker, ${BASE_MODEL}'s compiled library and conv_template`,
+    r.mode === "json"
+      ? "greedy (temperature 0), JSON-schema constrained: schema to compact EBNF with web-xgrammar 0.1.27 (no whitespace, no indent, \",\" \":\"), sent as response_format grammar"
+      : "greedy (temperature 0), free",
+    `max_tokens ${MAX_TOKENS}, one request at a time; ${s.hitMaxTokens} hit max_tokens`,
+    `${r.gpu}, ${navigator.userAgent}`,
+    `load ${(r.loadMs / 1000).toFixed(1)}s${r.cached ? " (cached)" : ""}, warm-up ${(r.warmMs / 1000).toFixed(1)}s` +
+      (r.grammarInitS !== undefined ? ` (grammar init ${r.grammarInitS.toFixed(2)}s)` : ""),
+    `per message: median ${s.medianMs} ms, p90 ${s.p90Ms} ms, max ${s.maxMs} ms, ${s.over2s} over 2 s; ` +
+      `median ${s.medianPromptTokens} prompt tokens, TTFT ${s.medianTtftS}s, prefill ${s.medianPrefillTokS} tok/s, decode ${s.medianDecodeTokS} tok/s`,
+  ].join("; ");
+}
+
+function showSummary(r) {
+  const s = summarize(r);
+  const items = [
+    ["Messages", `${s.n} of ${r.rows.length}${r.complete ? "" : " (stopped early: not scoreable)"}`],
+    ["Median per message", `${fmt(s.medianMs)} (bar ≤ 2 s: ${s.bar4})`],
+    ["p90 / max", `${fmt(s.p90Ms)} / ${fmt(s.maxMs)}`],
+    ["Over 2 s", `${s.over2s}`],
+    ["Prompt tokens (median)", `${s.medianPromptTokens}`],
+    ["Time to first token (median)", `${s.medianTtftS} s`],
+    ["Prefill / decode (median)", `${s.medianPrefillTokS} / ${s.medianDecodeTokS} tok/s`],
+    ["Hit max_tokens", `${s.hitMaxTokens}`],
+    ["Load", `${fmt(r.loadMs)}${r.cached ? " (cached)" : ""}; warm-up ${fmt(r.warmMs)}`],
+    ["GPU", r.gpu],
+  ];
+  $("stats").replaceChildren(...items.flatMap(([k, v]) => {
+    const dt = document.createElement("dt"); dt.textContent = k;
+    const dd = document.createElement("dd"); dd.textContent = v;
+    if (k === "Median per message") dd.className = s.bar4;
+    return [dt, dd];
+  }));
+  $("download").disabled = !r.complete;
+  $("summary").hidden = false;
+  status(`Done with WebLLM ${WEBLLM_VERSION}: ${s.n} messages.`);
+}
+
+function save(name, text) {
+  const a = Object.assign(document.createElement("a"), {
+    href: URL.createObjectURL(new Blob([text], { type: "application/x-ndjson" })), download: name,
+  });
+  a.click();
+  URL.revokeObjectURL(a.href);
+}
+
+$("download").addEventListener("click", () => {
+  const r = result, s = summarize(r);
+  // Same header as predict_hf.py's write_predictions, so npm run ml:score reads it unchanged.
+  const header = { predictions: 1, system: r.system, testSet: r.header.testSet, testSetSha256: r.header.testSetSha256,
+                   createdAt: new Date().toISOString(), git: r.header.git, notes: notes(r, s) };
+  save(`${r.system}.${r.header.testSet}.jsonl`, [header, ...r.outputs].map((x) => JSON.stringify(x)).join("\n") + "\n");
+});
+
+$("download-timing").addEventListener("click", () => {
+  const r = result;
+  save(`${r.system}.${r.header.testSet}.timing.json`, JSON.stringify(
+    { system: r.system, testSet: r.header.testSet, summary: summarize(r), notes: notes(r, summarize(r)), rows: r.timing }, null, 1));
+});
+</script>
+</body>
+</html>
