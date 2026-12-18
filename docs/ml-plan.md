@@ -41,16 +41,93 @@ engine decides, stop and raise it.
 
 | Step | Status |
 |---|---|
-| 1. Export test: prove a fine-tuned Llama 3.2 1B loads in WebLLM and keeps its training | In progress |
+| 1. Export test: prove a fine-tuned Llama 3.2 1B loads in WebLLM and keeps its training | Done 2026-12-18 with ft-v1 itself instead of the canary: converted and uploaded (step 6), loaded in WebLLM 0.2.88, and 48.1% exact on real in the browser, against 19.8% for the base model (experiment log) |
 | 2. Game-state contract: exactly what the model outputs | Done: `docs/ml-state-contract.md`, schema in `src/assistant/contract.ts`; no open questions |
 | 3. Data: synthetic generator, plus a hand-written real-world test set | In progress: synthetic generator done (`npm run ml:data`, data v1); real-world test set: format and checker done (`npm run ml:check-real`), 162 confirmed examples |
 | 4. Eval harness and rule-based baseline | Done: `scripts/ml/eval/` (`npm run ml:predict`, `ml:score`, `ml:baseline`), formats in `ml-evals/README.md`, scorer v1; baseline results in `ml-evals/results/` |
 | 5. Base model with prompting | Done: prompt builder `src/assistant/prompt.ts` (prompt-v1, tested), prompt export (`npm run ml:prompts`), Colab runner `scripts/ml/eval/predict_hf.py` (cells in `ml-evals/README.md`). Done 2026-11-19: base model run on Colab and scored. Exact 19.8% on real and 8.9% on synthetic, below `quickbar`; micro F1 24.2% and 37.8% (experiment log) |
-| 6. Fine-tune, error analysis, iterate | In progress (pass bar in the decision log, 2026-11-22): pipeline written (`scripts/ml/train/finetune.py` plus `finetune.config.json`; train prompts from `npm run ml:prompts`; Colab cells in `ml-evals/README.md`). ft-v1 is trained and merged on Colab. On 2026-11-23 it was converted to q4f16_1 on a Mac (`scripts/ml/train/conda_env.yml`; steps in `ml-evals/README.md`) and uploaded to Hugging Face. Scored on 2026-11-24, it **misses the pass bar**: exact 52.5% on real (bar 1 passed), precision 64.5% (bar 2 passed), but schema-valid only 91.4% on real and 91.2% on synthetic (bar 3 failed). Error analysis and the proposed next round are in `docs/ml-error-analysis.md`; the player approved them on 2026-11-25, starting with constrained decoding. That is built (`predict_hf.py --json-schema`, schema from `src/assistant/json-schema.ts`, Colab cells in `ml-evals/README.md`). Run on Colab 2026-12-17 and scored 2026-12-18: **`llama-3.2-1b-ft-v1-json` passes bars 1–3 provisionally** (real exact 52.5%, precision 59.5%, schema-valid 100% on both sets). The constrained base model stays far below it (19.1% exact on real). Bar 4 (browser speed), WebLLM loading and WebLLM's own grammar haven't run. Rest of the approved round (data v2, checkpoint choice, quick-bar comparison) not started |
-| 7. App integration: assistant module, then UI | Not started |
+| 6. Fine-tune, error analysis, iterate | In progress (pass bar in the decision log, 2026-11-22): pipeline written (`scripts/ml/train/finetune.py` plus `finetune.config.json`; train prompts from `npm run ml:prompts`; Colab cells in `ml-evals/README.md`). ft-v1 is trained and merged on Colab. On 2026-11-23 it was converted to q4f16_1 on a Mac (`scripts/ml/train/conda_env.yml`; steps in `ml-evals/README.md`) and uploaded to Hugging Face. Scored on 2026-11-24, it **misses the pass bar**: exact 52.5% on real (bar 1 passed), precision 64.5% (bar 2 passed), but schema-valid only 91.4% on real and 91.2% on synthetic (bar 3 failed). Error analysis and the proposed next round are in `docs/ml-error-analysis.md`; the player approved them on 2026-11-25, starting with constrained decoding. That is built (`predict_hf.py --json-schema`, schema from `src/assistant/json-schema.ts`, Colab cells in `ml-evals/README.md`). Run on Colab 2026-12-17 and scored 2026-12-18: **`llama-3.2-1b-ft-v1-json` passes bars 1–3 provisionally** (real exact 52.5%, precision 59.5%, schema-valid 100% on both sets). The constrained base model stays far below it (19.1% exact on real). Bar 4 (browser speed), WebLLM loading and WebLLM's own grammar haven't run. Bar 4 then failed in the browser (step 7), so **ft-v2** (prompt-v2, about 70 tokens; otherwise ft-v1's settings) is set up: `finetune.ft-v2.config.json`, Colab cells in `ml-evals/README.md`. Not trained yet. Rest of the approved round (data v2, checkpoint choice, quick-bar comparison) not started |
+| 7. App integration: assistant module, then UI | In progress: browser eval page (`experiments/browser-eval/`) run on real on 2026-12-18. **Bar 4 fails on the player's Mac: median 2.44 s per message**, almost all of it prefill of the ~1,760-token prompt. Bars 1–3 hold in the browser on real (48.1% exact, 57.4% precision, 99.4% valid); synthetic not run in the browser. Next by the bar-miss rule: prompt-v2 (built 2026-12-18, see step 6), retrained as ft-v2, then this browser check again. Assistant module and UI not started |
 | 8. Write-up and model card | Not started |
 
 ## Decision log
+
+**2026-12-18: prompt-v2 is a one-line system message plus the user turn, and ft-v2 retrains on it with
+nothing else changed** (player's call, choosing the shortest option over "instructions, no examples").
+- Why: bar 4 failed on an M5 MacBook Pro (median 2.44 s), with prefill of prompt-v1's ~1,760 tokens
+  taking 2.25 s of it. The bar-miss rule says to try a shorter prompt first.
+- Measured with the Llama 3.2 tokenizer: prompt-v1 is 700 tokens of instructions plus 1,022 of
+  examples plus ~31 for the message. Dropping only the examples would leave ~740 tokens, about 1.1 s
+  on the M5, which is likely over 2 s on a mid-range laptop.
+- prompt-v2 is `SYSTEM_PROMPT_V2` (one sentence: the task, and "one JSON object and nothing else"),
+  then the unchanged user turn (names found, then the message). Median 69 prompt tokens on real
+  (max 160) and 88 on train (max 228). The fine-tune carries the rules.
+  - Accepted cost: rare fields the generator doesn't cover (`goldChange`, `hpChange`, `newGame`) lose
+    the written instructions. ft-v1 had them in its prompt and still got `goldChange` 0 of 20 on
+    real, so data v2 is the fix for those either way.
+- Code:
+  - `src/assistant/prompt.ts` keeps prompt-v1 (`SYSTEM_PROMPT`, `EXAMPLES`) so earlier runs can be
+    reproduced. `PROMPT_VERSION` is now prompt-v2, which the app sends.
+  - `promptPreamble` and `buildPrompt` take an optional version, and the preamble is returned as a
+    fresh array.
+  - `npm run ml:prompts` writes `ml-data/prompts/<version>/`; `-- --prompt prompt-v1` reproduces v1.
+    The schema file stays at `ml-data/prompts/state-update.schema.json`.
+- ft-v2 (`scripts/ml/train/finetune.ft-v2.config.json`) differs from ft-v1 only in:
+  - the prompt files and `prompt_version`;
+  - micro-batch 16 × 1 instead of 4 × 4. The effective batch is the same 16, and `finetune.py`
+    treats the split as a runtime key;
+  - predict batch 32, convert on the CPU, and its own upload repo.
+
+  Same data v1, seed, LoRA, optimizer, epoch and schedule. So an ft-v1 vs ft-v2 difference measures
+  the prompt alone. The approved round's other items (data v2, checkpoint choice) come after.
+- The base model isn't rerun on prompt-v2: without instructions it has no way to know the format.
+  Its prompt-v1 results stay the comparison for "prompting alone".
+
+**2026-12-18: In the browser, constrained decoding passes a compact EBNF grammar, not the JSON
+Schema** (follows from the abort below; applies to the browser eval now and to the app in step 7).
+- `response_format: {type: "json_object", schema}` fails for our schema: `GrammarMatcherInitError:
+  ... Aborted()`, in the player's browser and reproduced in Node with web-xgrammar 0.1.27 and the
+  real Llama tokenizer.
+  - WebLLM compiles it with free whitespace (max 16) and, since it leaves `indent` unset, indent 2.
+  - That expands the grammar to about 1 MB of EBNF, against 75 KB compact. Compiling it against the
+    128k-token vocabulary aborts after about 10 s.
+- Instead: web-xgrammar 0.1.27's own converter, `Grammar.fromJSONSchema(schema, false, -1, [",", ":"],
+  true)` (in the JS binding, -1 means no indent). The resulting EBNF goes to WebLLM as
+  `response_format: {type: "grammar", grammar}`.
+  - It compiles in about 2 s.
+  - It accepts all 2,162 of Python's constrained ft-v1 outputs and exactly the free outputs
+    Python's grammar accepts (148 of 162 real, 1,793 of 2,000 synthetic).
+  - So in this check, browser and Colab constrain identically.
+- The eval page builds the EBNF in the browser from the schema file, loading web-xgrammar 0.1.27
+  from jsDelivr. How the app gets it (at build time or at runtime) is decided in step 7. Bump
+  web-xgrammar together with WebLLM.
+
+**2026-12-18: Step 7 starts with a browser eval page, before the assistant module** (player's go-ahead
+after ft-v1-json passed bars 1–3 provisionally).
+- Why first: WebLLM loading (step 1), browser speed (bar 4) and WebLLM's own grammar are each able
+  to block shipping, and none of them needs a new model.
+- `experiments/browser-eval/` is a static page like the export test's:
+  - it pins WebLLM 0.2.88 and runs the engine in a Web Worker, as the app will;
+  - it copies the prebuilt `Llama-3.2-1B-Instruct-q4f16_1-MLC` record with ft-v1's weights URL;
+  - it sends the prompts file's preamble plus each user turn as chat messages, greedy, max_tokens
+    256, one request at a time.
+- Output:
+  - a predictions file with `predict_hf.py`'s header, which `npm run ml:score` reads unchanged;
+  - per-message timings (end to end, TTFT, prefill and decode tok/s, finish reason). The summary
+    and the GPU and browser go into the header's `notes`.
+- One untimed warm-up request first, because bar 4 is measured with the model loaded. It absorbs
+  shader setup and the grammar compile.
+- System names: `llama-3.2-1b-ft-v1-webllm-json` (constrained) and `-webllm` (free). The page refuses
+  a mismatch, as `predict_hf.py` does.
+- **Found while building it:** WebLLM 0.2.88 compiles a `response_format` schema with
+  `compileJSONSchema(schema, anyWhitespace=true, indent, separators, strict=true, maxWhitespace=16)`,
+  using `@mlc-ai/web-xgrammar` 0.1.27, read from the package source. So the browser grammar allows
+  free whitespace, unlike Python's compact grammar (xgrammar 0.2.9). The 2026-11-25 entry's "must
+  match" can't hold through `response_format`.
+  - That compile aborts in the browser for our schema (player's first run; see the decision below).
+- Each request resends the whole ~1,800-token preamble. WebLLM keeps its KV cache only when a
+  request continues the previous conversation, which a new message never does. So the timing
+  includes full prefill, as the app would have unless step 7 adds prefix reuse.
 
 **2026-11-25: Schema-constrained decoding uses one JSON Schema, generated from the contract and
 shared by Python and the browser** (the player approved the next round, starting with this).
@@ -753,7 +830,82 @@ locally).**
   Free decoding made these invalid, which in the app means the quick-bar fallback, with nothing
   wrong applied. Constrained, they would be applied as wrong state. See open questions.
 
+**2026-12-18: Browser eval page built (local; no browser run).**
+- `experiments/browser-eval/` (index.html, worker.js, README.md).
+- Checked locally:
+  - the page script and worker pass `node --check`;
+  - every WebLLM call and usage field it uses exists in the 0.2.88 package's type definitions;
+  - a file in the page's download format parses with the scorer's `parsePredictions` (162 rows,
+    real).
+- **Not run in a browser yet:** no WebGPU here. WebLLM loading, timings and browser accuracy are all
+  pending the player's run.
+- 2026-12-18, first try by the player: "Stopped with an error. undefined". This was a page bug:
+  WebLLM's worker client rejects with a plain string (the worker's `err.toString()`, checked in the
+  0.2.88 source), so `e.message` was undefined. The page now prints any error type, the stage it
+  failed at, and a worker-start failure.
+- Second try: **the model loaded** in WebLLM (ft-v1's weights from Hugging Face, prebuilt library),
+  then warm-up failed: `GrammarMatcherInitError: ... Aborted()` while compiling the
+  `response_format` json_object grammar.
+  - Reproduced in Node with web-xgrammar 0.1.27, the real Llama tokenizer and WebLLM's arguments:
+    it aborts after about 10 s, while the compact form compiles in 1.8 s.
+  - The page now sends a compact EBNF grammar (decision log). Its acceptance was checked in Node, and
+    loading web-xgrammar as a classic script was checked in a browser-like sandbox. Not yet run in
+    the browser.
+
+**2026-12-18: ft-v1 in the browser, real set (run by the player; scored locally).**
+- Setup:
+  - `experiments/browser-eval/`, system `llama-3.2-1b-ft-v1-webllm-json`;
+  - ft-v1 `q4f16_1` from Hugging Face, WebLLM 0.2.88 in a Web Worker;
+  - constrained with the compact EBNF via `response_format` grammar;
+  - greedy, max_tokens 256, one request at a time;
+  - Chrome 159 on the player's MacBook Pro, M5 with 16 GB RAM (the player's description; the WebGPU
+    adapter reports "apple metal-3").
+- Load 1.4 s from cache. Warm-up 5.6 s, of which grammar init was 2.07 s, so the grammar compiles in
+  the browser. 0 replies hit max_tokens.
+- Scorer v1. Results: `ml-evals/results/real/llama-3.2-1b-ft-v1-webllm-json.scorer-v1.20261218T214528.json`.
+
+| System | Test set | n | Exact | Schema-valid | Micro P | Micro R | Micro F1 |
+|---|---|---|---|---|---|---|---|
+| `llama-3.2-1b-ft-v1-webllm-json` (browser, q4f16_1) | real (confirmed) | 162 | 48.1% | 99.4% | 57.4% | 66.3% | 61.5% |
+| `llama-3.2-1b-ft-v1-json` (Colab, bf16, for comparison) | real (confirmed) | 162 | 52.5% | 100% | 59.5% | 72.1% | 65.2% |
+
+- **Speed (bar 4): fails.** Per message: median 2,437 ms, p90 2,764 ms, max 3,529 ms. All 162
+  messages took over 2 s.
+  - Median 1,757 prompt tokens. Time to first token 2.25 s (prefill 785 tok/s); decode 64 tok/s.
+  - So about 90% of each reply's time is prefill of the prompt, almost all of it the fixed preamble
+    (system message plus 14 example turns).
+- Accuracy: bars 1–3 still pass on real in the browser (48.1% ≥ 35%, 57.4% ≥ 36.7%, 99.4% ≥ 95%).
+  - 125 of 162 outputs are identical to Colab's constrained bf16 run.
+  - 10 rows exact on Colab are wrong in the browser, and 3 the other way. Examples: stars moved
+    between units (r0002), "lost 15 hp" → `hp` 15 (r0034), a stray `gold` 1 (r0084), "my board
+    is empty" → `{}` (r0118).
+  - These differences are put down to `q4f16_1` quantization. That hasn't been isolated: there's no
+    bf16 browser run or q4 Python run to compare.
+  - The one invalid output breaks the repeated-name rule, which the schema can't express.
+- Step 1 is settled by this run: a fine-tune converts, loads in WebLLM and keeps its training.
+
+**2026-12-18: prompt-v2 and the ft-v2 setup (local, CPU; no GPU or browser run).**
+- `npm run ml:prompts -- --prompt prompt-v1` reproduces the `fd766db` exports: identical rows and
+  preamble in all three files.
+- `npm run ml:prompts` (prompt-v2) has the same candidate recall as v1 (99.4% synthetic, 90.8% real).
+  The longest prompt is 479 characters on real, against 5,472 for v1.
+- Token counts with the Llama 3.2 tokenizer:
+  - prompt-v1 estimate 1,759 per real message, matching the browser's measured 1,757;
+  - prompt-v2 median 69 per real message (max 160) and 86 synthetic (max 196);
+  - train: 2.35M tokens per epoch, against prompt-v1's 35.7M.
+- Tests: 312 passing (6 new: prompt-v2's shape and length, the shared user turn, earlier-version
+  export); typecheck and lint clean.
+- Not run: any training with ft-v2's config. Even the CPU smoke test wasn't rerun, since the code
+  paths are unchanged and only the preamble and batch shape differ.
+- Not run: the synthetic set in the browser (bar 3 asks for both sets), a free browser run, and a
+  mid-range non-Apple laptop.
+
 ## Open questions
+
+- Bar 4 failed with prompt-v1 on an M5 MacBook Pro, above a mid-range laptop (median 2.44 s).
+  prompt-v2 is the response (decision log). Does ft-v2 keep ft-v1's accuracy, and does it pass 2 s?
+  If accuracy drops, reusing the preamble's KV cache between messages is the alternative to look at.
+  WebLLM 0.2.88 does that only when a request continues the previous conversation.
 
 - Constrained decoding turns out-of-range input ("hp 2000", "800 gold", "galio 4") into wrong in-range
   values that would be applied, where free decoding gave invalid output and the quick-bar fallback
@@ -761,15 +913,14 @@ locally).**
   the output appear in the message, or training data for out-of-range values (A24 is already a listed
   gap). This is the player's call.
 
-- Does WebLLM 0.2.88's `response_format` build the same grammar from this schema (compact
-  separators, `anyOf`, `pattern`)? Python's xgrammar 0.2.9 does (experiment log 2026-11-25).
-  Check in step 7.
+- Settled (decision log 2026-12-18): WebLLM's json_object path can't compile our schema, so the
+  browser sends a compact EBNF grammar. In Node it accepts the same outputs as Python's. The browser
+  eval's schema-valid rate will confirm it end to end.
 - Real-only failure categories (questions, sources, slam onto a unit, reforge, partial board): fix
   them in data, in app code, or with a new real batch? This is the player's call.
 
-- Settled: the fine-tune trains on prompt-v1 as is (decision log). Still open: once a fine-tune
-  works, would a prompt-v2 without the 14 example turns do as well? It would cut training time about
-  5× and the browser's prefill, which is unmeasured (step 7).
+- Settled: prompt-v2 is built (decision log 2026-12-18). Whether it does as well as prompt-v1 waits
+  on ft-v2.
 - Generator bug: `train-012836` has a label name with a trailing space (`"makeshift armor "`). The
   train export trims it. Fix it in the generator with the next data version.
 - Worth trying later: WebLLM's JSON-schema constrained decoding (`response_format`) as a separate

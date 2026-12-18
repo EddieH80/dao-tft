@@ -7,15 +7,26 @@
  * It also exports the train split the same way, with each row's target, for the fine-tune
  * (scripts/ml/train/finetune.py), so training sees exactly the prompt the app sends.
  *
- * Usage: npm run ml:prompts            (train split and both test sets)
- * Writes ml-data/prompts/<testSet>.jsonl, train.synthetic-<dataVersion>.jsonl and the contract's JSON
- * Schema, state-update.schema.json, for constrained decoding (gitignored: regenerable).
+ * Usage: npm run ml:prompts                          (current prompt version: train split and both test sets)
+ *        npm run ml:prompts -- --prompt prompt-v1    (an earlier version, to reproduce its runs)
+ * Writes ml-data/prompts/<promptVersion>/<testSet>.jsonl and train.synthetic-<dataVersion>.jsonl, plus the
+ * contract's JSON Schema, ml-data/prompts/state-update.schema.json, for constrained decoding (it doesn't
+ * depend on the prompt). All gitignored: regenerable. prompt-v1 exports made before prompt-v2 existed
+ * were written flat to ml-data/prompts/; ft-v1 and the base model's runs used those.
  */
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { relative, resolve } from "node:path";
 import { StateUpdateSchema, type StateUpdate } from "../../../src/assistant/contract";
 import { stateUpdateJsonSchema } from "../../../src/assistant/json-schema";
-import { PROMPT_VERSION, buildPrompt, findCandidates, promptPreamble, type ChatMessage } from "../../../src/assistant/prompt";
+import {
+  PROMPT_VERSION,
+  PROMPT_VERSIONS,
+  buildPrompt,
+  findCandidates,
+  promptPreamble,
+  type ChatMessage,
+  type PromptVersion,
+} from "../../../src/assistant/prompt";
 import { normalize, type QuickLexicon } from "../../../src/engine/quick";
 import { DATA_VERSION } from "../generate";
 import { serialize } from "../labels";
@@ -54,16 +65,19 @@ export interface PromptStats {
   maxChars: number;
 }
 
-export function exportPrompts(test: TestSetKey): { header: PromptsHeader; rows: PromptRow[]; stats: PromptStats } {
+export function exportPrompts(
+  test: TestSetKey,
+  version: PromptVersion = PROMPT_VERSION,
+): { header: PromptsHeader; rows: PromptRow[]; stats: PromptStats } {
   const testSet = loadTestSet(test);
   const lexicon = buildVocab().lexicon;
-  const preamble = promptPreamble(lexicon);
+  const preamble = promptPreamble(lexicon, version);
   let gold = 0;
   let hit = 0;
   let candidates = 0;
   let maxChars = 0;
   const rows = testSet.examples.map((ex) => {
-    const messages = buildPrompt(ex.text, lexicon);
+    const messages = buildPrompt(ex.text, lexicon, version);
     const last = messages.at(-1)!;
     if (messages.length !== preamble.length + 1 || last.role !== "user") throw new Error("unexpected prompt shape");
     // Stats only: the label never reaches the prompt.
@@ -80,7 +94,7 @@ export function exportPrompts(test: TestSetKey): { header: PromptsHeader; rows: 
   return {
     header: {
       prompts: 1,
-      promptVersion: PROMPT_VERSION,
+      promptVersion: version,
       testSet: testSet.name,
       testSetSha256: testSet.sha256,
       chatTemplate: "llama-3_1",
@@ -121,11 +135,12 @@ export interface TrainPromptRow extends PromptRow {
 export function trainPromptRows(
   examples: readonly { id: string; text: string; label: StateUpdate; target: string }[],
   lexicon: QuickLexicon,
+  version: PromptVersion = PROMPT_VERSION,
 ): { rows: TrainPromptRow[]; normalized: string[] } {
-  const preamble = promptPreamble(lexicon);
+  const preamble = promptPreamble(lexicon, version);
   const normalized: string[] = [];
   const rows = examples.map((ex) => {
-    const messages = buildPrompt(ex.text, lexicon);
+    const messages = buildPrompt(ex.text, lexicon, version);
     const last = messages.at(-1)!;
     if (messages.length !== preamble.length + 1 || last.role !== "user") throw new Error("unexpected prompt shape");
     if (ex.target !== serialize(ex.label)) throw new Error(`${ex.id}: target isn't the canonical label`);
@@ -138,7 +153,9 @@ export function trainPromptRows(
   return { rows, normalized };
 }
 
-export function exportTrainPrompts(): { header: TrainPromptsHeader; rows: TrainPromptRow[]; normalized: string[] } {
+export function exportTrainPrompts(
+  version: PromptVersion = PROMPT_VERSION,
+): { header: TrainPromptsHeader; rows: TrainPromptRow[]; normalized: string[] } {
   const dataDir = resolve(ROOT, "ml-data", DATA_VERSION);
   const content = readFileSync(resolve(dataDir, "train.jsonl"), "utf8");
   const examples = content
@@ -149,7 +166,7 @@ export function exportTrainPrompts(): { header: TrainPromptsHeader; rows: TrainP
   return {
     header: {
       prompts: 1,
-      promptVersion: PROMPT_VERSION,
+      promptVersion: version,
       split: "train",
       dataVersion: DATA_VERSION,
       trainSha256: sha256(content),
@@ -157,38 +174,48 @@ export function exportTrainPrompts(): { header: TrainPromptsHeader; rows: TrainP
       chatTemplate: "llama-3_1",
       createdAt: new Date().toISOString(),
       git: gitInfo(),
-      preamble: promptPreamble(lexicon),
+      preamble: promptPreamble(lexicon, version),
     },
-    ...trainPromptRows(examples, lexicon),
+    ...trainPromptRows(examples, lexicon, version),
   };
 }
 
+function promptArg(argv: string[]): PromptVersion {
+  const i = argv.indexOf("--prompt");
+  if (i === -1) return PROMPT_VERSION;
+  const v = argv[i + 1];
+  if (!(PROMPT_VERSIONS as readonly string[]).includes(v)) throw new Error(`--prompt: one of ${PROMPT_VERSIONS.join(", ")}`);
+  return v as PromptVersion;
+}
+
 function main() {
-  const dir = resolve(ROOT, "ml-data", "prompts");
+  const version = promptArg(process.argv.slice(2));
+  const base = resolve(ROOT, "ml-data", "prompts");
+  const dir = resolve(base, version);
   mkdirSync(dir, { recursive: true });
   {
-    const { header, rows, normalized } = exportTrainPrompts();
+    const { header, rows, normalized } = exportTrainPrompts(version);
     const path = resolve(dir, `train.synthetic-${DATA_VERSION}.jsonl`);
     writeFileSync(path, [header, ...rows].map((r) => JSON.stringify(r)).join("\n") + "\n");
     console.log(
-      `Wrote ${rows.length} training prompts to ${relative(ROOT, path)} (${PROMPT_VERSION}, data ${DATA_VERSION}); ` +
+      `Wrote ${rows.length} training prompts to ${relative(ROOT, path)} (${version}, data ${DATA_VERSION}); ` +
         `${normalized.length} targets normalized by the schema${normalized.length ? `: ${normalized.join(", ")}` : ""}`,
     );
   }
   {
     // For schema-constrained decoding (predict_hf.py --json-schema): uploaded with the prompts.
-    const path = resolve(dir, SCHEMA_FILE);
+    const path = resolve(base, SCHEMA_FILE);
     const content = JSON.stringify(stateUpdateJsonSchema(), null, 2) + "\n";
     writeFileSync(path, content);
     console.log(`Wrote ${relative(ROOT, path)} (sha256 ${sha256(content).slice(0, 12)})`);
   }
   for (const test of ["synthetic", "real"] as const) {
-    const { header, rows, stats } = exportPrompts(test);
+    const { header, rows, stats } = exportPrompts(test, version);
     const path = resolve(dir, `${header.testSet}.jsonl`);
     writeFileSync(path, [header, ...rows].map((r) => JSON.stringify(r)).join("\n") + "\n");
     const pct = (x: number) => `${(100 * x).toFixed(1)}%`;
     console.log(
-      `Wrote ${rows.length} prompts to ${relative(ROOT, path)} (${PROMPT_VERSION}): candidate recall ${pct(stats.candidateRecall)}, ` +
+      `Wrote ${rows.length} prompts to ${relative(ROOT, path)} (${version}): candidate recall ${pct(stats.candidateRecall)}, ` +
         `${stats.meanCandidates.toFixed(2)} candidates per message, longest prompt ${stats.maxChars} chars` +
         (header.git.dirty ? " (working tree dirty: commit, then re-export for a clean header)" : ""),
     );

@@ -19,6 +19,13 @@ describe("trainPromptRows", () => {
     expect([...promptPreamble(lexicon), { role: "user", content: rows[0].user }]).toEqual(messages);
   });
 
+  it("builds an earlier prompt version on request, with the same user turn", () => {
+    const v1 = trainPromptRows([example], lexicon, "prompt-v1").rows;
+    const messages = buildPrompt(example.text, lexicon, "prompt-v1");
+    expect([...promptPreamble(lexicon, "prompt-v1"), { role: "user", content: v1[0].user }]).toEqual(messages);
+    expect(v1[0].user).toBe(trainPromptRows([example], lexicon).rows[0].user);
+  });
+
   it("trains on the label as the schema reads it, and reports the change", () => {
     const spaced = { set: [{ name: "soraka " }] };
     const { rows, normalized } = trainPromptRows([{ ...example, label: spaced, target: serialize(spaced) }], lexicon);

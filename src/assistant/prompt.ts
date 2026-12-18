@@ -3,20 +3,30 @@
  * The app builds it at runtime; the eval exports the same prompts for Python runs
  * (scripts/ml/eval/prompts.ts), so both see identical text.
  *
- * The prompt holds:
- * - instructions and the output schema (docs/ml-state-contract.md, condensed);
- * - worked examples as earlier chat turns;
- * - the message, with the names found in it. Never the whole snapshot: only names the
- *   message seems to mention, picked by deterministic matching (aliases first), so the
- *   prompt stays short and changes with the daily snapshot.
+ * Two versions:
+ * - prompt-v2 (current, about 60 tokens): a one-line system message, then the message with the
+ *   names found in it. The fine-tune carries the rules. It replaced prompt-v1 because prefilling
+ *   v1's ~1,760 tokens alone missed the 2 s browser bar (docs/ml-plan.md, 2026-12-18).
+ * - prompt-v1 (about 1,760 tokens): instructions and the output schema (docs/ml-state-contract.md,
+ *   condensed), 14 worked examples as earlier chat turns, then the message. Kept so the base
+ *   model and ft-v1 runs can be reproduced.
+ *
+ * Names: never the whole snapshot, only names the message seems to mention, picked by
+ * deterministic matching (aliases first), so the prompt stays short and follows the daily snapshot.
  *
  * Candidates are a hint, not a decision: the model still copies the player's words (rule 1),
  * and the app resolves them (contract section 4). The model is never given ids or state.
  */
 import { isQuickCommand, normalize, type Entry, type EntryType, type QuickLexicon } from "@/engine/quick";
 
-/** Bump when the instructions, examples, candidate matching or format change; recorded in every export. */
-export const PROMPT_VERSION = "prompt-v1";
+/**
+ * Add a version when the instructions, examples, candidate matching or format change; recorded in
+ * every export. A fine-tune only works with the version it was trained on.
+ */
+export const PROMPT_VERSIONS = ["prompt-v1", "prompt-v2"] as const;
+export type PromptVersion = (typeof PROMPT_VERSIONS)[number];
+/** What the app sends, and what a new fine-tune trains on. */
+export const PROMPT_VERSION: PromptVersion = "prompt-v2";
 
 export interface ChatMessage {
   role: "system" | "user" | "assistant";
@@ -319,6 +329,11 @@ export function formatUser(text: string, lexicon: QuickLexicon): string {
   return `${formatCandidates(findCandidates(text, lexicon))}\nMessage: ${text}`;
 }
 
+/** prompt-v2's whole preamble. */
+export const SYSTEM_PROMPT_V2 =
+  "You turn a Teamfight Tactics player's message into a JSON update for their game tracker. Reply with one JSON object and nothing else.";
+
+/** prompt-v1's instructions. */
 export const SYSTEM_PROMPT = `You turn a Teamfight Tactics player's message into a JSON update for their game tracker. Reply with one JSON object on one line and nothing else: no prose, no code fences.
 
 Fields. Leave out anything the message doesn't state. {} means nothing to update.
@@ -344,7 +359,7 @@ Rules:
 - If a value is stated twice, the last one wins.`;
 
 /**
- * Worked examples, sent as earlier chat turns. Most are copied verbatim from the synthetic train
+ * prompt-v1's worked examples, sent as earlier chat turns. Most are copied verbatim from the synthetic train
  * split (data v1, ids noted), so they use only train-pool phrasings and never test-only ones.
  * The generator has no gold or HP changes yet, so one example is written from contract rules
  * 16b and 17b. Never take an example from, or equal to, a real-world test text (Project rules);
@@ -427,9 +442,11 @@ export const EXAMPLES: readonly { text: string; output: string; source: string }
 ];
 
 const examplesCache = new WeakMap<QuickLexicon, ChatMessage[]>();
+const PREAMBLE_V2: readonly ChatMessage[] = [{ role: "system", content: SYSTEM_PROMPT_V2 }];
 
-/** The system message and the example turns, which don't depend on the message. */
-export function promptPreamble(lexicon: QuickLexicon): ChatMessage[] {
+/** The messages before the player's, which don't depend on it: the system message (and v1's example turns). */
+export function promptPreamble(lexicon: QuickLexicon, version: PromptVersion = PROMPT_VERSION): ChatMessage[] {
+  if (version === "prompt-v2") return [...PREAMBLE_V2];
   let turns = examplesCache.get(lexicon);
   if (!turns) {
     turns = [
@@ -441,13 +458,13 @@ export function promptPreamble(lexicon: QuickLexicon): ChatMessage[] {
     ];
     examplesCache.set(lexicon, turns);
   }
-  return turns;
+  return [...turns];
 }
 
 /**
  * The chat messages for one player message. The app passes them to WebLLM, which renders them
  * with Llama 3.2's chat template; Python runs render them the same way (predict_hf.py).
  */
-export function buildPrompt(text: string, lexicon: QuickLexicon): ChatMessage[] {
-  return [...promptPreamble(lexicon), { role: "user", content: formatUser(text, lexicon) }];
+export function buildPrompt(text: string, lexicon: QuickLexicon, version: PromptVersion = PROMPT_VERSION): ChatMessage[] {
+  return [...promptPreamble(lexicon, version), { role: "user", content: formatUser(text, lexicon) }];
 }

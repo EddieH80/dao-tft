@@ -7,7 +7,17 @@ import { normText, wordSignature } from "../../scripts/ml/dedupe";
 import { canonical } from "../../scripts/ml/labels";
 import { REAL_TEST_FILE } from "../../scripts/ml/real-test";
 import { StateUpdateSchema } from "./contract";
-import { EXAMPLES, SYSTEM_PROMPT, buildPrompt, editDistance, findCandidates, formatCandidates } from "./prompt";
+import {
+  EXAMPLES,
+  PROMPT_VERSION,
+  SYSTEM_PROMPT,
+  SYSTEM_PROMPT_V2,
+  buildPrompt,
+  editDistance,
+  findCandidates,
+  formatCandidates,
+  promptPreamble,
+} from "./prompt";
 
 const ROOT = resolve(__dirname, "../..");
 const lexicon = new QuickLexicon(catalog, aliases);
@@ -120,23 +130,51 @@ describe("formatCandidates", () => {
   });
 });
 
-describe("buildPrompt", () => {
+const LAST_TURN =
+  'Names in the message:\n"ie" = Infinity Edge (item)\n"bows" = Recurve Bow (component)\nMessage: lvl 7, ie and 2 bows';
+
+describe("buildPrompt, prompt-v2 (current)", () => {
   const messages = buildPrompt("lvl 7, ie and 2 bows", lexicon);
+
+  it("is the app's version", () => expect(PROMPT_VERSION).toBe("prompt-v2"));
+
+  it("is a one-line system message, then the message with its names: no examples", () => {
+    expect(messages).toEqual([
+      { role: "system", content: SYSTEM_PROMPT_V2 },
+      { role: "user", content: LAST_TURN },
+    ]);
+    expect(SYSTEM_PROMPT_V2).not.toContain("\n");
+  });
+
+  it("keeps the user turn identical to prompt-v1's, so only the preamble differs", () => {
+    expect(messages.at(-1)).toEqual(buildPrompt("lvl 7, ie and 2 bows", lexicon, "prompt-v1").at(-1));
+  });
+
+  it("is short: the whole prompt under 400 characters for a typical message (v1: about 5,500)", () => {
+    // About 60 Llama tokens; prefill of v1's ~1,760 tokens alone missed the 2 s browser bar.
+    const chars = messages.reduce((n, m) => n + m.content.length, 0);
+    expect(chars).toBeLessThan(400);
+  });
+
+  it("returns a fresh preamble each call, so a caller can't change the next prompt", () => {
+    promptPreamble(lexicon).push({ role: "user", content: "x" });
+    expect(promptPreamble(lexicon)).toHaveLength(1);
+  });
+});
+
+describe("buildPrompt, prompt-v1", () => {
+  const messages = buildPrompt("lvl 7, ie and 2 bows", lexicon, "prompt-v1");
 
   it("is the system message, the examples as chat turns, then the message", () => {
     expect(messages[0]).toEqual({ role: "system", content: SYSTEM_PROMPT });
     const turns = messages.slice(1, -1);
     expect(turns).toHaveLength(EXAMPLES.length * 2);
     turns.forEach((m, i) => expect(m.role).toBe(i % 2 ? "assistant" : "user"));
-    expect(messages.at(-1)).toEqual({
-      role: "user",
-      content:
-        'Names in the message:\n"ie" = Infinity Edge (item)\n"bows" = Recurve Bow (component)\nMessage: lvl 7, ie and 2 bows',
-    });
+    expect(messages.at(-1)).toEqual({ role: "user", content: LAST_TURN });
   });
 
   it("includes only the names the message mentions, never the whole snapshot or any id", () => {
-    const last = buildPrompt("should I roll?", lexicon).at(-1)!.content;
+    const last = buildPrompt("should I roll?", lexicon, "prompt-v1").at(-1)!.content;
     expect(last).toBe("Names in the message: none\nMessage: should I roll?");
     const all = messages.map((m) => m.content).join("\n");
     for (const id of ["DA_InfinityEdge", "RecurveBow", "BFSword"]) expect(all).not.toContain(id);
@@ -146,7 +184,7 @@ describe("buildPrompt", () => {
 
   it("stays well inside WebLLM's 4k-token context (about 4 characters a token)", () => {
     const long = "my board is soraka 2, hecarim, tristana, elise, vi, ornn, ashe, draven, taric, 3-2, 26 gold, ie, gs, 2 bows";
-    const chars = buildPrompt(long, lexicon).reduce((n, m) => n + m.content.length, 0);
+    const chars = buildPrompt(long, lexicon, "prompt-v1").reduce((n, m) => n + m.content.length, 0);
     expect(chars).toBeLessThan(8000);
   });
 });

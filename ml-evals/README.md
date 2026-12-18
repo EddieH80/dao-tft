@@ -402,6 +402,116 @@ Then, locally, move them into `ml-data/predictions/` and score them:
 npm run ml:score -- ml-data/predictions/llama-3.2-1b-ft-v1-json.real.jsonl ml-data/predictions/llama-3.2-1b-ft-v1-json.synthetic-v1.jsonl ml-data/predictions/llama-3.2-1b-prompted-json.real.jsonl ml-data/predictions/llama-3.2-1b-prompted-json.synthetic-v1.jsonl
 ```
 
+## ft-v2: the short prompt (prompt-v2)
+
+ft-v1 trained on prompt-v1 (~1,760 tokens). Prefilling that alone took 2.25 s per message in the browser,
+which misses bar 4. ft-v2 trains on prompt-v2 instead: a one-line system message, then the same user turn
+(names, then the message), about 70 tokens. Everything else matches ft-v1: same data v1, same seed, same
+LoRA and optimizer settings, same effective batch of 16. So the prompt is the only change
+(`scripts/ml/train/finetune.ft-v2.config.json`).
+
+Before Colab: commit, then run `npm run ml:prompts`. That writes `ml-data/prompts/prompt-v2/` (train,
+real, synthetic-v1) and `ml-data/prompts/state-update.schema.json`, with headers recording a clean commit.
+The prompt-v1 files on Drive stay where they are; ft-v2's go in `prompts/prompt-v2/`.
+
+### Colab cells (T4)
+
+Times are estimates. ft-v2 trains on about 2.4M tokens per epoch, against ft-v1's 35.7M (6.7 h), so expect
+well under an hour. Training prints a measured ETA after its first 10 steps.
+
+```python
+# 1. GPU, Drive, dependencies (~2 min). torchao: see the ft-v1 cells. xgrammar is for cell 7.
+!nvidia-smi --query-gpu=name,memory.total --format=csv
+!pip uninstall -y torchao
+!pip uninstall -y torchao
+!pip -q install -U "transformers>=4.56" peft accelerate huggingface_hub safetensors xgrammar
+!python -c "import importlib.util as u; assert u.find_spec('torchao') is None, 'torchao still installed: run this cell again'; import peft, xgrammar; print('ok: peft', peft.__version__, 'xgrammar', xgrammar.__version__)"
+import os
+from google.colab import drive
+drive.mount("/content/drive")
+CODE = "/content/drive/MyDrive/dao-tft/code"
+RUN = "/content/drive/MyDrive/dao-tft/finetune/ft-v2"
+os.makedirs(f"{CODE}/prompts/prompt-v2", exist_ok=True)
+%cd {CODE}
+```
+
+```python
+# 2. Hugging Face login: a WRITE token with access to meta-llama/Llama-3.2-1B-Instruct
+from huggingface_hub import login
+login()
+```
+
+```python
+# 3. Upload (~1 min): scripts/ml/train/finetune.py, scripts/ml/train/finetune.ft-v2.config.json,
+#    scripts/ml/eval/predict_hf.py, the three files in ml-data/prompts/prompt-v2/ and
+#    ml-data/prompts/state-update.schema.json. Colab names a re-upload "x (1).py" and keeps the old file, so
+#    this writes each file under its clean name itself.
+import os, re
+from google.colab import files
+for name, data in files.upload().items():
+    clean = re.sub(r" \(\d+\)(?=\.[^.]+$)", "", name)
+    if name != clean and os.path.exists(name):
+        os.remove(name)
+    dest = (f"{CODE}/prompts/prompt-v2/{clean}" if clean.endswith(".jsonl")
+            else f"{CODE}/prompts/{clean}" if clean == "state-update.schema.json"
+            else f"{CODE}/{clean}")
+    with open(dest, "wb") as f:
+        f.write(data)
+!grep -c -- "--json-schema" predict_hf.py                  # above 0: the current runner
+!grep -c "prompt-v2" finetune.ft-v2.config.json            # above 0
+!head -c 200 prompts/prompt-v2/real.jsonl; echo            # "promptVersion":"prompt-v2"
+!ls -la . prompts/ prompts/prompt-v2/
+```
+
+```python
+# 4. Train (estimated under an hour: 1,234 steps of 16 examples, ~120 tokens each). Checkpoints every 50
+#    steps. After a disconnect: run cells 1 and 2, then this cell; it resumes. A finished run is skipped.
+!python finetune.py --config finetune.ft-v2.config.json --stages train
+```
+
+```python
+# 5. Merge, then check 16 held-out train rows (~5 min)
+!python finetune.py --config finetune.ft-v2.config.json --stages merge
+```
+
+```python
+# 6. Free predictions for both test sets (minutes: prompts are ~25x shorter than ft-v1's)
+!python finetune.py --config finetune.ft-v2.config.json --stages predict
+```
+
+```python
+# 7. Constrained predictions for both test sets (the form the app will use)
+for t in ["real", "synthetic-v1"]:
+    !python predict_hf.py prompts/prompt-v2/{t}.jsonl --model {RUN}/merged --system llama-3.2-1b-ft-v2-json --json-schema prompts/state-update.schema.json --batch-size 32 --out-dir {RUN}/predictions
+```
+
+```python
+# 8. Download the predictions and the run record
+from google.colab import files
+for name in [*(f"predictions/llama-3.2-1b-ft-v2{j}.{t}.jsonl" for j in ["", "-json"] for t in ["real", "synthetic-v1"]),
+             "config.json", "data.json", "train_log.jsonl", "training.json", "merge_check.json"]:
+    files.download(f"{RUN}/{name}")
+```
+
+Then, locally, move the four predictions files into `ml-data/predictions/` and score them:
+
+```
+npm run ml:score -- ml-data/predictions/llama-3.2-1b-ft-v2.real.jsonl ml-data/predictions/llama-3.2-1b-ft-v2.synthetic-v1.jsonl ml-data/predictions/llama-3.2-1b-ft-v2-json.real.jsonl ml-data/predictions/llama-3.2-1b-ft-v2-json.synthetic-v1.jsonl
+```
+
+### Convert, upload and the browser check
+
+1. **Convert and upload on the Mac**, as in "Convert and upload on a Mac (Apple Silicon)" above. Download
+   `MyDrive/dao-tft/finetune/ft-v2/`, and base the local config on `finetune.ft-v2.config.json`, changing only
+   `work_dir`. Its `upload.hf_repo` is already `edhu8045/Llama-3.2-1B-dao-tft-ft-v2-q4f16_1-MLC`, and
+   `convert.device` is already `cpu`.
+2. **Run the browser eval** (`experiments/browser-eval/README.md`) with:
+   - weights repo `https://huggingface.co/edhu8045/Llama-3.2-1B-dao-tft-ft-v2-q4f16_1-MLC`;
+   - system name `llama-3.2-1b-ft-v2-webllm-json`;
+   - prompts file `ml-data/prompts/prompt-v2/real.jsonl`.
+
+   This measures bar 4 for ft-v2.
+
 ## Baselines
 
 The quick-bar parser (`src/engine/quick.ts`'s `parseQuick`), read as a contract label by rules 22–25:
