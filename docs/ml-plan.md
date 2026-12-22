@@ -43,14 +43,74 @@ engine decides, stop and raise it.
 |---|---|
 | 1. Export test: prove a fine-tuned Llama 3.2 1B loads in WebLLM and keeps its training | Done 2026-12-18 with ft-v1 itself instead of the canary: converted and uploaded (step 6), loaded in WebLLM 0.2.88, and 48.1% exact on real in the browser, against 19.8% for the base model (experiment log) |
 | 2. Game-state contract: exactly what the model outputs | Done: `docs/ml-state-contract.md`, schema in `src/assistant/contract.ts`; no open questions |
-| 3. Data: synthetic generator, plus a hand-written real-world test set | In progress: synthetic generator done (`npm run ml:data`, data v1); real-world test set: format and checker done (`npm run ml:check-real`), 162 confirmed examples |
+| 3. Data: synthetic generator, plus a hand-written real-world test set | In progress: **data v2** built 2026-12-20 (`npm run ml:data`: train 20,000 and a new val split of 1,000; the synthetic test set stays v1's, frozen). Real-world set: 162 confirmed examples (`real`); a second file, `batch-2.jsonl` (`real-2`), is set up for a fresh batch the player types, not started |
 | 4. Eval harness and rule-based baseline | Done: `scripts/ml/eval/` (`npm run ml:predict`, `ml:score`, `ml:baseline`), formats in `ml-evals/README.md`, scorer v1; baseline results in `ml-evals/results/` |
 | 5. Base model with prompting | Done: prompt builder `src/assistant/prompt.ts` (prompt-v1, tested), prompt export (`npm run ml:prompts`), Colab runner `scripts/ml/eval/predict_hf.py` (cells in `ml-evals/README.md`). Done 2026-11-19: base model run on Colab and scored. Exact 19.8% on real and 8.9% on synthetic, below `quickbar`; micro F1 24.2% and 37.8% (experiment log) |
-| 6. Fine-tune, error analysis, iterate | In progress (pass bar in the decision log, 2026-11-22): pipeline written (`scripts/ml/train/finetune.py` plus `finetune.config.json`; train prompts from `npm run ml:prompts`; Colab cells in `ml-evals/README.md`). ft-v1 is trained and merged on Colab. On 2026-11-23 it was converted to q4f16_1 on a Mac (`scripts/ml/train/conda_env.yml`; steps in `ml-evals/README.md`) and uploaded to Hugging Face. Scored on 2026-11-24, it **misses the pass bar**: exact 52.5% on real (bar 1 passed), precision 64.5% (bar 2 passed), but schema-valid only 91.4% on real and 91.2% on synthetic (bar 3 failed). Error analysis and the proposed next round are in `docs/ml-error-analysis.md`; the player approved them on 2026-11-25, starting with constrained decoding. That is built (`predict_hf.py --json-schema`, schema from `src/assistant/json-schema.ts`, Colab cells in `ml-evals/README.md`). Run on Colab 2026-12-17 and scored 2026-12-18: **`llama-3.2-1b-ft-v1-json` passes bars 1–3 provisionally** (real exact 52.5%, precision 59.5%, schema-valid 100% on both sets). The constrained base model stays far below it (19.1% exact on real). Bar 4 (browser speed), WebLLM loading and WebLLM's own grammar haven't run. Bar 4 then failed in the browser (step 7), so **ft-v2** (prompt-v2, about 70 tokens; otherwise ft-v1's settings) is set up: `finetune.ft-v2.config.json`, Colab cells in `ml-evals/README.md`. Not trained yet. Rest of the approved round (data v2, checkpoint choice, quick-bar comparison) not started |
-| 7. App integration: assistant module, then UI | In progress: browser eval page (`experiments/browser-eval/`) run on real on 2026-12-18. **Bar 4 fails on the player's Mac: median 2.44 s per message**, almost all of it prefill of the ~1,760-token prompt. Bars 1–3 hold in the browser on real (48.1% exact, 57.4% precision, 99.4% valid); synthetic not run in the browser. Next by the bar-miss rule: prompt-v2 (built 2026-12-18, see step 6), retrained as ft-v2, then this browser check again. Assistant module and UI not started |
+| 6. Fine-tune, error analysis, iterate | In progress (pass bar in the decision log, 2026-11-22): pipeline written (`scripts/ml/train/finetune.py` plus `finetune.config.json`; train prompts from `npm run ml:prompts`; Colab cells in `ml-evals/README.md`). ft-v1 is trained and merged on Colab. On 2026-11-23 it was converted to q4f16_1 on a Mac (`scripts/ml/train/conda_env.yml`; steps in `ml-evals/README.md`) and uploaded to Hugging Face. Scored on 2026-11-24, it **misses the pass bar**: exact 52.5% on real (bar 1 passed), precision 64.5% (bar 2 passed), but schema-valid only 91.4% on real and 91.2% on synthetic (bar 3 failed). Error analysis and the proposed next round are in `docs/ml-error-analysis.md`; the player approved them on 2026-11-25, starting with constrained decoding. That is built (`predict_hf.py --json-schema`, schema from `src/assistant/json-schema.ts`, Colab cells in `ml-evals/README.md`). Run on Colab 2026-12-17 and scored 2026-12-18: **`llama-3.2-1b-ft-v1-json` passes bars 1–3 provisionally** (real exact 52.5%, precision 59.5%, schema-valid 100% on both sets). The constrained base model stays far below it (19.1% exact on real). Bar 4 (browser speed), WebLLM loading and WebLLM's own grammar haven't run. Bar 4 then failed in the browser (step 7), so **ft-v2** (prompt-v2, about 70 tokens; otherwise ft-v1's settings) is set up: `finetune.ft-v2.config.json`, Colab cells in `ml-evals/README.md`. Trained on Colab by the player and scored locally on 2026-12-20: **`llama-3.2-1b-ft-v2-json` passes bars 1–3 provisionally** (real exact 43.8%, precision 55.0%, schema-valid 100% real and 99.95% synthetic), but below ft-v1-json's 52.5% exact on real. Converted and uploaded on the Mac, then run in the browser on real on 2026-12-20: **bar 4 passes (median 266 ms)** and bars 1–3 hold (40.1% exact, 55.8% precision, 99.4% valid). So ft-v2 passes all four bars on real in the browser; the synthetic set hasn't been run there. Accuracy round (decision log 2026-12-20): data v2 is built, and **ft-v3** (data v2, plus choosing the checkpoint by val-pool exact match; otherwise ft-v2's settings) is set up: `finetune.ft-v3.config.json`, Colab cells in `ml-evals/README.md`. Not trained yet; batch 2 should be typed first (decision log). Quick-bar comparison not started |
+| 7. App integration: assistant module, then UI | In progress: browser eval page (`experiments/browser-eval/`) run on real on 2026-12-18. **Bar 4 fails on the player's Mac: median 2.44 s per message**, almost all of it prefill of the ~1,760-token prompt. Bars 1–3 hold in the browser on real (48.1% exact, 57.4% precision, 99.4% valid); synthetic not run in the browser. ft-v2 (prompt-v2) then ran in the browser on 2026-12-20: **bar 4 passes, median 266 ms** (p90 539 ms, max 1.27 s), with bars 1–3 holding on real (40.1% exact). Synthetic not run in the browser. Assistant module and UI not started |
 | 8. Write-up and model card | Not started |
 
 ## Decision log
+
+**2026-12-20: Next work is accuracy: data v2, then ft-v3 on it** (player's call after ft-v2 passed all
+four bars on real in the browser, at 8 points lower exact match than ft-v1). Builds on the round
+approved 2026-11-25 (`docs/ml-error-analysis.md`, proposals 2–4). Three choices, all the
+recommended option:
+- **Real-only categories: a contract audit now, in data v2.** Go through `docs/ml-state-contract.md`
+  rule by rule, without reading real-set texts, and generate whatever the contract defines that data
+  v1 doesn't (questions, sources, slam onto a unit, reforge, partial boards are expected to come up,
+  but only as the contract defines them). This resolves proposal 6 in favour of the audit part of
+  option (a).
+- **ft-v3 trains with ft-v2's settings plus val tracking.** Same prompt-v2, LoRA, optimizer,
+  epoch, schedule and seed, so ft-v2 vs ft-v3 measures the data. New: greedy exact match on a held-out
+  val pool every 250 steps, keeping the best checkpoint. No shorter schedule this round.
+- **A fresh real batch.** The 162-message set has been read twice for error analysis, so its scores
+  overstate generalization. The player will type 50–100 new messages without looking at the old
+  ones; Claude drafts labels and the player confirms them. Results on it are reported separately.
+  Same never-dos as the first set.
+
+**2026-12-20: Data v2's design** (follows the accuracy decision above; built by Claude, not yet trained on).
+- **Wider train pools:** 273 train templates against data v1's ~80, about 8–12 per slot: scalar cues,
+  frames, verbs, star and count forms, articles, joiners, openers, closers, distractors. Written from
+  the contract and ordinary paraphrase. No test-pool form was copied, and no real-set text was looked at
+  for this (the contract's own example sentences weren't copied either, since some came from real
+  labeling).
+- **Both preposition roles in train** (C1): `took/got X on S` links an augment; `I'm at S` / `we're
+  at S` marks the stage.
+- **Coverage gaps listed before results:** gold changes (sales with a price, orbs, rolling, xp, buying
+  for a price, sums, a stated total wins), HP changes, new game, undo of the last entry and "…, undo",
+  out-of-range level, gold, HP, stage and stars (left out), "I'm at N", vague amounts, counts on units,
+  "no X", numbered augments typed with digits.
+- **Contract audit:** item and unit sources (rule 14b, including an augment as the source), a stage
+  linked to a non-augment (19), slamming onto a unit with and without a star level (14), reforges and
+  augments that change an item (11), "don't have X because I made Y" (11), partial boards (13), more
+  questions, plans and deferred things (21), "next round" inside a story (25), keyboard mash (4).
+- **A val pool** (73 templates) that neither train nor test uses, for choosing a checkpoint. A slot with
+  no val form borrows train's, so val is held out in most slots, not all.
+- **The synthetic test set stays `synthetic-v1`**: data v2 writes only train and val, and never repeats
+  a v1 test text. `scripts/ml/eval/testsets.ts` pins it (`SYNTHETIC_TEST_VERSION`).
+- **Decontamination at prompt export:** a generated train or val row whose text matches a real-set
+  example, exactly or nearly, is left out of the training prompts, and the header lists it. Found
+  while checking: data v2 matched 6 real texts (4 new) and **data v1 matched 5, which ft-v1 and ft-v2
+  trained on**. This is done in `scripts/ml/eval/prompts.ts`, never in the generator, which still
+  doesn't read the real set. It only removes rows.
+  - So batch 2 should be typed before ft-v3's prompts are exported; otherwise its overlaps can't be
+    removed.
+- **Fixed:** the data v1 trailing-space bug. A typo could delete a one-letter word ("Makeshift
+  Armor I" → "makeshift armor "). Typos no longer touch one-letter words, and the generator now
+  refuses any label the schema would change.
+- **Resolver:** contract rule 2 matches numbers either way (roman or arabic), so `resolveName` now
+  retries a trailing 1–3 as a roman numeral. The app's resolver needs the same in step 7 (added to the
+  contract's step 7 list).
+
+**2026-12-20: ft-v3 chooses its checkpoint by val-pool exact match** (implements the accuracy
+decision's training choice).
+- `finetune.py`: with `data.val_prompts`, every `eval_every_steps` (250) it greedily decodes 256
+  rows of the val split (`data.select_examples`) and scores exact match as the scorer does (names
+  normalized, mentions in any order, invalid never exact). Each scored step's adapter is saved to
+  `evals/step-N/`, and the best becomes `adapter/` (a tie goes to the later step). Resuming is
+  safe: the choice is made at the end, from the log and the saved adapters.
+- Configs without `val_prompts` (ft-v1, ft-v2) behave exactly as before.
 
 **2026-12-18: prompt-v2 is a one-line system message plus the user turn, and ft-v2 retrains on it with
 nothing else changed** (player's call, choosing the shortest option over "instructions, no examples").
@@ -900,10 +960,87 @@ locally).**
 - Not run: the synthetic set in the browser (bar 3 asks for both sets), a free browser run, and a
   mid-range non-Apple laptop.
 
+**2026-12-20: ft-v2 scored (trained on Colab by the player; scored locally).**
+- Predictions from the ft-v2 Colab cells (`ml-evals/README.md`), prompt-v2. Run details (time, loss,
+  hardware) weren't reported to Claude, so they're not recorded here; they're in the run's
+  `training.json` on Drive.
+- Scorer v1. Results: `ml-evals/results/{real,synthetic-v1}/llama-3.2-1b-ft-v2{,-json}.scorer-v1.20261220T02525*.json`.
+
+| System | Test set | n | Exact | Schema-valid | Micro P | Micro R | Micro F1 |
+|---|---|---|---|---|---|---|---|
+| `llama-3.2-1b-ft-v2-json` | synthetic-v1 | 2000 | 57.4% | 99.95% | 86.8% | 83.8% | 85.3% |
+| `llama-3.2-1b-ft-v2-json` | real (confirmed) | 162 | 43.8% | 100% | 55.0% | 68.8% | 61.1% |
+| `llama-3.2-1b-ft-v2` (free) | synthetic-v1 | 2000 | 52.7% | 82.0% | 89.5% | 68.5% | 77.6% |
+| `llama-3.2-1b-ft-v2` (free) | real (confirmed) | 162 | 42.6% | 82.7% | 63.2% | 63.8% | 63.5% |
+| `llama-3.2-1b-ft-v1-json` (prompt-v1, for comparison) | real (confirmed) | 162 | 52.5% | 100% | 59.5% | 72.1% | 65.2% |
+
+- **Pass bar for `ft-v2-json`:** 1 passed (43.8% ≥ 35%), 2 passed (55.0% ≥ 36.7%), 3 passed (100% real,
+  99.95% synthetic), 4 not measured. Provisional, as for ft-v1: bf16 with xgrammar, not WebLLM `q4f16_1`.
+- The short prompt costs accuracy: real exact 52.5% → 43.8% (−14 of 162 rows), synthetic 60.8% → 57.4%.
+  Free decoding is much less often valid than ft-v1's (82–83% against 91%), so constrained decoding
+  matters more here. ft-v1 in the browser lost a further 4.4 points on real to quantization; if ft-v2
+  loses as much it lands near 39%, still above bar 1. Not measured.
+- Not run yet: conversion to `q4f16_1`, upload, the browser check (bar 4). A local config for the Mac
+  conversion was written outside the repo (`dao-tft-finetune/local.ft-v2.config.json`, only
+  `work_dir` changed).
+- 2026-12-20, first convert try by the player: MLC found no weights. Drive's download had put
+  `merged/model.safetensors` one level up as `model-001.safetensors` (the README's known rename, plus a
+  move). Moved back; header checked (146 bf16 tensors, 2.47 GB). The player then converted and
+  uploaded it to `edhu8045/Llama-3.2-1B-dao-tft-ft-v2-q4f16_1-MLC` (its loading in the browser below
+  confirms the upload).
+
+**2026-12-20: ft-v2 in the browser, real set (run by the player; scored locally).**
+- Setup as for ft-v1's browser run, with ft-v2's weights and `ml-data/prompts/prompt-v2/real.jsonl`:
+  system `llama-3.2-1b-ft-v2-webllm-json`, WebLLM 0.2.88 in a Web Worker, compact EBNF grammar,
+  greedy, max_tokens 256, Chrome 159, WebGPU adapter "apple metal-3" (the player's M5 MacBook Pro).
+  Predictions made at git `b298097`, clean.
+- Load 10.3 s, warm-up 4.3 s (grammar init 1.80 s). 0 replies hit max_tokens.
+- Scorer v1. Results: `ml-evals/results/real/llama-3.2-1b-ft-v2-webllm-json.scorer-v1.20261221T014526.json`.
+
+| System | Test set | n | Exact | Schema-valid | Micro P | Micro R | Micro F1 |
+|---|---|---|---|---|---|---|---|
+| `llama-3.2-1b-ft-v2-webllm-json` (browser, q4f16_1) | real (confirmed) | 162 | 40.1% | 99.4% | 55.8% | 68.3% | 61.4% |
+| `llama-3.2-1b-ft-v2-json` (Colab, bf16) | real (confirmed) | 162 | 43.8% | 100% | 55.0% | 68.8% | 61.1% |
+| `llama-3.2-1b-ft-v1-webllm-json` (browser, prompt-v1) | real (confirmed) | 162 | 48.1% | 99.4% | 57.4% | 66.3% | 61.5% |
+
+- **Speed (bar 4): passes.** Per message: median 266 ms, p90 539 ms, max 1,272 ms, 0 over 2 s
+  (ft-v1: median 2,437 ms). Median 67 prompt tokens; time to first token 0.113 s; prefill 686 tok/s;
+  decode 74 tok/s.
+- **Accuracy: bars 1–3 pass on real** (40.1% ≥ 35%, 55.8% ≥ 36.7%, 99.4% ≥ 95%). So ft-v2 passes all
+  four bars on real in the browser. Bar 3 also asks for synthetic: 99.95% on Colab, not run in the
+  browser.
+- 119 of 162 outputs identical to Colab's constrained bf16 run; 10 rows exact on Colab are wrong in
+  the browser and 4 the other way (net −3.7 points, close to ft-v1's −4.4). Put down to quantization,
+  not isolated.
+- Against ft-v1 in the browser: 8 points lower exact on real for 9x faster replies. Micro F1 is about
+  the same (61.4% vs 61.5%), so the loss is concentrated in whole-message exactness.
+- Weakest categories on real: change (0% exact of 22; `goldChange` and `hpChange` never predicted),
+  empty (29%), scalars+lists (18%).
+
+**2026-12-20: Data v2 generated and exported (local, CPU; no GPU run).**
+- `npm run ml:data`: train 20,000 and val 1,000, seed 1, in 1.4 s. Removed as duplicates: train 1,651
+  exact, 59 near, 2 matching the frozen test; val 43, 1 and 30.
+- Train coverage, against data v1: 285 distinct templates used (76); rows with `goldChange` 766 (0),
+  `hpChange` 319 (0), `newGame` 76 (0), `undo` 147 (1); empty labels 684 (177). Median message 10
+  words (8). Val: 92 templates.
+- `npm run ml:prompts`: train 19,994 rows after leaving out 6 that match real-set texts; val 1,000;
+  the test-set prompts unchanged (candidate recall 99.4% synthetic, 90.8% real; schema sha256
+  `2cf204564321`).
+- Read by Claude: about 120 generated rows across every new scenario, each checked against the
+  contract. The cases checked by hand include summed changes, a total winning, carousel units left out, the
+  stage dropped after "got X at S", holders, reforges and out-of-range numbers left out. No wrong label
+  found; two wording issues fixed ("a gloves", a bare space before a multi-word vague amount).
+- Tests: 317 passing, with new ones for pools across train/val/test, frozen-test exclusion, the gap
+  labels, change sums, the numeral fallback, the typo fix, cross-file real checks and
+  decontamination. Typecheck and lint clean.
+- `finetune.py`'s new comparison helpers checked in plain Python. **Not run:** any training with
+  ft-v3's config, including a CPU smoke test (no local copy of the gated base model). The val scoring's
+  `generate` call is new code that has only been syntax-checked.
+
 ## Open questions
 
 - Bar 4 failed with prompt-v1 on an M5 MacBook Pro, above a mid-range laptop (median 2.44 s).
-  prompt-v2 is the response (decision log). Does ft-v2 keep ft-v1's accuracy, and does it pass 2 s?
+  prompt-v2 is the response (decision log). ft-v2 passes 2 s in the browser (median 266 ms) and bars 1–3 on real (40.1% exact, against ft-v1's 48.1%). Settled for the M5 Mac; a mid-range non-Apple laptop and the synthetic set in the browser are still unrun. Whether to win back the 8 points (data v2, or prompt-v1 with KV-cache reuse) is the player's call.
   If accuracy drops, reusing the preamble's KV cache between messages is the alternative to look at.
   WebLLM 0.2.88 does that only when a request continues the previous conversation.
 
@@ -911,18 +1048,19 @@ locally).**
   values that would be applied, where free decoding gave invalid output and the quick-bar fallback
   (experiment log 2026-12-18). Accept this, or handle it? Options: an app-side check that numbers in
   the output appear in the message, or training data for out-of-range values (A24 is already a listed
-  gap). This is the player's call.
+  gap). This is the player's call. Data v2 now has the training-data option (out-of-range values left
+  out, about 3% of train and val scalars); whether ft-v3 learns to drop them, and whether the app-side
+  check is still wanted, waits on ft-v3's results.
 
 - Settled (decision log 2026-12-18): WebLLM's json_object path can't compile our schema, so the
   browser sends a compact EBNF grammar. In Node it accepts the same outputs as Python's. The browser
   eval's schema-valid rate will confirm it end to end.
-- Real-only failure categories (questions, sources, slam onto a unit, reforge, partial board): fix
-  them in data, in app code, or with a new real batch? This is the player's call.
+- Settled (decision log 2026-12-20): real-only failure categories go into data v2 through a contract
+  audit, measured on a fresh real batch (`real-2`).
 
 - Settled: prompt-v2 is built (decision log 2026-12-18). Whether it does as well as prompt-v1 waits
   on ft-v2.
-- Generator bug: `train-012836` has a label name with a trailing space (`"makeshift armor "`). The
-  train export trims it. Fix it in the generator with the next data version.
+- Settled: the trailing-space bug is fixed in data v2 (decision log 2026-12-20).
 - Worth trying later: WebLLM's JSON-schema constrained decoding (`response_format`) as a separate
   system. Greedy free-text decoding is the baseline here.
 
@@ -931,7 +1069,7 @@ locally).**
   specific thing (A19), out-of-range stars (A24), vague amounts (A33), "I'm at N" (A21), gold
   changes (rule 16b, A28b–f; the generator has "sold X" and "bought X" without amounts only), HP
   changes (rule 17b), `newGame` (rule 26), undo of the last entry (rule 25).
-  Decide in step 6 whether to upweight undo and add these.
+  Settled: all generated in data v2 (decision log 2026-12-20), undo upweighted.
 
 - Does the Llama export test pass in the browser? If MLC conversion crashes on Colab's Python, run MLC
   from a Python 3.12 environment (set `MLC_PYTHON`, see `experiments/export-test/README.md` step 3b).

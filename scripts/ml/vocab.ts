@@ -18,7 +18,7 @@ export interface Surface {
   plural: string | null;
   /** Can appear in a quick-bar line (no digits, at most 4 words, no sign). */
   quickSafe: boolean;
-  source: "name" | "alias" | "prefix";
+  source: "name" | "alias" | "prefix" | "numeral";
 }
 
 export interface Entity {
@@ -74,15 +74,33 @@ const RESERVED = new Set([
 const COMMAND = [/^g?\d+g?$/, /^(?:l|lv|lvl)\d+$/, /^(?:h|hp)\d+$/, /^\d+hp$/, /^\d-\d$/, /^(?:n|next|u|undo)$/];
 export const isCommand = (word: string) => COMMAND.some((r) => r.test(word.toLowerCase()));
 
+const ROMAN = ["", "i", "ii", "iii"];
+
+/**
+ * A key ending in 1–3 (optionally then "+") with the number as a roman numeral, or null:
+ * "glasscannon2" → "glasscannonii". Contract rule 2 matches names ignoring roman vs arabic
+ * numerals; the app's resolver needs the same fallback (docs/ml-plan.md, step 7).
+ */
+export function romanKey(key: string): string | null {
+  const m = /^(.*[a-z])([1-3])(\+?)$/.exec(key);
+  return m ? `${m[1]}${ROMAN[Number(m[2])]}${m[3]}` : null;
+}
+
 /**
  * The id a typed name resolves to, or null if it resolves to nothing or to
- * several things: exact alias or name, then a plural fallback, then a unique prefix.
+ * several things: exact alias or name, then the same with a digit read as a roman numeral,
+ * then a plural fallback, then a unique prefix.
  */
 export function resolveName(lexicon: QuickLexicon, text: string): string | null {
   const key = normalize(text);
   if (!key) return null;
   const exact = lexicon.exact(key);
   if (exact.length) return exact.length === 1 ? exact[0].id : null;
+  const roman = romanKey(key);
+  if (roman) {
+    const found = lexicon.exact(roman);
+    if (found.length) return found.length === 1 ? found[0].id : null;
+  }
   for (const cut of [1, 2]) {
     if (key.length > cut + 1 && key.endsWith(cut === 1 ? "s" : "es")) {
       const found = lexicon.exact(key.slice(0, -cut));
@@ -149,6 +167,9 @@ export function buildVocab(): Vocab {
       ...nameVariants(e.name, e.kind).map((t) => [t, "name"] as [string, Surface["source"]]),
       ...(aliasesById.get(e.id) ?? []).map((k) => [aliasDisplay(k), "alias"] as [string, Surface["source"]]),
     ];
+    // A numbered augment typed with a digit (A10): "glass cannon 2" for Glass Cannon II.
+    const numeral = /^(.*\S) (I{1,3})(\+?)$/.exec(e.name);
+    if (numeral && e.kind === "augment") candidates.push([`${strip(numeral[1])} ${numeral[2].length}${numeral[3]}`, "numeral"]);
     // One unique prefix, as players shorten names: the start of a long unit name ("cass" for
     // Cassiopeia), or the first word of a multi-word item ("rabadons", "lunar"). Augments are
     // typed in full or by alias; their first words are too often ordinary words ("level", "time").

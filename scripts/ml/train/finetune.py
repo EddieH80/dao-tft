@@ -11,16 +11,20 @@ Stages, each reading what the earlier ones wrote under <work_dir>/<run_name>/:
 Every setting is in the config file (finetune.config.json). The run saves next to the adapter:
   config.json       the config the run was started with
   data.json         the data version: prompt and data versions, file hashes, generator manifest, val ids
-  train_log.jsonl   training loss every log_every_steps, and validation loss
-  training.json     summary: steps, tokens, final losses, time, GPU and library versions
+  train_log.jsonl   training loss every log_every_steps, validation loss, and val-pool exact match
+  training.json     summary: steps, tokens, final losses, the chosen step, time, GPU and library versions
+  evals/step-N/     with data.val_prompts: the adapter at each scored step; the best becomes adapter/
 
 Training data comes from `npm run ml:prompts`, which builds every prompt with the app's own
 buildPrompt (src/assistant/prompt.ts). Messages are rendered with WebLLM's llama-3_1 conv_template
 by predict_hf.py's render(), the same function the eval uses, so training, eval and the browser
 all see one prompt format. Loss is on the assistant's reply only, ending with <|eot_id|>.
 
-Only the train split is trained on. The validation rows are held out from the train split; the
-test sets are read only by the predict stage.
+Only the train split is trained on. The validation rows (for val loss) are held out from the train
+split. With data.val_prompts (data v2 on), the model is also scored every eval_every_steps on rows
+of the generated val split, whose phrasings training never sees: greedy exact match, as the scorer
+counts it. The step with the best score is kept as the run's adapter (docs/ml-plan.md, 2026-12-20).
+The test sets are read only by the predict stage.
 
 Usage (Colab; the cells are in ml-evals/README.md):
   python finetune.py                               # all stages
@@ -156,6 +160,76 @@ def read_train_prompts(cfg):
     return header, rows, sha256_file(path)
 
 
+def read_val_prompts(cfg):
+    """Rows of the generated val split, for choosing a checkpoint (None without data.val_prompts)."""
+    rel = cfg["data"].get("val_prompts")
+    if not rel:
+        return None
+    path = Path(rel)
+    lines = [l for l in path.read_text().splitlines() if l.strip()]
+    header = json.loads(lines[0])
+    if header.get("prompts") != 1 or header.get("split") != "val" or "testSet" in header:
+        sys.exit(f"{path}: not a val prompts file (npm run ml:prompts writes val.synthetic-<version>.jsonl)")
+    for key, want in [("promptVersion", cfg["data"]["prompt_version"]), ("dataVersion", cfg["data"]["data_version"]),
+                      ("chatTemplate", "llama-3_1")]:
+        if header.get(key) != want:
+            sys.exit(f"{path}: {key} is {header.get(key)!r}, the config expects {want!r}")
+    rows = [json.loads(l) for l in lines[1:]]
+    order = sorted(range(len(rows)), key=lambda i: rows[i]["id"])
+    random.Random(cfg["seed"]).shuffle(order)
+    return header, [rows[i] for i in order[: cfg["data"]["select_examples"]]], sha256_file(path)
+
+
+def normalize_name(name):
+    """As the app and scorer compare names (src/engine/quick.ts normalize): NFD, lowercase, a-z 0-9 + only."""
+    import unicodedata
+    return "".join(ch for ch in unicodedata.normalize("NFD", name).lower() if ch.isascii() and (ch.isalnum() or ch == "+"))
+
+
+def comparable(text):
+    """A reply as the scorer compares it, or None if it isn't a JSON object: names normalized,
+    mentions in any order, clear categories as a set."""
+    try:
+        u = json.loads(text)
+    except (json.JSONDecodeError, ValueError):
+        return None
+    if not isinstance(u, dict):
+        return None
+    out = {}
+    for k, v in u.items():
+        if k in ("set", "remove", "add", "craft") and isinstance(v, list):
+            out[k] = sorted(json.dumps({**m, "name": normalize_name(str(m.get("name", "")))}, sort_keys=True)
+                            for m in v if isinstance(m, dict))
+        elif k == "clear" and isinstance(v, list):
+            out[k] = sorted(map(str, v))
+        else:
+            out[k] = v
+    return out
+
+
+def val_exact(model, tok, conv, prompts, targets, pad_id, device, amp_dtype, batch=32, max_new_tokens=128):
+    """Greedy exact match over (prompt ids, target text) pairs, batched with left padding."""
+    import torch
+    model.eval()
+    hits = 0
+    with torch.no_grad():
+        for i in range(0, len(prompts), batch):
+            chunk = prompts[i: i + batch]
+            width = max(len(p) for p in chunk)
+            ids = torch.tensor([[pad_id] * (width - len(p)) + p for p in chunk], device=device)
+            mask = torch.tensor([[0] * (width - len(p)) + [1] * len(p) for p in chunk], device=device)
+            with torch.autocast("cuda", dtype=amp_dtype, enabled=device == "cuda"):
+                gen = model.generate(input_ids=ids, attention_mask=mask, max_new_tokens=max_new_tokens, do_sample=False,
+                                     temperature=None, top_p=None, top_k=None, use_cache=True,
+                                     eos_token_id=conv["stop_token_ids"], pad_token_id=pad_id)
+            for j, target in enumerate(targets[i: i + batch]):
+                out = tok.decode(gen[j, width:], skip_special_tokens=True)
+                got = comparable(out)
+                hits += got is not None and got == comparable(target)
+    model.train()
+    return hits / len(prompts)
+
+
 def split_rows(cfg, rows):
     """Held-out validation rows from the train split, then the training rows; fixed by the seed."""
     order = sorted(range(len(rows)), key=lambda i: rows[i]["id"])
@@ -277,6 +351,9 @@ def stage_train(cfg, d, predict_hf):
     header, rows, train_sha = read_train_prompts(cfg)
     train_rows, val_rows = split_rows(cfg, rows)
     preamble = header["preamble"]
+    select = read_val_prompts(cfg)
+    if select and sha256_json(select[0]["preamble"]) != sha256_json(preamble):
+        sys.exit("The val prompts were built with another preamble than the train prompts; re-export both.")
     data_info = {
         "trainPrompts": cfg["data"]["train_prompts"],
         "trainPromptsSha256": train_sha,
@@ -285,6 +362,8 @@ def stage_train(cfg, d, predict_hf):
         "trainExamples": len(train_rows),
         "valExamples": len(val_rows),
         "valIds": [r["id"] for r in val_rows],
+        **({"selectPrompts": cfg["data"]["val_prompts"], "selectPromptsSha256": select[2],
+            "selectIds": [r["id"] for r in select[1]]} if select else {}),
     }
     data_path = d / "data.json"
     if data_path.exists():
@@ -299,6 +378,9 @@ def stage_train(cfg, d, predict_hf):
     tok = AutoTokenizer.from_pretrained(cfg["base_model"])
     train_ex = encode(predict_hf, conv, tok, preamble, train_rows, cfg["context_window"])
     val_ex = encode(predict_hf, conv, tok, preamble, val_rows, cfg["context_window"])
+    # Val-pool rows for choosing a checkpoint: the prompt only; the model generates the reply.
+    select_prompts = [p for p, _ in encode(predict_hf, conv, tok, preamble, select[1], cfg["context_window"])] if select else []
+    select_targets = [r["target"] for r in select[1]] if select else []
     lengths = [len(p) + len(r) for p, r in train_ex]
     log(f"Tokens per example: min {min(lengths)}, max {max(lengths)}, mean {sum(lengths) / len(lengths):.0f}; "
         f"reply tokens mean {sum(len(r) for _, r in train_ex) / len(train_ex):.1f}")
@@ -360,6 +442,15 @@ def stage_train(cfg, d, predict_hf):
             shutil.rmtree(ckpt)
         tmp.rename(ckpt)
 
+    def score_select(n):
+        """Exact match on the val pool; keeps this step's adapter so the best can be chosen at the end."""
+        if not select:
+            return
+        x = val_exact(model, tok, conv, select_prompts, select_targets, pad_id, device, amp_dtype)
+        model.save_pretrained(d / "evals" / f"step-{n}")
+        write_log({"step": n, "val_exact": x})
+        log(f"step {n}  val-pool exact match {x:.1%} ({len(select_prompts)} rows)")
+
     if start_step == 0:
         v = val_loss(model, base, val_ex, t["micro_batch_size"], pad_id, device, amp_dtype)
         write_log({"step": 0, "val_loss": v})
@@ -405,13 +496,28 @@ def stage_train(cfg, d, predict_hf):
             v = val_loss(model, base, val_ex, t["micro_batch_size"], pad_id, device, amp_dtype)
             write_log({"step": n, "val_loss": v})
             log(f"step {n}  val loss {v:.4f}")
+            score_select(n)
         if n % t["save_every_steps"] == 0 or n == len(steps):
             save_checkpoint(n, elapsed)
 
-    model.save_pretrained(d / "adapter")
     entries = [json.loads(l) for l in log_path.read_text().splitlines()]
     train_losses = [e for e in entries if "loss" in e]
     val_losses = [e for e in entries if "val_loss" in e]
+    exacts = [e for e in entries if "val_exact" in e]
+    chosen = None
+    if exacts:
+        # The best val-pool score; a tie goes to the later step.
+        chosen = max(exacts, key=lambda e: (e["val_exact"], e["step"]))
+        src = d / "evals" / f"step-{chosen['step']}"
+        if not src.exists():
+            sys.exit(f"{src} is missing, so the chosen checkpoint can't be kept. Rerun with a new run_name.")
+        if (d / "adapter").exists():
+            shutil.rmtree(d / "adapter")
+        shutil.copytree(src, d / "adapter")
+        log(f"Chosen: step {chosen['step']} (val-pool exact {chosen['val_exact']:.1%}); scores by step: "
+            + ", ".join(f"{e['step']}: {e['val_exact']:.1%}" for e in exacts))
+    else:
+        model.save_pretrained(d / "adapter")
     summary = {
         "steps": len(steps),
         "epochs": t["epochs"],
@@ -422,6 +528,8 @@ def stage_train(cfg, d, predict_hf):
         "finalTrainLoss": train_losses[-1]["loss"] if train_losses else None,
         "valLossBefore": val_losses[0]["val_loss"] if val_losses and val_losses[0]["step"] == 0 else None,
         "finalValLoss": val_losses[-1]["val_loss"] if val_losses else None,
+        "valExactByStep": {e["step"]: e["val_exact"] for e in exacts} or None,
+        "chosenStep": chosen["step"] if chosen else len(steps),
         "seconds": round(elapsed_before + time.time() - t0),
         "resumedFromStep": start_step or None,
         "gpu": gpu,

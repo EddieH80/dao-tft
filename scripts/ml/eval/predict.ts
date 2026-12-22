@@ -11,7 +11,7 @@ import { serialize } from "../labels";
 import { buildVocab } from "../vocab";
 import { formatPredictions, gitInfo, type Predictions } from "./predictions";
 import { BASELINES, quickbarUpdate, type Baseline } from "./quickbar";
-import { ROOT, loadTestSet, type TestSetKey } from "./testsets";
+import { REAL_TEST_SETS, ROOT, loadTestSet, type TestSetKey } from "./testsets";
 
 export function predictBaseline(system: Baseline, test: TestSetKey): Predictions {
   const testSet = loadTestSet(test);
@@ -43,8 +43,9 @@ function main() {
   const system = arg("system");
   const test = arg("test");
   if (!(BASELINES as readonly string[]).includes(system)) throw new Error(`--system must be one of ${BASELINES.join(", ")}`);
-  if (test !== "synthetic" && test !== "real") throw new Error("--test must be synthetic or real");
-  const p = predictBaseline(system as Baseline, test);
+  const tests: string[] = ["synthetic", ...REAL_TEST_SETS];
+  if (!tests.includes(test)) throw new Error(`--test must be one of ${tests.join(", ")}`);
+  const p = predictBaseline(system as Baseline, test as TestSetKey);
   const dir = resolve(ROOT, "ml-data", "predictions");
   mkdirSync(dir, { recursive: true });
   const path = resolve(dir, `${system}.${p.header.testSet}.jsonl`);

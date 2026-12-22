@@ -1,8 +1,8 @@
-import { readdirSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import { Deduper } from "./dedupe";
-import { REAL_TEST_FILE, checkRealExamples } from "./real-test";
+import { REAL_TEST_FILES, checkRealExamples, otherRealExamples } from "./real-test";
 import { buildVocab } from "./vocab";
 
 const v = buildVocab();
@@ -134,9 +134,29 @@ describe("real test set checker", () => {
     expect(r.issues.map((i) => i.message)).toEqual(["nearly the same text is in the synthetic data"]);
   });
 
-  it("passes the committed file", () => {
-    const r = checkRealExamples(readFileSync(resolve(__dirname, "../..", REAL_TEST_FILE), "utf8"), v);
-    expect(r.issues.filter((i) => i.level === "error")).toEqual([]);
+  it("rejects an id or text another real file already has, and warns on a near repeat", () => {
+    const texts = new Deduper();
+    texts.add("lvl 6, 32g");
+    texts.add("hp 50, lvl 7");
+    const other = { ids: new Set(["r0001"]), texts };
+    const r = checkRealExamples(
+      [row({ text: "lvl 6, 32g", label: { level: 6, gold: 32 } }), row({ id: "r2001", text: "lvl 7 hp 50", label: { level: 7, hp: 50 } })].join("\n"),
+      v,
+      null,
+      other,
+    );
+    expect(r.issues.map((i) => `${i.id} ${i.level}: ${i.message}`)).toEqual([
+      "r0001 error: id r0001 is already used in another real file",
+      "r0001 error: the same text is in another real file",
+      "r2001 warning: nearly the same text is in another real file",
+    ]);
+  });
+
+  it("passes every committed real file, with no id or text shared between them", () => {
+    for (const f of Object.values(REAL_TEST_FILES).filter((f) => existsSync(resolve(__dirname, "../..", f)))) {
+      const r = checkRealExamples(readFileSync(resolve(__dirname, "../..", f), "utf8"), v, null, otherRealExamples(f));
+      expect(r.issues.filter((i) => i.level === "error"), f).toEqual([]);
+    }
   });
 });
 

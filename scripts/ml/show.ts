@@ -1,7 +1,8 @@
 /**
  * Prints random examples from a generated split.
  *
- * Usage: npm run ml:show [-- --split test --n 20 --seed 7 --out ml-data]
+ * Usage: npm run ml:show [-- --split val --n 20 --seed 7 --out ml-data]
+ * --split train or val reads the current data version; test reads the frozen v1 test split.
  */
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
@@ -14,7 +15,7 @@ const arg = (name: string, fallback: string) => {
 };
 
 const split = arg("split", "train");
-const file = resolve(__dirname, "../..", arg("out", "ml-data"), DATA_VERSION, `${split}.jsonl`);
+const file = resolve(__dirname, "../..", arg("out", "ml-data"), split === "test" ? "v1" : DATA_VERSION, `${split}.jsonl`);
 const rows = readFileSync(file, "utf8")
   .split("\n")
   .filter(Boolean)

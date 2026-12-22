@@ -1,12 +1,12 @@
 /**
- * Checks the hand-written real-world test set (ml-data/real-test/examples.jsonl):
- * labels against the contract schema, plus warnings for anything suspicious.
- * See ml-data/real-test/README.md.
+ * Checks the hand-written real-world test sets (ml-data/real-test/): labels against the
+ * contract schema, plus warnings for anything suspicious. See ml-data/real-test/README.md.
  *
- * Usage: npm run ml:check-real [-- --file path/to/examples.jsonl]
+ * Usage: npm run ml:check-real                 (every real file that exists)
+ *        npm run ml:check-real -- --file path/to/file.jsonl
  */
 import { existsSync, readFileSync } from "node:fs";
-import { resolve } from "node:path";
+import { relative, resolve } from "node:path";
 import { z } from "zod";
 import { StateUpdateSchema, type Mention, type StateUpdate } from "../../src/assistant/contract";
 import { catalog } from "../../src/data";
@@ -17,7 +17,16 @@ import type { Kind, Selection, Vocab } from "./vocab";
 import { buildVocab } from "./vocab";
 
 const ROOT = resolve(__dirname, "../..");
-export const REAL_TEST_FILE = "ml-data/real-test/examples.jsonl";
+/**
+ * The real-world test sets, by test-set name. Each is scored and reported on its own (Project rules).
+ * `real-2` was typed after `real` had been read for error analysis, so it measures fixes without that bias.
+ */
+export const REAL_TEST_FILES = {
+  real: "ml-data/real-test/examples.jsonl",
+  "real-2": "ml-data/real-test/batch-2.jsonl",
+} as const;
+export type RealTestName = keyof typeof REAL_TEST_FILES;
+export const REAL_TEST_FILE = REAL_TEST_FILES.real;
 
 export const RealExampleSchema = z.strictObject({
   id: z.string().regex(/^r\d{4}$/, 'an id like "r0001"'),
@@ -175,9 +184,12 @@ function nameErrors(text: string, label: StateUpdate): string[] {
   return out;
 }
 
-/** Synthetic texts to warn about, when the generated data is present. */
-export function syntheticTexts(dir = resolve(ROOT, "ml-data", DATA_VERSION)): Deduper | null {
-  const files = ["train.jsonl", "test.jsonl"].map((f) => resolve(dir, f)).filter(existsSync);
+/**
+ * Synthetic texts to warn about, when the generated data is present: the current data version's
+ * splits, plus v1's, whose test split stays the synthetic test set.
+ */
+export function syntheticTexts(dirs = [...new Set(["v1", DATA_VERSION])].map((d) => resolve(ROOT, "ml-data", d))): Deduper | null {
+  const files = dirs.flatMap((dir) => ["train.jsonl", "val.jsonl", "test.jsonl"].map((f) => resolve(dir, f))).filter(existsSync);
   if (!files.length) return null;
   const d = new Deduper();
   for (const f of files) {
@@ -186,7 +198,34 @@ export function syntheticTexts(dir = resolve(ROOT, "ml-data", DATA_VERSION)): De
   return d;
 }
 
-export function checkRealExamples(content: string, v: Vocab, synthetic: Deduper | null = null): CheckResult {
+/** Ids and texts of the other real files, which a file must not repeat. */
+export interface OtherReal {
+  ids: Set<string>;
+  texts: Deduper;
+}
+
+/** The ids and texts of every real file except `skip` (a path relative to the repo root). */
+export function otherRealExamples(skip: string): OtherReal {
+  const out: OtherReal = { ids: new Set(), texts: new Deduper() };
+  for (const f of Object.values(REAL_TEST_FILES)) {
+    const path = resolve(ROOT, f);
+    if (resolve(ROOT, skip) === path || !existsSync(path)) continue;
+    for (const line of readFileSync(path, "utf8").split("\n")) {
+      if (!line.trim()) continue;
+      const r = JSON.parse(line) as { id?: string; text?: string };
+      if (r.id) out.ids.add(r.id);
+      if (r.text) out.texts.add(r.text);
+    }
+  }
+  return out;
+}
+
+export function checkRealExamples(
+  content: string,
+  v: Vocab,
+  synthetic: Deduper | null = null,
+  other: OtherReal | null = null,
+): CheckResult {
   const examples: RealExample[] = [];
   const issues: Issue[] = [];
   const ids = new Set<string>();
@@ -214,7 +253,11 @@ export function checkRealExamples(content: string, v: Vocab, synthetic: Deduper 
     const warn = (m: string) => issue("warning", m, ex.id);
 
     if (ids.has(ex.id)) err(`id ${ex.id} is used twice`);
+    if (other?.ids.has(ex.id)) err(`id ${ex.id} is already used in another real file`);
     ids.add(ex.id);
+    const otherDup = other?.texts.check(ex.text);
+    if (otherDup === "exact") err("the same text is in another real file");
+    else if (otherDup === "near") warn("nearly the same text is in another real file");
     const dup = texts.check(ex.text);
     if (dup === "exact") err("the same text is in another example");
     else if (dup === "near") warn("nearly the same text as another example");
@@ -234,10 +277,9 @@ export function checkRealExamples(content: string, v: Vocab, synthetic: Deduper 
   return { examples, issues };
 }
 
-function main() {
-  const i = process.argv.indexOf("--file");
-  const file = resolve(ROOT, i < 0 ? REAL_TEST_FILE : process.argv[i + 1]);
-  const { examples, issues } = checkRealExamples(readFileSync(file, "utf8"), buildVocab(), syntheticTexts());
+function checkFile(file: string, v: Vocab, synthetic: Deduper | null): number {
+  console.log(`== ${relative(ROOT, file)}`);
+  const { examples, issues } = checkRealExamples(readFileSync(file, "utf8"), v, synthetic, otherRealExamples(relative(ROOT, file)));
   const byLine = new Map<number, Issue[]>();
   for (const x of issues) byLine.set(x.line, [...(byLine.get(x.line) ?? []), x]);
   const lines = readFileSync(file, "utf8").split("\n");
@@ -258,6 +300,17 @@ function main() {
     `${examples.length} examples with a schema-valid label (${confirmed} confirmed, ${examples.length - confirmed} draft), ` +
       `${errors} errors, ${issues.length - errors} warnings`,
   );
+  return errors;
+}
+
+function main() {
+  const i = process.argv.indexOf("--file");
+  const files =
+    i < 0 ? Object.values(REAL_TEST_FILES).map((f) => resolve(ROOT, f)).filter(existsSync) : [resolve(ROOT, process.argv[i + 1])];
+  const v = buildVocab();
+  const synthetic = syntheticTexts();
+  let errors = 0;
+  for (const f of files) errors += checkFile(f, v, synthetic);
   if (errors) process.exit(1);
 }
 

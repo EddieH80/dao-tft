@@ -512,6 +512,124 @@ npm run ml:score -- ml-data/predictions/llama-3.2-1b-ft-v2.real.jsonl ml-data/pr
 
    This measures bar 4 for ft-v2.
 
+## ft-v3: data v2
+
+ft-v3 trains on data v2 (`npm run ml:data`): much wider train phrasings, the coverage gaps listed before
+any result (gold and HP changes, new game, undo of the last entry, out-of-range values, "I'm at N", vague
+amounts, counts on units) and the contract audit (item sources, slamming onto a unit, reforges, partial
+boards, more questions and plans). Everything else matches ft-v2: prompt-v2, seed, LoRA, optimizer, epoch,
+schedule and batch, so ft-v2 vs ft-v3 measures the data
+(`scripts/ml/train/finetune.ft-v3.config.json`).
+
+One addition: every 250 steps the run scores greedy exact match on 256 rows of data v2's **val** split,
+whose phrasings neither training nor the test set uses, and saves that step's adapter under
+`evals/step-N/`. At the end the best-scoring step becomes the run's adapter (a tie goes to the later
+step). The log prints each score; `training.json` records them and the chosen step.
+
+The synthetic test set is still `synthetic-v1` (frozen), so the scores compare directly with ft-v1 and
+ft-v2's.
+
+Before Colab: commit, then run `npm run ml:prompts`. Besides the test sets it writes
+`ml-data/prompts/prompt-v2/train.synthetic-v2.jsonl` and `val.synthetic-v2.jsonl`.
+
+### Colab cells (T4)
+
+Times are estimates, from ft-v2: the same number of steps and similar prompt lengths, plus about a minute
+for each of the 5 val scorings.
+
+```python
+# 1. GPU, Drive, dependencies (~2 min). torchao: see the ft-v1 cells. xgrammar is for cell 7.
+!nvidia-smi --query-gpu=name,memory.total --format=csv
+!pip uninstall -y torchao
+!pip uninstall -y torchao
+!pip -q install -U "transformers>=4.56" peft accelerate huggingface_hub safetensors xgrammar
+!python -c "import importlib.util as u; assert u.find_spec('torchao') is None, 'torchao still installed: run this cell again'; import peft, xgrammar; print('ok: peft', peft.__version__, 'xgrammar', xgrammar.__version__)"
+import os
+from google.colab import drive
+drive.mount("/content/drive")
+CODE = "/content/drive/MyDrive/dao-tft/code"
+RUN = "/content/drive/MyDrive/dao-tft/finetune/ft-v3"
+os.makedirs(f"{CODE}/prompts/prompt-v2", exist_ok=True)
+%cd {CODE}
+```
+
+```python
+# 2. Hugging Face login: a WRITE token with access to meta-llama/Llama-3.2-1B-Instruct
+from huggingface_hub import login
+login()
+```
+
+```python
+# 3. Upload (~1 min): scripts/ml/train/finetune.py (changed: val tracking), scripts/ml/train/finetune.ft-v3.config.json,
+#    scripts/ml/eval/predict_hf.py, and from ml-data/prompts/prompt-v2/: train.synthetic-v2.jsonl,
+#    val.synthetic-v2.jsonl, real.jsonl, synthetic-v1.jsonl. The schema file on Drive is unchanged
+#    (sha256 2cf204564321); upload ml-data/prompts/state-update.schema.json again only if it's missing.
+import os, re
+from google.colab import files
+for name, data in files.upload().items():
+    clean = re.sub(r" \(\d+\)(?=\.[^.]+$)", "", name)
+    if name != clean and os.path.exists(name):
+        os.remove(name)
+    dest = (f"{CODE}/prompts/prompt-v2/{clean}" if clean.endswith(".jsonl")
+            else f"{CODE}/prompts/{clean}" if clean == "state-update.schema.json"
+            else f"{CODE}/{clean}")
+    with open(dest, "wb") as f:
+        f.write(data)
+!grep -c "val_exact" finetune.py                           # above 0: the new trainer
+!grep -c "synthetic-v2" finetune.ft-v3.config.json         # above 0
+!head -c 160 prompts/prompt-v2/val.synthetic-v2.jsonl; echo # "split":"val"
+!ls -la . prompts/ prompts/prompt-v2/
+```
+
+```python
+# 4. Train (estimated under an hour: 1,234 steps of 16 examples). Checkpoints every 50 steps; a val-pool
+#    score every 250. After a disconnect: run cells 1 and 2, then this cell; it resumes. A finished run is skipped.
+!python finetune.py --config finetune.ft-v3.config.json --stages train
+```
+
+```python
+# 5. Merge the chosen step's adapter, then check 16 held-out train rows (~5 min)
+!python finetune.py --config finetune.ft-v3.config.json --stages merge
+```
+
+```python
+# 6. Free predictions for both test sets
+!python finetune.py --config finetune.ft-v3.config.json --stages predict
+```
+
+```python
+# 7. Constrained predictions for both test sets (the form the app will use)
+for t in ["real", "synthetic-v1"]:
+    !python predict_hf.py prompts/prompt-v2/{t}.jsonl --model {RUN}/merged --system llama-3.2-1b-ft-v3-json --json-schema prompts/state-update.schema.json --batch-size 32 --out-dir {RUN}/predictions
+```
+
+```python
+# 8. Download the predictions and the run record
+from google.colab import files
+for name in [*(f"predictions/llama-3.2-1b-ft-v3{j}.{t}.jsonl" for j in ["", "-json"] for t in ["real", "synthetic-v1"]),
+             "config.json", "data.json", "train_log.jsonl", "training.json", "merge_check.json"]:
+    files.download(f"{RUN}/{name}")
+```
+
+Then, locally, move the four predictions files into `ml-data/predictions/` and score them:
+
+```
+npm run ml:score -- ml-data/predictions/llama-3.2-1b-ft-v3.real.jsonl ml-data/predictions/llama-3.2-1b-ft-v3.synthetic-v1.jsonl ml-data/predictions/llama-3.2-1b-ft-v3-json.real.jsonl ml-data/predictions/llama-3.2-1b-ft-v3-json.synthetic-v1.jsonl
+```
+
+**When batch 2 (`real-2`) has confirmed rows:** `npm run ml:prompts` also writes
+`ml-data/prompts/prompt-v2/real-2.jsonl`. Upload it and add `"real-2"` to cell 7's list (and run
+`predict_hf.py` on it without `--json-schema` for the free system). ft-v2 can be scored on it the same way,
+from its merged model on Drive, for a fair before and after.
+
+### Convert, upload and the browser check
+
+As for ft-v2, with `ft-v3` everywhere. Drive's download may put `merged/model.safetensors` one level up
+as `model-001.safetensors`; move it back into `merged/` and rename it (`docs/ml-plan.md`, 2026-12-20).
+Base the Mac config on `finetune.ft-v3.config.json`, changing only `work_dir`. The browser eval uses
+weights `https://huggingface.co/edhu8045/Llama-3.2-1B-dao-tft-ft-v3-q4f16_1-MLC`, system
+`llama-3.2-1b-ft-v3-webllm-json` and `ml-data/prompts/prompt-v2/real.jsonl`.
+
 ## Baselines
 
 The quick-bar parser (`src/engine/quick.ts`'s `parseQuick`), read as a contract label by rules 22–25:

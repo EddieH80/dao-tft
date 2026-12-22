@@ -9,12 +9,13 @@
  *
  * Usage: npm run ml:prompts                          (current prompt version: train split and both test sets)
  *        npm run ml:prompts -- --prompt prompt-v1    (an earlier version, to reproduce its runs)
- * Writes ml-data/prompts/<promptVersion>/<testSet>.jsonl and train.synthetic-<dataVersion>.jsonl, plus the
+ * Writes ml-data/prompts/<promptVersion>/<testSet>.jsonl, train.synthetic-<dataVersion>.jsonl and (data v2 on)
+ * val.synthetic-<dataVersion>.jsonl, plus the
  * contract's JSON Schema, ml-data/prompts/state-update.schema.json, for constrained decoding (it doesn't
  * depend on the prompt). All gitignored: regenerable. prompt-v1 exports made before prompt-v2 existed
  * were written flat to ml-data/prompts/; ft-v1 and the base model's runs used those.
  */
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { relative, resolve } from "node:path";
 import { StateUpdateSchema, type StateUpdate } from "../../../src/assistant/contract";
 import { stateUpdateJsonSchema } from "../../../src/assistant/json-schema";
@@ -28,11 +29,13 @@ import {
   type PromptVersion,
 } from "../../../src/assistant/prompt";
 import { normalize, type QuickLexicon } from "../../../src/engine/quick";
+import { Deduper } from "../dedupe";
 import { DATA_VERSION } from "../generate";
+import { REAL_TEST_FILES } from "../real-test";
 import { serialize } from "../labels";
 import { buildVocab } from "../vocab";
 import { gitInfo } from "./predictions";
-import { ROOT, loadTestSet, sha256, type TestSetKey } from "./testsets";
+import { ROOT, availableRealTestSets, loadTestSet, sha256, type TestSetKey } from "./testsets";
 
 /** The contract as a JSON Schema, written next to the prompts (src/assistant/json-schema.ts). */
 export const SCHEMA_FILE = "state-update.schema.json";
@@ -107,16 +110,25 @@ export function exportPrompts(
   };
 }
 
-/** Header of the training prompts file: like a test prompts file, but for the train split. */
+/**
+ * Header of a training prompts file: like a test prompts file, but for a generated split. `train`
+ * is trained on; `val` (data v2) is held out and only scored, to choose a checkpoint.
+ */
 export interface TrainPromptsHeader {
   prompts: 1;
   promptVersion: string;
-  split: "train";
+  split: "train" | "val";
   dataVersion: string;
-  /** Of ml-data/<dataVersion>/train.jsonl. */
+  /** Of ml-data/<dataVersion>/<split>.jsonl (named trainSha256 for both splits, as data v1 wrote it). */
   trainSha256: string;
   /** The generator's manifest (seed, snapshot, contract hashes, generator commit). */
   manifest: unknown;
+  /**
+   * Generated rows left out because their text matches a real-world test example, exactly or nearly
+   * (data v2 on). The generator never reads the real set (Project rules), so it can produce one by
+   * chance; training on it would inflate that example's score.
+   */
+  decontaminated?: { removedIds: string[]; realFiles: string[] };
   chatTemplate: "llama-3_1";
   createdAt: string;
   git: { commit: string; dirty: boolean };
@@ -155,22 +167,27 @@ export function trainPromptRows(
 
 export function exportTrainPrompts(
   version: PromptVersion = PROMPT_VERSION,
+  split: "train" | "val" = "train",
 ): { header: TrainPromptsHeader; rows: TrainPromptRow[]; normalized: string[] } {
   const dataDir = resolve(ROOT, "ml-data", DATA_VERSION);
-  const content = readFileSync(resolve(dataDir, "train.jsonl"), "utf8");
-  const examples = content
+  const content = readFileSync(resolve(dataDir, `${split}.jsonl`), "utf8");
+  const all = content
     .split("\n")
     .filter(Boolean)
     .map((line) => JSON.parse(line) as { id: string; text: string; label: StateUpdate; target: string });
+  const real = realTexts();
+  const examples = all.filter((ex) => !real.texts.check(ex.text));
+  const removedIds = all.filter((ex) => real.texts.check(ex.text)).map((ex) => ex.id);
   const lexicon = buildVocab().lexicon;
   return {
     header: {
       prompts: 1,
       promptVersion: version,
-      split: "train",
+      split,
       dataVersion: DATA_VERSION,
       trainSha256: sha256(content),
       manifest: JSON.parse(readFileSync(resolve(dataDir, "manifest.json"), "utf8")),
+      decontaminated: { removedIds, realFiles: real.files },
       chatTemplate: "llama-3_1",
       createdAt: new Date().toISOString(),
       git: gitInfo(),
@@ -178,6 +195,16 @@ export function exportTrainPrompts(
     },
     ...trainPromptRows(examples, lexicon, version),
   };
+}
+
+/** Texts of every real-world test file, to keep out of training. */
+function realTexts(): { texts: Deduper; files: string[] } {
+  const texts = new Deduper();
+  const files = Object.values(REAL_TEST_FILES).filter((f) => existsSync(resolve(ROOT, f)));
+  for (const f of files) {
+    for (const line of readFileSync(resolve(ROOT, f), "utf8").split("\n")) if (line.trim()) texts.add((JSON.parse(line) as { text: string }).text);
+  }
+  return { texts, files };
 }
 
 function promptArg(argv: string[]): PromptVersion {
@@ -193,13 +220,17 @@ function main() {
   const base = resolve(ROOT, "ml-data", "prompts");
   const dir = resolve(base, version);
   mkdirSync(dir, { recursive: true });
-  {
-    const { header, rows, normalized } = exportTrainPrompts(version);
-    const path = resolve(dir, `train.synthetic-${DATA_VERSION}.jsonl`);
+  // Data v1 has no val split; from v2 on, val is exported next to train.
+  for (const split of ["train", "val"] as const) {
+    if (!existsSync(resolve(ROOT, "ml-data", DATA_VERSION, `${split}.jsonl`))) continue;
+    const { header, rows, normalized } = exportTrainPrompts(version, split);
+    const path = resolve(dir, `${split}.synthetic-${DATA_VERSION}.jsonl`);
     writeFileSync(path, [header, ...rows].map((r) => JSON.stringify(r)).join("\n") + "\n");
+    const removed = header.decontaminated?.removedIds ?? [];
     console.log(
-      `Wrote ${rows.length} training prompts to ${relative(ROOT, path)} (${version}, data ${DATA_VERSION}); ` +
-        `${normalized.length} targets normalized by the schema${normalized.length ? `: ${normalized.join(", ")}` : ""}`,
+      `Wrote ${rows.length} ${split} prompts to ${relative(ROOT, path)} (${version}, data ${DATA_VERSION}); ` +
+        `${normalized.length} targets normalized by the schema${normalized.length ? `: ${normalized.join(", ")}` : ""}; ` +
+        `${removed.length} left out for matching a real test example${removed.length ? `: ${removed.join(", ")}` : ""}`,
     );
   }
   {
@@ -209,7 +240,8 @@ function main() {
     writeFileSync(path, content);
     console.log(`Wrote ${relative(ROOT, path)} (sha256 ${sha256(content).slice(0, 12)})`);
   }
-  for (const test of ["synthetic", "real"] as const) {
+  // A real file with no confirmed rows yet (a new batch being labeled) is skipped.
+  for (const test of ["synthetic", ...availableRealTestSets()] as const) {
     const { header, rows, stats } = exportPrompts(test, version);
     const path = resolve(dir, `${header.testSet}.jsonl`);
     writeFileSync(path, [header, ...rows].map((r) => JSON.stringify(r)).join("\n") + "\n");

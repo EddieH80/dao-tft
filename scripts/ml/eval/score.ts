@@ -9,12 +9,19 @@ import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, relative, resolve } from "node:path";
 import { StateUpdateSchema, type Mention, type StateUpdate } from "../../../src/assistant/contract";
 import { normalize } from "../../../src/engine/quick";
-import { DATA_VERSION } from "../generate";
 import { KEY_ORDER } from "../labels";
 import { buildVocab } from "../vocab";
 import { categoriesOf } from "./categories";
 import { parsePredictions, type Predictions, type PredictionsHeader } from "./predictions";
-import { ROOT, loadTestSet, type TestExample, type TestSet } from "./testsets";
+import {
+  REAL_TEST_SETS,
+  ROOT,
+  SYNTHETIC_TEST_NAME,
+  loadTestSet,
+  type TestExample,
+  type TestSet,
+  type TestSetKey,
+} from "./testsets";
 
 export const SCORER_VERSION = 1;
 
@@ -282,11 +289,11 @@ export function resultMarkdown(r: Result): string {
   return lines.join("\n") + "\n";
 }
 
-/** "synthetic-v1" → synthetic, "real" → real; fails for an old synthetic version. */
-export function testSetKey(name: string): "synthetic" | "real" {
-  if (name === "real") return "real";
-  if (name === `synthetic-${DATA_VERSION}`) return "synthetic";
-  throw new Error(`unknown or outdated test set "${name}" (current: real, synthetic-${DATA_VERSION})`);
+/** "synthetic-v1" → synthetic, "real" → real, "real-2" → real-2; fails for any other synthetic version. */
+export function testSetKey(name: string): TestSetKey {
+  if ((REAL_TEST_SETS as string[]).includes(name)) return name as TestSetKey;
+  if (name === SYNTHETIC_TEST_NAME) return "synthetic";
+  throw new Error(`unknown or outdated test set "${name}" (current: ${[...REAL_TEST_SETS, SYNTHETIC_TEST_NAME].join(", ")})`);
 }
 
 const stamp = (d: Date) => d.toISOString().replace(/[-:]/g, "").replace(/\.\d+Z$/, "");

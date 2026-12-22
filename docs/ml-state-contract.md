@@ -154,6 +154,9 @@ full board. `add` runs before `craft` so "got a sword and made IE" can use the n
   quick bar and the assistant share one implementation.
 - Move `pickAugment`'s selection rule out of the store into a pure helper, for `at`.
 - Two resolver additions from section 4: plural fallback and name-plus-number fallback.
+- A numeral fallback for rule 2: a name ending in 1–3 (optionally `+`) retries with a roman numeral
+  (`glass cannon 2` → Glass Cannon II). Data v2 trains on such names (A10); the generator's
+  `resolveName` in `scripts/ml/vocab.ts` already does it.
 - `goldChange` and `hpChange`: add them to the stored value, clamped (gold 0–250, HP 0–100), with a
   chip like "Gold 40 → 26".
 - `newGame`: call `useGame.reset()`, as `undo` calls `useGame.undo()`.

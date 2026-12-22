@@ -1,8 +1,13 @@
+import { existsSync, readFileSync } from "node:fs";
+import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import { buildPrompt, promptPreamble } from "../../../src/assistant/prompt";
+import { Deduper } from "../dedupe";
+import { DATA_VERSION } from "../generate";
 import { serialize } from "../labels";
+import { REAL_TEST_FILES } from "../real-test";
 import { buildVocab } from "../vocab";
-import { trainPromptRows } from "./prompts";
+import { exportTrainPrompts, trainPromptRows } from "./prompts";
 
 const lexicon = buildVocab().lexicon;
 
@@ -35,5 +40,27 @@ describe("trainPromptRows", () => {
 
   it("refuses a target that isn't the canonical label", () => {
     expect(() => trainPromptRows([{ ...example, target: '{"set":[{"name":"soraka"}],"gold":26}' }], lexicon)).toThrow(/canonical/);
+  });
+});
+
+describe("exportTrainPrompts", () => {
+  const ROOT = resolve(__dirname, "../../..");
+  const train = resolve(ROOT, "ml-data", DATA_VERSION, "train.jsonl");
+  it.skipIf(!existsSync(train))("leaves out every generated row whose text matches a real test example", () => {
+    const real = new Deduper();
+    for (const f of Object.values(REAL_TEST_FILES).filter((f) => existsSync(resolve(ROOT, f)))) {
+      for (const line of readFileSync(resolve(ROOT, f), "utf8").split("\n")) if (line.trim()) real.add(JSON.parse(line).text);
+    }
+    const generated = new Map(
+      readFileSync(train, "utf8")
+        .split("\n")
+        .filter(Boolean)
+        .map((l) => JSON.parse(l) as { id: string; text: string })
+        .map((r) => [r.id, r.text]),
+    );
+    const { header, rows } = exportTrainPrompts();
+    for (const r of rows) expect(real.check(generated.get(r.id)!), r.id).toBeNull();
+    for (const id of header.decontaminated!.removedIds) expect(real.check(generated.get(id)!), id).not.toBeNull();
+    expect(rows.length + header.decontaminated!.removedIds.length).toBe(generated.size);
   });
 });
