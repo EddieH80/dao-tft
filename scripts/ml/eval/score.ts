@@ -10,7 +10,6 @@ import { dirname, relative, resolve } from "node:path";
 import { StateUpdateSchema, type Mention, type StateUpdate } from "../../../src/assistant/contract";
 import { normalize } from "../../../src/engine/quick";
 import { KEY_ORDER } from "../labels";
-import { buildVocab } from "../vocab";
 import { categoriesOf } from "./categories";
 import { parsePredictions, type Predictions, type PredictionsHeader } from "./predictions";
 import {
@@ -18,6 +17,7 @@ import {
   ROOT,
   SYNTHETIC_TEST_NAME,
   loadTestSet,
+  testSetVocab,
   type TestExample,
   type TestSet,
   type TestSetKey,
@@ -312,7 +312,8 @@ export function scoreFile(file: string): { result: Result; path: string } {
   const predictions = parsePredictions(readFileSync(file, "utf8"));
   const key = testSetKey(predictions.header.testSet);
   const testSet = loadTestSet(key);
-  const lexicon = buildVocab().lexicon;
+  // Quick-bar-line categories read names from the test set's own snapshot, not the current one.
+  const lexicon = testSetVocab(key).lexicon;
   const result = score(testSet, predictions, (ex) => categoriesOf(ex, lexicon));
   const safe = result.system.replace(/[^A-Za-z0-9._-]/g, "_");
   const name = `${safe}.scorer-v${SCORER_VERSION}.${stamp(new Date(result.scoredAt))}.json`;

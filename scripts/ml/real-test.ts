@@ -9,10 +9,10 @@ import { existsSync, readFileSync } from "node:fs";
 import { relative, resolve } from "node:path";
 import { z } from "zod";
 import { StateUpdateSchema, type Mention, type StateUpdate } from "../../src/assistant/contract";
-import { catalog } from "../../src/data";
 import { normalize } from "../../src/engine/quick";
 import { Deduper } from "./dedupe";
 import { DATA_VERSION } from "./generate";
+import { loadSnapshot } from "./snapshots";
 import type { Kind, Selection, Vocab } from "./vocab";
 import { buildVocab } from "./vocab";
 
@@ -27,6 +27,20 @@ export const REAL_TEST_FILES = {
 } as const;
 export type RealTestName = keyof typeof REAL_TEST_FILES;
 export const REAL_TEST_FILE = REAL_TEST_FILES.real;
+/**
+ * The game data each real file was typed against (an archive in ml-data/snapshots/), so it is
+ * checked, prompted and scored with that set's names even after src/data moves on. Set a new
+ * file's pin before typing it; never change a pin once the file has confirmed rows.
+ */
+export const REAL_TEST_SNAPSHOTS: Record<RealTestName, string> = {
+  real: "set18-2026-11-14",
+  "real-2": "set18-2026-11-14",
+};
+
+/** Names from the archive a real file is pinned to. */
+export function realTestVocab(name: RealTestName): Vocab {
+  return buildVocab(loadSnapshot(REAL_TEST_SNAPSHOTS[name]));
+}
 
 export const RealExampleSchema = z.strictObject({
   id: z.string().regex(/^r\d{4}$/, 'an id like "r0001"'),
@@ -64,7 +78,8 @@ export const QUESTION = /\?|^\s*(what|which|how|why|when|where|who|should|can|co
 const NUMBER =(n: number) => new RegExp(`(?<!\\d)${n}(?!\\d)`);
 
 /** An id's kind and display name, from the whole catalog (the generator's vocab leaves some names out). */
-function kindOf(id: string): { kind: Kind; name: string } {
+function kindOf(v: Vocab, id: string): { kind: Kind; name: string } {
+  const { catalog } = v;
   if (catalog.componentIds.includes(id)) return { kind: "component", name: catalog.componentName(id) };
   const held = catalog.holdable(id);
   if (held) return { kind: "item", name: held.name };
@@ -145,7 +160,7 @@ function labelWarnings(v: Vocab, text: string, label: StateUpdate): string[] {
         out.push(`${where} could be ${r.ambiguous.slice(0, 4).join(", ")}${r.ambiguous.length > 4 ? "…" : ""}`);
         continue;
       }
-      const { kind, name } = kindOf(r.id);
+      const { kind, name } = kindOf(v, r.id);
       if (seen.has(r.id) && seen.get(r.id) !== list) out.push(`${name} is in both ${seen.get(r.id)} and ${list}`);
       seen.set(r.id, list);
       if (m.stars && kind !== "unit") out.push(`${where} has a star level, but ${name} isn't a unit`);
@@ -303,14 +318,23 @@ function checkFile(file: string, v: Vocab, synthetic: Deduper | null): number {
   return errors;
 }
 
+/** The pinned names for a known real file; the current src/data names for any other path. */
+function vocabFor(file: string): Vocab {
+  const name = (Object.keys(REAL_TEST_FILES) as RealTestName[]).find((k) => resolve(ROOT, REAL_TEST_FILES[k]) === file);
+  return name ? realTestVocab(name) : buildVocab();
+}
+
 function main() {
   const i = process.argv.indexOf("--file");
   const files =
     i < 0 ? Object.values(REAL_TEST_FILES).map((f) => resolve(ROOT, f)).filter(existsSync) : [resolve(ROOT, process.argv[i + 1])];
-  const v = buildVocab();
   const synthetic = syntheticTexts();
   let errors = 0;
-  for (const f of files) errors += checkFile(f, v, synthetic);
+  for (const f of files) {
+    const v = vocabFor(f);
+    console.log(`(names from ${v.dataId === "current" ? "the current src/data" : `ml-data/snapshots/${v.dataId}`})`);
+    errors += checkFile(f, v, synthetic);
+  }
   if (errors) process.exit(1);
 }
 

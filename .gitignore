@@ -45,6 +45,8 @@ work/
 ml-data/*
 # The hand-written real-world test set is committed: it can't be regenerated.
 !ml-data/real-test/
+# Archived game data the test sets are pinned to: the live src/data copy moves on.
+!ml-data/snapshots/
 *.safetensors
 *.bin
 *.gguf

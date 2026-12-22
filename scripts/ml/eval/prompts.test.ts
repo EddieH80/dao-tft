@@ -3,13 +3,15 @@ import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import { buildPrompt, promptPreamble } from "../../../src/assistant/prompt";
 import { Deduper } from "../dedupe";
-import { DATA_VERSION } from "../generate";
+import { DATA_SNAPSHOTS, DATA_VERSION } from "../generate";
 import { serialize } from "../labels";
 import { REAL_TEST_FILES } from "../real-test";
+import { loadSnapshot } from "../snapshots";
 import { buildVocab } from "../vocab";
 import { exportTrainPrompts, trainPromptRows } from "./prompts";
 
-const lexicon = buildVocab().lexicon;
+// Set 18 fixtures: names from the snapshot the current data version is tied to.
+const lexicon = buildVocab(loadSnapshot(DATA_SNAPSHOTS[DATA_VERSION])).lexicon;
 
 describe("trainPromptRows", () => {
   const label = { gold: 26, set: [{ name: "soraka" }] };

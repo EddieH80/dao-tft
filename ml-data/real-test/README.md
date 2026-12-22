@@ -16,6 +16,13 @@ templates, or as prompt examples (see the Project rules in `docs/ml-plan.md`).
 
 Each is scored and reported on its own. No id or text may appear in two files.
 
+Each file is pinned to the game data it was typed against (`REAL_TEST_SNAPSHOTS` in
+`scripts/ml/real-test.ts`, an archive in `ml-data/snapshots/`). Both are pinned to Set 18
+(`set18-2026-11-14`). The checker, prompt export and scorer read names from the pin, so a Set 18 file
+keeps working after the app moves to Set 19. **If the app's data changes to a new set before batch 2 is
+typed**, archive it (`npm run ml:archive-snapshot -- --id <id>`) and repin `real-2` first. Never repin a
+file once it has confirmed rows.
+
 ## Typing batch 2
 
 1. **Don't look at `examples.jsonl`, the contract's examples or the generator's templates first.**

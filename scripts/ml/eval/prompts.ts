@@ -30,12 +30,13 @@ import {
 } from "../../../src/assistant/prompt";
 import { normalize, type QuickLexicon } from "../../../src/engine/quick";
 import { Deduper } from "../dedupe";
-import { DATA_VERSION } from "../generate";
+import { DATA_SNAPSHOTS, DATA_VERSION } from "../generate";
 import { REAL_TEST_FILES } from "../real-test";
 import { serialize } from "../labels";
+import { loadSnapshot } from "../snapshots";
 import { buildVocab } from "../vocab";
 import { gitInfo } from "./predictions";
-import { ROOT, availableRealTestSets, loadTestSet, sha256, type TestSetKey } from "./testsets";
+import { ROOT, availableRealTestSets, loadTestSet, sha256, snapshotInfo, testSetVocab, type TestSetKey } from "./testsets";
 
 /** The contract as a JSON Schema, written next to the prompts (src/assistant/json-schema.ts). */
 export const SCHEMA_FILE = "state-update.schema.json";
@@ -45,6 +46,8 @@ export interface PromptsHeader {
   promptVersion: string;
   testSet: string;
   testSetSha256: string;
+  /** The archived game data the names in the prompts were found with (the test set's pin). Absent before 2026-12-22. */
+  snapshot?: ReturnType<typeof snapshotInfo>;
   /** WebLLM's conv_template for the base model; predict_hf.py renders the messages with it. */
   chatTemplate: "llama-3_1";
   createdAt: string;
@@ -73,7 +76,9 @@ export function exportPrompts(
   version: PromptVersion = PROMPT_VERSION,
 ): { header: PromptsHeader; rows: PromptRow[]; stats: PromptStats } {
   const testSet = loadTestSet(test);
-  const lexicon = buildVocab().lexicon;
+  // Candidate names come from the snapshot the test set was made with, so a Set 18 test set keeps
+  // its "Names in the message" hints after src/data moves to a new set.
+  const lexicon = testSetVocab(test).lexicon;
   const preamble = promptPreamble(lexicon, version);
   let gold = 0;
   let hit = 0;
@@ -100,6 +105,7 @@ export function exportPrompts(
       promptVersion: version,
       testSet: testSet.name,
       testSetSha256: testSet.sha256,
+      snapshot: snapshotInfo(testSet.snapshot),
       chatTemplate: "llama-3_1",
       createdAt: new Date().toISOString(),
       git: gitInfo(),
@@ -123,6 +129,8 @@ export interface TrainPromptsHeader {
   trainSha256: string;
   /** The generator's manifest (seed, snapshot, contract hashes, generator commit). */
   manifest: unknown;
+  /** The archived game data the candidate names came from (the data version's pin). Absent before 2026-12-22. */
+  snapshot?: ReturnType<typeof snapshotInfo>;
   /**
    * Generated rows left out because their text matches a real-world test example, exactly or nearly
    * (data v2 on). The generator never reads the real set (Project rules), so it can produce one by
@@ -178,7 +186,13 @@ export function exportTrainPrompts(
   const real = realTexts();
   const examples = all.filter((ex) => !real.texts.check(ex.text));
   const removedIds = all.filter((ex) => real.texts.check(ex.text)).map((ex) => ex.id);
-  const lexicon = buildVocab().lexicon;
+  // Names from the snapshot this data version was generated from, not the live src/data.
+  const manifest = JSON.parse(readFileSync(resolve(dataDir, "manifest.json"), "utf8")) as { snapshot: { sha256: string } };
+  const snapshot = snapshotInfo(DATA_SNAPSHOTS[DATA_VERSION]);
+  if (manifest.snapshot.sha256 !== snapshot.snapshotSha256) {
+    throw new Error(`data ${DATA_VERSION} was generated from snapshot ${manifest.snapshot.sha256.slice(0, 12)}, not ${snapshot.id}'s`);
+  }
+  const lexicon = buildVocab(loadSnapshot(snapshot.id)).lexicon;
   return {
     header: {
       prompts: 1,
@@ -186,7 +200,8 @@ export function exportTrainPrompts(
       split,
       dataVersion: DATA_VERSION,
       trainSha256: sha256(content),
-      manifest: JSON.parse(readFileSync(resolve(dataDir, "manifest.json"), "utf8")),
+      manifest,
+      snapshot,
       decontaminated: { removedIds, realFiles: real.files },
       chatTemplate: "llama-3_1",
       createdAt: new Date().toISOString(),

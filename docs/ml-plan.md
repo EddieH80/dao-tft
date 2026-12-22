@@ -44,13 +44,56 @@ engine decides, stop and raise it.
 | 1. Export test: prove a fine-tuned Llama 3.2 1B loads in WebLLM and keeps its training | Done 2026-12-18 with ft-v1 itself instead of the canary: converted and uploaded (step 6), loaded in WebLLM 0.2.88, and 48.1% exact on real in the browser, against 19.8% for the base model (experiment log) |
 | 2. Game-state contract: exactly what the model outputs | Done: `docs/ml-state-contract.md`, schema in `src/assistant/contract.ts`; no open questions |
 | 3. Data: synthetic generator, plus a hand-written real-world test set | In progress: **data v2** built 2026-12-20 (`npm run ml:data`: train 20,000 and a new val split of 1,000; the synthetic test set stays v1's, frozen). Real-world set: 162 confirmed examples (`real`); a second file, `batch-2.jsonl` (`real-2`), is set up for a fresh batch the player types, not started |
-| 4. Eval harness and rule-based baseline | Done: `scripts/ml/eval/` (`npm run ml:predict`, `ml:score`, `ml:baseline`), formats in `ml-evals/README.md`, scorer v1; baseline results in `ml-evals/results/` |
+| 4. Eval harness and rule-based baseline | Done: `scripts/ml/eval/` (`npm run ml:predict`, `ml:score`, `ml:baseline`), formats in `ml-evals/README.md`, scorer v1; baseline results in `ml-evals/results/`. From 2026-12-22 every test set is pinned to an archived game-data snapshot (`ml-data/snapshots/`), so it keeps its own set's names after the app's data moves on |
 | 5. Base model with prompting | Done: prompt builder `src/assistant/prompt.ts` (prompt-v1, tested), prompt export (`npm run ml:prompts`), Colab runner `scripts/ml/eval/predict_hf.py` (cells in `ml-evals/README.md`). Done 2026-11-19: base model run on Colab and scored. Exact 19.8% on real and 8.9% on synthetic, below `quickbar`; micro F1 24.2% and 37.8% (experiment log) |
 | 6. Fine-tune, error analysis, iterate | In progress (pass bar in the decision log, 2026-11-22): pipeline written (`scripts/ml/train/finetune.py` plus `finetune.config.json`; train prompts from `npm run ml:prompts`; Colab cells in `ml-evals/README.md`). ft-v1 is trained and merged on Colab. On 2026-11-23 it was converted to q4f16_1 on a Mac (`scripts/ml/train/conda_env.yml`; steps in `ml-evals/README.md`) and uploaded to Hugging Face. Scored on 2026-11-24, it **misses the pass bar**: exact 52.5% on real (bar 1 passed), precision 64.5% (bar 2 passed), but schema-valid only 91.4% on real and 91.2% on synthetic (bar 3 failed). Error analysis and the proposed next round are in `docs/ml-error-analysis.md`; the player approved them on 2026-11-25, starting with constrained decoding. That is built (`predict_hf.py --json-schema`, schema from `src/assistant/json-schema.ts`, Colab cells in `ml-evals/README.md`). Run on Colab 2026-12-17 and scored 2026-12-18: **`llama-3.2-1b-ft-v1-json` passes bars 1–3 provisionally** (real exact 52.5%, precision 59.5%, schema-valid 100% on both sets). The constrained base model stays far below it (19.1% exact on real). Bar 4 (browser speed), WebLLM loading and WebLLM's own grammar haven't run. Bar 4 then failed in the browser (step 7), so **ft-v2** (prompt-v2, about 70 tokens; otherwise ft-v1's settings) is set up: `finetune.ft-v2.config.json`, Colab cells in `ml-evals/README.md`. Trained on Colab by the player and scored locally on 2026-12-20: **`llama-3.2-1b-ft-v2-json` passes bars 1–3 provisionally** (real exact 43.8%, precision 55.0%, schema-valid 100% real and 99.95% synthetic), but below ft-v1-json's 52.5% exact on real. Converted and uploaded on the Mac, then run in the browser on real on 2026-12-20: **bar 4 passes (median 266 ms)** and bars 1–3 hold (40.1% exact, 55.8% precision, 99.4% valid). So ft-v2 passes all four bars on real in the browser; the synthetic set hasn't been run there. Accuracy round (decision log 2026-12-20): data v2 is built, and **ft-v3** (data v2, plus choosing the checkpoint by val-pool exact match; otherwise ft-v2's settings) is set up: `finetune.ft-v3.config.json`, Colab cells in `ml-evals/README.md`. Not trained yet; batch 2 should be typed first (decision log). Quick-bar comparison not started |
 | 7. App integration: assistant module, then UI | In progress: browser eval page (`experiments/browser-eval/`) run on real on 2026-12-18. **Bar 4 fails on the player's Mac: median 2.44 s per message**, almost all of it prefill of the ~1,760-token prompt. Bars 1–3 hold in the browser on real (48.1% exact, 57.4% precision, 99.4% valid); synthetic not run in the browser. ft-v2 (prompt-v2) then ran in the browser on 2026-12-20: **bar 4 passes, median 266 ms** (p90 539 ms, max 1.27 s), with bars 1–3 holding on real (40.1% exact). Synthetic not run in the browser. Assistant module and UI not started |
 | 8. Write-up and model card | Not started |
 
 ## Decision log
+
+**2026-12-22: Each test set is pinned to the game data it was made with** (player's call, ahead of a
+possible move from Set 18 to Set 19).
+- Why: every eval path read names from the live `src/data/`, through `buildVocab()`. After a set change
+  a Set 18 test set would lose its "Names in the message" hints, the scorer's quick-bar-line category
+  would shift, and the checker would flag every name. Scores before and after the change would stop
+  being comparable.
+- How:
+  - `ml-data/snapshots/<id>/` holds a committed copy of the name-bearing files (`snapshot.json`,
+    `aliases.json`, the three augment pools) and a manifest with their sha256. `scripts/ml/snapshots.ts`
+    loads one with the app's own checks and refuses a mismatch. `npm run ml:archive-snapshot -- --id <id>`
+    makes a new one and never overwrites.
+  - `buildVocab(data)` takes the bundle; with no argument it still reads `src/data/`.
+  - Pins live next to each test set's definition: `SYNTHETIC_TEST_SNAPSHOT` (`testsets.ts`) and
+    `REAL_TEST_SNAPSHOTS` (`real-test.ts`). `synthetic-v1`, `real` and `real-2` are all pinned to
+    `set18-2026-11-14`.
+  - Pinned: test prompt export (its header now records `snapshot`), the quick-bar baselines, the
+    scorer's categories, `loadTestSet`'s check and `npm run ml:check-real`.
+  - Data versions are pinned too (`DATA_SNAPSHOTS` in `scripts/ml/generate.ts`; v1 and v2 →
+    `set18-2026-11-14`). Train and val prompt export reads names from the pin and refuses data whose
+    manifest records another snapshot. The generator still reads the live `src/data/` (`render.ts`
+    uses the catalog directly), so `npm run ml:data` refuses to write a version whose pin no longer
+    matches `src/data/`.
+- Rules: set a new test set's pin before making it, and never change a pin once the set has confirmed
+  rows. If the data moves to a new set before batch 2 is typed, archive it and repin `real-2` first.
+- **Set 19 will be done on a separate branch** (player's plan). This branch stays Set 18: batch 2 is
+  typed here in Set 18 terms, pinned to `set18-2026-11-14`, and ft-v3 trains on data v2. The Set 19
+  branch, after updating `src/data/`:
+  1. `npm run ml:archive-snapshot -- --id set19-<date>`;
+  2. bump `DATA_VERSION` to v3 and add `v3: "set19-<date>"` to `DATA_SNAPSHOTS` (`ml:data` refuses
+     otherwise), then regenerate;
+  3. leave every existing pin alone. Set 18 test sets keep scoring with Set 18 names.
+  4. Generator tests (`scripts/ml/generator.test.ts`) and the app's `src/assistant/prompt.test.ts`
+     name Set 18 things against the live data, so they will need Set 19 names there. The eval tests
+     read the Set 18 archive and should pass unchanged.
+  5. Decide, as separate questions, whether to type a Set 19 real batch (a new file, pinned to the
+     Set 19 archive) and whether Set 19's mechanics need contract changes.
+- Known limit: prompt-v1's preamble puts candidate names in its example turns. After a set change, a
+  pinned prompt-v1 test export could differ from a prompt-v1 training preamble built from current
+  data, and the predict stage would refuse it. prompt-v2's preamble is fixed text, so it isn't
+  affected.
+- Not decided here: what a Set 19 model needs (regenerated data, a Set 19 real batch, any contract
+  changes for new mechanics).
 
 **2026-12-20: Next work is accuracy: data v2, then ft-v3 on it** (player's call after ft-v2 passed all
 four bars on real in the browser, at 8 points lower exact match than ft-v1). Builds on the round
@@ -1036,6 +1079,30 @@ locally).**
 - `finetune.py`'s new comparison helpers checked in plain Python. **Not run:** any training with
   ft-v3's config, including a CPU smoke test (no local copy of the gated base model). The val scoring's
   `generate` call is new code that has only been syntax-checked.
+
+**2026-12-22: Test-set pinning (local, CPU; no GPU or browser run).**
+- Archived `set18-2026-11-14` from `src/data/` at `77457e5`, clean. Its `snapshot.json` sha256
+  (`0534bc8d3f3b…`) equals the one data v1's manifest records. `snapshot.json` last changed on
+  2026-11-05 and `aliases.json` on 2026-11-14, so every earlier result used these exact files.
+- Pinning changes no existing result, checked locally without writing any file under `ml-data/prompts/`
+  or `ml-evals/results/`:
+  - test prompt export reproduces the existing files' rows and preamble exactly: prompt-v2 and
+    prompt-v1, real (162) and synthetic-v1 (2,000);
+  - rescoring in memory gives metrics and categories identical to the committed results for
+    `ft-v2-webllm-json` and `quickbar` on real, and `ft-v2-json` and `quickbar` on synthetic-v1;
+  - fresh `quickbar` baseline predictions are identical on both sets;
+  - `npm run ml:check-real`: 162 confirmed, 0 errors, 37 warnings, names from the archive.
+- Tests: 6 new in `scripts/ml/eval/snapshots.test.ts`. They cover: every pin loads; synthetic-v1's pin
+  matches data v1's manifest; a tampered file is refused; no overwrite; names follow an altered
+  archive, not `src/data/`; pinned names equal current ones while the files match.
+- Same day, data versions pinned for the Set 19 branch:
+  - The pinned train/val export reproduces the existing ft-v3 prompt files exactly: rows, preamble and
+    decontamination list, 19,994 train and 1,000 val.
+  - The generator guard passes against the current data.
+  - The eval tests' Set 18 fixtures (`real-test`, `prompts`, `quickbar`, `score`) now read names from
+    the archive. 3 more tests: every data version has a loadable pin, generated manifests match their
+    pins, and train prompts record the pin.
+  - Full suite 326 passing; typecheck and lint clean.
 
 ## Open questions
 

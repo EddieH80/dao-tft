@@ -8,14 +8,14 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import { relative, resolve } from "node:path";
 import { serialize } from "../labels";
-import { buildVocab } from "../vocab";
 import { formatPredictions, gitInfo, type Predictions } from "./predictions";
 import { BASELINES, quickbarUpdate, type Baseline } from "./quickbar";
-import { REAL_TEST_SETS, ROOT, loadTestSet, type TestSetKey } from "./testsets";
+import { REAL_TEST_SETS, ROOT, loadTestSet, testSetVocab, type TestSetKey } from "./testsets";
 
 export function predictBaseline(system: Baseline, test: TestSetKey): Predictions {
   const testSet = loadTestSet(test);
-  const lexicon = buildVocab().lexicon;
+  // The names the test set was made with, not the current snapshot's.
+  const lexicon = testSetVocab(test).lexicon;
   const lenient = system === "quickbar-lenient";
   return {
     header: {

@@ -16,6 +16,14 @@ The two test sets are always reported apart:
 - `synthetic-v1`: `ml-data/v1/test.jsonl`, from `npm run ml:data`.
 - `real`: the `confirmed` rows of `ml-data/real-test/examples.jsonl`. It is for evaluation only (see the Project rules).
 
+**Each test set is pinned to the game data it was made with**, an archive in `ml-data/snapshots/`
+(`SYNTHETIC_TEST_SNAPSHOT` in `scripts/ml/eval/testsets.ts`, `REAL_TEST_SNAPSHOTS` in `scripts/ml/real-test.ts`;
+all three are `set18-2026-11-14` now). Prompt export, the quick-bar baselines, the scorer's quick-bar-line
+category and the real-set checker all read names from the pin, never from the live `src/data/`, so results stay
+comparable after the app moves to a new set. Train and val prompts read names from their data version's pin
+(`DATA_SNAPSHOTS` in `scripts/ml/generate.ts`), and `npm run ml:data` refuses to write a version from data that
+doesn't match its pin.
+
 ## Predictions file (JSONL)
 
 Line 1 is a header. Each later line is one test example.
@@ -73,11 +81,11 @@ turns, then the message with the names found in it. `npm run ml:prompts` exports
 `ml-data/prompts/<testSet>.jsonl` (gitignored):
 
 ```json
-{"prompts":1,"promptVersion":"prompt-v1","testSet":"real","testSetSha256":"…","chatTemplate":"llama-3_1","createdAt":"…","git":{…},"preamble":[{"role":"system","content":"…"},{"role":"user","content":"…"},{"role":"assistant","content":"…"}]}
+{"prompts":1,"promptVersion":"prompt-v1","testSet":"real","testSetSha256":"…","snapshot":{"id":"set18-2026-11-14","set":18,"fetchedAt":"2026-11-05","snapshotSha256":"…"},"chatTemplate":"llama-3_1","createdAt":"…","git":{…},"preamble":[{"role":"system","content":"…"},{"role":"user","content":"…"},{"role":"assistant","content":"…"}]}
 {"id":"r0001","user":"Names in the message:\n\"ahri\" = Ahri (unit)\nMessage: …"}
 ```
 
-The messages for a row are `preamble` plus `{"role":"user","content":user}`. `scripts/ml/eval/predict_hf.py`
+`snapshot` (from 2026-12-22) names the archive the candidate names came from. The messages for a row are `preamble` plus `{"role":"user","content":user}`. `scripts/ml/eval/predict_hf.py`
 renders them with WebLLM's `llama-3_1` conv_template (fetched from `mlc-ai/Llama-3.2-1B-Instruct-q4f16_1-MLC`),
 decodes greedily, and writes a predictions file with the prompts file's test-set hash and git commit. It refuses
 prompts longer than WebLLM's 4k context minus `--max-new-tokens`. Export after committing, so the header's

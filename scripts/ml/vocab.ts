@@ -1,12 +1,14 @@
 /**
- * Everything a generated message can name, from the current snapshot, the
- * augment pools and aliases.json, with the ways a player might type each name.
+ * Everything a generated message can name, from a snapshot, its augment pools
+ * and aliases.json (the current src/data files unless an archive is given),
+ * with the ways a player might type each name.
  * Every typed form (except deliberate typos) is checked to resolve to its id
  * the way docs/ml-state-contract.md section 4 says the app will resolve it.
  */
-import { aliases, augmentStages, catalog } from "../../src/data";
+import type { Catalog } from "../../src/engine/catalog";
 import { QuickLexicon, normalize } from "../../src/engine/quick";
 import { AUGMENT_SELECTIONS } from "../../src/assistant/contract";
+import { CURRENT_DATA, type GameData } from "./snapshots";
 
 export type Kind = "component" | "item" | "unit" | "augment";
 export type Selection = (typeof AUGMENT_SELECTIONS)[number];
@@ -38,8 +40,12 @@ export interface Vocab {
   byKind: Record<Kind, Entity[]>;
   byId: Map<string, Entity>;
   lexicon: QuickLexicon;
-  /** Augment ids offered at each selection, from src/data/augments-*.json. */
+  /** Augment ids offered at each selection, from the augments-*.json pools. */
   pools: Record<Selection, string[]>;
+  /** The whole catalog the names came from (the entities leave some names out). */
+  catalog: Catalog;
+  /** Which game data: an archive id (ml-data/snapshots/), or "current" for src/data. */
+  dataId: string;
 }
 
 /** Typed forms for multi-word alias keys (keys are stored without spaces). */
@@ -136,7 +142,8 @@ function nameVariants(name: string, kind: Kind): string[] {
 const quickSafe = (text: string) =>
   text.split(/\s+/).length <= 4 && !/\d/.test(text) && !/^[+-]/.test(text) && !/,/.test(text) && !isCommand(text);
 
-export function buildVocab(): Vocab {
+export function buildVocab(data: GameData = CURRENT_DATA): Vocab {
+  const { catalog, aliases, augmentStages } = data;
   const lexicon = new QuickLexicon(catalog, aliases);
   const snapshot = catalog.snapshot;
   const pools = Object.fromEntries(augmentStages.map((s) => [s.stage, s.augments.map((a) => a.id)])) as Record<
@@ -202,5 +209,5 @@ export function buildVocab(): Vocab {
 
   const byKind = { component: [], item: [], unit: [], augment: [] } as Record<Kind, Entity[]>;
   for (const e of entities) byKind[e.kind].push(e);
-  return { entities, byKind, byId: new Map(entities.map((e) => [e.id, e])), lexicon, pools };
+  return { entities, byKind, byId: new Map(entities.map((e) => [e.id, e])), lexicon, pools, catalog, dataId: data.id };
 }

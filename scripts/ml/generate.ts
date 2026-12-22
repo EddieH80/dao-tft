@@ -22,11 +22,25 @@ import { makeExample, type Example } from "./render";
 import { Rng } from "./rng";
 import { sampleGame } from "./sample";
 import { splitStats, statsMarkdown, type SplitStats } from "./stats";
+import { currentMatchesSnapshot } from "./snapshots";
 import type { Pool } from "./templates";
 import { buildVocab } from "./vocab";
 
-/** Bump when the generator's output changes for the same seed, so old and new sets aren't mixed. */
+/**
+ * Bump when the generator's output changes for the same seed, so old and new sets aren't mixed.
+ * Also bump it when src/data changes (a refresh or a new set): a data version is tied to one
+ * snapshot, below.
+ */
 export const DATA_VERSION = "v2";
+/**
+ * The game data (an archive in ml-data/snapshots/) each data version was generated from. Train
+ * and val prompts read names from it, so re-exporting an old version after src/data moves on still
+ * matches its messages. A new version gets a new archive first (npm run ml:archive-snapshot).
+ */
+export const DATA_SNAPSHOTS: Record<string, string> = {
+  v1: "set18-2026-11-14",
+  v2: "set18-2026-11-14",
+};
 /** The frozen synthetic test split (scripts/ml/eval/testsets.ts reads the same file). */
 const FROZEN_TEST = "ml-data/v1/test.jsonl";
 
@@ -141,6 +155,15 @@ function arg(name: string, fallback: number | string) {
 }
 
 function main() {
+  // The generator reads the live src/data; refuse to write a version from data it isn't tied to.
+  const pin = DATA_SNAPSHOTS[DATA_VERSION];
+  if (!pin) throw new Error(`DATA_VERSION ${DATA_VERSION} has no entry in DATA_SNAPSHOTS`);
+  if (!currentMatchesSnapshot(pin)) {
+    throw new Error(
+      `src/data no longer matches ${pin}, which data ${DATA_VERSION} is tied to. Archive the current data ` +
+        `(npm run ml:archive-snapshot -- --id <id>), bump DATA_VERSION, and add it to DATA_SNAPSHOTS.`,
+    );
+  }
   const seed = arg("seed", 1);
   const sizes = { train: arg("train", 20000), val: arg("val", 1000) };
   const dir = resolve(ROOT, arg("out", "ml-data"), DATA_VERSION);

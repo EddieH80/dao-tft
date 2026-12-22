@@ -1,9 +1,10 @@
 import { describe, expect, it } from "vitest";
+import { loadSnapshot } from "../snapshots";
 import { buildVocab } from "../vocab";
 import { isQuickBarLine, labelCategories } from "./categories";
 import type { Predictions } from "./predictions";
 import { parseOutput, score } from "./score";
-import type { TestSet } from "./testsets";
+import { SYNTHETIC_TEST_SNAPSHOT, type TestSet } from "./testsets";
 
 const SHA = "a".repeat(64);
 
@@ -11,6 +12,7 @@ const SHA = "a".repeat(64);
 const testSet: TestSet = {
   name: "fixture",
   sha256: SHA,
+  snapshot: SYNTHETIC_TEST_SNAPSHOT,
   examples: [
     { id: "e1", text: "lvl 6 32g 2 bows sword", label: { level: 6, gold: 32, set: [{ name: "bows", count: 2 }, { name: "sword" }] } },
     { id: "e2", text: "got IE", label: { add: [{ name: "IE" }] } },
@@ -139,7 +141,8 @@ describe("parseOutput", () => {
 });
 
 describe("categories", () => {
-  const lexicon = buildVocab().lexicon;
+  // Set 18 fixtures: names from the archive the test sets are pinned to.
+  const lexicon = buildVocab(loadSnapshot(SYNTHETIC_TEST_SNAPSHOT)).lexicon;
 
   it("tags a label's shape and features", () => {
     expect(labelCategories({})).toEqual(["empty"]);

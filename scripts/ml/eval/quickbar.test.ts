@@ -1,9 +1,12 @@
 import { describe, expect, it } from "vitest";
 import { StateUpdateSchema } from "../../../src/assistant/contract";
+import { loadSnapshot } from "../snapshots";
 import { buildVocab } from "../vocab";
 import { quickbarUpdate } from "./quickbar";
+import { SYNTHETIC_TEST_SNAPSHOT } from "./testsets";
 
-const lexicon = buildVocab().lexicon;
+// Set 18 fixtures: names from the archive the test sets are pinned to.
+const lexicon = buildVocab(loadSnapshot(SYNTHETIC_TEST_SNAPSHOT)).lexicon;
 const strict = (t: string) => quickbarUpdate(t, lexicon, { lenient: false });
 const lenient = (t: string) => quickbarUpdate(t, lexicon, { lenient: true });
 

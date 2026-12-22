@@ -1,0 +1,3082 @@
+{
+  "set": 18,
+  "source": "https://raw.communitydragon.org/latest/cdragon/tft/en_us.json",
+  "fetchedAt": "2026-11-05",
+  "components": [
+    {
+      "id": "NegatronCloak",
+      "name": "Negatron Cloak",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_negatroncloak.png"
+    },
+    {
+      "id": "TearOfTheGoddess",
+      "name": "Tear Of The Goddess",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_tearofthegoddess.png"
+    },
+    {
+      "id": "BFSword",
+      "name": "B.F. Sword",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_bfsword.png"
+    },
+    {
+      "id": "RecurveBow",
+      "name": "Recurve Bow",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_recurvebow.png"
+    },
+    {
+      "id": "GiantsBelt",
+      "name": "Giant's Belt",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_giantsbelt.png"
+    },
+    {
+      "id": "SparringGloves",
+      "name": "Sparring Gloves",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_sparringgloves.png"
+    },
+    {
+      "id": "NeedlesslyLargeRod",
+      "name": "Needlessly Large Rod",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_needlesslylargerod.png"
+    },
+    {
+      "id": "Spatula",
+      "name": "Spatula",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_spatula.png"
+    },
+    {
+      "id": "ChainVest",
+      "name": "Chain Vest",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_chainvest.png"
+    },
+    {
+      "id": "FryingPan",
+      "name": "Frying Pan",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_fryingpan.png"
+    }
+  ],
+  "items": [
+    {
+      "id": "DA_18_EmblemBlackthorn",
+      "name": "Blackthorn Emblem",
+      "kind": "emblem",
+      "components": [
+        "GiantsBelt",
+        "Spatula"
+      ],
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/particles/tft/item_icons/traits/spatula/set18/tft18_emblem_blackthorn.png"
+    },
+    {
+      "id": "DA_18_EmblemBlossom",
+      "name": "Blossom Emblem",
+      "kind": "emblem",
+      "components": [
+        "NeedlesslyLargeRod",
+        "Spatula"
+      ],
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/particles/tft/item_icons/traits/spatula/set18/tft18_emblem_blossom.png"
+    },
+    {
+      "id": "DA_18_EmblemBrawler",
+      "name": "Brawler Emblem",
+      "kind": "emblem",
+      "components": [
+        "FryingPan",
+        "GiantsBelt"
+      ],
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/particles/tft/item_icons/traits/spatula/set18/tft18_emblem_brawler.png"
+    },
+    {
+      "id": "DA_18_EmblemElderwood",
+      "name": "Elderwood Emblem",
+      "kind": "emblem",
+      "components": [
+        "ChainVest",
+        "Spatula"
+      ],
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/particles/tft/item_icons/traits/spatula/set18/tft18_emblem_elderwood.png"
+    },
+    {
+      "id": "DA_18_EmblemExecutioner",
+      "name": "Executioner Emblem",
+      "kind": "emblem",
+      "components": [
+        "FryingPan",
+        "SparringGloves"
+      ],
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/particles/tft/item_icons/traits/spatula/set18/tft18_emblem_executioner.png"
+    },
+    {
+      "id": "DA_18_EmblemFae",
+      "name": "Fae Emblem",
+      "kind": "emblem",
+      "components": [
+        "BFSword",
+        "Spatula"
+      ],
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/particles/tft/item_icons/traits/spatula/set18/tft18_emblem_fae.png"
+    },
+    {
+      "id": "DA_18_EmblemHunter",
+      "name": "Hunter Emblem",
+      "kind": "emblem",
+      "components": [
+        "BFSword",
+        "FryingPan"
+      ],
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/particles/tft/item_icons/traits/spatula/set18/tft18_emblem_hunter.png"
+    },
+    {
+      "id": "DA_18_EmblemInferno",
+      "name": "Inferno Emblem",
+      "kind": "emblem",
+      "components": [
+        "RecurveBow",
+        "Spatula"
+      ],
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/particles/tft/item_icons/traits/spatula/set18/tft18_emblem_inferno.png"
+    },
+    {
+      "id": "DA_18_EmblemInvoker",
+      "name": "Invoker Emblem",
+      "kind": "emblem",
+      "components": [
+        "FryingPan",
+        "TearOfTheGoddess"
+      ],
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/particles/tft/item_icons/traits/spatula/set18/tft18_emblem_invoker.png"
+    },
+    {
+      "id": "DA_18_EmblemLunar",
+      "name": "Lunar Emblem",
+      "kind": "emblem",
+      "components": [
+        "Spatula",
+        "TearOfTheGoddess"
+      ],
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/particles/tft/item_icons/traits/spatula/set18/tft18_emblem_lunar.png"
+    },
+    {
+      "id": "DA_18_EmblemPrimal",
+      "name": "Primal Emblem",
+      "kind": "emblem",
+      "components": [
+        "SparringGloves",
+        "Spatula"
+      ],
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/particles/tft/item_icons/traits/spatula/set18/tft18_emblem_primal.png"
+    },
+    {
+      "id": "DA_18_EmblemRapidfire",
+      "name": "Rapidfire Emblem",
+      "kind": "emblem",
+      "components": [
+        "FryingPan",
+        "RecurveBow"
+      ],
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/particles/tft/item_icons/traits/spatula/set18/tft18_emblem_rapidfire.png"
+    },
+    {
+      "id": "DA_18_EmblemSlayer",
+      "name": "Ravager Emblem",
+      "kind": "emblem",
+      "components": [
+        "FryingPan",
+        "NegatronCloak"
+      ],
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/particles/tft/item_icons/traits/spatula/set18/tft18_emblem_ravager.png"
+    },
+    {
+      "id": "DA_18_EmblemSpellweaver",
+      "name": "Spellweaver Emblem",
+      "kind": "emblem",
+      "components": [
+        "FryingPan",
+        "NeedlesslyLargeRod"
+      ],
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/particles/tft/item_icons/traits/spatula/set18/tft18_emblem_spellweaver.png"
+    },
+    {
+      "id": "DA_18_EmblemSprykin",
+      "name": "Sprykin Emblem",
+      "kind": "emblem",
+      "components": [
+        "NegatronCloak",
+        "Spatula"
+      ],
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/particles/tft/item_icons/traits/spatula/set18/tft18_emblem_sprykin.png"
+    },
+    {
+      "id": "DA_18_EmblemVanguard",
+      "name": "Vanguard Emblem",
+      "kind": "emblem",
+      "components": [
+        "ChainVest",
+        "FryingPan"
+      ],
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/particles/tft/item_icons/traits/spatula/set18/tft18_emblem_vanguard.png"
+    },
+    {
+      "id": "DA_AdaptiveHelm",
+      "name": "Adaptive Helm",
+      "kind": "item",
+      "components": [
+        "NegatronCloak",
+        "TearOfTheGoddess"
+      ],
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_adaptivehelm.png"
+    },
+    {
+      "id": "DA_ArchangelsStaff",
+      "name": "Archangel's Staff",
+      "kind": "item",
+      "components": [
+        "NeedlesslyLargeRod",
+        "TearOfTheGoddess"
+      ],
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_archangelsstaff.png"
+    },
+    {
+      "id": "DA_Bloodthirster",
+      "name": "Bloodthirster",
+      "kind": "item",
+      "components": [
+        "BFSword",
+        "NegatronCloak"
+      ],
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_bloodthirster.png"
+    },
+    {
+      "id": "DA_BlueBuff",
+      "name": "Blue Buff",
+      "kind": "item",
+      "components": [
+        "TearOfTheGoddess",
+        "TearOfTheGoddess"
+      ],
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_bluebuff.png"
+    },
+    {
+      "id": "DA_BrambleVest",
+      "name": "Bramble Vest",
+      "kind": "item",
+      "components": [
+        "ChainVest",
+        "ChainVest"
+      ],
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_bramblevest.png"
+    },
+    {
+      "id": "DA_Crownguard",
+      "name": "Crownguard",
+      "kind": "item",
+      "components": [
+        "ChainVest",
+        "NeedlesslyLargeRod"
+      ],
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_crownguard.png"
+    },
+    {
+      "id": "DA_Deathblade",
+      "name": "Deathblade",
+      "kind": "item",
+      "components": [
+        "BFSword",
+        "BFSword"
+      ],
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_deathblade.png"
+    },
+    {
+      "id": "DA_DragonsClaw",
+      "name": "Dragon's Claw",
+      "kind": "item",
+      "components": [
+        "NegatronCloak",
+        "NegatronCloak"
+      ],
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_dragonsclaw.png"
+    },
+    {
+      "id": "DA_EdgeOfNight",
+      "name": "Edge of Night",
+      "kind": "item",
+      "components": [
+        "BFSword",
+        "ChainVest"
+      ],
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_guardianangel.png"
+    },
+    {
+      "id": "DA_Evenshroud",
+      "name": "Evenshroud",
+      "kind": "item",
+      "components": [
+        "GiantsBelt",
+        "NegatronCloak"
+      ],
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_spectralgauntlet.png"
+    },
+    {
+      "id": "DA_GargoyleStoneplate",
+      "name": "Gargoyle Stoneplate",
+      "kind": "item",
+      "components": [
+        "ChainVest",
+        "NegatronCloak"
+      ],
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_gargoylestoneplate.png"
+    },
+    {
+      "id": "DA_GiantSlayer",
+      "name": "Giant Slayer",
+      "kind": "item",
+      "components": [
+        "BFSword",
+        "RecurveBow"
+      ],
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_madredsbloodrazor.png"
+    },
+    {
+      "id": "DA_GuinsoosRageblade",
+      "name": "Guinsoo's Rageblade",
+      "kind": "item",
+      "components": [
+        "NeedlesslyLargeRod",
+        "RecurveBow"
+      ],
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_guinsoosrageblade.png"
+    },
+    {
+      "id": "DA_HandOfJustice",
+      "name": "Hand Of Justice",
+      "kind": "item",
+      "components": [
+        "SparringGloves",
+        "TearOfTheGoddess"
+      ],
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_unstableconcoction.png"
+    },
+    {
+      "id": "DA_HextechGunblade",
+      "name": "Hextech Gunblade",
+      "kind": "item",
+      "components": [
+        "BFSword",
+        "NeedlesslyLargeRod"
+      ],
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_hextechgunblade.png"
+    },
+    {
+      "id": "DA_InfinityEdge",
+      "name": "Infinity Edge",
+      "kind": "item",
+      "components": [
+        "BFSword",
+        "SparringGloves"
+      ],
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_infinityedge.png"
+    },
+    {
+      "id": "DA_IonicSpark",
+      "name": "Ionic Spark",
+      "kind": "item",
+      "components": [
+        "NeedlesslyLargeRod",
+        "NegatronCloak"
+      ],
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_ionicspark.png"
+    },
+    {
+      "id": "DA_JeweledGauntlet",
+      "name": "Jeweled Gauntlet",
+      "kind": "item",
+      "components": [
+        "NeedlesslyLargeRod",
+        "SparringGloves"
+      ],
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_jeweledgauntlet.png"
+    },
+    {
+      "id": "DA_KrakensFury",
+      "name": "Kraken's Fury",
+      "kind": "item",
+      "components": [
+        "NegatronCloak",
+        "RecurveBow"
+      ],
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_krakenslayer.png"
+    },
+    {
+      "id": "DA_LastWhisper",
+      "name": "Last Whisper",
+      "kind": "item",
+      "components": [
+        "RecurveBow",
+        "SparringGloves"
+      ],
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_lastwhisper.png"
+    },
+    {
+      "id": "DA_Morellonomicon",
+      "name": "Morellonomicon",
+      "kind": "item",
+      "components": [
+        "GiantsBelt",
+        "NeedlesslyLargeRod"
+      ],
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_morellonomicon.png"
+    },
+    {
+      "id": "DA_NashorsTooth",
+      "name": "Nashor's Tooth",
+      "kind": "item",
+      "components": [
+        "GiantsBelt",
+        "RecurveBow"
+      ],
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_leviathan.png"
+    },
+    {
+      "id": "DA_ProtectorsVow",
+      "name": "Protector's Vow",
+      "kind": "item",
+      "components": [
+        "ChainVest",
+        "TearOfTheGoddess"
+      ],
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_frozenheart.png"
+    },
+    {
+      "id": "DA_Quicksilver",
+      "name": "Quicksilver",
+      "kind": "item",
+      "components": [
+        "NegatronCloak",
+        "SparringGloves"
+      ],
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_quicksilver.png"
+    },
+    {
+      "id": "DA_RabadonsDeathcap",
+      "name": "Rabadon's Deathcap",
+      "kind": "item",
+      "components": [
+        "NeedlesslyLargeRod",
+        "NeedlesslyLargeRod"
+      ],
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_rabadonsdeathcap.png"
+    },
+    {
+      "id": "DA_RedBuff",
+      "name": "Red Buff",
+      "kind": "item",
+      "components": [
+        "RecurveBow",
+        "RecurveBow"
+      ],
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_rapidfirecannon.png"
+    },
+    {
+      "id": "DA_SpearOfShojin",
+      "name": "Spear of Shojin",
+      "kind": "item",
+      "components": [
+        "BFSword",
+        "TearOfTheGoddess"
+      ],
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_spearofshojin.png"
+    },
+    {
+      "id": "DA_SpiritVisage",
+      "name": "Spirit Visage",
+      "kind": "item",
+      "components": [
+        "GiantsBelt",
+        "TearOfTheGoddess"
+      ],
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_spiritvisagerr.png"
+    },
+    {
+      "id": "DA_SteadfastHeart",
+      "name": "Steadfast Heart",
+      "kind": "item",
+      "components": [
+        "ChainVest",
+        "SparringGloves"
+      ],
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_nightharvester.png"
+    },
+    {
+      "id": "DA_SteraksGage",
+      "name": "Sterak's Gage",
+      "kind": "item",
+      "components": [
+        "BFSword",
+        "GiantsBelt"
+      ],
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_steraksgage.png"
+    },
+    {
+      "id": "DA_StrikersFlail",
+      "name": "Striker's Flail",
+      "kind": "item",
+      "components": [
+        "GiantsBelt",
+        "SparringGloves"
+      ],
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_powergauntlet.png"
+    },
+    {
+      "id": "DA_SunfireCape",
+      "name": "Sunfire Cape",
+      "kind": "item",
+      "components": [
+        "ChainVest",
+        "GiantsBelt"
+      ],
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_redbuff.png"
+    },
+    {
+      "id": "DA_TacticiansCape",
+      "name": "Tactician's Cape",
+      "kind": "emblem",
+      "components": [
+        "FryingPan",
+        "Spatula"
+      ],
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_tacticiansring.png"
+    },
+    {
+      "id": "DA_TacticiansCrown",
+      "name": "Tactician's Crown",
+      "kind": "emblem",
+      "components": [
+        "Spatula",
+        "Spatula"
+      ],
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_forceofnature.png"
+    },
+    {
+      "id": "DA_TacticiansShield",
+      "name": "Tactician's Shield",
+      "kind": "emblem",
+      "components": [
+        "FryingPan",
+        "FryingPan"
+      ],
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_tacticiansscepter.png"
+    },
+    {
+      "id": "DA_ThiefsGloves",
+      "name": "Thief's Gloves",
+      "kind": "item",
+      "components": [
+        "SparringGloves",
+        "SparringGloves"
+      ],
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_thiefsgloves.png"
+    },
+    {
+      "id": "DA_TitansResolve",
+      "name": "Titan's Resolve",
+      "kind": "item",
+      "components": [
+        "ChainVest",
+        "RecurveBow"
+      ],
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_titansresolve.png"
+    },
+    {
+      "id": "DA_VoidStaff",
+      "name": "Void Staff",
+      "kind": "item",
+      "components": [
+        "RecurveBow",
+        "TearOfTheGoddess"
+      ],
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_voidstaff.png"
+    },
+    {
+      "id": "DA_WarmogsArmor",
+      "name": "Warmog's Armor",
+      "kind": "item",
+      "components": [
+        "GiantsBelt",
+        "GiantsBelt"
+      ],
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_warmogsarmor.png"
+    }
+  ],
+  "uncraftables": [
+    {
+      "id": "DA_Artifact_AegisOfDawn",
+      "name": "Aegis of Dawn",
+      "kind": "artifact",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_artifact_aegisofdawn.png"
+    },
+    {
+      "id": "DA_Artifact_AegisOfDusk",
+      "name": "Aegis of Dusk",
+      "kind": "artifact",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_artifact_aegisofdusk.png"
+    },
+    {
+      "id": "DA_Artifact_BlightingJewel",
+      "name": "Blighting Jewel",
+      "kind": "artifact",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_artifact_blightingjewel.png"
+    },
+    {
+      "id": "DA_18_EmblemCoven",
+      "name": "Coven Emblem",
+      "kind": "emblem",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/particles/tft/item_icons/traits/spatula/set18/tft18_emblem_coven.png"
+    },
+    {
+      "id": "DA_Artifact_Dawncore",
+      "name": "Dawncore",
+      "kind": "artifact",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_artifact_dawncore.png"
+    },
+    {
+      "id": "DA_18_EmblemDefender",
+      "name": "Defender Emblem",
+      "kind": "emblem",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/particles/tft/item_icons/traits/spatula/set18/tft18_emblem_defender.png"
+    },
+    {
+      "id": "DA_Artifact_EternalPact",
+      "name": "Eternal Pact",
+      "kind": "artifact",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft16_artifact_eternalpact.png"
+    },
+    {
+      "id": "DA_Artifact_Fishbones",
+      "name": "Fishbones",
+      "kind": "artifact",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_artifact_fishbones.png"
+    },
+    {
+      "id": "DA_Artifact_NavoriFlickerblade",
+      "name": "Flickerblades",
+      "kind": "artifact",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_artifact_navoriflickerplade.png"
+    },
+    {
+      "id": "DA_18_EmblemFloraFatalis",
+      "name": "Flora Fatalis Emblem",
+      "kind": "emblem",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/particles/tft/item_icons/traits/spatula/set18/tft18_emblem_florafatalis.png"
+    },
+    {
+      "id": "DA_Artifact_ForbiddenIdol",
+      "name": "Forbidden Idol",
+      "kind": "artifact",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_artifact_forbiddenidol.png"
+    },
+    {
+      "id": "DA_Artifact_GamblersBlade",
+      "name": "Gambler's Blade",
+      "kind": "artifact",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft7_item_shimmerscalegamblersblade.png"
+    },
+    {
+      "id": "DA_Artifact_GoldCollector",
+      "name": "Gold Collector",
+      "kind": "artifact",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft4_item_ornnthecollector.png"
+    },
+    {
+      "id": "DA_Artifact_HellfireHatchet",
+      "name": "Hellfire Hatchet",
+      "kind": "artifact",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_artifact_hellfirehatchet.png"
+    },
+    {
+      "id": "DA_Artifact_HorizonFocus",
+      "name": "Horizon Focus",
+      "kind": "artifact",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_artifact_horizonfocus.png"
+    },
+    {
+      "id": "DA_Artifact_Hullcrusher",
+      "name": "Hullcrusher",
+      "kind": "artifact",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/particles/tft/item_icons/ornn_items/tft9_ornnitem_hullbreaker.png"
+    },
+    {
+      "id": "DA_Artifact_InfinityForce",
+      "name": "Infinity Force",
+      "kind": "artifact",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft4_item_ornninfinityforce.png"
+    },
+    {
+      "id": "DA_18_EmblemJuggernaut",
+      "name": "Juggernaut Emblem",
+      "kind": "emblem",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/particles/tft/item_icons/traits/spatula/set18/tft18_emblem_juggernaut.png"
+    },
+    {
+      "id": "DA_Artifact_LichBane",
+      "name": "Lich Bane",
+      "kind": "artifact",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/particles/tft/item_icons/ornn_items/tft_item_artifact_lichbane.png"
+    },
+    {
+      "id": "DA_Artifact_LightshieldCrest",
+      "name": "Lightshield Crest",
+      "kind": "artifact",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_artifact_lightshieldcrest.png"
+    },
+    {
+      "id": "DA_Artifact_LudensTempest",
+      "name": "Luden's Tempest",
+      "kind": "artifact",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_artifact_ludenstempest.png"
+    },
+    {
+      "id": "DA_Artifact_Manazane",
+      "name": "Manazane",
+      "kind": "artifact",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft4_item_ornnmuramana.png"
+    },
+    {
+      "id": "DA_Artifact_Mittens",
+      "name": "Mittens",
+      "kind": "artifact",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_artifact_mittens.png"
+    },
+    {
+      "id": "DA_Artifact_MogulsMail",
+      "name": "Mogul's Mail",
+      "kind": "artifact",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft7_item_shimmerscalemogulsmail.png"
+    },
+    {
+      "id": "DA_Artifact_RapidFireCannon",
+      "name": "Rapid Firecannon",
+      "kind": "artifact",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_artifact_rapidfirecannon.png"
+    },
+    {
+      "id": "DA_Artifact_SeekersArmguard",
+      "name": "Seeker's Armguard",
+      "kind": "artifact",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_artifact_seekersarmguard.png"
+    },
+    {
+      "id": "DA_Artifact_SilvermereDawn",
+      "name": "Silvermere Dawn",
+      "kind": "artifact",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_artifact_silvermeredawn.png"
+    },
+    {
+      "id": "DA_Artifact_StatikkShiv",
+      "name": "Statikk Shiv",
+      "kind": "artifact",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_artifact_stattikshiv.png"
+    },
+    {
+      "id": "DA_Item_Artifact_TalismanOfAscension",
+      "name": "Talisman of Ascension",
+      "kind": "artifact",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_artifact_talismanofascension.png"
+    },
+    {
+      "id": "DA_Artifact_TheIndomitable",
+      "name": "The Indomitable",
+      "kind": "artifact",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_artifact_theindomitable.png"
+    },
+    {
+      "id": "DA_Artifact_TitanicHydra",
+      "name": "Titanic Hydra",
+      "kind": "artifact",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_artifact_titanichydra.png"
+    },
+    {
+      "id": "DA_Artifact_VoidGauntlet",
+      "name": "Void Gauntlet",
+      "kind": "artifact",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft16_artifact_voidgauntlet.png"
+    },
+    {
+      "id": "DA_Artifact_WitsEnd",
+      "name": "Wit's End",
+      "kind": "artifact",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_artifact_witsend.png"
+    },
+    {
+      "id": "DA_Artifact_ZhonyasParadox",
+      "name": "Zhonya's Paradox",
+      "kind": "artifact",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft4_item_ornnzhonyasparadox.png"
+    }
+  ],
+  "units": [
+    {
+      "id": "DA_18_Akali_AD",
+      "name": "Akali",
+      "cost": 1,
+      "traits": [
+        "Inferno",
+        "Adaptor",
+        "Ravager"
+      ],
+      "icon": "https://raw.communitydragon.org/latest/game/assets/characters/tft18_akali/skins/base/images/tft18_akali_splash_tile_2.png"
+    },
+    {
+      "id": "DA_18_Camille",
+      "name": "Camille",
+      "cost": 1,
+      "traits": [
+        "Coven",
+        "Ravager"
+      ],
+      "icon": "https://raw.communitydragon.org/latest/game/assets/characters/tft18_camille/skins/base/images/tft18_camille_splash_tile_2.png"
+    },
+    {
+      "id": "DA_Cinderling18",
+      "name": "Cinderling",
+      "cost": 1,
+      "traits": [
+        "Riftbeast",
+        "Hunter"
+      ],
+      "icon": "https://raw.communitydragon.org/latest/game/assets/characters/tft18_cinderling/skins/base/images/t_18_cinderling_teamplannersplash.png"
+    },
+    {
+      "id": "DA_Karma18",
+      "name": "Karma",
+      "cost": 1,
+      "traits": [
+        "Blossom",
+        "Spellweaver"
+      ],
+      "icon": "https://raw.communitydragon.org/latest/game/assets/characters/tft18_karma/skins/base/images/tft18_karma_splash_tile_70.png"
+    },
+    {
+      "id": "DA_18_Kobuko",
+      "name": "Kobuko",
+      "cost": 1,
+      "traits": [
+        "Sprykin",
+        "Brawler"
+      ],
+      "icon": "https://raw.communitydragon.org/latest/game/assets/characters/tft18_kobuko/skins/base/images/tft18_kobuko_splash_tile_2.png"
+    },
+    {
+      "id": "DA_18_Leona",
+      "name": "Leona",
+      "cost": 1,
+      "traits": [
+        "Solar",
+        "Defender"
+      ],
+      "icon": "https://raw.communitydragon.org/latest/game/assets/characters/tft18_leona/skins/base/images/tft18_leona_splash_tile_10.png"
+    },
+    {
+      "id": "DA_18_Ornn",
+      "name": "Ornn",
+      "cost": 1,
+      "traits": [
+        "Elderwood",
+        "Defender"
+      ],
+      "icon": "https://raw.communitydragon.org/latest/game/assets/characters/tft18_ornn/skins/base/images/tft18_ornn_splash_tile_2.png"
+    },
+    {
+      "id": "DA_18_Sentry",
+      "name": "Pebbles",
+      "cost": 1,
+      "traits": [
+        "Riftbeast",
+        "Invoker"
+      ],
+      "icon": "https://raw.communitydragon.org/latest/game/assets/characters/tft18_sentry/skins/base/images/t_18_sentry_teamplannersplash.png"
+    },
+    {
+      "id": "DA_18_Rakan",
+      "name": "Rakan",
+      "cost": 1,
+      "traits": [
+        "Fae",
+        "Juggernaut",
+        "Vanguard"
+      ],
+      "icon": "https://raw.communitydragon.org/latest/game/assets/characters/tft18_rakan/skins/base/images/tft18_rakan_splash_tile_9.png"
+    },
+    {
+      "id": "DA_18_RekSai",
+      "name": "Rek'Sai",
+      "cost": 1,
+      "traits": [
+        "Blackthorn",
+        "Brawler"
+      ],
+      "icon": "https://raw.communitydragon.org/latest/game/assets/characters/tft18_reksai/skins/base/images/tft18_reksai_splash_tile_17.png"
+    },
+    {
+      "id": "DA_18_Varus",
+      "name": "Varus",
+      "cost": 1,
+      "traits": [
+        "Inferno",
+        "Rapidfire"
+      ],
+      "icon": "https://raw.communitydragon.org/latest/game/assets/characters/tft18_varus/skins/base/images/tft18_varus_splash_tile_9.png"
+    },
+    {
+      "id": "DA_18_Veigar",
+      "name": "Veigar",
+      "cost": 1,
+      "traits": [
+        "Blackthorn",
+        "Sprykin",
+        "Spellweaver"
+      ],
+      "icon": "https://raw.communitydragon.org/latest/game/assets/characters/tft18_veigar/skins/base/images/tft18_veigar_splash_tile_13.png"
+    },
+    {
+      "id": "DA_18_Xayah",
+      "name": "Xayah",
+      "cost": 1,
+      "traits": [
+        "Elderwood",
+        "Fae",
+        "Rapidfire"
+      ],
+      "icon": "https://raw.communitydragon.org/latest/game/assets/characters/tft18_xayah/skins/base/images/tft18_xayah_splash_tile_8.png"
+    },
+    {
+      "id": "DA_18_Yorick",
+      "name": "Yorick",
+      "cost": 1,
+      "traits": [
+        "Blossom",
+        "Juggernaut",
+        "Summoner"
+      ],
+      "icon": "https://raw.communitydragon.org/latest/game/assets/characters/tft18_yorick/skins/base/images/tft18_yorick_splash_tile_30.png"
+    },
+    {
+      "id": "DA_18_Alistar",
+      "name": "Alistar",
+      "cost": 2,
+      "traits": [
+        "Elderwood",
+        "Brawler"
+      ],
+      "icon": "https://raw.communitydragon.org/latest/game/assets/characters/tft18_alistar/skins/base/images/tft18_alistar_splash_tile_40.png"
+    },
+    {
+      "id": "DA_18_Caitlyn",
+      "name": "Caitlyn",
+      "cost": 2,
+      "traits": [
+        "Coven",
+        "Hunter"
+      ],
+      "icon": "https://raw.communitydragon.org/latest/game/assets/characters/tft18_caitlyn/skins/base/images/tft18_caitlyn_splash_tile_30.png"
+    },
+    {
+      "id": "DA_18_Elise",
+      "name": "Elise",
+      "cost": 2,
+      "traits": [
+        "Coven",
+        "Vanguard"
+      ],
+      "icon": "https://raw.communitydragon.org/latest/game/assets/characters/tft18_elise/skins/base/images/tft18_elise_splash_tile_24.png"
+    },
+    {
+      "id": "DA_Gromp18_AP",
+      "name": "Gromp",
+      "cost": 2,
+      "traits": [
+        "Riftbeast",
+        "Adaptor"
+      ],
+      "icon": "https://raw.communitydragon.org/latest/game/assets/characters/tft18_gromp/skins/base/images/t_18_gromp_teamplannersplash.png"
+    },
+    {
+      "id": "DA_18_Kayle",
+      "name": "Kayle",
+      "cost": 2,
+      "traits": [
+        "Solar",
+        "Rapidfire"
+      ],
+      "icon": "https://raw.communitydragon.org/latest/game/assets/characters/tft18_kayle/skins/base/images/tft18_kayle_splash_tile_42.png"
+    },
+    {
+      "id": "DA_18_LeBlanc",
+      "name": "LeBlanc",
+      "cost": 2,
+      "traits": [
+        "Elderwood",
+        "Spellweaver"
+      ],
+      "icon": "https://raw.communitydragon.org/latest/game/assets/characters/tft18_leblanc/skins/base/images/tft18_leblanc_splash_tile_5.png"
+    },
+    {
+      "id": "DA_Murkwolf18",
+      "name": "Murkwolf",
+      "cost": 2,
+      "traits": [
+        "Riftbeast",
+        "Ravager"
+      ],
+      "icon": "https://raw.communitydragon.org/latest/game/assets/characters/tft18_murkwolf/skins/base/images/t_18_murkwolf_teamplannersplash.png"
+    },
+    {
+      "id": "DA_Scuttlecrab18",
+      "name": "Scuttlecrab",
+      "cost": 2,
+      "traits": [
+        "Riftbeast",
+        "Juggernaut"
+      ],
+      "icon": "https://raw.communitydragon.org/latest/game/assets/characters/tft18_scuttlecrab/skins/base/images/t_18_scuttlecrab_teamplannersplash.png"
+    },
+    {
+      "id": "DA_18_Sejuani",
+      "name": "Sejuani",
+      "cost": 2,
+      "traits": [
+        "Solar",
+        "Juggernaut"
+      ],
+      "icon": "https://raw.communitydragon.org/latest/game/assets/characters/tft18_sejuani/skins/base/images/tft18_sejuani_splash_tile_26.png"
+    },
+    {
+      "id": "DA_18_Shen",
+      "name": "Shen",
+      "cost": 2,
+      "traits": [
+        "Inferno",
+        "Defender"
+      ],
+      "icon": "https://raw.communitydragon.org/latest/game/assets/characters/tft18_shen/skins/base/images/tft18_shen_splash_tile_16.png"
+    },
+    {
+      "id": "DA_18_Teemo",
+      "name": "Teemo",
+      "cost": 2,
+      "traits": [
+        "Sprykin",
+        "Invoker"
+      ],
+      "icon": "https://raw.communitydragon.org/latest/game/assets/characters/tft18_teemo/skins/base/images/tft18_teemo_splash_tile_0.png"
+    },
+    {
+      "id": "DA_18_Warwick",
+      "name": "Warwick",
+      "cost": 2,
+      "traits": [
+        "Blackthorn",
+        "Ravager"
+      ],
+      "icon": "https://raw.communitydragon.org/latest/game/assets/characters/tft18_warwick/skins/base/images/tft18_warwick_splash_tile_35.png"
+    },
+    {
+      "id": "DA_18_Yunara",
+      "name": "Yunara",
+      "cost": 2,
+      "traits": [
+        "Blossom",
+        "Executioner"
+      ],
+      "icon": "https://raw.communitydragon.org/latest/game/assets/characters/tft18_yunara/skins/base/images/tft18_yunara_splash_tile_0.png"
+    },
+    {
+      "id": "DA_18_Azir",
+      "name": "Azir",
+      "cost": 3,
+      "traits": [
+        "Blackthorn",
+        "Executioner",
+        "Summoner"
+      ],
+      "icon": "https://raw.communitydragon.org/latest/game/assets/characters/tft18_azir/skins/base/images/tft18_azir_splash_tile_5.png"
+    },
+    {
+      "id": "DA_18_Cassiopeia",
+      "name": "Cassiopeia",
+      "cost": 3,
+      "traits": [
+        "Coven",
+        "Spellweaver"
+      ],
+      "icon": "https://raw.communitydragon.org/latest/game/assets/characters/tft18_cassiopeia/skins/base/images/tft18_cassiopeia_splash_tile_18.png"
+    },
+    {
+      "id": "DA_18_Diana",
+      "name": "Diana",
+      "cost": 3,
+      "traits": [
+        "Lunar",
+        "Ravager",
+        "Vanguard"
+      ],
+      "icon": "https://raw.communitydragon.org/latest/game/assets/characters/tft18_diana/skins/base/images/tft18_diana_splash_tile_0.png"
+    },
+    {
+      "id": "DA_Fiddlesticks18",
+      "name": "Fiddlesticks",
+      "cost": 3,
+      "traits": [
+        "Flora Fatalis",
+        "Defender",
+        "Spellweaver"
+      ],
+      "icon": "https://raw.communitydragon.org/latest/game/assets/characters/tft18_fiddlesticks/skins/base/images/tft18_fiddlesticks_splash_tile_46.png"
+    },
+    {
+      "id": "DA_18_Hecarim",
+      "name": "Hecarim",
+      "cost": 3,
+      "traits": [
+        "Elderwood",
+        "Vanguard"
+      ],
+      "icon": "https://raw.communitydragon.org/latest/game/assets/characters/tft18_hecarim/skins/base/images/tft18_hecarim_splash_tile_5.png"
+    },
+    {
+      "id": "DA_18_KhaZix",
+      "name": "Kha'Zix",
+      "cost": 3,
+      "traits": [
+        "Rival"
+      ],
+      "icon": "https://raw.communitydragon.org/latest/game/assets/characters/tft18_khazix/skins/base/images/tft18_khazix_splash_tile_0.png"
+    },
+    {
+      "id": "DA_KogMaw18_AD",
+      "name": "Kog'Maw",
+      "cost": 3,
+      "traits": [
+        "Caustic",
+        "Adaptor",
+        "Invoker"
+      ],
+      "icon": "https://raw.communitydragon.org/latest/game/assets/characters/tft18_kogmaw/skins/base/images/tft18_kogmaw_splash_tile_3.png"
+    },
+    {
+      "id": "DA_Krug18",
+      "name": "Krug",
+      "cost": 3,
+      "traits": [
+        "Riftbeast",
+        "Brawler"
+      ],
+      "icon": "https://raw.communitydragon.org/latest/game/assets/characters/tft18_krug/skins/base/images/t_18_krug_teamplannersplash.png"
+    },
+    {
+      "id": "DA_CrimsonRaptor18",
+      "name": "Mama Beak",
+      "cost": 3,
+      "traits": [
+        "Riftbeast",
+        "Summoner",
+        "Rapidfire"
+      ],
+      "icon": "https://raw.communitydragon.org/latest/game/assets/characters/tft18_raptor/skins/base/images/t_18_crimsonraptor_teamplannersplash.png"
+    },
+    {
+      "id": "DA_18_MasterYi_AD",
+      "name": "Master Yi",
+      "cost": 3,
+      "traits": [
+        "Blossom",
+        "Adaptor"
+      ],
+      "icon": "https://raw.communitydragon.org/latest/game/assets/characters/tft18_masteryi/skins/base/images/tft18_masteryi_splash_tile_52.png"
+    },
+    {
+      "id": "DA_18_Rammus",
+      "name": "Rammus",
+      "cost": 3,
+      "traits": [
+        "Sprykin",
+        "Defender"
+      ],
+      "icon": "https://raw.communitydragon.org/latest/game/assets/characters/tft18_rammus/skins/base/images/tft18_rammus_splash_tile_26.png"
+    },
+    {
+      "id": "DA_18_Rengar",
+      "name": "Rengar",
+      "cost": 3,
+      "traits": [
+        "Rival"
+      ],
+      "icon": "https://raw.communitydragon.org/latest/game/assets/characters/tft18_rengar/skins/base/images/tft18_rengar_splash_tile_0.png"
+    },
+    {
+      "id": "DA_18_Tristana",
+      "name": "Tristana",
+      "cost": 3,
+      "traits": [
+        "Fae",
+        "Sprykin",
+        "Hunter"
+      ],
+      "icon": "https://raw.communitydragon.org/latest/game/assets/characters/tft18_tristana/skins/base/images/tft18_tristana_splash_tile_61.png"
+    },
+    {
+      "id": "DA_Vi18",
+      "name": "Vi",
+      "cost": 3,
+      "traits": [
+        "Primal",
+        "Juggernaut"
+      ],
+      "icon": "https://raw.communitydragon.org/latest/game/assets/characters/tft18_vi/skins/base/images/tft18_vi_splash_tile_39.png"
+    },
+    {
+      "id": "DA_18_Ahri",
+      "name": "Ahri",
+      "cost": 4,
+      "traits": [
+        "Blossom",
+        "Spellweaver"
+      ],
+      "icon": "https://raw.communitydragon.org/latest/game/assets/characters/tft18_ahri/skins/base/images/tft18_ahri_splash_tile_27.png"
+    },
+    {
+      "id": "DA_Amumu18",
+      "name": "Amumu",
+      "cost": 4,
+      "traits": [
+        "Inferno",
+        "Juggernaut"
+      ],
+      "icon": "https://raw.communitydragon.org/latest/game/assets/characters/tft18_amumu/skins/base/images/tft18_amumu_splash_tile_17.png"
+    },
+    {
+      "id": "DA_18_Aphelios",
+      "name": "Aphelios",
+      "cost": 4,
+      "traits": [
+        "Lunar",
+        "Rapidfire"
+      ],
+      "icon": "https://raw.communitydragon.org/latest/game/assets/characters/tft18_aphelios/skins/base/images/tft18_aphelios_splash_tile_0.png"
+    },
+    {
+      "id": "DA_Brambleback18",
+      "name": "Brambleback",
+      "cost": 4,
+      "traits": [
+        "Riftbeast",
+        "Ravager"
+      ],
+      "icon": "https://raw.communitydragon.org/latest/game/assets/characters/tft18_brambleback/skins/base/images/t_18_brambleback_teamplannersplash.png"
+    },
+    {
+      "id": "DA_18_Ezreal",
+      "name": "Ezreal",
+      "cost": 4,
+      "traits": [
+        "Elderwood",
+        "Executioner"
+      ],
+      "icon": "https://raw.communitydragon.org/latest/game/assets/characters/tft18_ezreal/skins/base/images/tft18_ezreal_splash_tile_1.png"
+    },
+    {
+      "id": "DA_18_Lillia",
+      "name": "Lillia",
+      "cost": 4,
+      "traits": [
+        "Fae",
+        "Defender"
+      ],
+      "icon": "https://raw.communitydragon.org/latest/game/assets/characters/tft18_lillia/skins/base/images/tft18_lillia_splash_tile_28.png"
+    },
+    {
+      "id": "DA_18_Malphite",
+      "name": "Malphite",
+      "cost": 4,
+      "traits": [
+        "Blackthorn",
+        "Monolith"
+      ],
+      "icon": "https://raw.communitydragon.org/latest/game/assets/characters/tft18_malphite/skins/base/images/tft18_malphite_splash_tile_27.png"
+    },
+    {
+      "id": "DA_18_Morgana",
+      "name": "Morgana",
+      "cost": 4,
+      "traits": [
+        "Coven",
+        "Invoker"
+      ],
+      "icon": "https://raw.communitydragon.org/latest/game/assets/characters/tft18_morgana/skins/base/images/tft18_morgana_splash_tile_26.png"
+    },
+    {
+      "id": "DA_Nidalee18_AP",
+      "name": "Nidalee",
+      "cost": 4,
+      "traits": [
+        "Primal",
+        "Adaptor"
+      ],
+      "icon": "https://raw.communitydragon.org/latest/game/assets/characters/tft18_nidalee/skins/base/images/tft18_nidalee_splash_tile_0.png"
+    },
+    {
+      "id": "DA_Sentinel18",
+      "name": "Sentinel",
+      "cost": 4,
+      "traits": [
+        "Riftbeast",
+        "Vanguard",
+        "Invoker"
+      ],
+      "icon": "https://raw.communitydragon.org/latest/game/assets/characters/tft18_sentinel/skins/base/images/t_18_sentinel_teamplannersplash.png"
+    },
+    {
+      "id": "DA_18_Sett",
+      "name": "Sett",
+      "cost": 4,
+      "traits": [
+        "Blossom",
+        "Brawler"
+      ],
+      "icon": "https://raw.communitydragon.org/latest/game/assets/characters/tft18_sett/skins/base/images/tft18_sett_splash_tile_38.png"
+    },
+    {
+      "id": "DA_18_Sivir",
+      "name": "Sivir",
+      "cost": 4,
+      "traits": [
+        "Primal",
+        "Hunter"
+      ],
+      "icon": "https://raw.communitydragon.org/latest/game/assets/characters/tft18_sivir/skins/base/images/tft18_sivir_splash_tile_61.png"
+    },
+    {
+      "id": "DA_18_Soraka",
+      "name": "Soraka",
+      "cost": 4,
+      "traits": [
+        "Flora Fatalis",
+        "Executioner"
+      ],
+      "icon": "https://raw.communitydragon.org/latest/game/assets/characters/tft18_soraka/skins/base/images/tft18_soraka_splash_tile_53.png"
+    },
+    {
+      "id": "DA_18_Zyra",
+      "name": "Zyra",
+      "cost": 4,
+      "traits": [
+        "Thornmaiden",
+        "Summoner"
+      ],
+      "icon": "https://raw.communitydragon.org/latest/game/assets/characters/tft18_zyra/skins/base/images/tft18_zyra_splash_tile_0.png"
+    },
+    {
+      "id": "DA_18_Alune",
+      "name": "Alune",
+      "cost": 5,
+      "traits": [
+        "Attuned",
+        "Lunar",
+        "Spellweaver"
+      ],
+      "icon": "https://raw.communitydragon.org/latest/game/assets/characters/tft18_alune/skins/base/images/tft18_alune_splash_tile_15.png"
+    },
+    {
+      "id": "DA_18_Ashe",
+      "name": "Ashe",
+      "cost": 5,
+      "traits": [
+        "Blossom",
+        "Hunter"
+      ],
+      "icon": "https://raw.communitydragon.org/latest/game/assets/characters/tft18_ashe/skins/base/images/tft18_ashe_splash_tile_76.png"
+    },
+    {
+      "id": "DA_Draven18",
+      "name": "Draven",
+      "cost": 5,
+      "traits": [
+        "Bounty Seeker"
+      ],
+      "icon": "https://raw.communitydragon.org/latest/game/assets/characters/tft18_draven/skins/base/images/tft18_draven_splash_tile_5.png"
+    },
+    {
+      "id": "DA_18_ElderDragon",
+      "name": "Elder Dragon",
+      "cost": 5,
+      "traits": [
+        "Apex Predator",
+        "Riftbeast"
+      ],
+      "icon": "https://raw.communitydragon.org/latest/game/assets/characters/tft18_elderdragon/skins/base/images/t_18_elderdragon_teamplannersplash.png"
+    },
+    {
+      "id": "DA_18_GnarSmall",
+      "name": "Gnar",
+      "cost": 5,
+      "traits": [
+        "Elderwood",
+        "Sprykin",
+        "Brawler"
+      ],
+      "icon": "https://raw.communitydragon.org/latest/game/assets/characters/tft18_gnar/skins/base/images/tft18_gnar_splash_tile_0.png"
+    },
+    {
+      "id": "DA_18_Ivern",
+      "name": "Ivern",
+      "cost": 5,
+      "traits": [
+        "Greenfather"
+      ],
+      "icon": "https://raw.communitydragon.org/latest/game/assets/characters/tft18_ivern/skins/base/images/tft18_ivern_splash_tile_0.png"
+    },
+    {
+      "id": "DA_18_Kennen",
+      "name": "Kennen",
+      "cost": 5,
+      "traits": [
+        "Inferno",
+        "Executioner"
+      ],
+      "icon": "https://raw.communitydragon.org/latest/game/assets/characters/tft18_kennen/skins/base/images/tft18_kennen_splash_tile_8.png"
+    },
+    {
+      "id": "DA_Lux18_Base",
+      "name": "Lux",
+      "cost": 5,
+      "traits": [
+        "Avatar"
+      ],
+      "icon": "https://raw.communitydragon.org/latest/game/assets/characters/tft18_lux/skins/base/images/tft18_lux_splash_tile_7.png"
+    },
+    {
+      "id": "DA_18_Maokai",
+      "name": "Maokai",
+      "cost": 5,
+      "traits": [
+        "Old Growth",
+        "Juggernaut"
+      ],
+      "icon": "https://raw.communitydragon.org/latest/game/assets/characters/tft18_maokai/skins/base/images/tft18_maokai_splash_tile_0.png"
+    },
+    {
+      "id": "DA_Taric18",
+      "name": "Taric",
+      "cost": 5,
+      "traits": [
+        "Emerald Aspect",
+        "Vanguard"
+      ],
+      "icon": "https://raw.communitydragon.org/latest/game/assets/characters/tft18_taric/skins/base/images/tft18_taric_splash_tile_1.png"
+    }
+  ],
+  "traits": [
+    {
+      "id": "DA_18_Elderwood",
+      "name": "Elderwood",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/ux/traiticons/trait_icon_18_elderwood.png",
+      "breakpoints": [
+        3,
+        5,
+        7,
+        9,
+        11
+      ]
+    },
+    {
+      "id": "DA_18_LuxUniqueTrait",
+      "name": "Avatar",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/ux/traiticons/trait_icon_18_avatar.png",
+      "breakpoints": [
+        1
+      ]
+    },
+    {
+      "id": "DA_18_Slayer",
+      "name": "Ravager",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/ux/traiticons/trait_icon_18_ravager.png",
+      "breakpoints": [
+        2,
+        4,
+        6
+      ]
+    },
+    {
+      "id": "DA_DravenUniqueTrait18",
+      "name": "Bounty Seeker",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/ux/traiticons/trait_icon_18_bountyseeker.png",
+      "breakpoints": [
+        1
+      ]
+    },
+    {
+      "id": "DA_18_Solar",
+      "name": "Solar",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/ux/traiticons/trait_icon_18_solar.png",
+      "breakpoints": [
+        3
+      ]
+    },
+    {
+      "id": "DA_18_Sprykin",
+      "name": "Sprykin",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/ux/traiticons/trait_icon_18_sprykin.png",
+      "breakpoints": [
+        3,
+        5,
+        7
+      ]
+    },
+    {
+      "id": "DA_18_Adaptor",
+      "name": "Adaptor",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/ux/traiticons/trait_icon_18_adaptor.png",
+      "breakpoints": [
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "id": "DA_18_Coven",
+      "name": "Coven",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/ux/traiticons/trait_icon_18_coven.png",
+      "breakpoints": [
+        3,
+        4,
+        5,
+        7
+      ]
+    },
+    {
+      "id": "DA_18_Eclipse",
+      "name": "Eclipse",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/ux/traiticons/trait_icon_18_eclipse.png",
+      "breakpoints": [
+        null
+      ]
+    },
+    {
+      "id": "DA_18_Hunter",
+      "name": "Hunter",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/ux/traiticons/trait_icon_18_hunter.png",
+      "breakpoints": [
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "id": "DA_18_Maokai_UniqueTrait",
+      "name": "Old Growth",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/ux/traiticons/trait_icon_18_oldgrowth.png",
+      "breakpoints": [
+        1
+      ]
+    },
+    {
+      "id": "DA_18_Battlemage",
+      "name": "Monolith",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/ux/traiticons/trait_icon_18_monolith.png",
+      "breakpoints": [
+        1
+      ]
+    },
+    {
+      "id": "DA_Primal18",
+      "name": "Primal",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/ux/traiticons/trait_icon_18_primal.png",
+      "breakpoints": [
+        2,
+        4
+      ]
+    },
+    {
+      "id": "DA_18_Greenfather",
+      "name": "Greenfather",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/ux/traiticons/trait_icon_18_greenfather.png",
+      "breakpoints": [
+        1
+      ]
+    },
+    {
+      "id": "DA_18_Invoker",
+      "name": "Invoker",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/ux/traiticons/trait_icon_18_invoker.png",
+      "breakpoints": [
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "id": "DA_18_Rapidfire",
+      "name": "Rapidfire",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/ux/traiticons/trait_icon_18_rapidfire.png",
+      "breakpoints": [
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "id": "DA_Juggernaut18",
+      "name": "Juggernaut",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/ux/traiticons/trait_icon_18_juggernaut.png",
+      "breakpoints": [
+        2,
+        4,
+        6
+      ]
+    },
+    {
+      "id": "DA_18_Inferno",
+      "name": "Inferno",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/ux/traiticons/trait_icon_18_inferno.png",
+      "breakpoints": [
+        2,
+        3,
+        5,
+        7
+      ]
+    },
+    {
+      "id": "DA_AluneUniqueTrait18",
+      "name": "Attuned",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/ux/traiticons/trait_icon_18_attuned.png",
+      "breakpoints": [
+        1
+      ]
+    },
+    {
+      "id": "DA_18_Rival",
+      "name": "Rival",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/ux/traiticons/trait_icon_18_rival.png",
+      "breakpoints": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "DA_18_Vanguard",
+      "name": "Vanguard",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/ux/traiticons/trait_icon_18_vanguard.png",
+      "breakpoints": [
+        2,
+        4,
+        6
+      ]
+    },
+    {
+      "id": "DA_18_Brawler",
+      "name": "Brawler",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/ux/traiticons/trait_icon_18_brawler.png",
+      "breakpoints": [
+        2,
+        4,
+        6
+      ]
+    },
+    {
+      "id": "DA_18_Blackthorn",
+      "name": "Blackthorn",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/ux/traiticons/trait_icon_18_oldgod.png",
+      "breakpoints": [
+        2,
+        4,
+        6
+      ]
+    },
+    {
+      "id": "DA_18_Executioner",
+      "name": "Executioner",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/ux/traiticons/trait_icon_18_executioner.png",
+      "breakpoints": [
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "id": "DA_18_ApexPredator",
+      "name": "Apex Predator",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/ux/traiticons/trait_icon_18_apexpredator.png",
+      "breakpoints": [
+        1
+      ]
+    },
+    {
+      "id": "DA_Riftbeast18",
+      "name": "Riftbeast",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/ux/traiticons/trait_icon_18_riftbeast.png",
+      "breakpoints": [
+        3,
+        5,
+        7,
+        10
+      ]
+    },
+    {
+      "id": "DA_18_Caustic",
+      "name": "Caustic",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/ux/traiticons/trait_icon_18_caustic.png",
+      "breakpoints": [
+        1
+      ]
+    },
+    {
+      "id": "DA_18_Fae",
+      "name": "Fae",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/ux/traiticons/trait_icon_18_fae.png",
+      "breakpoints": [
+        2,
+        4
+      ]
+    },
+    {
+      "id": "DA_18_Lunar",
+      "name": "Lunar",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/ux/traiticons/trait_icon_18_lunar.png",
+      "breakpoints": [
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "id": "DA_18_Defender",
+      "name": "Defender",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/ux/traiticons/trait_icon_18_defender.png",
+      "breakpoints": [
+        2,
+        4,
+        6
+      ]
+    },
+    {
+      "id": "DA_18_Spellweaver",
+      "name": "Spellweaver",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/ux/traiticons/trait_icon_18_spellweaver.png",
+      "breakpoints": [
+        2,
+        4,
+        6
+      ]
+    },
+    {
+      "id": "DA_18_ZyraUniqueTrait",
+      "name": "Thornmaiden",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/ux/traiticons/trait_icon_18_zyraorigin.png",
+      "breakpoints": [
+        1
+      ]
+    },
+    {
+      "id": "DA_FloraFatalis18",
+      "name": "Flora Fatalis",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/ux/traiticons/trait_icon_18_florafatalis.png",
+      "breakpoints": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "DA_18_Summoner",
+      "name": "Summoner",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/ux/traiticons/trait_icon_18_summoner.png",
+      "breakpoints": [
+        2,
+        3
+      ]
+    },
+    {
+      "id": "DA_18_Blossom",
+      "name": "Blossom",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/ux/traiticons/trait_icon_18_blossom.png",
+      "breakpoints": [
+        3,
+        5,
+        7,
+        9,
+        11
+      ]
+    },
+    {
+      "id": "DA_Emerald18",
+      "name": "Emerald Aspect",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/ux/traiticons/trait_icon_18_emeraldaspect.png",
+      "breakpoints": [
+        1
+      ]
+    }
+  ],
+  "augments": [
+    {
+      "id": "DA_AdvancedLoan",
+      "name": "Advanced Loan",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/advancedloan_ii.png"
+    },
+    {
+      "id": "DA_AdvancedLoanPlus",
+      "name": "Advanced Loan+",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/advancedloan_ii.png"
+    },
+    {
+      "id": "DA_ArcaneViktory",
+      "name": "Arcane Viktor-y",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/arcaneviktory_ii.png"
+    },
+    {
+      "id": "DA_Ascension",
+      "name": "Ascension",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/ascension2.png"
+    },
+    {
+      "id": "DA_AugmentedPower",
+      "name": "Augmented Power",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/powerup_i.png"
+    },
+    {
+      "id": "DA_BacklineBlueprint",
+      "name": "Backline Blueprint",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/backlineblueprint_ii.png"
+    },
+    {
+      "id": "DA_BackupBows",
+      "name": "Backup Bows",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/recurvewrecker_i.png"
+    },
+    {
+      "id": "DA_BandOfThieves",
+      "name": "Band of Thieves",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/bandthieves1.png"
+    },
+    {
+      "id": "DA_BandOfThievesII",
+      "name": "Band of Thieves II",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/bandthieves3.png"
+    },
+    {
+      "id": "DA_BandOfThievesIIPlus",
+      "name": "Band of Thieves II+",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/bandthieves3.png"
+    },
+    {
+      "id": "DA_BandOfThievesIIPlusPlus",
+      "name": "Band of Thieves II++",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/bandthieves3.png"
+    },
+    {
+      "id": "DA_BaronsLair",
+      "name": "Baron's Lair",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/thebaronslair_iii.png"
+    },
+    {
+      "id": "DA_18_PrimalAugment_Sivir",
+      "name": "Beast Within",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/missing-t2.png"
+    },
+    {
+      "id": "DA_18_PrimalAugment_Nidalee",
+      "name": "Beast Within",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/missing-t2.png"
+    },
+    {
+      "id": "DA_18_PrimalAugmentPlus_Nidalee",
+      "name": "Beast Within+",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/missing-t2.png"
+    },
+    {
+      "id": "DA_18_PrimalAugmentPlus_Sivir",
+      "name": "Beast Within+",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/missing-t2.png"
+    },
+    {
+      "id": "DA_BeltOverflow",
+      "name": "Belt Overflow",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/beltoverflow_iii.png"
+    },
+    {
+      "id": "DA_18_BigGrabBag",
+      "name": "Big Grab Bag",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/grab-bag-ii.png"
+    },
+    {
+      "id": "DA_BirthdayPresent",
+      "name": "Birthday Present",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/golden-gifts-iii.png"
+    },
+    {
+      "id": "DA_BirthdayReunion",
+      "name": "Birthday Reunion",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/birthdayreunion_ii.png"
+    },
+    {
+      "id": "DA_18_BlossomTraitAugment",
+      "name": "Blossom's Call",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/missing-t2.png"
+    },
+    {
+      "id": "DA_BodyguardTraining",
+      "name": "Bodyguard Training",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/bodyguardstraining_ii.png"
+    },
+    {
+      "id": "DA_BonusGift",
+      "name": "Bonus Gifts",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/missing-t2.png"
+    },
+    {
+      "id": "DA_BonusGiftPlus",
+      "name": "Bonus Gifts+",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/missing-t2.png"
+    },
+    {
+      "id": "DA_BoosterPack",
+      "name": "Booster Pack",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/boosterpack1_ii.png"
+    },
+    {
+      "id": "DA_BoosterPackPlus",
+      "name": "Booster Pack+",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/boosterpack1_ii.png"
+    },
+    {
+      "id": "DA_BoosterPackPlusPlus",
+      "name": "Booster Pack++",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/boosterpack1_ii.png"
+    },
+    {
+      "id": "DA_BoxingLessons",
+      "name": "Boxing Lessons",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/boxinglessons_i.png"
+    },
+    {
+      "id": "DA_18_BranchingOut",
+      "name": "Branching Out",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/branching-out-i.png"
+    },
+    {
+      "id": "DA_18_BranchingOutPlus",
+      "name": "Branching Out+",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/branching-out-i.png"
+    },
+    {
+      "id": "DA_BronzeForLifeI",
+      "name": "Bronze For Life I",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/bronzeforlife_ii.png"
+    },
+    {
+      "id": "DA_BronzeForLifeII",
+      "name": "Bronze For Life II",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/bronzeforlife_iii.png"
+    },
+    {
+      "id": "DA_BuildABud",
+      "name": "Build A Bud",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/constructacompanion_iii.png"
+    },
+    {
+      "id": "DA_BuriedTreasuresIII",
+      "name": "Buried Treasures III",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/buried-treasures-iii.png"
+    },
+    {
+      "id": "DA_CalculatedLoss",
+      "name": "Calculated Loss",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/calculatedloss2.png"
+    },
+    {
+      "id": "DA_CallToChaos",
+      "name": "Call To Chaos",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/calltochaos_iii.png"
+    },
+    {
+      "id": "DA_CalledShot",
+      "name": "Called Shot",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/calledshot_i.png"
+    },
+    {
+      "id": "DA_CapitalGainsI",
+      "name": "Capital Gains I",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/missing-t1.png"
+    },
+    {
+      "id": "DA_CapitalGainsII",
+      "name": "Capital Gains II",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/missing-t2.png"
+    },
+    {
+      "id": "DA_18_CaretakersAlly",
+      "name": "Caretaker's Ally",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/caretaker_s-chosen-i.png"
+    },
+    {
+      "id": "DA_CaretakersFavor",
+      "name": "Caretaker's Favor",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/caretaker_s-chosen-ii.png"
+    },
+    {
+      "id": "DA_CarveAPath",
+      "name": "Carve a Path",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/carveapath_i.png"
+    },
+    {
+      "id": "DA_CelestialBlessingI",
+      "name": "Celestial Blessing I",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/celestialblessing1.png"
+    },
+    {
+      "id": "DA_CelestialBlessingII",
+      "name": "Celestial Blessing II",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/celestialblessing2.png"
+    },
+    {
+      "id": "DA_CelestialBlessingIII",
+      "name": "Celestial Blessing III",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/celestialblessing3.png"
+    },
+    {
+      "id": "DA_ChallengersGrace",
+      "name": "Challenger's Grace",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/choiceui/precisiongrace_ii.png"
+    },
+    {
+      "id": "DA_ChampDelivery",
+      "name": "Champ Delivery",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/missing-t1.png"
+    },
+    {
+      "id": "DA_ChampDeliveryPlus",
+      "name": "Champ Delivery+",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/missing-t1.png"
+    },
+    {
+      "id": "DA_ChampDeliveryPlusPlus",
+      "name": "Champ Delivery++",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/missing-t1.png"
+    },
+    {
+      "id": "DA_18_SolarTraitAugment",
+      "name": "Chosen of the Sun",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/missing-t1.png"
+    },
+    {
+      "id": "DA_ClearMind",
+      "name": "Clear Mind",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/clearmind2.png"
+    },
+    {
+      "id": "DA_ClockworkAccelerator",
+      "name": "Clockwork Accelerator",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/clockworkaccelerator_ii.png"
+    },
+    {
+      "id": "DA_ClutteredMind",
+      "name": "Cluttered Mind",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/dizzy-ii.png"
+    },
+    {
+      "id": "DA_CognitiveOverload",
+      "name": "Cognitive Overload",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/cognitiveoverload_ii.png"
+    },
+    {
+      "id": "DA_CognitiveTax",
+      "name": "Cognitive Tax",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/cognitivetax_i.png"
+    },
+    {
+      "id": "DA_CognitiveTaxPlus",
+      "name": "Cognitive Tax+",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/cognitivetax_i.png"
+    },
+    {
+      "id": "DA_ComebackStory",
+      "name": "Comeback Story",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/comebackstory_iii.png"
+    },
+    {
+      "id": "DA_CommerceCore",
+      "name": "Commerce Core",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/trade3.png"
+    },
+    {
+      "id": "DA_ComponentBuffet",
+      "name": "Component Buffet",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/the-customer-is-always-right-i.png"
+    },
+    {
+      "id": "DA_ComponentQuest",
+      "name": "Component Quest",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/missing-t3.png"
+    },
+    {
+      "id": "DA_ConstructACompanion",
+      "name": "Construct a Companion",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/constructacompanion_iii.png"
+    },
+    {
+      "id": "DA_18_FloraFatalisAugment",
+      "name": "Consuming Flora",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/missing-t2.png"
+    },
+    {
+      "id": "DA_CookingPot",
+      "name": "Cooking Pot",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/cookingpot_ii.png"
+    },
+    {
+      "id": "DA_Coronation",
+      "name": "Coronation",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/coronation_iii.png"
+    },
+    {
+      "id": "DA_Corrosion",
+      "name": "Corrosion",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/corrosion_i.png"
+    },
+    {
+      "id": "DA_18_CovenTraitAugment",
+      "name": "Coven Acolyte",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/missing-t2.png"
+    },
+    {
+      "id": "DA_CraftedCrafting",
+      "name": "Crafted Crafting",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/craftedcrafting_i.png"
+    },
+    {
+      "id": "DA_CryMeARiver",
+      "name": "Cry Me A River",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/crymeariver_ii.png"
+    },
+    {
+      "id": "DA_CyberneticImplants_Gold",
+      "name": "Cybernetic Implants",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/cybernetic2.png"
+    },
+    {
+      "id": "DA_CyberneticUplink_Gold",
+      "name": "Cybernetic Uplink",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/cybernetic-uplink-ii.png"
+    },
+    {
+      "id": "DA_18_CovenTraitAugment_LootToAP",
+      "name": "Dark Ritual",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/missing-t2.png"
+    },
+    {
+      "id": "DA_DeadlierBlades",
+      "name": "Deadlier Blades",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/deadlierblades_ii.png"
+    },
+    {
+      "id": "DA_DeadlierCaps",
+      "name": "Deadlier Caps",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/deadliercaps_ii.png"
+    },
+    {
+      "id": "DA_Dummify",
+      "name": "Dummify",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/dummify_i.png"
+    },
+    {
+      "id": "DA_18_DuoQueue",
+      "name": "Duo Queue",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/duoqueue_ii.png"
+    },
+    {
+      "id": "DA_EarlyLearnings",
+      "name": "Early Learnings",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/earlylearning_ii.png"
+    },
+    {
+      "id": "DA_ElectrochargeI",
+      "name": "Electrocharge I",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/electrocharge-i.png"
+    },
+    {
+      "id": "DA_ElectrochargeII",
+      "name": "Electrocharge II",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/electrocharge-ii.png"
+    },
+    {
+      "id": "DA_18_FaeTraitAugment",
+      "name": "Embiggen",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/missing-t2.png"
+    },
+    {
+      "id": "DA_EpicRolldown",
+      "name": "Epic Rolldown",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/epicrolldown_ii.png"
+    },
+    {
+      "id": "DA_Epoch",
+      "name": "Epoch",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/epoch_ii.png"
+    },
+    {
+      "id": "DA_EpochPlus",
+      "name": "Epoch+",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/epoch_ii.png"
+    },
+    {
+      "id": "DA_ExclusiveCustomization",
+      "name": "Exclusive Customization",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/exclusivecustomization_ii.png"
+    },
+    {
+      "id": "DA_ExpectedUnexpectedness",
+      "name": "Expected Unexpectedness",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/addicted-to-rolling-iii.png"
+    },
+    {
+      "id": "DA_Expedition",
+      "name": "Expedition",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/expedition_i.png"
+    },
+    {
+      "id": "DA_ExplosiveGrowth",
+      "name": "Explosive Growth",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/explosivegrowth_ii.png"
+    },
+    {
+      "id": "DA_ExplosiveGrowthPlus",
+      "name": "Explosive Growth+",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/explosivegrowth_ii.png"
+    },
+    {
+      "id": "DA_ExtraBuckles",
+      "name": "Extra Buckles",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/extrabuckles_i.png"
+    },
+    {
+      "id": "DA_FeelingLucky",
+      "name": "Feeling Lucky",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/feelinglucky_i.png"
+    },
+    {
+      "id": "DA_FindYourCenter",
+      "name": "Find Your Center",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/findyourcenter_i.png"
+    },
+    {
+      "id": "DA_18_InfernoTraitAugment",
+      "name": "Flame On",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/missing-t1.png"
+    },
+    {
+      "id": "DA_Flexible",
+      "name": "Flexible",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/flexible_ii.png"
+    },
+    {
+      "id": "DA_FlowingTears",
+      "name": "Flowing Tears",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/griefofthegreatgoddess_i.png"
+    },
+    {
+      "id": "DA_FocusedFire",
+      "name": "Focused Fire",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/marksman_i.png"
+    },
+    {
+      "id": "DA_ForgeAFriend",
+      "name": "Forge A Friend",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/constructacompanion_iii.png"
+    },
+    {
+      "id": "DA_ForgedInStrength",
+      "name": "Forged In Strength",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/forgedinstrength_iii.png"
+    },
+    {
+      "id": "DA_18_FOURcing",
+      "name": "FOURcing",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/missing-t2.png"
+    },
+    {
+      "id": "DA_FrontlineFoundation",
+      "name": "Frontline Foundation",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/frontlinefoundation_ii.png"
+    },
+    {
+      "id": "DA_FutureFocused",
+      "name": "Future Focused",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/missing-t1.png"
+    },
+    {
+      "id": "DA_GainGold",
+      "name": "Gain 21 Gold",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/windfall2.png"
+    },
+    {
+      "id": "DA_GiantAndMighty",
+      "name": "Giant and Mighty",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/giantandmighty_iii.png"
+    },
+    {
+      "id": "DA_GildedSteel",
+      "name": "Gilded Steel",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/gildedsteel_ii.png"
+    },
+    {
+      "id": "DA_GlassCannon_Silver",
+      "name": "Glass Cannon I",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/glasscannon_i.png"
+    },
+    {
+      "id": "DA_GlassCannon_Gold",
+      "name": "Glass Cannon II",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/glasscannon_ii.png"
+    },
+    {
+      "id": "DA_GoingLong",
+      "name": "Going Long",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/going-long-iii.png"
+    },
+    {
+      "id": "DA_GoldDestiny",
+      "name": "Gold Destiny",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/goldendestiny_ii.png"
+    },
+    {
+      "id": "DA_GoldDestinyPlus",
+      "name": "Gold Destiny+",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/goldendestiny_ii.png"
+    },
+    {
+      "id": "DA_GoldenGamble",
+      "name": "Golden Gamble",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/goldengamble_iii.png"
+    },
+    {
+      "id": "DA_GoldenGamblePlus",
+      "name": "Golden Gamble+",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/goldengamble_iii.png"
+    },
+    {
+      "id": "DA_GoldenGamblePlusPlus",
+      "name": "Golden Gamble++",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/goldengamble_iii.png"
+    },
+    {
+      "id": "DA_18_GoodForSomethingI",
+      "name": "Good For Something I",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/good-for-something-i.png"
+    },
+    {
+      "id": "DA_GroupHugI",
+      "name": "Group Hug I",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/grouphug1_i.png"
+    },
+    {
+      "id": "DA_GroupHugII",
+      "name": "Group Hug II",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/grouphug2_ii.png"
+    },
+    {
+      "id": "DA_HardBargain",
+      "name": "Hard Bargain",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/hardbargain_ii.png"
+    },
+    {
+      "id": "DA_HardCommit",
+      "name": "Hard Commit",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/hardcommit_iii.png"
+    },
+    {
+      "id": "DA_HealingOrbsI",
+      "name": "Healing Orbs I",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/healing-orbs-i.png"
+    },
+    {
+      "id": "DA_HealingOrbsII",
+      "name": "Healing Orbs II",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/healing-orbs-ii.png"
+    },
+    {
+      "id": "DA_HedgeFund",
+      "name": "Hedge Fund",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/richgetricher3.png"
+    },
+    {
+      "id": "DA_HeroicGrabBag",
+      "name": "Heroic Grab Bag",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/heroic-grab-bag-ii.png"
+    },
+    {
+      "id": "DA_HeroicGrabBagPlus",
+      "name": "Heroic Grab Bag+",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/heroic-grab-bag-ii.png"
+    },
+    {
+      "id": "DA_HeroicGrabBagPlusPlus",
+      "name": "Heroic Grab Bag++",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/heroic-grab-bag-ii.png"
+    },
+    {
+      "id": "DA_HoldTheLine",
+      "name": "Hold the Line",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/holdtheline_iii.png"
+    },
+    {
+      "id": "DA_Hustler",
+      "name": "Hustler",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/hyperroll2.png"
+    },
+    {
+      "id": "DA_InfinityProtection",
+      "name": "Infinity Protection",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/infinityprotection_ii.png"
+    },
+    {
+      "id": "DA_InvestedPlus",
+      "name": "Invested+",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/invested-iii.png"
+    },
+    {
+      "id": "DA_InvestedPlusPlus",
+      "name": "Invested++",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/invested-iii.png"
+    },
+    {
+      "id": "DA_InvestmentStrategyI",
+      "name": "Investment Strategy I",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/investmentstrategy_ii.png"
+    },
+    {
+      "id": "DA_InvestmentStrategy",
+      "name": "Investment Strategy II",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/investmentstrategy_iii.png"
+    },
+    {
+      "id": "DA_IronAssets",
+      "name": "Iron Assets",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/iron-assets-i.png"
+    },
+    {
+      "id": "DA_ItsMeBaby",
+      "name": "It's Me, Baby",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/missing-t2.png"
+    },
+    {
+      "id": "DA_BlackthornTraitAugment",
+      "name": "Item Extraction",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/missing-t2.png"
+    },
+    {
+      "id": "DA_ItemGrabBag",
+      "name": "Item Grab Bag I",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/itemgrabbag1.png"
+    },
+    {
+      "id": "DA_JeweledLotus_I",
+      "name": "Jeweled Lotus I",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/jeweled-lotus-ii.png"
+    },
+    {
+      "id": "DA_JeweledLotus_II",
+      "name": "Jeweled Lotus II",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/jeweled-lotus-iii.png"
+    },
+    {
+      "id": "DA_KickStart",
+      "name": "Kick Start",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/kickstart_i.png"
+    },
+    {
+      "id": "DA_Kingslayer",
+      "name": "Kingslayer",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/kingslayer_i.png"
+    },
+    {
+      "id": "DA_KnowYourEnemy",
+      "name": "Know Your Enemy",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/know-your-enemy-ii.png"
+    },
+    {
+      "id": "DA_LateGameScaling",
+      "name": "Late Game Scaling",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/lategamescaling_ii.png"
+    },
+    {
+      "id": "DA_LateGameSpecialist",
+      "name": "Late Game Specialist",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/late-game-specialist-i.png"
+    },
+    {
+      "id": "DA_LatentForge",
+      "name": "Latent Forge",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/long-time-crafting-i.png"
+    },
+    {
+      "id": "DA_LegionOfThrees",
+      "name": "Legion Of Threes",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/legionofthrees_ii.png"
+    },
+    {
+      "id": "DA_LevelUp",
+      "name": "Level Up!",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/levelup3.png"
+    },
+    {
+      "id": "DA_LivingForge",
+      "name": "Living Forge",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/living-forge-iii.png"
+    },
+    {
+      "id": "DA_LoadedDice",
+      "name": "Loaded Dice",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/missing-t1.png"
+    },
+    {
+      "id": "DA_LuckyGloves",
+      "name": "Lucky Gloves",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/lucky-gloves-iii.png"
+    },
+    {
+      "id": "DA_LuckyGlovesPlus",
+      "name": "Lucky Gloves+",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/lucky-gloves-iii.png"
+    },
+    {
+      "id": "DA_LuxurySubscription",
+      "name": "Luxury Subscription",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/luxurysubscription_iii.png"
+    },
+    {
+      "id": "DA_MagicRoll",
+      "name": "Magic Roll",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/a-magical-roll-ii.png"
+    },
+    {
+      "id": "DA_MakeshiftArmorI",
+      "name": "Makeshift Armor I",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/makeshift1.png"
+    },
+    {
+      "id": "DA_MakeshiftArmorII",
+      "name": "Makeshift Armor II",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/makeshift2.png"
+    },
+    {
+      "id": "DA_MaliciousMonetization",
+      "name": "Malicious Monetization",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/mirroredmonetization_ii.png"
+    },
+    {
+      "id": "DA_18_LuxAugmentII",
+      "name": "Master of All Origins",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/missing-t3.png"
+    },
+    {
+      "id": "DA_MaxBuild",
+      "name": "Max Build",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/maxbuild_ii.png"
+    },
+    {
+      "id": "DA_Min_Max",
+      "name": "Min-Max",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/minmax_iii.png"
+    },
+    {
+      "id": "DA_MissedConnections",
+      "name": "Missed Connections",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/missed-connections-i.png"
+    },
+    {
+      "id": "DA_MoneyHungry_NotBroken",
+      "name": "Money Hungry",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/moneyhungry1_ii.png"
+    },
+    {
+      "id": "DA_MoneyHungryPlus",
+      "name": "Money Hungry+",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/moneyhungry2_ii.png"
+    },
+    {
+      "id": "DA_MoneyMonsoon",
+      "name": "Money Monsoon",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/moneymonsoon_iii.png"
+    },
+    {
+      "id": "DA_18_ElderwoodTraitAugment",
+      "name": "Nature's Shelter",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/missing-t2.png"
+    },
+    {
+      "id": "DA_NestingAnvils",
+      "name": "Nesting Anvils",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/missing-t3.png"
+    },
+    {
+      "id": "DA_NestingAnvilsPlus",
+      "name": "Nesting Anvils+",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/missing-t3.png"
+    },
+    {
+      "id": "DA_NoScoutNoPivot",
+      "name": "NO SCOUT NO PIVOT",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/noscoutnopivot_ii.png"
+    },
+    {
+      "id": "DA_18_RiftbeastTraitAugment",
+      "name": "Omega Riftbeast",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/missing-t2.png"
+    },
+    {
+      "id": "DA_OneBuffTwoBuff",
+      "name": "One Buff Two Buff",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/onebufftwobuff_iii.png"
+    },
+    {
+      "id": "DA_18_OneTwoFive",
+      "name": "One, Two, Five!",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/one-two-five-i.png"
+    },
+    {
+      "id": "DA_18_OnesTwosThree",
+      "name": "Ones Two Three",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/missing-t1.png"
+    },
+    {
+      "id": "DA_PandorasBench",
+      "name": "Pandora's Bench",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/pandoras-bench-ii.png"
+    },
+    {
+      "id": "DA_PandorasItemsI",
+      "name": "Pandora's Items I",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/pandora1.png"
+    },
+    {
+      "id": "DA_PandorasItemsIIMinus",
+      "name": "Pandora's Items II",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/pandora2.png"
+    },
+    {
+      "id": "DA_PandorasItemsIIPlus",
+      "name": "Pandora's Items II+",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/missing-t2.png"
+    },
+    {
+      "id": "DA_PandorasItemsIIPlusPlus",
+      "name": "Pandora's Items II++",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/missing-t2.png"
+    },
+    {
+      "id": "DA_PandorasItemsIII",
+      "name": "Pandora's Items III",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/pandora3.png"
+    },
+    {
+      "id": "DA_PartialAscension",
+      "name": "Partial Ascension",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/ascension1.png"
+    },
+    {
+      "id": "DA_PatienceIsAVirtue",
+      "name": "Patience Is A Virtue",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/patienceisavirtue_i.png"
+    },
+    {
+      "id": "DA_PatientStudy",
+      "name": "Patient Study",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/learning-from-experience-ii.png"
+    },
+    {
+      "id": "DA_Pilfer",
+      "name": "Pilfer",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/pilfer_ii.png"
+    },
+    {
+      "id": "DA_PlotArmor",
+      "name": "Plot Armor",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/plotarmor_ii.png"
+    },
+    {
+      "id": "DA_PortableForge",
+      "name": "Portable Forge",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/portableforge2.png"
+    },
+    {
+      "id": "DA_PrismaticDestiny",
+      "name": "Prismatic Destiny",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/prismaticdestiny_iii.png"
+    },
+    {
+      "id": "DA_PrismaticDestinyPlus",
+      "name": "Prismatic Destiny+",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/prismaticdestiny_iii.png"
+    },
+    {
+      "id": "DA_PrismaticTicket",
+      "name": "Prismatic Ticket",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/goldenticket3.png"
+    },
+    {
+      "id": "DA_PromisedProtection",
+      "name": "Promised Protection",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/promisedprotection_ii.png"
+    },
+    {
+      "id": "DA_QuickStreaks",
+      "name": "Quick Streaks",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/missing-t1.png"
+    },
+    {
+      "id": "DA_RadiantRascal",
+      "name": "Radiant Rascal",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/roll-the-dice-iii.png"
+    },
+    {
+      "id": "DA_RadiantRelic",
+      "name": "Radiant Relics",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/radiantrelic-iii.png"
+    },
+    {
+      "id": "DA_Recombobulator",
+      "name": "Recombobulator",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/recombobulator-i.png"
+    },
+    {
+      "id": "DA_Replication",
+      "name": "Replication",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/replication-ii.png"
+    },
+    {
+      "id": "DA_18_ResidualMagic",
+      "name": "Residual Magic",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/missing-t1.png"
+    },
+    {
+      "id": "DA_18_ResidualMagicPlus",
+      "name": "Residual Magic +",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/missing-t1.png"
+    },
+    {
+      "id": "DA_18_ResidualMagicPlusPlus",
+      "name": "Residual Magic ++",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/missing-t1.png"
+    },
+    {
+      "id": "DA_Retribution",
+      "name": "Retribution",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/retribution_iii.png"
+    },
+    {
+      "id": "DA_RollingForDays",
+      "name": "Rolling For Days",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/rolling-for-days-i.png"
+    },
+    {
+      "id": "DA_SalvageBin",
+      "name": "Salvage Bin",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/salvage2.png"
+    },
+    {
+      "id": "DA_SalvageBinPlus",
+      "name": "Salvage Bin+",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/salvage2.png"
+    },
+    {
+      "id": "DA_SeraphimsStaff",
+      "name": "Seraphim's Staff",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/seraphimsstaff_ii.png"
+    },
+    {
+      "id": "DA_ShimmerscaleEssence",
+      "name": "Shimmerscale Essence",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/shimmerscaleessence_iii.png"
+    },
+    {
+      "id": "DA_ShoppingSpree",
+      "name": "Shopping Spree",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/silver-ticket-iii.png"
+    },
+    {
+      "id": "DA_SilverDestiny",
+      "name": "Silver Destiny",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/silverdestiny_i.png"
+    },
+    {
+      "id": "DA_SilverDestinyPlus",
+      "name": "Silver Destiny+",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/silverdestiny_i.png"
+    },
+    {
+      "id": "DA_SilverDestinyPlusPlus",
+      "name": "Silver Destiny++",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/silverdestiny_i.png"
+    },
+    {
+      "id": "DA_SilverSpoon",
+      "name": "Silver Spoon",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/silver-spoon-i.png"
+    },
+    {
+      "id": "DA_Slammin",
+      "name": "Slammin'",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/slammin_ii.png"
+    },
+    {
+      "id": "DA_SlamminPlus",
+      "name": "Slammin'+",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/slammin_ii.png"
+    },
+    {
+      "id": "DA_SliceOfLife",
+      "name": "Slice of Life",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/slice_of_life_i.png"
+    },
+    {
+      "id": "DA_SlightlyMagicRoll",
+      "name": "Slightly Magic Roll",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/slightlymagicroll_i.png"
+    },
+    {
+      "id": "DA_18_SprykinAugment",
+      "name": "Small Furry Friend",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/missing-t2.png"
+    },
+    {
+      "id": "DA_SmallGrabBag",
+      "name": "Small Grab Bag",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/smallgrabbag_i.png"
+    },
+    {
+      "id": "DA_SoloLeveling",
+      "name": "Solo Leveling",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/sololeveling_ii.png"
+    },
+    {
+      "id": "DA_SoloPlate",
+      "name": "Solo Plate",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/soloplate_ii.png"
+    },
+    {
+      "id": "DA_SoulAwakening",
+      "name": "Soul Awakening",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/awakenedsoul_iii.png"
+    },
+    {
+      "id": "DA_SpeedyDoubleKill",
+      "name": "Speedy Double Kill",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/speedydoublekill_ii.png"
+    },
+    {
+      "id": "DA_SpiritOfRedemption",
+      "name": "Spirit Of Redemption",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/spiritofredemption_ii.png"
+    },
+    {
+      "id": "DA_SpreadingRoots",
+      "name": "Spreading Roots",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/spreadingroots_ii.png"
+    },
+    {
+      "id": "DA_SpreadingRootsPlus",
+      "name": "Spreading Roots+",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/spreadingroots_ii.png"
+    },
+    {
+      "id": "DA_Staffsmith",
+      "name": "Staffsmith",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/rodsmith_ii.png"
+    },
+    {
+      "id": "DA_StandUnited",
+      "name": "Stand United",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/standunited1.png"
+    },
+    {
+      "id": "DA_18_LunarTraitAugment",
+      "name": "Sun and Moon",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/missing-t2.png"
+    },
+    {
+      "id": "DA_18_LunarTraitAugmentPlus",
+      "name": "Sun and Moon+",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/missing-t2.png"
+    },
+    {
+      "id": "DA_SweetTreats",
+      "name": "Sweet Treats",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/sweettreats_iii.png"
+    },
+    {
+      "id": "DA_SwordOverflow",
+      "name": "Sword Overflow",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/bladeoverflow_iii.png"
+    },
+    {
+      "id": "DA_Swordsmith",
+      "name": "Swordsmith",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/swordsmith_ii.png"
+    },
+    {
+      "id": "DA_TacticiansKitchen",
+      "name": "Tactician's Kitchen",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/tacticianskitchen_iii.png"
+    },
+    {
+      "id": "DA_TeamBuilding",
+      "name": "Team Building",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/building-an-army-i.png"
+    },
+    {
+      "id": "DA_TheGoldenDragon",
+      "name": "The Golden Dragon",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/thegoldendragon_ii.png"
+    },
+    {
+      "id": "DA_GoldenEgg",
+      "name": "The Golden Egg",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/the-golden-egg-iii.png"
+    },
+    {
+      "id": "DA_TheTower",
+      "name": "The Tower",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/thetower_i.png"
+    },
+    {
+      "id": "DA_TheTraitTree",
+      "name": "The Trait Tree",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/thetraittree_iii.png"
+    },
+    {
+      "id": "DA_TheTraitTreePlus",
+      "name": "The Trait Tree+",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/thetraittree_iii.png"
+    },
+    {
+      "id": "DA_TimeSkip",
+      "name": "Time Skip",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/timeskip_ii.png"
+    },
+    {
+      "id": "DA_TonsOfStatsI",
+      "name": "Tons of Stats!",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/tons-of-stats-ii.png"
+    },
+    {
+      "id": "DA_TonsOfStatsII",
+      "name": "TONS of Stats!",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/tons-of-stats-ii.png"
+    },
+    {
+      "id": "DA_TradeSector",
+      "name": "Trade Sector",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/trade2.png"
+    },
+    {
+      "id": "DA_TradeSectorPlus",
+      "name": "Trade Sector+",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/trade2.png"
+    },
+    {
+      "id": "DA_TraitLadder",
+      "name": "Trait Ladder",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/missing-t3.png"
+    },
+    {
+      "id": "DA_TwinGuardians",
+      "name": "Twin Guardians",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/twinguardians_i.png"
+    },
+    {
+      "id": "DA_URF",
+      "name": "U.R.F",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/ultrarapidfire_ii.png"
+    },
+    {
+      "id": "DA_18_RivalsAugment",
+      "name": "Unrivaled",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/missing-t2.png"
+    },
+    {
+      "id": "DA_UpwardMobility",
+      "name": "Upward Mobility",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/upwardmobility_iii.png"
+    },
+    {
+      "id": "DA_UrfsGrabBag",
+      "name": "Urf's Grab Bag",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/urfs-grab-bag-iii.png"
+    },
+    {
+      "id": "DA_VerticalityI",
+      "name": "Verticality I",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/missing-t1.png"
+    },
+    {
+      "id": "DA_VerticalityII",
+      "name": "Verticality II",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/missing-t2.png"
+    },
+    {
+      "id": "DA_VerticalityIII",
+      "name": "Verticality III",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/missing-t3.png"
+    },
+    {
+      "id": "DA_WandOverflow",
+      "name": "Wand Overflow",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/wandoverflow_iii.png"
+    },
+    {
+      "id": "DA_Warpath",
+      "name": "Warpath",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/warpath_ii.png"
+    },
+    {
+      "id": "DA_WeStickTogether",
+      "name": "We Stick Together",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/westicktogether_iii.png"
+    },
+    {
+      "id": "DA_18_WeightTheWorth",
+      "name": "Weight The Worth",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/missing-t2.png"
+    },
+    {
+      "id": "DA_18_WispRebatePlus",
+      "name": "Wisp Rebate",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/missing-t1.png"
+    },
+    {
+      "id": "DA_18_WispRebatePlusPlus",
+      "name": "Wisp Rebate+",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/missing-t1.png"
+    },
+    {
+      "id": "DA_WorththeWait",
+      "name": "Worth the Wait",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/worththewait_ii.png"
+    },
+    {
+      "id": "DA_WorththeWaitII",
+      "name": "Worth the Wait II",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/worththewait_iii.png"
+    },
+    {
+      "id": "DA_WovenMagic",
+      "name": "Woven Magic",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/wovenmagic_iii.png"
+    },
+    {
+      "id": "DA_YoungAndWildAndFree",
+      "name": "Young and Wild and Free",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/young-and-wild-and-free-i.png"
+    }
+  ]
+}

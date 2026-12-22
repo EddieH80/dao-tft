@@ -2,10 +2,12 @@ import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import { Deduper } from "./dedupe";
-import { REAL_TEST_FILES, checkRealExamples, otherRealExamples } from "./real-test";
+import { REAL_TEST_FILES, REAL_TEST_SNAPSHOTS, checkRealExamples, otherRealExamples, realTestVocab, type RealTestName } from "./real-test";
+import { loadSnapshot } from "./snapshots";
 import { buildVocab } from "./vocab";
 
-const v = buildVocab();
+// Set 18 fixtures: names from the archive the real set is pinned to, so the tests hold after src/data moves on.
+const v = buildVocab(loadSnapshot(REAL_TEST_SNAPSHOTS.real));
 const row = (o: Record<string, unknown>) => JSON.stringify({ id: "r0001", status: "confirmed", ...o });
 const check = (...lines: string[]) => checkRealExamples(lines.join("\n"), v);
 const messages = (...lines: string[]) => check(...lines).issues.map((i) => `${i.level}: ${i.message}`);
@@ -153,8 +155,8 @@ describe("real test set checker", () => {
   });
 
   it("passes every committed real file, with no id or text shared between them", () => {
-    for (const f of Object.values(REAL_TEST_FILES).filter((f) => existsSync(resolve(__dirname, "../..", f)))) {
-      const r = checkRealExamples(readFileSync(resolve(__dirname, "../..", f), "utf8"), v, null, otherRealExamples(f));
+    for (const [name, f] of (Object.entries(REAL_TEST_FILES) as [RealTestName, string][]).filter(([, f]) => existsSync(resolve(__dirname, "../..", f)))) {
+      const r = checkRealExamples(readFileSync(resolve(__dirname, "../..", f), "utf8"), realTestVocab(name), null, otherRealExamples(f));
       expect(r.issues.filter((i) => i.level === "error"), f).toEqual([]);
     }
   });
