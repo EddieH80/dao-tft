@@ -1,6 +1,8 @@
 /**
  * Pulls the comps on TFT Academy's tier list and writes them, converted to our
- * comp format, to src/data/comps-tftacademy.json. Units, items and augments the
+ * comp format, to src/data/comps-tftacademy.json. Guide ids are matched to the
+ * snapshot's ids ignoring case (TFT Academy writes `DA_19_AimHigh`, the Set 19
+ * snapshot from tactics.tools `da_19_aimhigh`). Units, items and augments the
  * snapshot does not know are dropped, so run `npm run fetch-data` first after a
  * patch. Comps already covered by a hand-written comp in src/data/comps are
  * skipped (see COVERED), but their artifacts and emblems are kept in
@@ -21,22 +23,17 @@ import { MAX_COMP_AUGMENTS, type Comp, type CompAugments, type Snapshot } from "
 import { writeData } from "./write-data";
 
 const PAGE = "https://tftacademy.com/tierlist/comps";
-// SvelteKit serves the page's load data here; the flags ask for every node.
+// SvelteKit serves the page's load data here; the flags ask for every node. It carries the patch.
 const DATA = `${PAGE}/__data.json?x-sveltekit-invalidated=1111`;
+/** The guides, which the page fetches while rendering (since Set 19; __data.json no longer has them). */
+const guidesUrl = (set: number) => `https://tftacademy.com/api/tierlist/comps?set=${set}`;
 
-/** TFT Academy titles that a hand-written comp already covers, and which one. */
-const COVERED: Record<string, string> = {
-  "Azir Rammus": "azir-rammus-reroll",
-  "Caitlyn Hunters": "caitlyn-reroll",
-  "Defender Cassio": "defender-cassiopeia",
-  "Draven Ezreal 9": "draven-fast-9",
-  "Malphite AP Flex": "flora-malphite",
-  "Ahri Morgana": "invoker-morgana-ahri",
-  "Lunarwood Kha'zix": "khazix-reroll",
-  "Primal Jungle": "primal-malphite",
-  "Riftbeast Reroll": "riftbeast-reroll",
-  "Elderwood Veigar": "veigar-reroll",
-};
+/**
+ * TFT Academy titles that a hand-written comp in src/data/comps already covers, and which one.
+ * Empty since the move to Set 19: the Set 18 comps were removed. Add a title here when you write
+ * its comp by hand.
+ */
+const COVERED: Record<string, string> = {};
 
 /** Guides past this display index are archived and not shown on the tier list. */
 const ARCHIVED_FROM = 1000;
@@ -61,7 +58,8 @@ interface Guide {
   mainChampion: { apiName: string } | null;
   finalComp: GuideUnit[];
   earlyComp: GuideUnit[];
-  altBuilds: GuideUnit[][];
+  /** One unit per alternate build (the API, since Set 19), or groups of them (the old page data). */
+  altBuilds: (GuideUnit | GuideUnit[])[];
   augments: { apiName: string; disabled: boolean }[];
   augmentsTip: string;
   tips: { stage: string; tip: string }[];
@@ -151,8 +149,10 @@ function convert(guide: Guide, snapshot: Snapshot): ConvertedComp {
   const main = guide.mainChampion && endBoard.includes(guide.mainChampion.apiName) ? guide.mainChampion.apiName : mostItems;
 
   const isBack = (u: GuideUnit) => (u.boardIndex ?? BACK_ROW_FROM) >= BACK_ROW_FROM;
-  const carries = [main, ...board.filter((u) => u.apiName !== main && isBack(u) && u.items.length >= CARRY_ITEMS).map((u) => u.apiName)];
-  const frontline = board.filter((u) => !isBack(u) && !carries.includes(u.apiName)).map((u) => u.apiName);
+  const carries = [
+    ...new Set([main, ...board.filter((u) => u.apiName !== main && isBack(u) && u.items.length >= CARRY_ITEMS).map((u) => u.apiName)]),
+  ];
+  const frontline = [...new Set(board.filter((u) => !isBack(u) && !carries.includes(u.apiName)).map((u) => u.apiName))];
 
   // The main carry's build is core; everyone else's, and alternate carry builds, flex.
   const targetItems: Comp["targetItems"] = [];
@@ -209,22 +209,46 @@ function academyAugments(guide: Guide, snapshot: Snapshot): string[] {
   return [...new Set(ids)].slice(0, MAX_COMP_AUGMENTS);
 }
 
+/** Rewrites a guide's unit, item and augment ids to the snapshot's spelling, ignoring case. Unknown ids are kept. */
+function toSnapshotIds(guide: Guide, snapshot: Snapshot): Guide {
+  const ids = new Map<string, string>();
+  for (const list of [snapshot.components, snapshot.items, snapshot.uncraftables, snapshot.units, snapshot.augments]) {
+    for (const { id } of list) ids.set(id.toLowerCase(), id);
+  }
+  const fix = (id: string) => ids.get(id.toLowerCase()) ?? id;
+  const unit = (u: GuideUnit): GuideUnit => ({ ...u, apiName: fix(u.apiName), items: u.items.map(fix) });
+  // Rakan fills one slot but puts two extra copies of himself on the board, and guides list all three
+  // (Set 19's Sona Max Cap). Dao TFT treats every unit as one slot, so only a unit's first entry counts.
+  const board = (list: GuideUnit[]) =>
+    list.map(unit).filter((u, i, all) => all.findIndex((v) => v.apiName === u.apiName) === i);
+  return {
+    ...guide,
+    mainChampion: guide.mainChampion && { apiName: fix(guide.mainChampion.apiName) },
+    finalComp: board(guide.finalComp),
+    earlyComp: board(guide.earlyComp),
+    maxCap: board(guide.maxCap),
+    altBuilds: guide.altBuilds.map((b) => (Array.isArray(b) ? b.map(unit) : unit(b))),
+    augments: guide.augments.map((a) => ({ ...a, apiName: fix(a.apiName) })),
+  };
+}
+
 async function main() {
-  const res = await fetch(DATA, { headers: { "User-Agent": "Mozilla/5.0 (dao-tft data refresh)" } });
-  if (!res.ok) throw new Error(`TFT Academy returned ${res.status}`);
-  const body = (await res.json()) as { nodes: ({ type: string; data?: unknown[] } | null)[] };
+  const headers = { "User-Agent": "Mozilla/5.0 (dao-tft data refresh)" };
+  const snapshot = JSON.parse(readFileSync(resolve(__dirname, "../src/data/snapshot.json"), "utf8")) as Snapshot;
+  const [pageRes, guidesRes] = await Promise.all([fetch(DATA, { headers }), fetch(guidesUrl(snapshot.set), { headers })]);
+  if (!pageRes.ok) throw new Error(`TFT Academy returned ${pageRes.status}`);
+  if (!guidesRes.ok) throw new Error(`TFT Academy's guides returned ${guidesRes.status}`);
+  const body = (await pageRes.json()) as { nodes: ({ type: string; data?: unknown[] } | null)[] };
 
   let patch = "";
-  let guides: Guide[] | undefined;
   for (const node of body.nodes) {
     if (node?.type !== "data" || !node.data) continue;
-    const value = unflatten(node.data) as { patch?: string; guides?: Guide[] };
-    patch ||= value.patch ?? "";
-    guides ??= value.guides;
+    patch ||= (unflatten(node.data) as { patch?: string }).patch ?? "";
   }
+  if (!patch.startsWith(`${snapshot.set}.`)) throw new Error(`TFT Academy is on patch "${patch}", not Set ${snapshot.set}`);
+  const guides = ((await guidesRes.json()) as { guides?: Guide[] }).guides?.map((g) => toSnapshotIds(g, snapshot));
   if (!guides?.length) throw new Error("No guides found; TFT Academy's page format may have changed");
 
-  const snapshot = JSON.parse(readFileSync(resolve(__dirname, "../src/data/snapshot.json"), "utf8")) as Snapshot;
   const live = guides
     .filter((g) => g.isPublic && g.displayIndex < ARCHIVED_FROM && g.finalComp.length)
     .sort((a, b) => a.displayIndex - b.displayIndex);

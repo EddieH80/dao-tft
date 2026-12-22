@@ -2,12 +2,21 @@
 
 import { useMemo } from "react";
 import { catalog } from "@/data";
-import { traitStyle, type TraitStyle } from "@/engine/traits";
+import { traitCounts, traitStyle, type TraitStyle } from "@/engine/traits";
+import type { StarLevel, UnitId } from "@/engine/types";
 import { Icon } from "./Icon";
 
-/** The board's traits with unit counts and breakpoints, highest style first. */
-export function BoardTraits({ board, className = "mb-3" }: { board: string[]; className?: string }) {
-  const traits = useMemo(() => boardTraits(board), [board]);
+/** The board's traits with their levels and breakpoints, highest style first. */
+export function BoardTraits({
+  board,
+  stars,
+  className = "mb-3",
+}: {
+  board: UnitId[];
+  stars: Record<UnitId, StarLevel>;
+  className?: string;
+}) {
+  const traits = useMemo(() => boardTraits(board, stars), [board, stars]);
   if (!traits.length) return null;
   return (
     <ul className={`${className} flex flex-wrap gap-1.5`} aria-label="Board traits">
@@ -29,7 +38,10 @@ export function BoardTraits({ board, className = "mb-3" }: { board: string[]; cl
               </span>
             ))}
           </span>
-          <span className="text-muted">({t.count})</span>
+          <span className="text-muted">
+            ({t.count}
+            {t.countsStars && <span aria-label=" stars">★</span>})
+          </span>
         </li>
       ))}
     </ul>
@@ -48,20 +60,21 @@ interface BoardTrait {
   icon: string;
   count: number;
   breakpoints: number[];
+  /** The level is total star level (K/DA), shown with a star. */
+  countsStars: boolean;
   style: TraitStyle | null;
 }
 
 const STYLE_RANK: Record<TraitStyle, number> = { prismatic: 4, gold: 3, silver: 2, bronze: 1 };
 
-/** Traits on the board with unit counts, highest style first. */
-function boardTraits(board: string[]): BoardTrait[] {
-  const counts = new Map<string, number>();
-  for (const id of board) for (const t of catalog.traitsOf(id)) counts.set(t, (counts.get(t) ?? 0) + 1);
-  return [...counts]
+/** Traits on the board with their levels, highest style first. */
+function boardTraits(board: UnitId[], stars: Record<UnitId, StarLevel>): BoardTrait[] {
+  return [...traitCounts(catalog, board, stars)]
     .map(([name, count]) => {
       const trait = catalog.trait(name);
       const breakpoints = trait?.breakpoints ?? [];
-      return { name, icon: trait?.icon ?? "", count, breakpoints, style: traitStyle(count, breakpoints) };
+      const countsStars = !!trait?.countsStars;
+      return { name, icon: trait?.icon ?? "", count, breakpoints, countsStars, style: traitStyle(count, breakpoints) };
     })
     .sort(
       (a, b) =>

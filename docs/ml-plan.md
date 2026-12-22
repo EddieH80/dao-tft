@@ -52,12 +52,44 @@ engine decides, stop and raise it.
 
 ## Decision log
 
+**2026-12-22: The app moved to Set 19 on the `set-19` branch; `real-2` is repinned to it** (player's
+go-ahead).
+- Data: the snapshot and augment pools come from tactics.tools (`npm run fetch-tactics-set`), comps
+  from TFT Academy's Set 19 tier list (`npm run fetch-comps`, now reading its API, ids matched
+  ignoring case), item stats from tactics.tools. The 12 Set 18 hand-written comps and their
+  `comp-augments.json` entries were removed; `reconcile-data` carried over the ~60 augments and
+  aliases whose names survived. The daily workflow runs `fetch-tactics-set` instead of `fetch-data`.
+- Archived as `set19-2026-12-22`, and `real-2` repinned to it before any batch 2 row existed.
+- **The generator now always builds a data version from its own archive** (`generate()` defaults to
+  `DATA_SNAPSHOTS[DATA_VERSION]`; `render.ts` reads recipes from the vocab's catalog). This replaces
+  the earlier guard that refused to run when `src/data/` had moved on. Data v2 regenerated on the
+  Set 19 branch is byte-identical to the committed v2.
+- `DATA_VERSION` stays v2 and ft-v3 still trains on it (Set 18 names). Set 19 training data would
+  be a v3 pinned to `set19-2026-12-22`; not decided.
+- The engine, quick-bar and app-prompt unit tests, and the generator's name tests, now read the Set
+  18 archive instead of `src/data/`, with their assertions unchanged. They test behaviour, and their
+  fixtures name Set 18 things. Live-data validation (comps, aliases, augment pools) stays on Set 19.
+- Rakan (a Set 19 7-cost) takes one slot but puts two extra copies of himself on the board. Dao TFT
+  ignores the copies (player's call): comps list him once, `fetch-comps` keeps each unit's first
+  entry in a guide's boards, and batch 2 labels should count him as one unit.
+- K/DA's level is the total star level of its units, not their number (player's note: a 2-star
+  Lillia and a 1-star Neeko make 3 K/DA, as does a 3-star Lillia alone). The snapshot keeps its
+  star-level tiers with `countsStars: true`, and the board's trait list adds star levels for it.
+
 **2026-12-22: Batch 2 (`real-2`) is typed in Set 19 terms, on the `set-19` branch** (player's call;
 replaces "batch 2 is typed here in Set 18 terms" in the pinning entry below).
 - Order on `set-19`: switch the app's data to Set 19; archive it (`npm run ml:archive-snapshot -- --id
   set19-<date>`); repin `real-2` in `REAL_TEST_SNAPSHOTS` to that archive; only then type batch 2.
   `real-2` stays pinned to `set18-2026-11-14` until the archive exists, and is never repinned once it
   has confirmed rows.
+- Set 19's data source (2026-12-22): Community Dragon had no Set 19 (live and PBE both stopped at
+  Set 18), so `npm run fetch-tactics-set` builds the snapshot and augment pools from tactics.tools
+  (`ap.tft.tools/static/s19/data.js`, plus the units and traits pages for costs, traits and
+  breakpoints). Its mapping was checked against known data: recipes agree with Set 18 on all 39
+  shared items, tiers agree with the hand-checked Set 18 pools, and `picks` matches the rounds the
+  augments page shows. It hasn't been written to `src/data/` yet: the hand-kept comps, aliases and
+  comp augments still name Set 18 ids and would fail the data checks. The Set 19 archive and the
+  `real-2` repin wait on that.
 - Knock-on: ft-v3's train prompts are exported after batch 2 exists (decontamination), so ft-v3 now
   waits on the Set 19 data work. ft-v3 still trains on data v2 (Set 18). Scored on `real-2`, it will
   also show how a Set 18 fine-tune handles names it never trained on.
@@ -1113,6 +1145,24 @@ locally).**
     the archive. 3 more tests: every data version has a loadable pin, generated manifests match their
     pins, and train prompts record the pin.
   - Full suite 326 passing; typecheck and lint clean.
+
+**2026-12-22: Set 19 switch checks (local, CPU; no GPU or browser run).**
+- `npm run fetch-tactics-set`: 10 components, 55 items, 38 uncraftables, 94 units (the 4 7-cost
+  unlockables included, per the player; plain "akali" is aliased to K/DA Akali), 49 traits (K/DA and True Damage without breakpoints, logged), 360 augments; pools 182 / 174
+  / 139. `npm run fetch-comps`: 39 comps at patch 19.2b. `npm run fetch-items`: holders for 38
+  artifacts and emblems, top items for 90 units.
+- Lint and typecheck clean; 336 tests passing; `npm run build` succeeds with 39 comp pages. The
+  engine ranks all 39 comps on a sample Set 19 state (Qiyana, Jax, Kayle → Renegade Reroll first).
+- K/DA counts star levels (player's note): refetched, K/DA now has breakpoints 3/5/7/10/13/15/21
+  marked `countsStars`; nothing else in the snapshot changed. Only True Damage is still without
+  breakpoints. The `set19-2026-12-22` archive is left as it was (archives are never overwritten, and
+  ML vocab doesn't read trait breakpoints). 338 tests passing; lint, typecheck and build clean.
+- `npm run ml:data -- --out <scratch>` reproduces data v2's train and val byte for byte.
+- After adding the 7-costs and Akali aliases (same day): 94 units, 39 comps (Sona Max Cap's three
+  listed Rakans counted once), item stats for 93 units; `set19-2026-12-22` re-archived, since the
+  first copy was never committed and `real-2` had no rows. Lint, typecheck, 336 tests and the build
+  pass; the sample engine run is unchanged.
+- Batch 2: not typed yet; `ml-data/real-test/batch-2.txt` is empty.
 
 ## Open questions
 

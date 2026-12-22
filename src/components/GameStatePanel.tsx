@@ -68,7 +68,7 @@ export function GameStatePanel() {
                 );
               })}
             </ul>
-            <BoardTraits board={board} className="" />
+            <BoardTraits board={board} stars={stars} className="" />
           </>
         ) : (
           <None>No units yet</None>

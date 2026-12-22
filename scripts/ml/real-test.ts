@@ -34,7 +34,8 @@ export const REAL_TEST_FILE = REAL_TEST_FILES.real;
  */
 export const REAL_TEST_SNAPSHOTS: Record<RealTestName, string> = {
   real: "set18-2026-11-14",
-  "real-2": "set18-2026-11-14",
+  // Typed in Set 19 terms (docs/ml-plan.md, decision log 2026-12-22); repinned before any row existed.
+  "real-2": "set19-2026-12-22",
 };
 
 /** Names from the archive a real file is pinned to. */

@@ -1,0 +1,18 @@
+{
+  "id": "set19-2026-12-22",
+  "set": 19,
+  "fetchedAt": "2026-12-22",
+  "files": {
+    "snapshot.json": "d045040a1a3a24a7bd761c2dd694621bf08df95640eb00dc2c42f2f968cc85c0",
+    "aliases.json": "bd37fb49e2290236b5d4ba444cc7c1f2c1fefb124e863232ae8f73420a444019",
+    "augments-2-1.json": "93ef58283662a70fc3e818a22e4b3da2786255c925a4c8d7ddbfb9930fca8ff0",
+    "augments-3-2.json": "7f8786cc21ddb476e37008570195028669c8fede8d84638e12f6d6973154de1b",
+    "augments-4-2.json": "2d8535fc0d3ad97cf028088ba1d6c14e20dc21fbc41fdbb2edc13905db3c62ea"
+  },
+  "archivedFrom": {
+    "dir": "src/data",
+    "commit": "2aebbc7fa61784a314ba3afed1a8f5218a947a82",
+    "dirty": true,
+    "at": "2026-12-22T22:59:05.935Z"
+  }
+}

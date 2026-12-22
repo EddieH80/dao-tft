@@ -99,6 +99,7 @@ npm run build        # also validates every comp against the data snapshot
 npm run fetch-data   # refresh src/data/snapshot.json from Community Dragon
 npm run fetch-comps  # refresh src/data/comps-tftacademy.json from TFT Academy's tier list
 npm run fetch-items  # refresh src/data/item-stats.json from tactics.tools
+npm run fetch-tactics-set  # Set 19 snapshot and augment pools from tactics.tools, while Community Dragon lacks the set (add -- --out <dir> to preview)
 npm run reconcile-data  # after fetch-data: repair renamed or removed ids in the hand-kept files
 ```
 
@@ -106,12 +107,12 @@ npm run reconcile-data  # after fetch-data: repair renamed or removed ids in the
 
 ```
 src/engine/       plain TypeScript, no React: allocation, ranking, augments, items, board size, economy, scouting, quick-bar parser
-src/data/         zod schemas, hand-written comps/*.json, TFT Academy comps, Community Dragon snapshot,
+src/data/         zod schemas, hand-written comps/*.json, TFT Academy comps, Set 19 snapshot (tactics.tools),
                   hand-edited augment, economy and alias files, validation
 src/app/          Next.js App Router pages: /, /quick, /comp/[slug], /about
 src/components/   UI
 src/store/        Zustand game state, saved to localStorage, with undo
-scripts/          fetch-cdragon.ts, fetch-tftacademy.ts, fetch-tactics-items.ts, reconcile-data.ts
+scripts/          fetch-cdragon.ts, fetch-tftacademy.ts, fetch-tactics-items.ts, fetch-tactics-set.ts, reconcile-data.ts
 ```
 
 The engine runs entirely in the browser, so results are instant and the whole site is static.
@@ -120,24 +121,24 @@ The engine runs entirely in the browser, so results are instant and the whole si
 
 | Source | File | Updated |
 |---|---|---|
-| [Community Dragon](https://www.communitydragon.org/): units, traits, items, augments, icons | `snapshot.json` | daily, automatically |
+| [tactics.tools](https://tactics.tools/info/units): Set 19 units, traits, items, augments, icons (Community Dragon has no Set 19 yet) | `snapshot.json` | daily, automatically |
 | [TFT Academy tier list](https://tftacademy.com/tierlist/comps): boards, items, stage tips, recommended augments | `comps-tftacademy.json` | daily, automatically |
 | [tactics.tools](https://tactics.tools/): artifact and emblem holders, most-built items | `item-stats.json` | daily, automatically |
 | Hand-written comps | `comps/*.json` | by hand |
 | Augment picks for each comp | `comp-augments.json` | by hand |
-| Augments each selection offers | `augments-{2-1,3-2,4-2}.json` | by hand |
+| [tactics.tools](https://tactics.tools/info/augments): augments each selection offers | `augments-{2-1,3-2,4-2}.json` | daily, automatically |
 | Economy estimates | `economy.json` | by hand |
 | Quick-bar shorthand | `aliases.json` | by hand |
 
 The header shows the patch the recommendations are for.
 
-- The 12 hand-written comps are based on community guides (chiefly the BunnyMuffins Patch 18.3b guide), with tiers following TFT Academy's 18.4b tier list (checked 2026-10-11). Two exceptions were judged from [tactics.tools' comp stats](https://tactics.tools/team-compositions): Aphelios Flex keeps its A tier (Aphelios Nidalee is the most-played comp at 4.37 average placement), and Ashe Fast 9 drops to C (no Ashe-carried comp shows up at all).
-- The rest are converted from TFT Academy's tier list by `npm run fetch-comps`. Comps the hand-written set already covers are skipped. Summaries and "play when" lines are generated, and Situational comps are listed as C tier.
-- Augment strengths are editorial, based on TFT Academy's recommendations, the guides' tips and [SeeMeta's augment pages](https://seemeta.com/en/tft/set-18/augments). They are not measured lifts.
+- Set 19 has no hand-written comps yet (the 12 Set 18 ones were removed with the move); `src/data/comps/README.md` says how to add one.
+- Every comp is converted from TFT Academy's tier list by `npm run fetch-comps`. Comps a hand-written comp covers are skipped. Summaries and "play when" lines are generated, and Situational comps are listed as C tier.
+- Until a comp has its own entry in `comp-augments.json`, it uses TFT Academy's recommended augments as "good" picks. Strengths written by hand are editorial, not measured lifts.
 
 ### Daily refresh
 
-[`refresh-data.yml`](.github/workflows/refresh-data.yml) runs `fetch-data`, `fetch-comps` and `fetch-items` every day at 13:00 UTC (or by hand from the Actions tab), then `reconcile-data`. That compares the new snapshot with the committed one and repairs the hand-kept files: an id Community Dragon renamed (same name, new id) is rewritten everywhere, and a removed augment or alias target is dropped from the augment pools, `comp-augments.json` and `aliases.json`. A unit or item a hand-written comp still needs is left alone, so the check fails and a person decides. Each repair is listed in the commit message. If the data changed and lint, typecheck, tests and the build pass, it commits to `main` and Vercel deploys. If the check fails (for example, TFT Academy renamed a guide that `comp-augments.json` lists), it force-pushes the data to the `data-refresh` branch, opens a pull request and fails the run, so `main` never gets data that breaks the build. The run summary lists what changed, what was reconciled, and the TFT Academy augments that `comp-augments.json` is missing. A file's `fetchedAt` changes only when its data does, so a quiet day makes no commit.
+[`refresh-data.yml`](.github/workflows/refresh-data.yml) runs `fetch-tactics-set` (`fetch-data`, Community Dragon, before Set 19), `fetch-comps` and `fetch-items` every day at 13:00 UTC (or by hand from the Actions tab), then `reconcile-data`. That compares the new snapshot with the committed one and repairs the hand-kept files: an id the source renamed (same name, new id) is rewritten everywhere, and a removed augment or alias target is dropped from the augment pools, `comp-augments.json` and `aliases.json`. A unit or item a hand-written comp still needs is left alone, so the check fails and a person decides. Each repair is listed in the commit message. If the data changed and lint, typecheck, tests and the build pass, it commits to `main` and Vercel deploys. If the check fails (for example, TFT Academy renamed a guide that `comp-augments.json` lists), it force-pushes the data to the `data-refresh` branch, opens a pull request and fails the run, so `main` never gets data that breaks the build. The run summary lists what changed, what was reconciled, and the TFT Academy augments that `comp-augments.json` is missing. A file's `fetchedAt` changes only when its data does, so a quiet day makes no commit.
 
 The refresh never edits the hand-written comps or augment picks.
 
@@ -154,7 +155,7 @@ The refresh never edits the hand-written comps or augment picks.
 ]
 ```
 
-- `augment` is the Community Dragon id; search `src/data/snapshot.json` for the augment's name to find it.
+- `augment` is the snapshot's id; search `src/data/snapshot.json` for the augment's name to find it.
 - `strength` is `core`, `strong`, `good`, `avoid` or `unplayable`. `note` is shown on the card; every `core` and `strong` pick needs one (a test checks).
 - `rules` apply one augment to every comp of the given styles, so a broad effect is written once. A comp that lists the same augment keeps its own entry:
 
@@ -187,4 +188,4 @@ Patch history and a patch selector, a hex board view, a graph-style flowchart, R
 
 ## Disclaimer
 
-Dao TFT is an independent portfolio project and is not endorsed by Riot Games. Teamfight Tactics and Riot Games are trademarks of Riot Games, Inc. Unit, item and augment data and icons are loaded from [Community Dragon](https://www.communitydragon.org/).
+Dao TFT is an independent portfolio project and is not endorsed by Riot Games. Teamfight Tactics and Riot Games are trademarks of Riot Games, Inc. Set 19 unit, item and augment data and icons come from [tactics.tools](https://tactics.tools/); earlier sets' came from [Community Dragon](https://www.communitydragon.org/).

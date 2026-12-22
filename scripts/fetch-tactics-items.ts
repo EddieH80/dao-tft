@@ -17,9 +17,6 @@ import type { Snapshot } from "../src/data/schema";
 import { writeData } from "./write-data";
 
 const PAGE = "https://tactics.tools/items";
-// Lux has one variant per trait; the snapshot keeps only the base unit.
-const LUX_VARIANT = /^DA_(18_Lux_|Lux18_)/;
-const LUX_BASE = "DA_Lux18_Base";
 
 interface RawStats {
   lastUpdated: number;
@@ -42,10 +39,14 @@ async function main() {
     ...snapshot.uncraftables.map((u) => u.id),
     ...snapshot.items.filter((i) => i.kind === "emblem").map((i) => i.id),
   ]);
-  const unitId = (id: string) => (LUX_VARIANT.test(id) && id !== LUX_BASE ? LUX_BASE : id);
+  // Ids are matched to the snapshot's ignoring case (the Set 19 snapshot comes from tactics.tools' data.js).
+  const ids = new Map([...units, ...crafted, ...special].map((id) => [id.toLowerCase(), id]));
+  const known = (id: string) => ids.get(id.toLowerCase()) ?? id;
+  const unitId = known;
 
   const holders: Record<string, { unit: string; delta: number }[]> = {};
-  for (const item of stats.items) {
+  for (const raw of stats.items) {
+    const item = { ...raw, itemId: known(raw.itemId) };
     if (!special.has(item.itemId)) continue;
     const best = new Map<string, number>();
     for (const [raw, delta] of item.topUsers) {
@@ -60,8 +61,9 @@ async function main() {
   }
 
   const topItems: Record<string, string[]> = {};
-  for (const [id, unit] of Object.entries(stats.units)) {
-    const items = (unit.topItems ?? []).filter((i) => crafted.has(i));
+  for (const [rawId, unit] of Object.entries(stats.units)) {
+    const id = known(rawId);
+    const items = (unit.topItems ?? []).map(known).filter((i) => crafted.has(i));
     if (units.has(id) && items.length) topItems[id] = items;
   }
 

@@ -22,37 +22,13 @@ import {
 import snapshotJson from "./snapshot.json";
 import { validateAliases, validateComps } from "./validate";
 
-import apheliosFlex from "./comps/aphelios-flex.json";
-import asheFast9 from "./comps/ashe-fast-9.json";
-import azirRammusReroll from "./comps/azir-rammus-reroll.json";
-import caitlynReroll from "./comps/caitlyn-reroll.json";
-import defenderCassiopeia from "./comps/defender-cassiopeia.json";
-import dravenFast9 from "./comps/draven-fast-9.json";
-import floraMalphite from "./comps/flora-malphite.json";
-import invokerMorganaAhri from "./comps/invoker-morgana-ahri.json";
-import khazixReroll from "./comps/khazix-reroll.json";
-import primalMalphite from "./comps/primal-malphite.json";
-import riftbeastReroll from "./comps/riftbeast-reroll.json";
-import veigarReroll from "./comps/veigar-reroll.json";
-
 export const snapshot = snapshotJson as Snapshot;
 export const catalog = new Catalog(snapshot);
 
 // Parsing here means a malformed comp fails `next build` instead of reaching a player.
-const raw: unknown[] = [
-  apheliosFlex,
-  asheFast9,
-  azirRammusReroll,
-  caitlynReroll,
-  defenderCassiopeia,
-  dravenFast9,
-  floraMalphite,
-  invokerMorganaAhri,
-  khazixReroll,
-  primalMalphite,
-  riftbeastReroll,
-  veigarReroll,
-];
+// Hand-written comps (src/data/comps/*.json) go here. None yet for Set 19: the Set 18 ones were
+// removed with the move, and TFT Academy's tier list fills in until comps are written by hand.
+const raw: unknown[] = [];
 // Converted from TFT Academy's tier list by scripts/fetch-tftacademy.ts.
 raw.push(...compsTftAcademy.comps);
 const curatedKeyItems: Record<string, Comp["keyItems"]> = compsTftAcademy.curatedKeyItems;
