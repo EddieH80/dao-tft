@@ -1,0 +1,31 @@
+import { starsOn } from "@/engine/board";
+import type { Catalog } from "@/engine/catalog";
+import type { GameState } from "@/engine/types";
+
+type Saved = Pick<GameState, "components" | "items" | "board" | "stars" | "augments"> & {
+  opponents: (string | null)[];
+};
+
+/**
+ * A game saved in the browser, with whatever the current data no longer has taken out: a save from
+ * an older set (Set 18 units after the move to Set 19) or patch would otherwise crash the app.
+ * Augments are kept up to the first unknown one, since each pick sits at its selection's index.
+ */
+export function knownOnly<T extends Partial<Saved>>(saved: T, catalog: Catalog, compSlugs: Set<string>): T {
+  const out = { ...saved };
+  const components = new Set(catalog.componentIds);
+  if (saved.components) {
+    out.components = Object.fromEntries(Object.entries(saved.components).filter(([id]) => components.has(id)));
+  }
+  if (saved.items) out.items = saved.items.filter((id) => catalog.holdable(id));
+  if (saved.board) {
+    out.board = saved.board.filter((id) => catalog.hasUnit(id));
+    out.stars = starsOn(out.board, saved.stars ?? {});
+  }
+  if (saved.augments) {
+    const unknown = saved.augments.findIndex((id) => !catalog.hasAugment(id));
+    out.augments = unknown < 0 ? saved.augments : saved.augments.slice(0, unknown);
+  }
+  if (saved.opponents) out.opponents = saved.opponents.map((slug) => (slug && compSlugs.has(slug) ? slug : null));
+  return out;
+}
