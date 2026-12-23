@@ -191,8 +191,13 @@ export interface SnapshotTrait {
   id: string;
   name: string;
   icon: string;
-  /** Unit counts at which the trait activates a new tier, ascending. */
+  /** Unit counts at which the trait activates a new tier, ascending (star-level totals if `countsStars`). */
   breakpoints: number[];
+  /**
+   * The trait's level is the total star level of its units on the board, not their number
+   * (Set 19's K/DA: a 2-star and a 1-star unit, or one 3-star unit, both make 3).
+   */
+  countsStars?: true;
 }
 export interface Snapshot {
   set: number;

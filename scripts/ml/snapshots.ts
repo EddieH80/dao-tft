@@ -36,7 +36,7 @@ export interface GameData {
   id: string;
   catalog: Catalog;
   aliases: Aliases;
-  augmentStages: readonly { stage: (typeof POOL_FILES)[number][0]; augments: { id: string }[] }[];
+  augmentStages: readonly { stage: (typeof POOL_FILES)[number][0]; patch?: string; augments: { id: string }[] }[];
 }
 
 export interface SnapshotManifest {

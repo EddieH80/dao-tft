@@ -1,13 +1,15 @@
 import { useMemo } from "react";
 import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
-import { compBySlug, economyModel } from "@/data";
+import { catalog, compBySlug, comps, economyModel } from "@/data";
 import { fitBoard, starsOn, teamSize } from "@/engine/board";
 import { advanceRound, type QuickState } from "@/engine/quick";
 import { scoutFromOpponents } from "@/engine/scout";
+import { knownOnly } from "./savedGame";
 import type { AugmentId, ComponentId, GameState, ItemId, ScoutState, StarLevel, UnitId } from "@/engine/types";
 
 export const OPPONENTS = 7;
+const compSlugs = new Set(comps.map((c) => c.slug));
 export const LEVELS = [2, 3, 4, 5, 6, 7, 8, 9, 10];
 /** Changes that can be undone. */
 const HISTORY = 30;
@@ -178,6 +180,8 @@ export const useGame = create<GameStore>()(
       version: 1,
       storage: createJSONStorage(() => localStorage),
       partialize: (s) => gameOf(s),
+      // A save from an older set or patch can name units, items, augments or comps that are gone.
+      merge: (saved, current) => ({ ...current, ...knownOnly((saved ?? {}) as Partial<Game>, catalog, compSlugs) }),
       // Rehydrated in RouterApp after mount, so the static HTML matches the first render.
       skipHydration: true,
     },

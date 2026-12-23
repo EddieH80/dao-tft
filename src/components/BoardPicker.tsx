@@ -10,7 +10,8 @@ import { BoardTraits } from "./BoardTraits";
 import { Icon } from "./Icon";
 import { CollapsibleGroup } from "./ui";
 
-const COSTS = [1, 2, 3, 4, 5];
+/** Every unit cost in the set, ascending: 1 to 5, plus Set 19's 7-cost unlockables. */
+const COSTS = [...new Set(catalog.snapshot.units.map((u) => u.cost))].sort((a, b) => a - b);
 
 export function BoardPicker() {
   const [filter, setFilter] = useState("");
@@ -105,7 +106,7 @@ export function BoardPicker() {
         {extra > 0 && ` (level ${level} + ${extra} from Tactician's ${extra === 1 ? "item" : "items"})`}
       </p>
 
-      <BoardTraits board={board} />
+      <BoardTraits board={board} stars={stars} />
 
       <input
         value={filter}

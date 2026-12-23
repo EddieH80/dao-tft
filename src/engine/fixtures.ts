@@ -1,11 +1,19 @@
 import economyJson from "@/data/economy.json";
-import snapshot from "@/data/snapshot.json";
-import { EconomyModelSchema, type Comp, type ItemStats, type Snapshot, type TargetItem, type Tier } from "@/data/schema";
+import { AliasesSchema, EconomyModelSchema, type Comp, type ItemStats, type Snapshot, type TargetItem, type Tier } from "@/data/schema";
+// Engine tests run on frozen Set 18 data (the archive the ML test sets are pinned to, never edited),
+// so they test the engine's behaviour, not whichever set src/data currently holds.
+import aliasesJson from "../../ml-data/snapshots/set18-2026-11-14/aliases.json";
+import snapshot from "../../ml-data/snapshots/set18-2026-11-14/snapshot.json";
 import { Catalog } from "./catalog";
 import { TftEngine } from "./router";
 import type { ComponentBag, GameState } from "./types";
 
+export { default as augments21 } from "../../ml-data/snapshots/set18-2026-11-14/augments-2-1.json";
+export { default as augments32 } from "../../ml-data/snapshots/set18-2026-11-14/augments-3-2.json";
+export { default as augments42 } from "../../ml-data/snapshots/set18-2026-11-14/augments-4-2.json";
+
 export const catalog = new Catalog(snapshot as Snapshot);
+export const aliases = AliasesSchema.parse(aliasesJson);
 
 /** Short names for real Set 18 completed items, used by test comps. */
 export const ITEM = {

@@ -1,492 +1,736 @@
 {
-  "patch": "18.4b",
+  "patch": "19.2",
   "source": "https://tactics.tools/info/augments",
-  "checkedAt": "2026-10-08",
-  "note": "Augments that can be offered at the 2-1 selection.",
+  "checkedAt": "2026-12-22",
+  "note": "Augments that can be offered at the 2-1 selection (from tactics.tools; npm run fetch-tactics-set).",
   "augments": [
     {
-      "id": "DA_BacklineBlueprint",
-      "tier": "gold"
-    },
-    {
-      "id": "DA_BackupBows",
-      "tier": "silver"
-    },
-    {
-      "id": "DA_BandOfThieves",
-      "tier": "silver"
-    },
-    {
-      "id": "DA_BandOfThievesII",
+      "id": "da_19_arcanistcrown",
       "tier": "prismatic"
     },
     {
-      "id": "DA_BirthdayPresent",
+      "id": "da_19_choreographercrown",
       "tier": "prismatic"
     },
     {
-      "id": "DA_BirthdayReunion",
-      "tier": "gold"
-    },
-    {
-      "id": "DA_BodyguardTraining",
-      "tier": "gold"
-    },
-    {
-      "id": "DA_BonusGift",
-      "tier": "gold"
-    },
-    {
-      "id": "DA_BoosterPack",
-      "tier": "gold"
-    },
-    {
-      "id": "DA_18_BranchingOut",
-      "tier": "silver"
-    },
-    {
-      "id": "DA_BuildABud",
+      "id": "da_19_demonvisioncrown",
       "tier": "prismatic"
     },
     {
-      "id": "DA_BuriedTreasuresIII",
+      "id": "da_19_heartsteelcrown",
       "tier": "prismatic"
     },
     {
-      "id": "DA_CalledShot",
-      "tier": "silver"
-    },
-    {
-      "id": "DA_CapitalGainsI",
-      "tier": "silver"
-    },
-    {
-      "id": "DA_CapitalGainsII",
-      "tier": "gold"
-    },
-    {
-      "id": "DA_18_CaretakersAlly",
-      "tier": "silver"
-    },
-    {
-      "id": "DA_CaretakersFavor",
-      "tier": "gold"
-    },
-    {
-      "id": "DA_CarveAPath",
-      "tier": "silver"
-    },
-    {
-      "id": "DA_ChampDelivery",
-      "tier": "silver"
-    },
-    {
-      "id": "DA_18_SolarTraitAugment",
-      "tier": "gold"
-    },
-    {
-      "id": "DA_ClearMind",
-      "tier": "gold"
-    },
-    {
-      "id": "DA_ClutteredMind",
-      "tier": "gold"
-    },
-    {
-      "id": "DA_CognitiveTax",
-      "tier": "silver"
-    },
-    {
-      "id": "DA_ComebackStory",
+      "id": "da_19_heartsteelprismatictour",
       "tier": "prismatic"
     },
     {
-      "id": "DA_ComponentQuest",
+      "id": "da_19_hitmakercrown",
       "tier": "prismatic"
     },
     {
-      "id": "DA_18_FloraFatalisAugment",
-      "tier": "gold"
-    },
-    {
-      "id": "DA_CookingPot",
-      "tier": "gold"
-    },
-    {
-      "id": "DA_18_CovenTraitAugment",
-      "tier": "gold"
-    },
-    {
-      "id": "DA_CraftedCrafting",
-      "tier": "silver"
-    },
-    {
-      "id": "DA_CryMeARiver",
-      "tier": "gold"
-    },
-    {
-      "id": "DA_18_CovenTraitAugment_LootToAP",
-      "tier": "gold"
-    },
-    {
-      "id": "DA_DeadlierBlades",
+      "id": "da_19_illbeatscrown",
       "tier": "prismatic"
     },
     {
-      "id": "DA_DeadlierCaps",
+      "id": "da_19_ionicsparkcrown",
       "tier": "prismatic"
     },
     {
-      "id": "DA_EarlyLearnings",
-      "tier": "gold"
-    },
-    {
-      "id": "DA_ElectrochargeI",
-      "tier": "silver"
-    },
-    {
-      "id": "DA_ElectrochargeII",
-      "tier": "gold"
-    },
-    {
-      "id": "DA_18_FaeTraitAugment",
-      "tier": "gold"
-    },
-    {
-      "id": "DA_Epoch",
-      "tier": "gold"
-    },
-    {
-      "id": "DA_Expedition",
-      "tier": "silver"
-    },
-    {
-      "id": "DA_ExtraBuckles",
-      "tier": "silver"
-    },
-    {
-      "id": "DA_Flexible",
+      "id": "da_19_ionicsparkprismatictour",
       "tier": "prismatic"
     },
     {
-      "id": "DA_FlowingTears",
-      "tier": "silver"
-    },
-    {
-      "id": "DA_ForgedInStrength",
+      "id": "da_19_jazzcrown",
       "tier": "prismatic"
     },
     {
-      "id": "DA_FrontlineFoundation",
-      "tier": "gold"
-    },
-    {
-      "id": "DA_FutureFocused",
-      "tier": "silver"
-    },
-    {
-      "id": "DA_GoingLong",
+      "id": "da_19_kdacrown",
       "tier": "prismatic"
     },
     {
-      "id": "DA_GoldDestiny",
-      "tier": "gold"
-    },
-    {
-      "id": "DA_GoldenGamble",
+      "id": "da_19_kdaprismatictour",
       "tier": "prismatic"
     },
     {
-      "id": "DA_18_GoodForSomethingI",
-      "tier": "silver"
-    },
-    {
-      "id": "DA_HardBargain",
-      "tier": "gold"
-    },
-    {
-      "id": "DA_HardCommit",
+      "id": "da_19_moshercrown",
       "tier": "prismatic"
     },
     {
-      "id": "DA_HedgeFund",
+      "id": "da_19_oceansongcrown",
       "tier": "prismatic"
     },
     {
-      "id": "DA_HeroicGrabBag",
-      "tier": "gold"
-    },
-    {
-      "id": "DA_Hustler",
-      "tier": "gold"
-    },
-    {
-      "id": "DA_InfinityProtection",
-      "tier": "gold"
-    },
-    {
-      "id": "DA_InvestmentStrategyI",
-      "tier": "gold"
-    },
-    {
-      "id": "DA_InvestmentStrategy",
+      "id": "da_19_pentakillcrown",
       "tier": "prismatic"
     },
     {
-      "id": "DA_IronAssets",
-      "tier": "silver"
-    },
-    {
-      "id": "DA_BlackthornTraitAugment",
-      "tier": "gold"
-    },
-    {
-      "id": "DA_ItemGrabBag",
-      "tier": "silver"
-    },
-    {
-      "id": "DA_KickStart",
-      "tier": "silver"
-    },
-    {
-      "id": "DA_Kingslayer",
-      "tier": "silver"
-    },
-    {
-      "id": "DA_LateGameScaling",
-      "tier": "gold"
-    },
-    {
-      "id": "DA_LatentForge",
-      "tier": "silver"
-    },
-    {
-      "id": "DA_LegionOfThrees",
-      "tier": "gold"
-    },
-    {
-      "id": "DA_LevelUp",
+      "id": "da_19_pentakillprismatictour",
       "tier": "prismatic"
     },
     {
-      "id": "DA_LivingForge",
+      "id": "da_19_renegadecrown",
       "tier": "prismatic"
     },
     {
-      "id": "DA_LoadedDice",
-      "tier": "silver"
-    },
-    {
-      "id": "DA_LuckyGloves",
+      "id": "da_19_swiftstrikercrown",
       "tier": "prismatic"
     },
     {
-      "id": "DA_MakeshiftArmorI",
-      "tier": "silver"
-    },
-    {
-      "id": "DA_MakeshiftArmorII",
-      "tier": "gold"
-    },
-    {
-      "id": "DA_MoneyHungry_NotBroken",
-      "tier": "gold"
-    },
-    {
-      "id": "DA_18_ElderwoodTraitAugment",
-      "tier": "gold"
-    },
-    {
-      "id": "DA_NoScoutNoPivot",
-      "tier": "gold"
-    },
-    {
-      "id": "DA_18_RiftbeastTraitAugment",
-      "tier": "gold"
-    },
-    {
-      "id": "DA_18_OnesTwosThree",
-      "tier": "silver"
-    },
-    {
-      "id": "DA_PandorasBench",
-      "tier": "silver"
-    },
-    {
-      "id": "DA_PandorasItemsI",
-      "tier": "silver"
-    },
-    {
-      "id": "DA_PandorasItemsIIMinus",
-      "tier": "gold"
-    },
-    {
-      "id": "DA_PandorasItemsIII",
+      "id": "da_19_truedamagecrown",
       "tier": "prismatic"
     },
     {
-      "id": "DA_PatienceIsAVirtue",
+      "id": "da_19_virtuososcrown",
+      "tier": "prismatic"
+    },
+    {
+      "id": "da_advancedloan",
+      "tier": "gold"
+    },
+    {
+      "id": "da_allthatshimmers",
+      "tier": "gold"
+    },
+    {
+      "id": "da_annie19_heroaugment",
+      "tier": "gold"
+    },
+    {
+      "id": "da_armedandgenerous",
+      "tier": "gold"
+    },
+    {
+      "id": "da_armorstand",
+      "tier": "gold"
+    },
+    {
+      "id": "da_augment19_heartsteel_bigsolo",
+      "tier": "gold"
+    },
+    {
+      "id": "da_augment19_heartsteel_smallsquad",
+      "tier": "gold"
+    },
+    {
+      "id": "da_backlineblueprint",
+      "tier": "gold"
+    },
+    {
+      "id": "da_backupbows",
       "tier": "silver"
     },
     {
-      "id": "DA_PatientStudy",
-      "tier": "gold"
-    },
-    {
-      "id": "DA_PortableForge",
-      "tier": "gold"
-    },
-    {
-      "id": "DA_PrismaticDestiny",
-      "tier": "prismatic"
-    },
-    {
-      "id": "DA_PrismaticTicket",
-      "tier": "prismatic"
-    },
-    {
-      "id": "DA_PromisedProtection",
-      "tier": "gold"
-    },
-    {
-      "id": "DA_QuickStreaks",
+      "id": "da_bandofthieves",
       "tier": "silver"
     },
     {
-      "id": "DA_RadiantRelic",
+      "id": "da_bandofthievesii",
       "tier": "prismatic"
     },
     {
-      "id": "DA_Replication",
+      "id": "da_birthdaypresent",
+      "tier": "prismatic"
+    },
+    {
+      "id": "da_birthdayreunion",
       "tier": "gold"
     },
     {
-      "id": "DA_18_ResidualMagic",
+      "id": "da_blindbox",
       "tier": "silver"
     },
     {
-      "id": "DA_SalvageBin",
+      "id": "da_blindboxii",
       "tier": "gold"
     },
     {
-      "id": "DA_SeraphimsStaff",
+      "id": "da_bodyguardtraining",
       "tier": "gold"
     },
     {
-      "id": "DA_ShimmerscaleEssence",
+      "id": "da_bonusgift",
+      "tier": "gold"
+    },
+    {
+      "id": "da_boosterbox",
       "tier": "prismatic"
     },
     {
-      "id": "DA_ShoppingSpree",
-      "tier": "prismatic"
+      "id": "da_boosterpack",
+      "tier": "gold"
     },
     {
-      "id": "DA_SilverDestiny",
+      "id": "da_branchingout",
       "tier": "silver"
     },
     {
-      "id": "DA_SilverSpoon",
-      "tier": "silver"
-    },
-    {
-      "id": "DA_Slammin",
-      "tier": "gold"
-    },
-    {
-      "id": "DA_SliceOfLife",
-      "tier": "silver"
-    },
-    {
-      "id": "DA_SlightlyMagicRoll",
-      "tier": "silver"
-    },
-    {
-      "id": "DA_18_SprykinAugment",
-      "tier": "gold"
-    },
-    {
-      "id": "DA_SoloLeveling",
-      "tier": "gold"
-    },
-    {
-      "id": "DA_SoloPlate",
-      "tier": "gold"
-    },
-    {
-      "id": "DA_SpeedyDoubleKill",
-      "tier": "gold"
-    },
-    {
-      "id": "DA_SpiritOfRedemption",
-      "tier": "gold"
-    },
-    {
-      "id": "DA_SpreadingRoots",
-      "tier": "gold"
-    },
-    {
-      "id": "DA_TacticiansKitchen",
+      "id": "da_buildabud",
       "tier": "prismatic"
     },
     {
-      "id": "DA_TeamBuilding",
+      "id": "da_bulkshipping_i",
       "tier": "silver"
     },
     {
-      "id": "DA_TheTower",
+      "id": "da_bulkshipping_ii",
+      "tier": "gold"
+    },
+    {
+      "id": "da_bulkshipping_iii",
+      "tier": "prismatic"
+    },
+    {
+      "id": "da_bundleoshroomsgold",
+      "tier": "gold"
+    },
+    {
+      "id": "da_bundleoshroomssilver",
       "tier": "silver"
     },
     {
-      "id": "DA_TheTraitTree",
+      "id": "da_buriedtreasuresiii",
       "tier": "prismatic"
     },
     {
-      "id": "DA_TimeSkip",
+      "id": "da_calculatedloss",
       "tier": "gold"
     },
     {
-      "id": "DA_TradeSector",
-      "tier": "gold"
-    },
-    {
-      "id": "DA_TraitLadder",
-      "tier": "prismatic"
-    },
-    {
-      "id": "DA_URF",
-      "tier": "gold"
-    },
-    {
-      "id": "DA_18_RivalsAugment",
-      "tier": "gold"
-    },
-    {
-      "id": "DA_UpwardMobility",
-      "tier": "prismatic"
-    },
-    {
-      "id": "DA_Warpath",
-      "tier": "gold"
-    },
-    {
-      "id": "DA_WeStickTogether",
-      "tier": "prismatic"
-    },
-    {
-      "id": "DA_WorththeWait",
-      "tier": "gold"
-    },
-    {
-      "id": "DA_WorththeWaitII",
-      "tier": "prismatic"
-    },
-    {
-      "id": "DA_WovenMagic",
-      "tier": "gold"
-    },
-    {
-      "id": "DA_YoungAndWildAndFree",
+      "id": "da_calledshot",
       "tier": "silver"
+    },
+    {
+      "id": "da_capitalgainsi",
+      "tier": "silver"
+    },
+    {
+      "id": "da_capitalgainsii",
+      "tier": "gold"
+    },
+    {
+      "id": "da_caretakersally",
+      "tier": "silver"
+    },
+    {
+      "id": "da_caretakersfavor",
+      "tier": "gold"
+    },
+    {
+      "id": "da_carveapath",
+      "tier": "silver"
+    },
+    {
+      "id": "da_champdelivery",
+      "tier": "silver"
+    },
+    {
+      "id": "da_championairdrop",
+      "tier": "gold"
+    },
+    {
+      "id": "da_cheatcode",
+      "tier": "silver"
+    },
+    {
+      "id": "da_cheatcodegold",
+      "tier": "gold"
+    },
+    {
+      "id": "da_cheatcodeprismatic",
+      "tier": "prismatic"
+    },
+    {
+      "id": "da_classical19_combataugment",
+      "tier": "gold"
+    },
+    {
+      "id": "da_clearmind",
+      "tier": "gold"
+    },
+    {
+      "id": "da_cloning",
+      "tier": "prismatic"
+    },
+    {
+      "id": "da_clutteredmind",
+      "tier": "gold"
+    },
+    {
+      "id": "da_comebackstory",
+      "tier": "prismatic"
+    },
+    {
+      "id": "da_componentquest",
+      "tier": "prismatic"
+    },
+    {
+      "id": "da_cookingpot",
+      "tier": "gold"
+    },
+    {
+      "id": "da_craftedcrafting",
+      "tier": "silver"
+    },
+    {
+      "id": "da_critquintessence",
+      "tier": "silver"
+    },
+    {
+      "id": "da_crymeariver",
+      "tier": "gold"
+    },
+    {
+      "id": "da_cursedcrown",
+      "tier": "prismatic"
+    },
+    {
+      "id": "da_deadlierblades",
+      "tier": "prismatic"
+    },
+    {
+      "id": "da_deadliercaps",
+      "tier": "prismatic"
+    },
+    {
+      "id": "da_demonvision19_deathbringer",
+      "tier": "gold"
+    },
+    {
+      "id": "da_demonvision19_rockallnite",
+      "tier": "gold"
+    },
+    {
+      "id": "da_diversification",
+      "tier": "gold"
+    },
+    {
+      "id": "da_doubletrouble",
+      "tier": "gold"
+    },
+    {
+      "id": "da_earlylearnings",
+      "tier": "gold"
+    },
+    {
+      "id": "da_electrochargei",
+      "tier": "silver"
+    },
+    {
+      "id": "da_electrochargeii",
+      "tier": "gold"
+    },
+    {
+      "id": "da_elise19_heroaugment",
+      "tier": "silver"
+    },
+    {
+      "id": "da_epoch",
+      "tier": "gold"
+    },
+    {
+      "id": "da_expectedunexpectedness",
+      "tier": "prismatic"
+    },
+    {
+      "id": "da_expedition",
+      "tier": "silver"
+    },
+    {
+      "id": "da_experiencedshopper",
+      "tier": "gold"
+    },
+    {
+      "id": "da_extrabuckles",
+      "tier": "silver"
+    },
+    {
+      "id": "da_fastcannon_i",
+      "tier": "silver"
+    },
+    {
+      "id": "da_fastcannon_ii",
+      "tier": "gold"
+    },
+    {
+      "id": "da_flexible",
+      "tier": "prismatic"
+    },
+    {
+      "id": "da_flowingtears",
+      "tier": "silver"
+    },
+    {
+      "id": "da_forgedinstrength",
+      "tier": "prismatic"
+    },
+    {
+      "id": "da_frontlinefoundation",
+      "tier": "gold"
+    },
+    {
+      "id": "da_futurefocused",
+      "tier": "silver"
+    },
+    {
+      "id": "da_glitterbomb19_rerollexe",
+      "tier": "gold"
+    },
+    {
+      "id": "da_golddestiny",
+      "tier": "gold"
+    },
+    {
+      "id": "da_goldengamble",
+      "tier": "prismatic"
+    },
+    {
+      "id": "da_goodforsomethingi",
+      "tier": "silver"
+    },
+    {
+      "id": "da_hardbargain",
+      "tier": "gold"
+    },
+    {
+      "id": "da_heartofsteel",
+      "tier": "gold"
+    },
+    {
+      "id": "da_hedgefund",
+      "tier": "prismatic"
+    },
+    {
+      "id": "da_heroicgrabbag",
+      "tier": "gold"
+    },
+    {
+      "id": "da_hustler",
+      "tier": "gold"
+    },
+    {
+      "id": "da_infinityprotection",
+      "tier": "gold"
+    },
+    {
+      "id": "da_investmentstrategy",
+      "tier": "prismatic"
+    },
+    {
+      "id": "da_investmentstrategyi",
+      "tier": "gold"
+    },
+    {
+      "id": "da_ionicspark19_foreverburningbrighter",
+      "tier": "gold"
+    },
+    {
+      "id": "da_ionicspark19_lightupthesky",
+      "tier": "gold"
+    },
+    {
+      "id": "da_ironassets",
+      "tier": "silver"
+    },
+    {
+      "id": "da_itemgrabbag",
+      "tier": "silver"
+    },
+    {
+      "id": "da_jazz19_digonthis",
+      "tier": "gold"
+    },
+    {
+      "id": "da_keepingtempo",
+      "tier": "silver"
+    },
+    {
+      "id": "da_kennen19_heroaugment",
+      "tier": "silver"
+    },
+    {
+      "id": "da_kickstart",
+      "tier": "silver"
+    },
+    {
+      "id": "da_kingslayer",
+      "tier": "silver"
+    },
+    {
+      "id": "da_lategamescaling",
+      "tier": "gold"
+    },
+    {
+      "id": "da_latentforge",
+      "tier": "silver"
+    },
+    {
+      "id": "da_legionofthrees",
+      "tier": "gold"
+    },
+    {
+      "id": "da_levelup",
+      "tier": "prismatic"
+    },
+    {
+      "id": "da_lillia19_heroaugment",
+      "tier": "silver"
+    },
+    {
+      "id": "da_livingforge",
+      "tier": "prismatic"
+    },
+    {
+      "id": "da_luckygloves",
+      "tier": "prismatic"
+    },
+    {
+      "id": "da_moneyhungry_notbroken",
+      "tier": "gold"
+    },
+    {
+      "id": "da_noscoutnopivot",
+      "tier": "gold"
+    },
+    {
+      "id": "da_oceansong19_econaugment",
+      "tier": "prismatic"
+    },
+    {
+      "id": "da_olaf19_heroaugment",
+      "tier": "silver"
+    },
+    {
+      "id": "da_omelas",
+      "tier": "gold"
+    },
+    {
+      "id": "da_onetwosthree",
+      "tier": "silver"
+    },
+    {
+      "id": "da_pandorasbench",
+      "tier": "silver"
+    },
+    {
+      "id": "da_pandorasitemsi",
+      "tier": "silver"
+    },
+    {
+      "id": "da_pandorasitemsiii",
+      "tier": "prismatic"
+    },
+    {
+      "id": "da_pandorasitemsiiminus",
+      "tier": "gold"
+    },
+    {
+      "id": "da_patienceisavirtue",
+      "tier": "silver"
+    },
+    {
+      "id": "da_patientstudy",
+      "tier": "gold"
+    },
+    {
+      "id": "da_pentakill19_gatheringstorm",
+      "tier": "gold"
+    },
+    {
+      "id": "da_pinata",
+      "tier": "gold"
+    },
+    {
+      "id": "da_portableforge",
+      "tier": "gold"
+    },
+    {
+      "id": "da_prismaticdestiny",
+      "tier": "prismatic"
+    },
+    {
+      "id": "da_prismaticticket",
+      "tier": "prismatic"
+    },
+    {
+      "id": "da_promisedprotection",
+      "tier": "gold"
+    },
+    {
+      "id": "da_quickstreaks",
+      "tier": "silver"
+    },
+    {
+      "id": "da_radiantrelic",
+      "tier": "prismatic"
+    },
+    {
+      "id": "da_renegade19_highrolling",
+      "tier": "gold"
+    },
+    {
+      "id": "da_renekton19_heroaugment",
+      "tier": "gold"
+    },
+    {
+      "id": "da_replication",
+      "tier": "gold"
+    },
+    {
+      "id": "da_salvagebin",
+      "tier": "gold"
+    },
+    {
+      "id": "da_seraphimsstaff",
+      "tier": "gold"
+    },
+    {
+      "id": "da_sett19_heroaugment",
+      "tier": "silver"
+    },
+    {
+      "id": "da_shimmerscaleessence",
+      "tier": "prismatic"
+    },
+    {
+      "id": "da_shoppingspree",
+      "tier": "prismatic"
+    },
+    {
+      "id": "da_silverdestiny",
+      "tier": "silver"
+    },
+    {
+      "id": "da_silverspoon",
+      "tier": "silver"
+    },
+    {
+      "id": "da_slammin",
+      "tier": "gold"
+    },
+    {
+      "id": "da_sliceoflife",
+      "tier": "silver"
+    },
+    {
+      "id": "da_slightlymagicroll",
+      "tier": "silver"
+    },
+    {
+      "id": "da_sololeveling",
+      "tier": "gold"
+    },
+    {
+      "id": "da_soloplate",
+      "tier": "gold"
+    },
+    {
+      "id": "da_speedydoublekill",
+      "tier": "gold"
+    },
+    {
+      "id": "da_spiritofredemption",
+      "tier": "gold"
+    },
+    {
+      "id": "da_spreadingroots",
+      "tier": "gold"
+    },
+    {
+      "id": "da_staroftheshow",
+      "tier": "prismatic"
+    },
+    {
+      "id": "da_statsonstats",
+      "tier": "silver"
+    },
+    {
+      "id": "da_statsonstatsii",
+      "tier": "gold"
+    },
+    {
+      "id": "da_swiftstriker19_deathbyathousandcuts",
+      "tier": "gold"
+    },
+    {
+      "id": "da_tacticianskitchen",
+      "tier": "prismatic"
+    },
+    {
+      "id": "da_teambuilding",
+      "tier": "silver"
+    },
+    {
+      "id": "da_thatsthatespresso",
+      "tier": "gold"
+    },
+    {
+      "id": "da_thetower",
+      "tier": "silver"
+    },
+    {
+      "id": "da_thetraittree",
+      "tier": "prismatic"
+    },
+    {
+      "id": "da_threefourtime",
+      "tier": "silver"
+    },
+    {
+      "id": "da_timeskip",
+      "tier": "gold"
+    },
+    {
+      "id": "da_tradesector",
+      "tier": "gold"
+    },
+    {
+      "id": "da_traitladder",
+      "tier": "prismatic"
+    },
+    {
+      "id": "da_truedamage19_painintopassion",
+      "tier": "prismatic"
+    },
+    {
+      "id": "da_upwardmobility",
+      "tier": "prismatic"
+    },
+    {
+      "id": "da_urf",
+      "tier": "gold"
+    },
+    {
+      "id": "da_warpath",
+      "tier": "gold"
+    },
+    {
+      "id": "da_westicktogether",
+      "tier": "prismatic"
+    },
+    {
+      "id": "da_worldtour",
+      "tier": "silver"
+    },
+    {
+      "id": "da_worththewait",
+      "tier": "gold"
+    },
+    {
+      "id": "da_worththewaitii",
+      "tier": "prismatic"
+    },
+    {
+      "id": "da_wovenmagic",
+      "tier": "gold"
+    },
+    {
+      "id": "da_youngandwildandfree",
+      "tier": "silver"
+    },
+    {
+      "id": "da_zzrotaugment",
+      "tier": "gold"
     }
   ]
 }

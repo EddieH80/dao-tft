@@ -4,6 +4,7 @@ import compAugmentsJson from "./comp-augments.json";
 import { applyCompAugments } from "./compAugments";
 import { AUGMENT_STRENGTH_BONUS, CompAugmentsSchema, CompSchema, MAX_COMP_AUGMENTS, type Comp } from "./schema";
 import { validateAliases, validateComps } from "./validate";
+import { catalog as set18Catalog } from "@/engine/fixtures";
 
 describe("curated comps", () => {
   it("are all consistent with the Community Dragon snapshot", () => {
@@ -86,7 +87,10 @@ describe("comp-augments.json", () => {
 });
 
 describe("applyCompAugments", () => {
-  const comp: Comp = { ...comps[0], style: "fast-8" };
+  // The merge logic, on frozen Set 18 augments (src/engine/fixtures.ts), with a comp that has no
+  // TFT Academy picks of its own (the fallback has its own test below).
+  const catalog = set18Catalog;
+  const comp: Comp = { ...comps[0], style: "fast-8", academyAugments: undefined };
   const file = (entries: unknown[], rules: unknown[] = []) =>
     CompAugmentsSchema.parse({ ...compAugmentsJson, comps: { [comp.slug]: entries }, rules });
 
@@ -139,6 +143,7 @@ describe("applyCompAugments", () => {
   it("reports unknown augments, repeats, unknown comps and lists left in comp files", () => {
     const bad = CompAugmentsSchema.parse({
       ...compAugmentsJson,
+      rules: [],
       comps: {
         [comp.slug]: [
           { augment: "DA_Nope", strength: "good" },

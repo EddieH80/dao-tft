@@ -1,10 +1,7 @@
 import { describe, expect, it } from "vitest";
-import aliasesJson from "@/data/aliases.json";
-import augments21 from "@/data/augments-2-1.json";
-import augments32 from "@/data/augments-3-2.json";
-import augments42 from "@/data/augments-4-2.json";
-import { AliasesSchema, StageAugmentsSchema } from "@/data/schema";
-import { catalog, economyModel } from "./fixtures";
+import { StageAugmentsSchema } from "@/data/schema";
+// Frozen Set 18 data (see fixtures.ts).
+import { aliases, augments21, augments32, augments42, catalog, economyModel } from "./fixtures";
 import {
   QuickLexicon,
   advanceRound,
@@ -23,7 +20,7 @@ const pool = (stage: string, json: unknown) => ({
 });
 const ctx: QuickContext = {
   catalog,
-  lexicon: new QuickLexicon(catalog, AliasesSchema.parse(aliasesJson)),
+  lexicon: new QuickLexicon(catalog, aliases),
   model: economyModel,
   augmentRounds: [pool("2-1", augments21), pool("3-2", augments32), pool("4-2", augments42)],
 };

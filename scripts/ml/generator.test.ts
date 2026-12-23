@@ -1,16 +1,18 @@
 import { describe, expect, it } from "vitest";
 import { StateUpdateSchema } from "../../src/assistant/contract";
 import { Deduper, normText, wordSignature } from "./dedupe";
-import { generate } from "./generate";
+import { DATA_SNAPSHOTS, DATA_VERSION, generate } from "./generate";
 import { LabelBuilder, canonical, serialize } from "./labels";
 import { assemble, hasQuickOnlyToken, typo, type Piece } from "./render";
 import { Rng } from "./rng";
 import { splitStats } from "./stats";
 import * as T from "./templates";
 import { SHARED_TEMPLATES, type Template } from "./templates";
+import { loadSnapshot } from "./snapshots";
 import { buildVocab, pluralize, resolveName, romanKey } from "./vocab";
 
-const v = buildVocab();
+// Set 18 names: the snapshot the current data version was generated from (DATA_SNAPSHOTS).
+const v = buildVocab(loadSnapshot(DATA_SNAPSHOTS[DATA_VERSION]));
 
 /** An Rng whose picks follow a script (indexes into each list); everything else is seeded. */
 class ScriptRng extends Rng {

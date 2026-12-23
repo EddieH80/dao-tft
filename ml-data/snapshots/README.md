@@ -10,16 +10,19 @@ match its manifest.
 
 | Archive | Set | Snapshot fetched | Pinned by |
 |---|---|---|---|
-| `set18-2026-11-14` | 18 | 2026-11-05 | test sets `synthetic-v1`, `real`, `real-2`; data `v1`, `v2` |
+| `set18-2026-11-14` | 18 | 2026-11-05 | test sets `synthetic-v1`, `real`; data `v1`, `v2`; the engine and quick-bar tests |
+| `set19-2026-12-22` | 19 | 2026-12-22 (tactics.tools) | test set `real-2` |
 
 - **Never edit an archive.** A new set or data refresh gets a new folder:
   `npm run ml:archive-snapshot -- --id <id>` copies the current `src/data/` files.
 - Pins: `SYNTHETIC_TEST_SNAPSHOT` in `scripts/ml/eval/testsets.ts`, `REAL_TEST_SNAPSHOTS` in
   `scripts/ml/real-test.ts`, `DATA_SNAPSHOTS` in `scripts/ml/generate.ts`. Set a pin before making
   the set or data version; never change it after.
-- Moving to a new set (planned for Set 19 on its own branch): archive the new data, bump
-  `DATA_VERSION` and pin it to the new archive, and leave the existing pins alone. The steps are in
-  `docs/ml-plan.md` (decision log 2026-12-22).
+- Moving to a new set: archive the new data and leave the existing pins alone. A data version is
+  always generated from its own archive, so new-set training data is a new `DATA_VERSION` pinned
+  to the new archive. See `docs/ml-plan.md` (decision log 2026-12-22).
+- `set19-2026-12-22`'s manifest says `dirty: true`: it was copied before the Set 19 data was
+  committed. The sha256 values pin the exact files either way.
 - `set18-2026-11-14` is byte-identical to the `src/data/` files every result up to 2026-12-22 used:
   `snapshot.json` last changed 2026-11-05 and `aliases.json` 2026-11-14, and data v1's manifest records
   the same snapshot sha256.

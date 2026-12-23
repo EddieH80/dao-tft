@@ -1,7 +1,9 @@
 name: Refresh data
 
-# Pulls the latest meta every day: the Community Dragon snapshot, TFT Academy's
-# comps and tactics.tools' item stats. If the data changed and the full check
+# Pulls the latest meta every day: the Set 19 snapshot and augment pools from
+# tactics.tools (Community Dragon had no Set 19 when the app moved to it; switch
+# back to `npm run fetch-data` once it does), TFT Academy's comps and
+# tactics.tools' item stats. If the data changed and the full check
 # passes, it is committed to main and Vercel deploys it. A patch that renames an
 # id, or removes an augment, is repaired in the hand-kept files first
 # (npm run reconcile-data), and each repair is listed in the commit. If the
@@ -35,13 +37,13 @@ jobs:
       - run: npm ci
 
       # The comp and item scripts read the snapshot, so it goes first.
-      - run: npm run fetch-data
+      - run: npm run fetch-tactics-set
       - name: npm run fetch-comps
         run: |
           set -o pipefail
           npm run --silent fetch-comps | tee "$RUNNER_TEMP/comps.log"
       - run: npm run fetch-items
-      # Compares the new snapshot with the committed one, so it runs after fetch-data.
+      # Compares the new snapshot with the committed one, so it runs after fetch-tactics-set.
       - name: npm run reconcile-data
         run: |
           set -o pipefail

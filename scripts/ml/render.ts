@@ -3,7 +3,6 @@
  * of text is rendered together with what it contributes to the label, so the
  * label can only contain what the text says.
  */
-import { catalog } from "../../src/data";
 import type { Mention, StateUpdate } from "../../src/assistant/contract";
 import { LabelBuilder, type Category, type ListKey } from "./labels";
 import type { Rng } from "./rng";
@@ -352,7 +351,7 @@ function craftPiece(c: Ctx, st: GameSample): Piece {
   const held = fresh(c, st.items).filter((e) => e.sub === "item");
   const e = held.length ? c.rng.pick(held) : randomOf(c, completedItems(c.v));
   const item = renderMention(c, e);
-  const recipe = catalog.hasItem(e.id) ? catalog.item(e.id).components : null;
+  const recipe = c.v.catalog.hasItem(e.id) ? c.v.catalog.item(e.id).components : null;
   // The recipe is said but not labeled (rule 10); its names are typed like any other.
   const parts = recipe
     ? (recipe.map((id) => chooseName(c, c.v.byId.get(id)!).one) as [string, string])
@@ -664,8 +663,8 @@ function reforgePiece(c: Ctx, st: GameSample): Piece {
     ["used-up", 25],
   ] as const);
   if (kind === "used-up") {
-    const item = randomOf(c, completedItems(c.v).filter((e) => catalog.hasItem(e.id)));
-    const recipe = catalog.item(item.id).components;
+    const item = randomOf(c, completedItems(c.v).filter((e) => c.v.catalog.hasItem(e.id)));
+    const recipe = c.v.catalog.item(item.id).components;
     const comp = c.v.byId.get(recipe[0])!;
     c.used.add(comp.id);
     const from = chooseName(c, comp).one;

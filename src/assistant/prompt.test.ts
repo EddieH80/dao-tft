@@ -1,7 +1,8 @@
 import { existsSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
-import { aliases, catalog } from "@/data";
+// Frozen Set 18 data (src/engine/fixtures.ts): the examples and fixtures here use Set 18 names.
+import { aliases, catalog } from "@/engine/fixtures";
 import { QuickLexicon, normalize } from "@/engine/quick";
 import { normText, wordSignature } from "../../scripts/ml/dedupe";
 import { canonical } from "../../scripts/ml/labels";

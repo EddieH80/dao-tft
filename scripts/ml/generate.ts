@@ -15,27 +15,28 @@ import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { StateUpdateSchema } from "../../src/assistant/contract";
-import { augmentStages, catalog, patch } from "../../src/data";
 import { Deduper, type DupKind } from "./dedupe";
 import { serialize } from "./labels";
 import { makeExample, type Example } from "./render";
 import { Rng } from "./rng";
 import { sampleGame } from "./sample";
 import { splitStats, statsMarkdown, type SplitStats } from "./stats";
-import { currentMatchesSnapshot } from "./snapshots";
+import { loadSnapshot, snapshotManifest, type GameData } from "./snapshots";
 import type { Pool } from "./templates";
 import { buildVocab } from "./vocab";
 
 /**
  * Bump when the generator's output changes for the same seed, so old and new sets aren't mixed.
- * Also bump it when src/data changes (a refresh or a new set): a data version is tied to one
- * snapshot, below.
+ * A data version is generated from one archived snapshot (below), never from the live src/data,
+ * so it can be regenerated exactly after the app's data moves on. Data for a new set is a new
+ * version with a new archive.
  */
 export const DATA_VERSION = "v2";
 /**
- * The game data (an archive in ml-data/snapshots/) each data version was generated from. Train
- * and val prompts read names from it, so re-exporting an old version after src/data moves on still
- * matches its messages. A new version gets a new archive first (npm run ml:archive-snapshot).
+ * The game data (an archive in ml-data/snapshots/) each data version is generated from. The
+ * generator and the train and val prompt export read names from it, so regenerating or
+ * re-exporting a version after src/data moves on gives the same result. A new version gets a new
+ * archive first (npm run ml:archive-snapshot).
  */
 export const DATA_SNAPSHOTS: Record<string, string> = {
   v1: "set18-2026-11-14",
@@ -75,8 +76,16 @@ const POOLS = ["train", "val", "test"] as const;
  * Generates the requested splits, in the order train, val, test. A later split never repeats an
  * earlier split's text, and no split repeats a text in `exclude` (the frozen test set).
  */
-export function generate(opts: { seed: number; train?: number; val?: number; test?: number; exclude?: Deduper }): Generated {
-  const v = buildVocab();
+export function generate(opts: {
+  seed: number;
+  train?: number;
+  val?: number;
+  test?: number;
+  exclude?: Deduper;
+  /** Defaults to the current data version's archive (DATA_SNAPSHOTS). */
+  data?: GameData;
+}): Generated {
+  const v = buildVocab(opts.data ?? loadSnapshot(DATA_SNAPSHOTS[DATA_VERSION]));
   const zero = () => ({ exact: 0, near: 0, acrossSplits: 0 });
   const kept: Record<Pool, Deduper> = { train: new Deduper(), val: new Deduper(), test: new Deduper() };
   const removed: Generated["removed"] = { train: zero(), val: zero(), test: zero() };
@@ -155,27 +164,22 @@ function arg(name: string, fallback: number | string) {
 }
 
 function main() {
-  // The generator reads the live src/data; refuse to write a version from data it isn't tied to.
   const pin = DATA_SNAPSHOTS[DATA_VERSION];
   if (!pin) throw new Error(`DATA_VERSION ${DATA_VERSION} has no entry in DATA_SNAPSHOTS`);
-  if (!currentMatchesSnapshot(pin)) {
-    throw new Error(
-      `src/data no longer matches ${pin}, which data ${DATA_VERSION} is tied to. Archive the current data ` +
-        `(npm run ml:archive-snapshot -- --id <id>), bump DATA_VERSION, and add it to DATA_SNAPSHOTS.`,
-    );
-  }
+  const data = loadSnapshot(pin);
+  const archive = snapshotManifest(pin);
   const seed = arg("seed", 1);
   const sizes = { train: arg("train", 20000), val: arg("val", 1000) };
   const dir = resolve(ROOT, arg("out", "ml-data"), DATA_VERSION);
   const started = Date.now();
   const frozen = frozenTestTexts();
-  const g = generate({ seed, ...sizes, exclude: frozen.texts });
+  const g = generate({ seed, ...sizes, exclude: frozen.texts, data });
 
   mkdirSync(dir, { recursive: true });
   for (const pool of ["train", "val"] as const) {
     writeFileSync(resolve(dir, `${pool}.jsonl`), g[pool].map((r) => JSON.stringify(r)).join("\n") + "\n");
   }
-  const snapshot = catalog.snapshot;
+  const snapshot = data.catalog.snapshot;
   const manifest = {
     dataVersion: DATA_VERSION,
     generator: "scripts/ml/generate.ts",
@@ -190,11 +194,11 @@ function main() {
       set: snapshot.set,
       fetchedAt: snapshot.fetchedAt,
       source: snapshot.source,
-      sha256: sha256("src/data/snapshot.json"),
+      sha256: archive.files["snapshot.json"],
+      archive: pin,
     },
-    aliasesSha256: sha256("src/data/aliases.json"),
-    augmentPoolsPatch: augmentStages[0].patch,
-    compsPatch: patch,
+    aliasesSha256: archive.files["aliases.json"],
+    augmentPoolsPatch: data.augmentStages[0].patch,
     contract: {
       doc: "docs/ml-state-contract.md",
       docSha256: sha256("docs/ml-state-contract.md"),
