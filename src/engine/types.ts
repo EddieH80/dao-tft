@@ -34,6 +34,8 @@ export interface GameState {
   gold: number | null;
   hp: number | null;
   stage: string | null;
+  /** Set 19's galaxy for this game (a src/data/galaxies.json id); absent or null when not named. */
+  galaxy?: string | null;
 }
 
 /** A target item with its recipe resolved against the catalog. */
@@ -100,6 +102,11 @@ export interface Recommendation {
   orphanPenalty: number;
   /** Why a taken augment rules this comp out; empty while it is playable. */
   unplayable: string[];
+  /** What the game's galaxy adds (src/data/galaxy-rules.json), with the reasons shown on the card. */
+  galaxyBonus: number;
+  galaxyNotes: string[];
+  /** Why the game's galaxy rules this comp out; empty while it is playable. */
+  galaxyUnplayable: string[];
   /** Whether the player's gold, level, HP and stage can reach this comp's style; null while unknown. */
   economy: StyleOutlook | null;
   tags: RecTag[];

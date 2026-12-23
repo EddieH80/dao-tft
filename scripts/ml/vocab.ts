@@ -10,7 +10,7 @@ import { QuickLexicon, normalize } from "../../src/engine/quick";
 import { AUGMENT_SELECTIONS } from "../../src/assistant/contract";
 import { CURRENT_DATA, type GameData } from "./snapshots";
 
-export type Kind = "component" | "item" | "unit" | "augment";
+export type Kind = "component" | "item" | "unit" | "augment" | "galaxy";
 export type Selection = (typeof AUGMENT_SELECTIONS)[number];
 
 /** One way to type a name. */
@@ -73,7 +73,7 @@ export function aliasDisplay(key: string): string {
  * words, never used as a shortened name.
  */
 const RESERVED = new Set([
-  ...["level", "gold", "stage", "round", "star", "board", "team", "next", "undo", "no", "and", "my"],
+  ...["level", "gold", "stage", "round", "star", "board", "team", "next", "undo", "no", "and", "my", "galaxy"],
   ...["edge", "hand", "last", "spear", "giant", "gain", "hold", "slam", "build", "made", "going", "time"],
 ]);
 
@@ -166,6 +166,7 @@ export function buildVocab(data: GameData = CURRENT_DATA): Vocab {
       }))
       // Augments no selection offers can't be taken.
       .filter((a) => a.selections.length),
+    ...catalog.galaxies.map((g) => ({ id: g.id, kind: "galaxy" as const, name: g.name })),
   ].filter((e) => !e.name.includes(",")); // "One, Two, Five!": commas separate mentions
 
   const entities: Entity[] = [];
@@ -207,7 +208,7 @@ export function buildVocab(data: GameData = CURRENT_DATA): Vocab {
     if (surfaces.length) entities.push({ ...e, surfaces });
   }
 
-  const byKind = { component: [], item: [], unit: [], augment: [] } as Record<Kind, Entity[]>;
+  const byKind = { component: [], item: [], unit: [], augment: [], galaxy: [] } as Record<Kind, Entity[]>;
   for (const e of entities) byKind[e.kind].push(e);
   return { entities, byKind, byId: new Map(entities.map((e) => [e.id, e])), lexicon, pools, catalog, dataId: data.id };
 }

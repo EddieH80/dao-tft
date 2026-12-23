@@ -36,7 +36,7 @@ import { serialize } from "../labels";
 import { loadSnapshot } from "../snapshots";
 import { buildVocab } from "../vocab";
 import { gitInfo } from "./predictions";
-import { ROOT, availableRealTestSets, loadTestSet, sha256, snapshotInfo, testSetVocab, type TestSetKey } from "./testsets";
+import { ROOT, availableRealTestSets, availableSyntheticTestSets, loadTestSet, sha256, snapshotInfo, testSetVocab, type TestSetKey } from "./testsets";
 
 /** The contract as a JSON Schema, written next to the prompts (src/assistant/json-schema.ts). */
 export const SCHEMA_FILE = "state-update.schema.json";
@@ -255,8 +255,9 @@ function main() {
     writeFileSync(path, content);
     console.log(`Wrote ${relative(ROOT, path)} (sha256 ${sha256(content).slice(0, 12)})`);
   }
-  // A real file with no confirmed rows yet (a new batch being labeled) is skipped.
-  for (const test of ["synthetic", ...availableRealTestSets()] as const) {
+  // A real file with no confirmed rows yet (a new batch being labeled) is skipped, as is a synthetic
+  // test set not generated yet.
+  for (const test of [...availableSyntheticTestSets(), ...availableRealTestSets()]) {
     const { header, rows, stats } = exportPrompts(test, version);
     const path = resolve(dir, `${header.testSet}.jsonl`);
     writeFileSync(path, [header, ...rows].map((r) => JSON.stringify(r)).join("\n") + "\n");

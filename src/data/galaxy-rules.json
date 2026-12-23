@@ -1,0 +1,222 @@
+{
+  "set": 19,
+  "checkedAt": "2026-12-22",
+  "source": "The player's calls (2026-12-22)",
+  "note": "Hand-edited. Every galaxy in galaxies.json is listed; [] means no effect. A rule applies when every condition in when holds: styles (comp style), units (the end board has one), heroAugment (silver, gold or any: the tier of the comp's hero augment at 2-1), emblems (its key items include an emblem). effect: favored, slight or tiny add the score set in strengths; unplayable rules the comp out for this galaxy. A comp matching several rules of one galaxy gets the strongest. note is shown on the comp's card.",
+  "strengths": {
+    "favored": 0.15,
+    "slight": 0.08,
+    "tiny": 0.04
+  },
+  "heroAugmentPattern": "_heroaugment$",
+  "galaxies": {
+    "galaxy-augment-crescendo": [
+      {
+        "when": {
+          "heroAugment": "silver"
+        },
+        "effect": "tiny",
+        "note": "The Augment Crescendo galaxy slightly helps comps built on a silver hero augment."
+      },
+      {
+        "when": {
+          "heroAugment": "gold"
+        },
+        "effect": "unplayable",
+        "note": "Augment Crescendo galaxy: gold hero augments can't be offered at 2-1, so this comp's hero augment is out of reach."
+      }
+    ],
+    "galaxy-cheaper-levels": [
+      {
+        "when": {
+          "styles": [
+            "fast-8",
+            "fast-9"
+          ]
+        },
+        "effect": "favored",
+        "note": "The Cheaper Levels galaxy favors fast 8 and fast 9 comps."
+      }
+    ],
+    "galaxy-golden-gala": [],
+    "galaxy-scouting-party": [],
+    "galaxy-completed-item-anvil": [],
+    "galaxy-component-anvils": [],
+    "galaxy-gold-subscription": [
+      {
+        "when": {
+          "styles": [
+            "reroll-3",
+            "fast-8",
+            "fast-9"
+          ]
+        },
+        "effect": "favored",
+        "note": "The Gold Subscription galaxy favors more expensive comps: 3-cost rerolls, fast 8 and fast 9."
+      }
+    ],
+    "galaxy-golden-finale": [],
+    "galaxy-golden-prelude": [
+      {
+        "when": {
+          "heroAugment": "gold"
+        },
+        "effect": "tiny",
+        "note": "The Golden Prelude galaxy slightly helps comps built on a gold hero augment."
+      }
+    ],
+    "galaxy-gwens-gifts": [],
+    "galaxy-item-forge": [],
+    "galaxy-reroll-subscription": [
+      {
+        "when": {
+          "styles": [
+            "reroll-1",
+            "reroll-2",
+            "reroll-3"
+          ]
+        },
+        "effect": "favored",
+        "note": "The Reroll Subscription galaxy favors reroll comps."
+      },
+      {
+        "when": {
+          "units": [
+            "DA_Seraphine19_Indie"
+          ]
+        },
+        "effect": "favored",
+        "note": "The Reroll Subscription galaxy favors comps that use Seraphine."
+      }
+    ],
+    "galaxy-scuttle-party": [
+      {
+        "when": {
+          "styles": [
+            "reroll-3",
+            "fast-8",
+            "fast-9"
+          ]
+        },
+        "effect": "favored",
+        "note": "The Scuttle Party galaxy favors more expensive comps: 3-cost rerolls, fast 8 and fast 9."
+      }
+    ],
+    "galaxy-2-cost-start": [
+      {
+        "when": {
+          "styles": [
+            "reroll-2"
+          ]
+        },
+        "effect": "slight",
+        "note": "The 2 Cost Start galaxy slightly favors 2-cost rerolls."
+      }
+    ],
+    "galaxy-3-cost-start": [
+      {
+        "when": {
+          "styles": [
+            "reroll-3"
+          ]
+        },
+        "effect": "slight",
+        "note": "The 3 Cost Start galaxy slightly favors 3-cost rerolls."
+      }
+    ],
+    "galaxy-upgraded-start": [
+      {
+        "when": {
+          "styles": [
+            "reroll-1"
+          ]
+        },
+        "effect": "slight",
+        "note": "The Upgraded Start galaxy slightly favors 1-cost rerolls."
+      }
+    ],
+    "galaxy-beat-drop": [],
+    "galaxy-emblem-ensemble": [
+      {
+        "when": {
+          "emblems": true
+        },
+        "effect": "favored",
+        "note": "The Emblem Ensemble galaxy favors comps built around emblems."
+      }
+    ],
+    "galaxy-prismatic-finale": [],
+    "galaxy-prismatic-opener": [
+      {
+        "when": {
+          "heroAugment": "any"
+        },
+        "effect": "unplayable",
+        "note": "Prismatic Opener galaxy: hero augment comps aren't playable."
+      }
+    ],
+    "galaxy-prismatic-party": [
+      {
+        "when": {
+          "styles": [
+            "reroll-3",
+            "fast-8",
+            "fast-9"
+          ]
+        },
+        "effect": "slight",
+        "note": "The Prismatic Party galaxy slightly favors more expensive comps."
+      }
+    ],
+    "galaxy-star-attraction": [
+      {
+        "when": {
+          "styles": [
+            "fast-8",
+            "fast-9"
+          ]
+        },
+        "effect": "favored",
+        "note": "The Star Attraction galaxy favors fast 8 and fast 9 boards."
+      }
+    ],
+    "galaxy-lucky-treasure": [
+      {
+        "when": {
+          "styles": [
+            "reroll-1",
+            "reroll-2",
+            "reroll-3"
+          ]
+        },
+        "effect": "slight",
+        "note": "The Lucky Treasure galaxy slightly favors reroll comps."
+      }
+    ],
+    "galaxy-prismatic-tour": [
+      {
+        "when": {
+          "styles": [
+            "reroll-3",
+            "fast-8",
+            "fast-9"
+          ]
+        },
+        "effect": "favored",
+        "note": "The Prismatic Tour galaxy favors more expensive comps: 3-cost rerolls, fast 8 and fast 9."
+      }
+    ],
+    "galaxy-superstar": [
+      {
+        "when": {
+          "styles": [
+            "fast-8",
+            "fast-9"
+          ]
+        },
+        "effect": "slight",
+        "note": "The Superstar galaxy slightly favors fast 8 and fast 9 boards."
+      }
+    ]
+  }
+}

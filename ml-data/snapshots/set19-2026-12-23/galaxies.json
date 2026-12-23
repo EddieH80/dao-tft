@@ -1,0 +1,107 @@
+{
+  "set": 19,
+  "source": "Hand-kept from the player's list (no public source lists Set 19 galaxies)",
+  "checkedAt": "2026-12-22",
+  "galaxies": [
+    {
+      "id": "galaxy-augment-crescendo",
+      "name": "Augment Crescendo"
+    },
+    {
+      "id": "galaxy-cheaper-levels",
+      "name": "Cheaper Levels"
+    },
+    {
+      "id": "galaxy-golden-gala",
+      "name": "Golden Gala"
+    },
+    {
+      "id": "galaxy-scouting-party",
+      "name": "Scouting Party"
+    },
+    {
+      "id": "galaxy-completed-item-anvil",
+      "name": "Completed Item Anvil"
+    },
+    {
+      "id": "galaxy-component-anvils",
+      "name": "Component Anvils"
+    },
+    {
+      "id": "galaxy-gold-subscription",
+      "name": "Gold Subscription"
+    },
+    {
+      "id": "galaxy-golden-finale",
+      "name": "Golden Finale"
+    },
+    {
+      "id": "galaxy-golden-prelude",
+      "name": "Golden Prelude"
+    },
+    {
+      "id": "galaxy-gwens-gifts",
+      "name": "Gwen's Gifts"
+    },
+    {
+      "id": "galaxy-item-forge",
+      "name": "Item Forge"
+    },
+    {
+      "id": "galaxy-reroll-subscription",
+      "name": "Reroll Subscription"
+    },
+    {
+      "id": "galaxy-scuttle-party",
+      "name": "Scuttle Party"
+    },
+    {
+      "id": "galaxy-2-cost-start",
+      "name": "2 Cost Start"
+    },
+    {
+      "id": "galaxy-3-cost-start",
+      "name": "3 Cost Start"
+    },
+    {
+      "id": "galaxy-upgraded-start",
+      "name": "Upgraded Start"
+    },
+    {
+      "id": "galaxy-beat-drop",
+      "name": "Beat Drop"
+    },
+    {
+      "id": "galaxy-emblem-ensemble",
+      "name": "Emblem Ensemble"
+    },
+    {
+      "id": "galaxy-prismatic-finale",
+      "name": "Prismatic Finale"
+    },
+    {
+      "id": "galaxy-prismatic-opener",
+      "name": "Prismatic Opener"
+    },
+    {
+      "id": "galaxy-prismatic-party",
+      "name": "Prismatic Party"
+    },
+    {
+      "id": "galaxy-star-attraction",
+      "name": "Star Attraction"
+    },
+    {
+      "id": "galaxy-lucky-treasure",
+      "name": "Lucky Treasure"
+    },
+    {
+      "id": "galaxy-prismatic-tour",
+      "name": "Prismatic Tour"
+    },
+    {
+      "id": "galaxy-superstar",
+      "name": "Superstar"
+    }
+  ]
+}

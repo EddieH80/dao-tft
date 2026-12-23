@@ -5,8 +5,10 @@
  * - `val` (data v2): held out from training, for choosing a checkpoint. A slot with no val form
  *   falls back to its train forms, so a val row always has some held-out phrasing but may not be
  *   held out everywhere;
- * - `test`: data v1's test split, frozen since data v2 (docs/ml-plan.md, 2026-12-20). Its forms
- *   are kept here only so the checks can prove train and val never use them. Never edit them.
+ * - `test`: held-out forms for the synthetic test sets. Data v1's forms made synthetic-v1 (Set 18,
+ *   frozen since data v2, docs/ml-plan.md 2026-12-20): never edit them. Forms for the data v2
+ *   features were added for synthetic-v2 (Set 19, data v3, 2026-12-22), written from the contract
+ *   rules, never from a real-world test example. Train and val never use a test form.
  * A few forms have only one way to be written (a bare list of names, a quick-bar stage or sign);
  * those are marked "both" and listed in SHARED_TEMPLATES.
  *
@@ -169,6 +171,7 @@ type ArticleF = (name: string) => string;
 export const ARTICLE: Template<ArticleF>[] = [
   t("article.a", "train", true, (n) => withArticle(n)),
   t("article.one", "val", true, (n) => `one ${n}`),
+  t("article.single", "test", true, (n) => `a single ${n}`),
 ];
 
 /** A vague amount: the mention is left out (rule 6, A33). */
@@ -177,6 +180,8 @@ export const VAGUE: Template<(many: string) => string>[] = [
   t("vague.a-few", "train", true, (m) => `a few ${m}`),
   t("vague.several", "train", true, (m) => `several ${m}`),
   t("vague.a-bunch", "val", true, (m) => `a bunch of ${m}`),
+  t("vague.a-handful", "test", true, (m) => `a handful of ${m}`),
+  t("vague.lots", "test", true, (m) => `lots of ${m}`),
 ];
 
 type StarsF = (name: string, stars: number) => string;
@@ -244,6 +249,8 @@ export const PARTIAL_BOARD: Template<Frame>[] = [
   t("partial.have-on-board", "train", true, (l) => `have ${l} on board`),
   t("partial.also", "train", true, (l) => `also have ${l} on the board`),
   t("partial.in-my-comp", "val", true, (l) => `${l} in my comp`),
+  t("partial.fielded-on", "test", true, (l) => `${l} on the field`),
+  t("partial.on-board-rn", "test", true, (l) => `${l} on board rn`),
 ];
 
 /** Every augment: `clear: ["augments"]` plus `set`. */
@@ -252,6 +259,8 @@ export const AUGMENTS_FRAME: Template<Frame>[] = [
   t("augs.colon", "train", true, (l) => `augments: ${l}`),
   t("augs.my-augs", "train", true, (l) => `my augs are ${l}`),
   t("augs.are", "val", true, (l) => `augments are ${l}`),
+  t("augs.picked-so-far", "test", true, (l) => `my augments so far are ${l}`),
+  t("augs.my-augments-colon", "test", true, (l) => `my augments: ${l}`),
 ];
 
 /** Gaining components, items or units. */
@@ -289,6 +298,8 @@ export const STARRED: Template<StarsF>[] = [
   t("starred.verb-space", "train", true, (n, k) => `${k} starred ${n}`),
   t("starred.got-to", "train", true, (n, k) => `got ${n} to ${k} star`),
   t("starred.upgraded", "val", true, (n, k) => `upgraded ${n} to ${k} star`),
+  t("starred.went", "test", true, (n, k) => `${n} went ${k} star`),
+  t("starred.three-starred", "test", true, (n, k) => `just ${k}-starred ${n}`),
 ];
 
 /** `components` are the recipe's names, said but not labeled (rule 10). */
@@ -345,6 +356,26 @@ export const AUGMENT_ADD: Template<Frame>[] = [
   t("aug.locked-in", "val", true, (a) => `locked in ${a}`),
   t("aug.picked", "test", true, (a) => `picked ${a}`),
   t("aug.grabbed", "test", true, (a) => `grabbed ${a}`),
+];
+
+/**
+ * The game's galaxy (Set 19, rule 27): a galaxy name goes in `set`, like any held thing; the app
+ * resolves it and stores it as the galaxy. Only data with galaxies (data v3 on) uses these.
+ */
+export const GALAXY: Template<Frame>[] = [
+  t("galaxy.the-galaxy-is", "train", true, (g) => `the galaxy is ${g}`),
+  t("galaxy.galaxy-is", "train", true, (g) => `galaxy is ${g}`),
+  t("galaxy.colon", "train", true, (g) => `galaxy: ${g}`),
+  t("galaxy.n-galaxy", "train", true, (g) => `${g} galaxy`),
+  t("galaxy.its-a-game", "train", true, (g) => `it's a ${g} game`),
+  t("galaxy.this-game", "train", true, (g) => `${g} this game`),
+  t("galaxy.galaxys", "train", true, (g) => `galaxy's ${g}`),
+  t("galaxy.we-got", "train", true, (g) => `we got ${g} this game`),
+  t("galaxy.in-a", "train", true, (g) => `in a ${g} lobby`),
+  t("galaxy.this-galaxy-is", "val", true, (g) => `this galaxy is ${g}`),
+  t("galaxy.playing", "val", true, (g) => `playing ${g} galaxy`),
+  t("galaxy.galaxy-this-game", "test", true, (g) => `galaxy this game is ${g}`),
+  t("galaxy.is-the-galaxy", "test", true, (g) => `${g} is the galaxy`),
 ];
 
 /** An augment with its selection (rule 19). */
@@ -533,6 +564,8 @@ export const SALE: Template<SaleF>[] = [
   t("sale.for-g", "train", true, (u, n) => `sold ${u} for ${n}g`),
   t("sale.got-for", "train", true, (u, n) => `got ${n} gold for selling ${u}`),
   t("sale.cashed", "val", true, (u, n) => `cashed out ${u} for ${n}`),
+  t("sale.sold-off", "test", true, (u, n) => `sold off ${u} for ${n} gold`),
+  t("sale.dumped", "test", true, (u, n) => `dumped ${u} for ${n}`),
 ];
 
 /** Gold in from a source that isn't a tracked unit: goldChange +N only (rule 16b, A28e). */
@@ -544,6 +577,8 @@ export const GOLD_GAIN: Template<Num>[] = [
   t("gain.orb-gave", "train", true, (n) => `orb gave me ${n} gold`),
   t("gain.val-bench", "val", true, (n) => `sold my whole bench for ${n}`),
   t("gain.val-orb", "val", true, (n) => `${n} gold out of an orb`),
+  t("gain.test-bench", "test", true, (n) => `cleared my bench for ${n} gold`),
+  t("gain.test-orb", "test", true, (n) => `orb dropped ${n} gold`),
 ];
 
 /** Gold spent: goldChange −N (rule 16b, A28c). */
@@ -558,6 +593,8 @@ export const GOLD_SPEND: Template<Num>[] = [
   t("spend.rolled-away", "train", true, (n) => `rolled away ${n} gold`),
   t("spend.val-rerolled", "val", true, (n) => `rerolled ${n}`),
   t("spend.val-into-xp", "val", true, (n) => `put ${n} into xp`),
+  t("spend.test-burned", "test", true, (n) => `burned ${n} on rerolls`),
+  t("spend.test-levels", "test", true, (n) => `used ${n} gold on levels`),
 ];
 
 /** A unit bought with its price: add the unit, goldChange −N (rule 16b). */
@@ -565,6 +602,7 @@ export const BUY_FOR: Template<SaleF>[] = [
   t("buy.for", "train", true, (u, n) => `bought ${u} for ${n}`),
   t("buy.for-gold", "train", true, (u, n) => `bought ${u} for ${n} gold`),
   t("buy.val-paid", "val", true, (u, n) => `paid ${n} for ${u}`),
+  t("buy.test-picked-up", "test", true, (u, n) => `picked up ${u} for ${n} gold`),
 ];
 
 /** Buying xp up to a level: goldChange −N and the level (rules 15, 16b). */
@@ -574,6 +612,7 @@ export const XP_LEVEL: Template<XpLevelF>[] = [
   t("xp-level.go", "train", true, (n, l) => `spent ${n} on xp to go ${l}`),
   t("xp-level.bought", "train", true, (n, l) => `bought ${n} gold of xp to go ${l}`),
   t("xp-level.val", "val", true, (n, l) => `put ${n} into xp to go ${l}`),
+  t("xp-level.test-levelled", "test", true, (n, l) => `used ${n} gold to level up to ${l}`),
 ];
 
 /** Rolling down to a total: the total wins, the change is left out (rule 16b, A28d). */
@@ -582,6 +621,8 @@ export const ROLL_TO: Template<Num>[] = [
   t("roll-to.slow", "train", true, (n) => `slow rolled to ${n}`),
   t("roll-to.gold", "train", true, (n) => `rolled to ${n} gold`),
   t("roll-to.val", "val", true, (n) => `rolled until ${n}`),
+  t("roll-to.test-left", "test", true, (n) => `rolled and have ${n} gold left`),
+  t("roll-to.test-down", "test", true, (n) => `rolled it down to ${n}`),
 ];
 
 /** HP lost (N > 0 → −N) or healed (+N) (rule 17b). */
@@ -595,6 +636,8 @@ export const HP_CHANGE: Template<HpChangeF>[] = [
   t("hpc.healed-for", "train", true, { render: (n) => `healed for ${n}`, sign: 1 }),
   t("hpc.val-hit-for", "val", true, { render: (n) => `got hit for ${n}`, sign: -1 }),
   t("hpc.val-down", "val", true, { render: (n) => `down ${n} hp`, sign: -1 }),
+  t("hpc.test-lost-health", "test", true, { render: (n) => `lost ${n} health`, sign: -1 }),
+  t("hpc.test-gained", "test", true, { render: (n) => `gained ${n} hp back`, sign: 1 }),
 ];
 
 /** "new game" → newGame, alone (rule 26). */
@@ -604,6 +647,8 @@ export const NEW_GAME: Template<string>[] = [
   t("new.ok", "train", true, "ok new game"),
   t("new.time", "train", true, "new game time"),
   t("new.val", "val", true, "new game starting"),
+  t("new.test-lets", "test", true, "new game lets go"),
+  t("new.test-another", "test", true, "another new game"),
 ];
 
 /** Undo of the last entry or round, or "undo" after an explanation → {undo: true} (rule 25). */
@@ -618,6 +663,8 @@ export const UNDO_ENTRY: Template<string>[] = [
   t("undo.messed", "train", true, "messed that up, u"),
   t("undo.val-previous", "val", true, "undo previous entry"),
   t("undo.val-back", "val", true, "oops wrong one, undo"),
+  t("undo.test-that-entry", "test", true, "undo that last entry"),
+  t("undo.test-mistyped", "test", true, "mistyped that, undo"),
 ];
 
 /** "at N" alone: not level, HP or gold (rule 15, A21). */
@@ -625,6 +672,7 @@ export const AT_NUMBER: Template<Num>[] = [
   t("at-n.im-at", "train", true, (n) => `I'm at ${n}`),
   t("at-n.currently", "train", true, (n) => `currently at ${n}`),
   t("at-n.val", "val", true, (n) => `sitting at ${n}`),
+  t("at-n.test", "test", true, (n) => `I'm sitting at ${n} right now`),
 ];
 
 /** Stage forms the contract leaves out ("3.2", "stage 3" alone, out of range) (rule 18). */
@@ -632,6 +680,7 @@ export const BAD_STAGE: Template<(s: number, r: number) => string>[] = [
   t("bad-stage.dot", "train", false, (s, r) => `${s}.${r}`),
   t("bad-stage.alone", "train", true, (s) => `stage ${s}`),
   t("bad-stage.val", "val", true, (s, r) => `stage ${s}.${r}`),
+  t("bad-stage.test", "test", true, (s) => `on stage ${s}`),
 ];
 
 // ---- Data v2: the contract audit (docs/ml-plan.md, 2026-12-20) ----
@@ -639,6 +688,7 @@ export const BAD_STAGE: Template<(s: number, r: number) => string>[] = [
 /** Where something came from (rule 14b). Never labeled; "krugs" resolves to a unit but is still a source. */
 export const SOURCES_TRAIN = ["carousel", "the carousel", "an orb", "a blue orb", "a gold orb", "krugs", "wolves", "minions"];
 export const SOURCES_VAL = ["a loot orb", "raptors"];
+export const SOURCES_TEST = ["a rainbow orb", "a purple orb"];
 
 /** An item or component from a source: add it, the source isn't labeled (rule 14b). */
 type SourceF = (thing: string, source: string) => string;
@@ -647,6 +697,8 @@ export const FROM_SOURCE: Template<SourceF>[] = [
   t("src.got-off", "train", true, (x, s) => `got ${x} off ${s}`),
   t("src.took-from", "train", true, (x, s) => `took ${x} from ${s}`),
   t("src.val-pulled", "val", true, (x, s) => `pulled ${x} from ${s}`),
+  t("src.test-came-from", "test", true, (x, s) => `${x} came from ${s}`),
+  t("src.test-picked", "test", true, (x, s) => `picked ${x} out of ${s}`),
 ];
 
 /** A unit from a carousel or orb goes to the bench: nothing labeled (rule 14b). */
@@ -654,6 +706,7 @@ export const UNIT_FROM_SOURCE: Template<SourceF>[] = [
   t("src-unit.got", "train", true, (u, s) => `got ${u} from ${s}`),
   t("src-unit.took", "train", true, (u, s) => `took ${u} off ${s}`),
   t("src-unit.val", "val", true, (u, s) => `${u} dropped from ${s}`),
+  t("src-unit.test", "test", true, (u, s) => `${s} gave me ${u}`),
 ];
 
 /** A unit carrying an item from a carousel: only the item is added (rule 14b). */
@@ -662,6 +715,7 @@ export const CAROUSEL_CARRY: Template<CarriedF>[] = [
   t("carry.with", "train", true, (u, i) => `got ${u} with ${i} from carousel`),
   t("carry.holding", "train", true, (u, i) => `took ${u} with ${i} on it off carousel`),
   t("carry.val", "val", true, (u, i) => `carousel ${u} with ${i}`),
+  t("carry.test", "test", true, (u, i) => `grabbed ${u} holding ${i} on carousel`),
 ];
 
 /** An augment named as the source: add the thing, set the augment (with `at` if linked) (rule 14b). */
@@ -671,13 +725,16 @@ export const FROM_AUGMENT: Template<AugSourceF>[] = [
   t("aug-src.from", "train", true, { render: (x, a) => `got ${x} from ${a}`, linked: false }),
   t("aug-src.from-on", "train", true, { render: (x, a, s) => `got ${x} from my ${a} on ${s}`, linked: true }),
   t("aug-src.val", "val", true, { render: (x, a) => `${a} gave me ${x}`, linked: false }),
+  t("aug-src.test", "test", true, { render: (x, a) => `${x} came from ${a}`, linked: false }),
+  t("aug-src.test-at", "test", true, { render: (x, a, s) => `${a} at ${s} gave me ${x}`, linked: true }),
 ];
 
-/** A stage linked to something that isn't an augment: the stage is left out (rule 19). */
+/** A stage linked to something that isn't an augment: it's the stage, labeled (rule 19, player's call 2026-12-23). */
 export const AT_NON_AUGMENT: Template<SourceF>[] = [
   t("at-item.got-at", "train", true, (x, s) => `got ${x} at ${s}`),
   t("at-item.hit-on", "train", true, (x, s) => `hit ${x} on ${s}`),
   t("at-item.val", "val", true, (x, s) => `found ${x} at ${s}`),
+  t("at-item.test", "test", true, (x, s) => `picked up ${x} on ${s}`),
 ];
 
 /** An item slammed onto a unit: craft the item; the holder is labeled only with a star level (rule 14). */
@@ -687,6 +744,8 @@ export const HOLDER: Template<HolderF>[] = [
   t("holder.made-for", "train", true, (i, u) => `made ${i} for ${u}`),
   t("holder.built-on", "train", true, (i, u) => `built ${i} on ${u}`),
   t("holder.val", "val", true, (i, u) => `put together ${i} for ${u}`),
+  t("holder.test-gave", "test", true, (i, u) => `slammed ${i} onto ${u}`),
+  t("holder.test-crafted", "test", true, (i, u) => `crafted ${i} for ${u}`),
 ];
 
 /** Reforging, or an augment changing an item: remove one, add the other (rule 11). */
@@ -697,12 +756,15 @@ export const REFORGE: Template<SwapF>[] = [
   t("reforge.to", "train", true, (a, b) => `reforged ${a} to ${b}`),
   t("reforge.got-reforged", "train", true, (a, b) => `${a} got reforged into ${b}`),
   t("reforge.val", "val", true, (a, b) => `reforged ${a} for ${b}`),
+  t("reforge.test-and-got", "test", true, (a, b) => `reforged ${a} and got ${b}`),
+  t("reforge.test-swapped", "test", true, (a, b) => `reforged ${a}, got ${b}`),
 ];
 type AugSwapF = (augment: string, from: string, to: string) => string;
 export const AUGMENT_SWAP: Template<AugSwapF>[] = [
   t("aug-swap.turned", "train", true, (a, x, y) => `${a} turned my ${x} into ${y}`),
   t("aug-swap.changed", "train", true, (a, x, y) => `${a} changed my ${x} into ${y}`),
   t("aug-swap.val", "val", true, (a, x, y) => `my ${x} became ${y} from ${a}`),
+  t("aug-swap.test", "test", true, (a, x, y) => `${a} swapped my ${x} for ${y}`),
 ];
 
 /** "don't have X because I made Y": craft Y only, the craft used X (rule 11). */
@@ -710,6 +772,7 @@ export const USED_UP: Template<SwapF>[] = [
   t("used-up.because", "train", true, (x, y) => `don't have ${x} anymore because I made ${y}`),
   t("used-up.since", "train", true, (x, y) => `no ${x} since I built ${y}`),
   t("used-up.val", "val", true, (x, y) => `${x} went into ${y}`),
+  t("used-up.test", "test", true, (x, y) => `used my ${x} to build ${y}`),
 ];
 
 /** A "next round" inside a story: not labeled (rule 25). */
@@ -717,4 +780,5 @@ export const STORY_NEXT: Template<string>[] = [
   t("story.forgot", "train", true, "forgot to put my gold in before next round"),
   t("story.didnt", "train", true, "didn't update anything before the next round started"),
   t("story.val", "val", true, "missed entering stuff before next round"),
+  t("story.test", "test", true, "never logged my items before the next round"),
 ];

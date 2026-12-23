@@ -212,6 +212,82 @@ export interface Snapshot {
 }
 
 /** Quick bar shorthand (src/data/aliases.json): what a player types -> a component, item, unit or augment id. */
+/**
+ * Set 19's galaxies: one per game, changing it for everyone. Hand-kept (no public source lists
+ * them); the player gives the names. Ids are this project's own, prefixed "galaxy-".
+ */
+export const GalaxiesSchema = z.object({
+  set: z.number().int(),
+  source: z.string(),
+  checkedAt: z.string(),
+  galaxies: z
+    .array(z.object({ id: z.string().regex(/^galaxy-[a-z0-9-]+$/), name: z.string().min(1) }))
+    .refine((gs) => new Set(gs.map((g) => g.id)).size === gs.length, { message: "Repeated galaxy id" }),
+});
+export type Galaxies = z.infer<typeof GalaxiesSchema>;
+export type Galaxy = Galaxies["galaxies"][number];
+
+/**
+ * Hand-edited: augments the app doesn't track (src/data/untracked-augments.json), such as Blind Box,
+ * which would need a conditional 4th augment choice. They are left out of the selection pools, and
+ * naming one changes nothing; `reason` tells the player what to enter instead.
+ */
+export const UntrackedAugmentsSchema = z.object({
+  set: z.number().int(),
+  checkedAt: z.string(),
+  note: z.string(),
+  augments: z
+    .array(z.object({ id: z.string().min(1), reason: z.string().min(1) }))
+    .refine((as) => new Set(as.map((a) => a.id)).size === as.length, { message: "Repeated augment id" }),
+});
+export type UntrackedAugments = z.infer<typeof UntrackedAugmentsSchema>;
+export type UntrackedAugment = UntrackedAugments["augments"][number];
+
+/** How strongly a galaxy rule moves a comp; the score each strength adds is set in the file. */
+export const GALAXY_EFFECTS = ["favored", "slight", "tiny", "unplayable"] as const;
+export type GalaxyEffectStrength = (typeof GALAXY_EFFECTS)[number];
+
+/**
+ * Hand-edited: how each galaxy shifts recommendations (src/data/galaxy-rules.json). Every galaxy
+ * is listed, with an empty list for one that changes nothing. A rule applies to a comp when every
+ * condition in `when` holds; a comp matching several of one galaxy's rules gets the strongest.
+ */
+export const GalaxyRulesSchema = z.object({
+  set: z.number().int(),
+  checkedAt: z.string(),
+  source: z.string(),
+  note: z.string(),
+  strengths: z.object({
+    favored: z.number().min(0).max(0.4),
+    slight: z.number().min(0).max(0.4),
+    tiny: z.number().min(0).max(0.4),
+  }),
+  /** Augment ids matching this pattern are hero augments ("_heroaugment$" in Set 19). */
+  heroAugmentPattern: z.string().min(1),
+  galaxies: z.record(
+    z.string(),
+    z.array(
+      z.object({
+        when: z
+          .object({
+            styles: z.array(z.enum(COMP_STYLES)).min(1).optional(),
+            /** The comp's end board has one of these units. */
+            units: z.array(Id).min(1).optional(),
+            /** The comp is built on a hero augment of this tier (its tier at 2-1), or any. */
+            heroAugment: z.enum(["silver", "gold", "any"]).optional(),
+            /** The comp's key items include an emblem. */
+            emblems: z.literal(true).optional(),
+          })
+          .refine((w) => Object.keys(w).length > 0, { message: "A rule needs at least one condition" }),
+        effect: z.enum(GALAXY_EFFECTS),
+        /** Shown on the comp's card. */
+        note: z.string().min(1),
+      }),
+    ),
+  ),
+});
+export type GalaxyRules = z.infer<typeof GalaxyRulesSchema>;
+
 export const AliasesSchema = z.object({
   note: z.string(),
   /** Keys are in `normalize`d form (quick.ts): lowercase letters, digits and "+" (for "+" augment tiers). */

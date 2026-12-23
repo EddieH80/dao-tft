@@ -1,0 +1,704 @@
+{
+  "patch": "19.2",
+  "source": "https://tactics.tools/info/augments",
+  "checkedAt": "2026-12-22",
+  "note": "Augments that can be offered at the 3-2 selection (from tactics.tools; npm run fetch-tactics-set).",
+  "augments": [
+    {
+      "id": "da_18_fourcing",
+      "tier": "gold"
+    },
+    {
+      "id": "da_18_weighttheworth",
+      "tier": "gold"
+    },
+    {
+      "id": "da_19_arcanistcirclet",
+      "tier": "prismatic"
+    },
+    {
+      "id": "da_19_choreographercirclet",
+      "tier": "prismatic"
+    },
+    {
+      "id": "da_19_demonvisioncirclet",
+      "tier": "prismatic"
+    },
+    {
+      "id": "da_19_heartsteelcirclet",
+      "tier": "prismatic"
+    },
+    {
+      "id": "da_19_heartsteelprismatictourplus",
+      "tier": "prismatic"
+    },
+    {
+      "id": "da_19_hitmakercirclet",
+      "tier": "prismatic"
+    },
+    {
+      "id": "da_19_hundredpercentchanceofslay",
+      "tier": "gold"
+    },
+    {
+      "id": "da_19_illbeatscirclet",
+      "tier": "prismatic"
+    },
+    {
+      "id": "da_19_ionicsparkcirclet",
+      "tier": "prismatic"
+    },
+    {
+      "id": "da_19_ionicsparkprismatictourplus",
+      "tier": "prismatic"
+    },
+    {
+      "id": "da_19_jazzcirclet",
+      "tier": "prismatic"
+    },
+    {
+      "id": "da_19_kdacirclet",
+      "tier": "prismatic"
+    },
+    {
+      "id": "da_19_kdaprismatictourplus",
+      "tier": "prismatic"
+    },
+    {
+      "id": "da_19_moshercirclet",
+      "tier": "prismatic"
+    },
+    {
+      "id": "da_19_oceansongcirclet",
+      "tier": "prismatic"
+    },
+    {
+      "id": "da_19_pentakillcirclet",
+      "tier": "prismatic"
+    },
+    {
+      "id": "da_19_pentakillprismatictourplus",
+      "tier": "prismatic"
+    },
+    {
+      "id": "da_19_rarecollection",
+      "tier": "gold"
+    },
+    {
+      "id": "da_19_renegadecirclet",
+      "tier": "prismatic"
+    },
+    {
+      "id": "da_19_swiftstrikercirclet",
+      "tier": "prismatic"
+    },
+    {
+      "id": "da_19_truedamagecirclet",
+      "tier": "prismatic"
+    },
+    {
+      "id": "da_19_virtuososcirclet",
+      "tier": "prismatic"
+    },
+    {
+      "id": "da_advancedloanplus",
+      "tier": "gold"
+    },
+    {
+      "id": "da_allthatshimmers+",
+      "tier": "gold"
+    },
+    {
+      "id": "da_arcaneviktory",
+      "tier": "gold"
+    },
+    {
+      "id": "da_armedandgenerous",
+      "tier": "gold"
+    },
+    {
+      "id": "da_armorstand",
+      "tier": "gold"
+    },
+    {
+      "id": "da_ascension",
+      "tier": "gold"
+    },
+    {
+      "id": "da_augment19_heartsteel_bigsolo",
+      "tier": "gold"
+    },
+    {
+      "id": "da_augment19_heartsteel_smallsquad",
+      "tier": "gold"
+    },
+    {
+      "id": "da_augment19_manager_managementtrack",
+      "tier": "prismatic"
+    },
+    {
+      "id": "da_augment19_manager_stakeholdermeeting",
+      "tier": "gold"
+    },
+    {
+      "id": "da_augmentedpower",
+      "tier": "silver"
+    },
+    {
+      "id": "da_bandofthieves",
+      "tier": "silver"
+    },
+    {
+      "id": "da_bandofthievesiiplus",
+      "tier": "prismatic"
+    },
+    {
+      "id": "da_baronslair",
+      "tier": "prismatic"
+    },
+    {
+      "id": "da_battleofthebands",
+      "tier": "gold"
+    },
+    {
+      "id": "da_beltoverflow",
+      "tier": "prismatic"
+    },
+    {
+      "id": "da_biggrabbag",
+      "tier": "gold"
+    },
+    {
+      "id": "da_blindboxiiplus",
+      "tier": "gold"
+    },
+    {
+      "id": "da_blindboxplus",
+      "tier": "silver"
+    },
+    {
+      "id": "da_bonusgiftplus",
+      "tier": "gold"
+    },
+    {
+      "id": "da_boosterpackplus",
+      "tier": "gold"
+    },
+    {
+      "id": "da_boxinglessons",
+      "tier": "silver"
+    },
+    {
+      "id": "da_branchingoutplus",
+      "tier": "silver"
+    },
+    {
+      "id": "da_casterapprentice",
+      "tier": "silver"
+    },
+    {
+      "id": "da_celestialblessingi",
+      "tier": "silver"
+    },
+    {
+      "id": "da_celestialblessingii",
+      "tier": "gold"
+    },
+    {
+      "id": "da_celestialblessingiii",
+      "tier": "prismatic"
+    },
+    {
+      "id": "da_chaliceofpoweraugment",
+      "tier": "gold"
+    },
+    {
+      "id": "da_champdeliveryplus",
+      "tier": "silver"
+    },
+    {
+      "id": "da_choreographer19_danceparty",
+      "tier": "gold"
+    },
+    {
+      "id": "da_classical19_combataugment",
+      "tier": "gold"
+    },
+    {
+      "id": "da_cognitiveoverload",
+      "tier": "gold"
+    },
+    {
+      "id": "da_constructacompanion",
+      "tier": "gold"
+    },
+    {
+      "id": "da_corrosion",
+      "tier": "silver"
+    },
+    {
+      "id": "da_critquintessenceplus",
+      "tier": "silver"
+    },
+    {
+      "id": "da_crymeariver",
+      "tier": "gold"
+    },
+    {
+      "id": "da_cursedcrown",
+      "tier": "prismatic"
+    },
+    {
+      "id": "da_cyberneticimplants_gold",
+      "tier": "gold"
+    },
+    {
+      "id": "da_cyberneticuplink_gold",
+      "tier": "gold"
+    },
+    {
+      "id": "da_demonvision19_rockallnite",
+      "tier": "gold"
+    },
+    {
+      "id": "da_doubletrouble",
+      "tier": "gold"
+    },
+    {
+      "id": "da_dummify",
+      "tier": "silver"
+    },
+    {
+      "id": "da_electrochargei",
+      "tier": "silver"
+    },
+    {
+      "id": "da_electrochargeii",
+      "tier": "gold"
+    },
+    {
+      "id": "da_epicrolldown",
+      "tier": "gold"
+    },
+    {
+      "id": "da_epochplus",
+      "tier": "gold"
+    },
+    {
+      "id": "da_exclusivecustomization",
+      "tier": "gold"
+    },
+    {
+      "id": "da_feelinglucky",
+      "tier": "silver"
+    },
+    {
+      "id": "da_fighterapprentice",
+      "tier": "silver"
+    },
+    {
+      "id": "da_fighterflight",
+      "tier": "silver"
+    },
+    {
+      "id": "da_fighterflightii",
+      "tier": "gold"
+    },
+    {
+      "id": "da_findyourcenter",
+      "tier": "silver"
+    },
+    {
+      "id": "da_focusedfire",
+      "tier": "silver"
+    },
+    {
+      "id": "da_fourfourtime",
+      "tier": "silver"
+    },
+    {
+      "id": "da_gaingold",
+      "tier": "gold"
+    },
+    {
+      "id": "da_giantandmighty",
+      "tier": "prismatic"
+    },
+    {
+      "id": "da_glasscannon_gold",
+      "tier": "gold"
+    },
+    {
+      "id": "da_glasscannon_silver",
+      "tier": "silver"
+    },
+    {
+      "id": "da_golddestinyplus",
+      "tier": "gold"
+    },
+    {
+      "id": "da_goldengambleplus",
+      "tier": "prismatic"
+    },
+    {
+      "id": "da_grouphugi",
+      "tier": "silver"
+    },
+    {
+      "id": "da_grouphugii",
+      "tier": "gold"
+    },
+    {
+      "id": "da_healingorbsi",
+      "tier": "silver"
+    },
+    {
+      "id": "da_healingorbsii",
+      "tier": "gold"
+    },
+    {
+      "id": "da_heavenscale19_theimmortaljourney",
+      "tier": "prismatic"
+    },
+    {
+      "id": "da_heroicgrabbagplus",
+      "tier": "gold"
+    },
+    {
+      "id": "da_holdtheline",
+      "tier": "prismatic"
+    },
+    {
+      "id": "da_investedplus",
+      "tier": "prismatic"
+    },
+    {
+      "id": "da_ionicspark19_lightupthesky",
+      "tier": "gold"
+    },
+    {
+      "id": "da_ionicspark19_ourheartsaligned",
+      "tier": "gold"
+    },
+    {
+      "id": "da_itsmebaby",
+      "tier": "gold"
+    },
+    {
+      "id": "da_jazz19_digonthis",
+      "tier": "gold"
+    },
+    {
+      "id": "da_jeweledlotus_i",
+      "tier": "gold"
+    },
+    {
+      "id": "da_jeweledlotus_ii",
+      "tier": "prismatic"
+    },
+    {
+      "id": "da_kda19_runningwild",
+      "tier": "gold"
+    },
+    {
+      "id": "da_kingslayer",
+      "tier": "silver"
+    },
+    {
+      "id": "da_lategamespecialist",
+      "tier": "silver"
+    },
+    {
+      "id": "da_luckyglovesplus",
+      "tier": "prismatic"
+    },
+    {
+      "id": "da_luxurysubscription",
+      "tier": "prismatic"
+    },
+    {
+      "id": "da_madscience",
+      "tier": "prismatic"
+    },
+    {
+      "id": "da_magicroll",
+      "tier": "gold"
+    },
+    {
+      "id": "da_makeshiftarmori",
+      "tier": "silver"
+    },
+    {
+      "id": "da_makeshiftarmorii",
+      "tier": "gold"
+    },
+    {
+      "id": "da_marksmanapprentice",
+      "tier": "silver"
+    },
+    {
+      "id": "da_min_max",
+      "tier": "prismatic"
+    },
+    {
+      "id": "da_missedconnections",
+      "tier": "silver"
+    },
+    {
+      "id": "da_moneyhungryplus",
+      "tier": "gold"
+    },
+    {
+      "id": "da_nestinganvils",
+      "tier": "prismatic"
+    },
+    {
+      "id": "da_omelas",
+      "tier": "gold"
+    },
+    {
+      "id": "da_onebufftwobuff",
+      "tier": "prismatic"
+    },
+    {
+      "id": "da_pandorasbench",
+      "tier": "silver"
+    },
+    {
+      "id": "da_pandorasbox",
+      "tier": "prismatic"
+    },
+    {
+      "id": "da_pandorasitemsi",
+      "tier": "silver"
+    },
+    {
+      "id": "da_pandorasitemsiii",
+      "tier": "prismatic"
+    },
+    {
+      "id": "da_pandorasitemsiiplus",
+      "tier": "gold"
+    },
+    {
+      "id": "da_partialascension",
+      "tier": "silver"
+    },
+    {
+      "id": "da_partnersunited_i",
+      "tier": "silver"
+    },
+    {
+      "id": "da_partnersunited_ii",
+      "tier": "gold"
+    },
+    {
+      "id": "da_partnersunited_iii",
+      "tier": "prismatic"
+    },
+    {
+      "id": "da_pilfer",
+      "tier": "gold"
+    },
+    {
+      "id": "da_pinata",
+      "tier": "gold"
+    },
+    {
+      "id": "da_plotarmor",
+      "tier": "gold"
+    },
+    {
+      "id": "da_portableforge",
+      "tier": "gold"
+    },
+    {
+      "id": "da_prismaticdestinyplus",
+      "tier": "prismatic"
+    },
+    {
+      "id": "da_prismaticticket",
+      "tier": "prismatic"
+    },
+    {
+      "id": "da_promisedprotection",
+      "tier": "gold"
+    },
+    {
+      "id": "da_radiantrascal",
+      "tier": "prismatic"
+    },
+    {
+      "id": "da_radiantrelic",
+      "tier": "prismatic"
+    },
+    {
+      "id": "da_randuinsomenaugment",
+      "tier": "gold"
+    },
+    {
+      "id": "da_recombobulator",
+      "tier": "silver"
+    },
+    {
+      "id": "da_renegade19_highrolling",
+      "tier": "gold"
+    },
+    {
+      "id": "da_replication",
+      "tier": "gold"
+    },
+    {
+      "id": "da_reunionshowi",
+      "tier": "silver"
+    },
+    {
+      "id": "da_reunionshowii",
+      "tier": "gold"
+    },
+    {
+      "id": "da_rollingfordays",
+      "tier": "silver"
+    },
+    {
+      "id": "da_salvagebinplus",
+      "tier": "gold"
+    },
+    {
+      "id": "da_seraphimsstaff",
+      "tier": "gold"
+    },
+    {
+      "id": "da_silverdestinyplus",
+      "tier": "silver"
+    },
+    {
+      "id": "da_slamminplus",
+      "tier": "gold"
+    },
+    {
+      "id": "da_smallgrabbag",
+      "tier": "silver"
+    },
+    {
+      "id": "da_soloplate",
+      "tier": "gold"
+    },
+    {
+      "id": "da_soulawakening",
+      "tier": "prismatic"
+    },
+    {
+      "id": "da_spiritofredemption",
+      "tier": "gold"
+    },
+    {
+      "id": "da_spreadingrootsplus",
+      "tier": "gold"
+    },
+    {
+      "id": "da_strangeduet",
+      "tier": "silver"
+    },
+    {
+      "id": "da_strangeduetii",
+      "tier": "gold"
+    },
+    {
+      "id": "da_strangeduetiii",
+      "tier": "prismatic"
+    },
+    {
+      "id": "da_submittothepit",
+      "tier": "gold"
+    },
+    {
+      "id": "da_sweettreats",
+      "tier": "prismatic"
+    },
+    {
+      "id": "da_swordoverflow",
+      "tier": "prismatic"
+    },
+    {
+      "id": "da_tankapprentice",
+      "tier": "silver"
+    },
+    {
+      "id": "da_teambuilding",
+      "tier": "silver"
+    },
+    {
+      "id": "da_thatsthatespresso",
+      "tier": "gold"
+    },
+    {
+      "id": "da_thedrop",
+      "tier": "silver"
+    },
+    {
+      "id": "da_thedropgold",
+      "tier": "gold"
+    },
+    {
+      "id": "da_thegoldendragon",
+      "tier": "gold"
+    },
+    {
+      "id": "da_thetower",
+      "tier": "silver"
+    },
+    {
+      "id": "da_thetraittreeplus",
+      "tier": "prismatic"
+    },
+    {
+      "id": "da_tonsofstatsi",
+      "tier": "gold"
+    },
+    {
+      "id": "da_tonsofstatsii",
+      "tier": "prismatic"
+    },
+    {
+      "id": "da_tradesectorplus",
+      "tier": "gold"
+    },
+    {
+      "id": "da_twinguardians",
+      "tier": "silver"
+    },
+    {
+      "id": "da_urf",
+      "tier": "gold"
+    },
+    {
+      "id": "da_urfsgrabbag",
+      "tier": "prismatic"
+    },
+    {
+      "id": "da_verticalityi",
+      "tier": "silver"
+    },
+    {
+      "id": "da_verticalityii",
+      "tier": "gold"
+    },
+    {
+      "id": "da_verticalityiii",
+      "tier": "prismatic"
+    },
+    {
+      "id": "da_wandoverflow",
+      "tier": "prismatic"
+    },
+    {
+      "id": "da_zekesheraldaugment",
+      "tier": "gold"
+    },
+    {
+      "id": "da_zzrotaugment",
+      "tier": "gold"
+    }
+  ]
+}

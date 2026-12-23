@@ -1,5 +1,5 @@
 {
-  "note": "Hand-edited shorthand for the quick bar and the assistant. Each key is what a player types with spaces and punctuation removed (lowercase letters, digits and +); each value is a component, item, artifact, emblem, unit or augment id from snapshot.json. Full names and their prefixes already work, so list only abbreviations. The build fails on an id the snapshot does not have.",
+  "note": "Hand-edited shorthand for the quick bar and the assistant. Each key is what a player types with spaces and punctuation removed (lowercase letters, digits and +); each value is a component, item, artifact, emblem, unit or augment id from snapshot.json. Full names and their prefixes already work, so list only abbreviations. The build fails on an id the snapshot does not have. A bare trait name (\"heartsteel\") is its emblem (player's call, 2026-12-23), except where the trait name is already another thing's full name (Ionic Spark).",
   "aliases": {
     "bf": "BFSword",
     "sword": "BFSword",
@@ -81,6 +81,27 @@
     "akali": "DA_AkaliKDA19",
     "kdaakali": "DA_AkaliKDA19",
     "truedamageakali": "DA_Akali_TrueDamage19",
-    "tdakali": "DA_Akali_TrueDamage19"
+    "tdakali": "DA_Akali_TrueDamage19",
+    "arcanist": "DA_Arcanist19_Emblem",
+    "beachpop": "DA_Oceansong19_Emblem",
+    "bodyguard": "DA_Bodyguard19_Emblem",
+    "choreographer": "DA_Choreographer19_Emblem",
+    "classical": "DA_Virtuosos19_Emblem",
+    "frontman": "DA_Frontman19_Emblem",
+    "heartsteel": "DA_Heartsteel19_Emblem",
+    "hitmaker": "DA_Hitmaker19_Emblem",
+    "hyperpop": "DA_GlitterBomb19_Emblem",
+    "illbeats": "DA_IllBeats19_Emblem",
+    "jazz": "DA_Jazz19_Emblem",
+    "juggernaut": "DA_Juggernaut19_Emblem",
+    "kda": "DA_KDA19_Emblem",
+    "manager": "DA_Manager19_Emblem",
+    "pentakill": "DA_Pentakill19_Emblem",
+    "prodigy": "TFT_Emblem_CHANGEME",
+    "renegade": "DA_Renegade19_Emblem",
+    "rock": "DA_DemonVision19_Emblem",
+    "slayer": "DA_Mosher19_Emblem",
+    "swiftstriker": "DA_Swiftstriker19_Emblem",
+    "truedamage": "DA_TrueDamage19_Emblem"
   }
 }

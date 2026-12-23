@@ -10,8 +10,8 @@ import { loadSnapshot } from "../snapshots";
 import { buildVocab } from "../vocab";
 import { exportTrainPrompts, trainPromptRows } from "./prompts";
 
-// Set 18 fixtures: names from the snapshot the current data version is tied to.
-const lexicon = buildVocab(loadSnapshot(DATA_SNAPSHOTS[DATA_VERSION])).lexicon;
+// Set 18 fixtures: names from the Set 18 archive data v2 was made with.
+const lexicon = buildVocab(loadSnapshot(DATA_SNAPSHOTS.v2)).lexicon;
 
 describe("trainPromptRows", () => {
   const label = { gold: 26, set: [{ name: "soraka" }] };
@@ -64,5 +64,6 @@ describe("exportTrainPrompts", () => {
     for (const r of rows) expect(real.check(generated.get(r.id)!), r.id).toBeNull();
     for (const id of header.decontaminated!.removedIds) expect(real.check(generated.get(id)!), id).not.toBeNull();
     expect(rows.length + header.decontaminated!.removedIds.length).toBe(generated.size);
-  });
+    // Checks 20,000 train rows against every real file: about 5 s with batch 2, so not the default limit.
+  }, 30_000);
 });

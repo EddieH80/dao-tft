@@ -138,12 +138,18 @@ describe("quick bar", () => {
     expect(run("-caretakers ally", { augments: r.state.augments }).state.augments).toEqual([]);
   });
 
-  it("only takes an augment the next selection can offer", () => {
+  it("only takes an augment the next selection can offer, skipping one it can't", () => {
     // No Scout No Pivot is a 2-1 augment only.
     expect(run("no scout no pivot").state.augments).toEqual(["DA_NoScoutNoPivot"]);
+    // Skipped, not an error, so the rest of a line still applies (player's call, 2026-12-23).
     const late = run("no scout no pivot", { augments: ["DA_18_CaretakersAlly"] });
     expect(late.ok).toBe(false);
-    expect(late.steps[0].text).toBe("NO SCOUT NO PIVOT is not offered at 3-2");
+    expect(late.steps[0]).toEqual({ text: "NO SCOUT NO PIVOT isn't offered at 3-2, so it's skipped", ok: true, skipped: true });
+    expect(late.state.augments).toEqual(["DA_18_CaretakersAlly"]);
+    const withGold = run("no scout no pivot 30", { augments: ["DA_18_CaretakersAlly"] });
+    expect(withGold.ok).toBe(true);
+    expect(withGold.state.gold).toBe(30);
+    expect(withGold.state.augments).toEqual(["DA_18_CaretakersAlly"]);
     expect(augmentProblem({ augments: ["DA_18_CaretakersAlly"] }, "DA_NoScoutNoPivot", ctx)).toMatch(/3-2/);
     expect(augmentProblem({ augments: [] }, "DA_NoScoutNoPivot", ctx)).toBeNull();
   });

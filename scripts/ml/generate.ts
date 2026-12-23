@@ -3,17 +3,18 @@
  * (docs/ml-plan.md step 3): player-style messages paired with the exact label
  * docs/ml-state-contract.md gives them, validated with the app's own schema.
  *
- * Usage: npm run ml:data [-- --seed 1 --train 20000 --val 1000 --out ml-data]
+ * Usage: npm run ml:data [-- --seed 1 --train 20000 --val 1000 --test 2000 --out ml-data]
  * Writes <out>/<DATA_VERSION>/{train,val}.jsonl, manifest.json, stats.json and stats.md.
  *
- * The synthetic test set is data v1's test split, frozen (ml-data/v1/test.jsonl, docs/ml-plan.md
- * 2026-12-20). From data v2 on, the generator makes train and val only, and never repeats a test
- * text, exactly or nearly. It needs the v1 test file to be present.
+ * The synthetic test sets are frozen files (FROZEN_TESTS): synthetic-v1 is data v1's Set 18 test
+ * split (docs/ml-plan.md 2026-12-20); synthetic-v2 is Set 19's, made once by data v3 (2026-12-22).
+ * A data version that owns a test set writes it on its first run (--test, default 2000) and reads
+ * it back after; train and val never repeat any frozen test text, exactly or nearly.
  */
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
-import { resolve } from "node:path";
+import { dirname, resolve } from "node:path";
 import { StateUpdateSchema } from "../../src/assistant/contract";
 import { Deduper, type DupKind } from "./dedupe";
 import { serialize } from "./labels";
@@ -31,7 +32,7 @@ import { buildVocab } from "./vocab";
  * so it can be regenerated exactly after the app's data moves on. Data for a new set is a new
  * version with a new archive.
  */
-export const DATA_VERSION = "v2";
+export const DATA_VERSION = "v3";
 /**
  * The game data (an archive in ml-data/snapshots/) each data version is generated from. The
  * generator and the train and val prompt export read names from it, so regenerating or
@@ -41,9 +42,20 @@ export const DATA_VERSION = "v2";
 export const DATA_SNAPSHOTS: Record<string, string> = {
   v1: "set18-2026-11-14",
   v2: "set18-2026-11-14",
+  // Set 19, with galaxies (docs/ml-plan.md, decision log 2026-12-22).
+  v3: "set19-2026-12-23",
 };
-/** The frozen synthetic test split (scripts/ml/eval/testsets.ts reads the same file). */
-const FROZEN_TEST = "ml-data/v1/test.jsonl";
+
+/**
+ * The frozen synthetic test sets, by name (scripts/ml/eval/testsets.ts scores against them). Each is
+ * made once by the data version that owns it, from that version's archive, and never regenerated.
+ * synthetic-v1's test split predates the data v2 features; synthetic-v2's uses them (`newerTest`).
+ */
+export const FROZEN_TESTS = {
+  "synthetic-v1": { file: "ml-data/v1/test.jsonl", snapshot: "set18-2026-11-14", madeBy: "v1", newerTest: false },
+  "synthetic-v2": { file: "ml-data/v3/test.jsonl", snapshot: "set19-2026-12-23", madeBy: "v3", newerTest: true },
+} as const;
+export type FrozenTestName = keyof typeof FROZEN_TESTS;
 
 const ROOT = resolve(__dirname, "../..");
 
@@ -84,6 +96,10 @@ export function generate(opts: {
   exclude?: Deduper;
   /** Defaults to the current data version's archive (DATA_SNAPSHOTS). */
   data?: GameData;
+  /** The test split uses the data v2 features too (synthetic-v2). */
+  newerTest?: boolean;
+  /** The 2026-12-23 contract calls (rule 19 stage, rule 7 pairs): data v3 on. Off reproduces data v2. */
+  newerRules?: boolean;
 }): Generated {
   const v = buildVocab(opts.data ?? loadSnapshot(DATA_SNAPSHOTS[DATA_VERSION]));
   const zero = () => ({ exact: 0, near: 0, acrossSplits: 0 });
@@ -100,7 +116,7 @@ export function generate(opts: {
     const limit = target * 50;
     while (out[pool].length < target) {
       if (++attempts[pool] > limit) throw new Error(`Only ${out[pool].length} distinct ${pool} examples in ${limit} tries`);
-      const ex = makeExample(rng, pool, v, sampleGame(rng, v));
+      const ex = makeExample(rng, pool, v, sampleGame(rng, v), opts.newerTest, opts.newerRules);
       const parsed = StateUpdateSchema.safeParse(ex.label);
       if (!parsed.success) {
         throw new Error(`Invalid label for "${ex.text}": ${JSON.stringify(ex.label)}\n${parsed.error.message}`);
@@ -129,14 +145,11 @@ export function generate(opts: {
   return { ...out, removed, attempts, stats };
 }
 
-/** The frozen test split's texts, to keep out of every generated split. */
-export function frozenTestTexts(): { texts: Deduper; sha256: string; count: number } {
-  const path = resolve(ROOT, FROZEN_TEST);
-  if (!existsSync(path)) throw new Error(`${FROZEN_TEST} is missing: data v2 must not repeat its texts. Restore it first.`);
-  const texts = new Deduper();
-  const lines = readFileSync(path, "utf8").split("\n").filter(Boolean);
+/** Adds a frozen test file's texts to `texts`; returns its record for the manifest. */
+function addFrozenTexts(file: string, texts: Deduper): { file: string; sha256: string; examples: number } {
+  const lines = readFileSync(resolve(ROOT, file), "utf8").split("\n").filter(Boolean);
   for (const line of lines) texts.add((JSON.parse(line) as { text: string }).text);
-  return { texts, sha256: sha256(FROZEN_TEST), count: lines.length };
+  return { file, sha256: sha256(file), examples: lines.length };
 }
 
 const sha256 = (path: string) => createHash("sha256").update(readFileSync(resolve(ROOT, path))).digest("hex");
@@ -172,8 +185,28 @@ function main() {
   const sizes = { train: arg("train", 20000), val: arg("val", 1000) };
   const dir = resolve(ROOT, arg("out", "ml-data"), DATA_VERSION);
   const started = Date.now();
-  const frozen = frozenTestTexts();
-  const g = generate({ seed, ...sizes, exclude: frozen.texts, data });
+
+  // Every frozen test set's texts are kept out of train and val. One this version owns is made
+  // first, on its first run, so later runs (which read it back) give the same train and val.
+  const exclude = new Deduper();
+  const frozen: { name: FrozenTestName; file: string; sha256: string; examples: number; createdNow: boolean }[] = [];
+  for (const [name, t] of Object.entries(FROZEN_TESTS) as [FrozenTestName, (typeof FROZEN_TESTS)[FrozenTestName]][]) {
+    const path = resolve(ROOT, t.file);
+    let createdNow = false;
+    if (!existsSync(path)) {
+      if (t.madeBy !== DATA_VERSION) throw new Error(`${t.file} (${name}) is missing: restore it first; train and val must not repeat its texts.`);
+      if (t.snapshot !== pin) throw new Error(`${name} is pinned to ${t.snapshot}, but data ${DATA_VERSION} is ${pin}`);
+      const g = generate({ seed, test: arg("test", 2000), exclude, data, newerTest: t.newerTest, newerRules: true });
+      mkdirSync(dirname(path), { recursive: true });
+      writeFileSync(path, g.test.map((r) => JSON.stringify(r)).join("\n") + "\n", { flag: "wx" });
+      writeFileSync(resolve(dirname(path), "test.stats.md"), statsMarkdown(g.stats));
+      createdNow = true;
+      console.log(`Wrote ${g.test.length} ${name} test examples to ${t.file} (frozen from now on)`);
+    }
+    frozen.push({ name, ...addFrozenTexts(t.file, exclude), createdNow });
+  }
+  // Data v3 is the first version with the 2026-12-23 contract calls.
+  const g = generate({ seed, ...sizes, exclude, data, newerRules: true });
 
   mkdirSync(dir, { recursive: true });
   for (const pool of ["train", "val"] as const) {
@@ -187,7 +220,7 @@ function main() {
     seed,
     splitSeeds: { train: splitSeed(seed, "train"), val: splitSeed(seed, "val") },
     counts: { train: g.train.length, val: g.val.length },
-    frozenTest: { file: FROZEN_TEST, sha256: frozen.sha256, examples: frozen.count },
+    frozenTests: frozen,
     attempts: g.attempts,
     removedDuplicates: g.removed,
     snapshot: {
@@ -198,6 +231,7 @@ function main() {
       archive: pin,
     },
     aliasesSha256: archive.files["aliases.json"],
+    galaxiesSha256: archive.files["galaxies.json"] ?? null,
     augmentPoolsPatch: data.augmentStages[0].patch,
     contract: {
       doc: "docs/ml-state-contract.md",

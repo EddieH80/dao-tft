@@ -57,7 +57,11 @@ export function validateAliases(aliases: Aliases, catalog: Catalog): string[] {
   return Object.entries(aliases.aliases)
     .filter(
       ([, id]) =>
-        !catalog.componentIds.includes(id) && !catalog.holdable(id) && !catalog.hasUnit(id) && !catalog.hasAugment(id),
+        !catalog.componentIds.includes(id) &&
+        !catalog.holdable(id) &&
+        !catalog.hasUnit(id) &&
+        !catalog.hasAugment(id) &&
+        !catalog.hasGalaxy(id),
     )
     .map(([alias, id]) => `aliases.json: "${alias}" points at unknown id "${id}"`);
 }

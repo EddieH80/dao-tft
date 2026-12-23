@@ -27,7 +27,7 @@ export function LiveSummary({ ranking, hits }: Props) {
           const carry = catalog.unit(rec.comp.carries[0]);
           const slam = rec.allocation.built.find((b) => !b.held);
           const hit = hits.get(rec.comp.slug)?.[0];
-          const verdict = rec.unplayable.length
+          const verdict = rec.unplayable.length || rec.galaxyUnplayable.length
             ? VERDICT.unrealistic
             : rec.economy?.verdict === "unrealistic"
               ? VERDICT.unrealistic

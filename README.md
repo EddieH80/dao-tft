@@ -77,6 +77,7 @@ The score is shown as a fit grade: S ≥ 0.85, A ≥ 0.65, B ≥ 0.45, C ≥ 0.2
 | Input | Effect |
 |---|---|
 | **Augments** ([`comp-augments.json`](src/data/comp-augments.json)) | Each comp lists augments with a strength: `core` +0.3, `strong` +0.2, `good` +0.1, `avoid` −0.1, or `unplayable` (graded D, listed last). Bonuses add up to at most +0.5. |
+| **Galaxy** ([`galaxy-rules.json`](src/data/galaxy-rules.json)) | Set 19's galaxy for the game, picked in the Economy step or typed in the quick bar. Each galaxy's rules favor comps by style, unit, hero augment tier or emblems: `favored` +0.15, `slight` +0.08, `tiny` +0.04 (set in the file), or `unplayable` (graded D, listed last). A comp gets its galaxy's strongest matching rule once. |
 | **Held artifacts and emblems** ([`items.ts`](src/engine/items.ts)) | One fills an item slot on the unit that wears it (TFT Academy's holder, or tactics.tools' best carry). It also adds +0.2 if TFT Academy builds it in the comp, plus the placement gain tactics.tools measures (×0.6 on the carry, ×0.3 on another unit), or +0.08 for an emblem of a trait the comp runs. Capped at 0.4 per item and 0.45 for all. |
 | **Items with no holder** | A held item that no unit in the comp would use well costs 1.5 grades. Item roles (tank, AD, AP, hybrid) decide when no guide does, so Deathblade sinks an AP comp and Sunfire Cape sinks nothing. Tactician's items ([`board.ts`](src/engine/board.ts)) never count against a comp, since an extra board slot helps every comp. |
 | **Board** | Up to +0.05 at levels 3–6, +0.1 at 7, +0.15 from 8. A unit the comp plays counts fully; one sharing a trait counts half. Early boards are cheap to replace; items are not. |
@@ -126,6 +127,8 @@ The engine runs entirely in the browser, so results are instant and the whole si
 | [tactics.tools](https://tactics.tools/): artifact and emblem holders, most-built items | `item-stats.json` | daily, automatically |
 | Hand-written comps | `comps/*.json` | by hand |
 | Augment picks for each comp | `comp-augments.json` | by hand |
+| Set 19 galaxies (no public source lists them) and how each shifts recommendations | `galaxies.json`, `galaxy-rules.json` | by hand |
+| Augments the app doesn't track (Blind Box): never offered, and naming one changes nothing | `untracked-augments.json` | by hand |
 | [tactics.tools](https://tactics.tools/info/augments): augments each selection offers | `augments-{2-1,3-2,4-2}.json` | daily, automatically |
 | Economy estimates | `economy.json` | by hand |
 | Quick-bar shorthand | `aliases.json` | by hand |

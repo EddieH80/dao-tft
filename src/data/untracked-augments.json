@@ -1,0 +1,12 @@
+{
+  "set": 19,
+  "checkedAt": "2026-12-23",
+  "note": "Augments the app doesn't track (player's call, 2026-12-23). Blind Box costs gold and gives a random augment one tier up; tracking it would need a conditional 4th augment choice. They aren't offered in the augment pickers, and naming one changes nothing: the player enters the augment it gave instead, and their gold.",
+  "augments": [
+    { "id": "da_blindbox", "reason": "Enter the augment Blind Box gave you, and your gold, instead" },
+    { "id": "da_blindboxplus", "reason": "Enter the augment Blind Box gave you, and your gold, instead" },
+    { "id": "da_blindboxplusplus", "reason": "Enter the augment Blind Box gave you, and your gold, instead" },
+    { "id": "da_blindboxii", "reason": "Enter the augment Blind Box II gave you, and your gold, instead" },
+    { "id": "da_blindboxiiplus", "reason": "Enter the augment Blind Box II gave you, and your gold, instead" }
+  ]
+}

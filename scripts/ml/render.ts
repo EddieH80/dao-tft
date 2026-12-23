@@ -44,6 +44,13 @@ interface Ctx {
   v: Vocab;
   /** Entity ids already named in this message, so none is named twice. */
   used: Set<string>;
+  /** The test pool uses the data v2 features too (synthetic-v2, data v3 on); synthetic-v1's didn't. */
+  newerTest: boolean;
+  /**
+   * The player's 2026-12-23 contract calls (data v3 on): a stage tied to a non-augment is labeled
+   * (rule 19), and a pair of a unit isn't a count (rule 7). Off, the generator reproduces data v2.
+   */
+  newerRules: boolean;
 }
 
 const TYPO_RATE = { plain: 0.04, quick: 0.03 };
@@ -105,8 +112,11 @@ interface Rendered {
   vague?: boolean;
 }
 
-/** Data v2 forms that have no test-pool counterpart: only train and val use them. */
-const v2 = (c: Ctx) => c.pool !== "test";
+/**
+ * The data v2 features. Train and val always use them; the test pool only for synthetic-v2 (data v3
+ * on), whose test forms were written for them. Synthetic-v1's test split predates them.
+ */
+const v2 = (c: Ctx) => c.pool !== "test" || c.newerTest;
 
 function renderMention(c: Ctx, e: Entity, opts: { count?: number; stars?: number; article?: boolean } = {}): Rendered {
   c.used.add(e.id);
@@ -128,7 +138,9 @@ function renderMention(c: Ctx, e: Entity, opts: { count?: number; stars?: number
     };
   }
   if (count > 1) {
+    // A pair of a unit is copies, maybe on the bench, so it isn't a count (rule 7, player's call 2026-12-23).
     const options = inPool(T.COUNT, c.pool)
+      .filter((tpl) => !(c.newerRules && e.kind === "unit" && tpl.id === "count.pair"))
       .map((tpl) => ({ tpl, out: tpl.f(name.one, name.many, count) }))
       .filter((o) => o.out !== null);
     const { tpl, out } = c.rng.pick(options);
@@ -403,6 +415,15 @@ function removePiece(c: Ctx, st: GameSample): Piece {
   return listPiece(c, frame, "remove", [m]);
 }
 
+/** Galaxies exist only in Set 19's data; Set 18 data draws no random numbers for them, so it regenerates unchanged. */
+const hasGalaxies = (c: Ctx) => c.v.byKind.galaxy.length > 0;
+
+/** The game's galaxy, said in `set` (rule 27). */
+function galaxyPiece(c: Ctx): Piece {
+  const m = renderMention(c, randomOf(c, c.v.byKind.galaxy));
+  return listPiece(c, pickT(c, T.GALAXY), "set", [m]);
+}
+
 function augmentPiece(c: Ctx, st: GameSample, withAt: boolean): Piece {
   const taken = st.augments.filter((a) => !c.used.has(a.augment.id));
   const pick = taken.length
@@ -565,7 +586,7 @@ function hpChangePiece(c: Ctx): Piece {
 
 // ---- Data v2: the contract audit (rules 7, 11, 14, 14b, 19, 21, 25) ----
 
-const sources = (c: Ctx) => (c.pool === "val" ? T.SOURCES_VAL : T.SOURCES_TRAIN);
+const sources = (c: Ctx) => (c.pool === "val" ? T.SOURCES_VAL : c.pool === "test" ? T.SOURCES_TEST : T.SOURCES_TRAIN);
 
 function holdable(c: Ctx): Entity {
   return randomOf(c, c.rng.chance(0.55) ? c.v.byKind.component : completedItems(c.v));
@@ -622,7 +643,11 @@ function sourcePiece(c: Ctx, st: GameSample): Piece {
     case "at-stage": {
       const m = eventName(c, holdable(c));
       const tpl = pickT(c, T.AT_NON_AUGMENT);
-      return piece(tpl.id, tpl.f(m.text, st.stage), (b) => b.mention("add", m.mention), m.typos);
+      // The stage is the game's own, so it agrees with any other stage in the message (rule 19).
+      return piece(tpl.id, tpl.f(m.text, st.stage), (b) => {
+        b.mention("add", m.mention);
+        if (c.newerRules) b.scalar("stage", st.stage);
+      }, m.typos);
     }
   }
 }
@@ -792,7 +817,9 @@ type Scenario =
   | "sources"
   | "holder"
   | "reforge"
-  | "left-out";
+  | "left-out"
+  // Data with galaxies (Set 19, data v3 on), every split:
+  | "galaxy";
 
 function plainPieces(c: Ctx, st: GameSample, scenario: Scenario): Piece[] {
   const pieces: Piece[] = [];
@@ -803,6 +830,7 @@ function plainPieces(c: Ctx, st: GameSample, scenario: Scenario): Piece[] {
       if (c.rng.chance(0.8)) add(heldPiece(c, st, { components: c.rng.chance(0.85), items: c.rng.chance(0.4) }));
       if (c.rng.chance(0.12)) add(bareUnitsPiece(c, st));
       if (c.rng.chance(0.08) && st.augments.length) add(augmentPiece(c, st, false));
+      if (hasGalaxies(c) && c.rng.chance(0.05)) add(galaxyPiece(c));
       break;
     case "events":
       pieces.push(...scalarPieces(c, st, 0.25));
@@ -870,6 +898,11 @@ function plainPieces(c: Ctx, st: GameSample, scenario: Scenario): Piece[] {
     case "reforge":
       pieces.push(...scalarPieces(c, st, 0.2));
       add(reforgePiece(c, st));
+      break;
+    case "galaxy":
+      add(galaxyPiece(c));
+      if (c.rng.chance(0.5)) pieces.unshift(...scalarPieces(c, st, 0.4));
+      if (c.rng.chance(0.3)) add(heldPiece(c, st, { components: true, items: false }));
       break;
     case "left-out":
       add(leftOutPiece(c, st));
@@ -991,8 +1024,15 @@ function quickLine(c: Ctx, st: GameSample): Example {
 }
 
 /** One generated example for a split, from a sampled game state. */
-export function makeExample(rng: Rng, pool: Pool, v: Vocab, st: GameSample): Example {
-  const c: Ctx = { rng, pool, v, used: new Set() };
+export function makeExample(
+  rng: Rng,
+  pool: Pool,
+  v: Vocab,
+  st: GameSample,
+  newerTest = false,
+  newerRules = false,
+): Example {
+  const c: Ctx = { rng, pool, v, used: new Set(), newerTest, newerRules };
   const newer = v2(c);
   const mode = rng.weighted([
     ["plain", newer ? 80 : 82],
@@ -1037,6 +1077,7 @@ export function makeExample(rng: Rng, pool: Pool, v: Vocab, st: GameSample): Exa
     ["holder", newer ? 2 : 0],
     ["reforge", newer ? 2 : 0],
     ["left-out", newer ? 3 : 0],
+    ["galaxy", hasGalaxies(c) ? 3 : 0],
   ] as const);
   const out = assemble(c, plainPieces(c, st, scenario));
   return { text: out.text, label: out.label, meta: { mode, scenario, templates: out.templates, typos: out.typos } };
