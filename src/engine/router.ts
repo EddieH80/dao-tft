@@ -3,6 +3,7 @@ import { allocate, claimHeld, optimisticBound } from "./allocate";
 import { augmentEffect, tagRecommendations } from "./augments";
 import { Catalog, bagSize, withComponent } from "./catalog";
 import { REROLL_WINDOW, pastRerollWindow, styleOutlook, type Economy, type StyleOutlook } from "./economy";
+import { NO_GALAXY_EFFECT, type GalaxyEffects } from "./galaxies";
 import { NO_ITEM_STATS, hasGoodHolder, heldItemEffect, slotFillers } from "./items";
 import { scoutPenalty } from "./scout";
 import type {
@@ -68,7 +69,8 @@ export { REROLL_WINDOW } from "./economy";
 /** Taken off for each held item no unit in the comp would use well: one and a half fit grades. */
 export const ORPHAN_ITEM_PENALTY = 1.5 * FIT_BAND_GAP;
 /** A taken augment or the player's economy rules this comp out; it is graded D and listed last. */
-export const isRuledOut = (rec: Recommendation) => rec.unplayable.length > 0 || rec.economy?.verdict === "unrealistic";
+export const isRuledOut = (rec: Recommendation) =>
+  rec.unplayable.length > 0 || rec.galaxyUnplayable.length > 0 || rec.economy?.verdict === "unrealistic";
 
 /** Taken off a comp that is ruled out, which also sorts it below every playable comp. */
 const UNPLAYABLE_DROP = 1;
@@ -108,6 +110,8 @@ export class TftEngine {
     readonly itemStats: ItemStats = NO_ITEM_STATS,
     /** Without one, the player's gold, HP and stage are ignored. */
     readonly economy?: EconomyModel,
+    /** Each galaxy's effect on each comp (resolveGalaxyEffects); without it, the galaxy is ignored. */
+    readonly galaxyEffects: GalaxyEffects = new Map(),
   ) {
     for (const comp of comps) {
       this.targets.set(
@@ -233,6 +237,7 @@ export class TftEngine {
       );
     const coverage = bound > 0 ? Math.min(1, allocation.value / bound) : 0;
     const { bonus, notes, unplayable } = augmentEffect(comp, augments);
+    const galaxy = (state.galaxy && this.galaxyEffects.get(state.galaxy)?.get(comp.slug)) || NO_GALAXY_EFFECT;
     const held = heldItemEffect(comp, spare, this.catalog, this.itemStats);
     const orphanItems = spare.filter((id) => !hasGoodHolder(comp, id, this.catalog, this.itemStats, this.guideUse));
     const orphanPenalty = ORPHAN_ITEM_PENALTY * orphanItems.length;
@@ -242,7 +247,7 @@ export class TftEngine {
     const starredCarry = this.starredCarry(comp, state.board, state.stars);
     const starred = starredCarry?.bonus ?? 0;
     const base =
-      coverage * TIER_WEIGHT[comp.tier] + bonus + held.bonus + boardBonus + starred - penalty - orphanPenalty;
+      coverage * TIER_WEIGHT[comp.tier] + bonus + galaxy.bonus + held.bonus + boardBonus + starred - penalty - orphanPenalty;
     const carried = this.missesRerollCarries(comp, state.board) ? demoteOneFit(base) : base;
     const rerollPenalty = base - carried;
     const late = this.pastRerollWindow(comp, state);
@@ -252,7 +257,7 @@ export class TftEngine {
     const stretch = stretched ? demoteOneFit(carried) : carried;
     const playable = late ? demoteOneFit(demoteOneFit(stretch)) : stretch;
     const levelPenalty = stretch - playable;
-    const ruledOut = unplayable.length > 0 || economy?.verdict === "unrealistic";
+    const ruledOut = unplayable.length > 0 || galaxy.unplayable.length > 0 || economy?.verdict === "unrealistic";
     const score = ruledOut ? playable - UNPLAYABLE_DROP : playable;
     return {
       comp,
@@ -276,6 +281,9 @@ export class TftEngine {
       orphanItems,
       orphanPenalty,
       unplayable,
+      galaxyBonus: galaxy.bonus,
+      galaxyNotes: galaxy.notes,
+      galaxyUnplayable: galaxy.unplayable,
       economy,
       tags: [],
     };

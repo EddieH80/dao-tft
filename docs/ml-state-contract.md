@@ -102,7 +102,7 @@ preview. That's why the update goes through `QuickState` and `apply`, the quick 
 | `goldChange` | `setGold(gold + change)` | new: stored gold plus the change, clamped to 0–250; `goldEstimated` is left as it was |
 | `hpChange` | `setHp(hp + change)` | new: stored HP plus the change, clamped to 0–100 |
 | `hp` | `setHp` | `runQuick`'s `hp` case |
-| `stage` | `setStage` | `runQuick`'s `stage` case (checks against `stageLabels`) |
+| `stage` | `setStage` | `runQuick`'s `stage` case (checks against `stageLabels`), except that a stage before the stored one is skipped: a message naming an earlier round doesn't move it back. With no stored stage, it is set (player's call, 2026-12-23) |
 | `add` component | `addComponent` | `change(s, "add", …)` component branch |
 | `remove` component | `removeComponent` | `change(s, "remove", …)` |
 | `add` item | `addItem` | `change(…, keepComponents: true)`: quick bar's `+name` |
@@ -113,6 +113,8 @@ preview. That's why the update goes through `QuickState` and `apply`, the quick 
 | `add`/`set` augment | `pickAugment` | `change` augment branch (`augmentProblem`: order, duplicates, stage pool) |
 | `at` on an augment | `pickAugment(selection, id)` | `pickAugment`'s rule: selection *i* must be ≤ the number of picks made |
 | `set` component/item | `addComponent` / `addItem` | same as `add`: `change(…, keepComponents: true)` |
+| `add`/`set`/`craft` galaxy | `setGalaxy` | `change` galaxy branch: the game's one galaxy, replacing any earlier one |
+| `remove` galaxy | `setGalaxy(null)` | `change(s, "remove", …)` when it is the stored galaxy |
 | `clear` | `apply` | new: empty the category, then reuse the above per mention |
 
 **Order.** Steps run in this fixed order, whatever order the player wrote them in:
@@ -145,6 +147,13 @@ full board. `add` runs before `craft` so "got a sword and made IE" can use the n
 - A unit in `set` that's already on the board with no `stars`, or an augment in `set` that's
   already taken, is a no-op, not an error.
 - `remove` of something not held is a no-op with a neutral chip, not an error.
+- An augment whose `at` names a selection that can't offer it is skipped with a neutral chip,
+  `Duplicator Deal isn't offered at 2-1, so it's skipped`, and the rest of the update still applies.
+  The quick bar, which has no `at`, skips one the next open selection can't offer the same way
+  (player's call, 2026-12-23). Without `at`, the `set` rule above (ask which round) still holds.
+- An untracked augment (Blind Box, `src/data/untracked-augments.json`) changes nothing: a neutral
+  chip tells the player to enter the augment it gave and their gold instead. Blind Box would need a
+  conditional 4th augment choice (player's call, 2026-12-23).
 - `stars` on a non-unit, `count` on an augment, or `at` on a non-augment is an error chip, as in
   the quick bar. (`craft` of a non-item is a plain add, so quick-bar lines label kind-free.)
 
@@ -157,6 +166,8 @@ full board. `add` runs before `craft` so "got a sword and made IE" can use the n
 - A numeral fallback for rule 2: a name ending in 1–3 (optionally `+`) retries with a roman numeral
   (`glass cannon 2` → Glass Cannon II). Data v2 trains on such names (A10); the generator's
   `resolveName` in `scripts/ml/vocab.ts` already does it.
+- `stage`: skip a labeled stage that is before the stored one, with a neutral chip; set it when none
+  is stored (player's call, 2026-12-23). The quick bar's typed `N-M` still sets any round.
 - `goldChange` and `hpChange`: add them to the stored value, clamped (gold 0–250, HP 0–100), with a
   chip like "Gold 40 → 26".
 - `newGame`: call `useGame.reset()`, as `undo` calls `useGame.undo()`.
@@ -178,13 +189,14 @@ full board. `add` runs before `craft` so "got a sword and made IE" can use the n
 | Augments, with selection (`at`) | Augment modifiers and unplayable rules |
 | `clear` | Lets "no components" and full-board statements be expressed without a separate field |
 | `next`, `undo` | Every message reaches the model, so the quick bar's `n` and `u` must survive it. The app does the work (`advanceRound`, `undo`); the model only flags them |
+| Galaxy (Set 19) | One per game and it changes the whole game; named in `set` like anything held (rule 27). Added 2026-12-22, player's call; no schema change |
 
 ### Deferred
 
 | Thing | Example | Why deferred |
 |---|---|---|
 | Opponents / scouting | "two people on ashe" | Needs mapping text to comps, a separate UI (`setOpponent`) and phrasing; v1 labels `{}` |
-| Other relative gold, portals | "+10 gold" (no source); the portal in "+10 gold from gold subscription" | Gold changes need a stated source: selling, an orb, a portal, rolling or buying (`goldChange`). Portals themselves aren't tracked yet (player's calls 2026-11-14, 2026-11-19) |
+| Other relative gold | "+10 gold" (no source) | Gold changes need a stated source: selling, an orb, a galaxy, rolling or buying (`goldChange`) (player's calls 2026-11-14, 2026-11-19). Set 18's portals were never tracked; Set 19's galaxies are (rule 27) |
 | Bench units, unit copies | "2 jinx on bench" | The store has no bench; only board units exist |
 | Which unit holds an item | "IE on ashe" | The store keeps items as one flat list |
 | XP, streaks, shop, rolls | "8 xp to 7", "4 win streak" | Not in the store |
@@ -217,7 +229,7 @@ app resolves them with the existing `QuickLexicon` (built from the snapshot and 
    Several matches → `"…" could be A, B, C`, as in the quick bar, with each as a choice. No alias is
    added for old names; suggestions come from the snapshot at runtime (player's call, 2026-11-19).
 
-Kind (component, item, unit, augment) comes from the resolved entry, not from the model. The labeling
+Kind (component, item, unit, augment, and from Set 19 galaxy) comes from the resolved entry, not from the model. The labeling
 rules below are mostly kind-free for that reason: a number before a name is always `count`, a number
 after it is always `stars`. The resolver then applies each to whatever the name turns out to be.
 
@@ -238,7 +250,10 @@ Tons of Stats I is gold and II is prismatic in `augments-3-2.json` / `augments-4
 silver. An unqualified "beast within" or "tons of stats" still matches both and is reported as ambiguous.
 
 **Other slang in aliases.json:** `<trait> spat` for every emblem (`lunarspat` → Lunar Emblem, also
-`floraspat`, `juggspat`), and `uplink` → Cybernetic Uplink. Emblem aliases name Set 18 ids, so a new
+`floraspat`, `juggspat`), and `uplink` → Cybernetic Uplink. From Set 19, a bare trait name is its
+emblem (`heartsteel` → Heartsteel Emblem; player's call, 2026-12-23), so "got beach pop, heartsteel"
+needs no "emblem" (it is copied as typed either way). The exception is a trait name that is already
+another thing's full name (Ionic Spark, an item). Emblem aliases name Set 18 ids, so a new
 set's refresh fails the build until they're updated (the existing `validateAliases` check).
 
 ## 5. Labeling rules
@@ -274,7 +289,10 @@ instead of the list rules (9–14) and the bare-number part of rule 16.
    `N*` / `N-star` before it. A bare number before a name is a count, never stars (`2 jinx` → count 2;
    the resolver ignores it for units). A number after a name outside 1–3 is left out (`jinx 4`).
    Copies on the board give a star level: 3 copies → ★2, 9 copies → ★3 ("the 3 copies on my board"
-   → veigar ★2). Copies on the bench aren't counted (player's call, 2026-11-19).
+   → veigar ★2). Copies on the bench aren't counted (player's call, 2026-11-19). A **pair** of a
+   unit ("a draven pair", "pair of jinx") is two copies, which may be on the bench, so the unit isn't
+   labeled unless the player says it's on the board (player's call, 2026-12-23). `pair (of)` before
+   anything else is still a count of 2 (rule 6).
 8. A star marker binds only to the name next to it: `jinx and vi 2` → jinx (no stars), vi ★2.
 
 **Which list**
@@ -282,7 +300,9 @@ instead of the list rules (9–14) and the bare-number part of rule 16.
 9. **add**: event verbs for gaining: *got, hit, took, grabbed, picked (up), gained, bought, added,
    put in, fielded, 2-starred / 3-starred*, a leading `+`.
 10. **craft**: *made, built, crafted, slammed, combined, finished*. The components in "made IE from
-    sword and glove" aren't labeled; crafting uses them up.
+    sword and glove" aren't labeled; crafting uses them up. "slammed" describing a holding is craft
+    too ("with an ie slammed on kayn", "have IE slammed already"): with the components stored they're
+    used up, and with none stored the item is just added (player's call, 2026-12-23).
 11. **remove**: *sold, lost, used, removed, benched* (unit off the board), *gave away*, a leading `-`,
     and "don't have X" / "no X" for a **specific** thing. **Reforging** swaps one thing for another:
     "reforged my tear into a sword", "used reforger on X and got Y" → remove X, add Y. So does an
@@ -292,8 +312,10 @@ instead of the list rules (9–14) and the bare-number part of rule 16.
     my augments are*. "I've got" / "have got" is possession → set; any other "got" is an event →
     add (A7).
 13. **clear**: "no components / items / augments", "empty board", and alongside `set` when the
-    player gives the full board ("my board is", "board:", "playing X Y Z", "my team is") or all
-    augments ("my augments are").
+    player gives the full board ("my board is", "board:", "playing X Y Z", "my team is", and an
+    opener: "my opener is X Y", "opening X Y", "with an X Y Z opener") or all augments ("my augments
+    are"). Fewer units than the level allows is still the full board: only the units named are on it
+    (player's call, 2026-12-23).
 14. A unit named only as an item's holder isn't labeled: `slammed IE on ashe` → craft IE. It is
     labeled, in `set`, when it has a star level (`jg teemo 2`, `slammed … with a caitlyn 2`): a star
     level is board information. In a full board list it is labeled too, as a board member.
@@ -306,6 +328,9 @@ instead of the list rules (9–14) and the bare-number part of rule 16.
     upsert, so nothing changes if it's already recorded), with `at` if a selection is linked:
     `got a sprite emblem from my spreading roots on 2-1` → add sprite emblem, set spreading roots
     at 2-1 (player's call, 2026-11-19).
+    Items that come with a bench unit are labeled ("got miss fortune holding an ie" → add ie). One
+    augment puts its unit on the board: **Forcing** ("took forcing and got yorick" → add forcing, add
+    yorick; player's call, 2026-12-23). Units from a galaxy or other augments stay on the bench.
 
 **Scalars**
 
@@ -325,9 +350,12 @@ instead of the list rules (9–14) and the bare-number part of rule 16.
     stated in the same message wins and the change is left out ("rolled down to 10", "slow rolled to
     50" → gold 10, gold 50). The
     sale or purchase itself is still labeled (remove / add) when it names a unit on the board.
-    Gold from an **orb** or a **portal** is a gain too ("5 gold from an orb" → +5, "+10 gold from
-    gold subscription" → +10). Portals aren't supported yet, so the portal itself isn't labeled
-    (player's calls, 2026-11-19). Gold with no stated source ("+10 gold") is still deferred (A28).
+    Gold from an **orb**, a **portal** or a **galaxy** is a gain too ("5 gold from an orb" → +5, "+10
+    gold from gold subscription" → +10; player's calls, 2026-11-19). Set 18's portals were never
+    tracked, so a portal isn't labeled. A Set 19 galaxy named as the source is, in `set` (rule 27),
+    since it names the game's galaxy: "+10 gold from gold subscription" →
+    `{goldChange:10, set:[{name:"gold subscription"}]}`. Gold with no stated source ("+10 gold") is
+    still deferred (A28).
     Units bought from the shop go on the board ("bought vi" → add vi), unlike units from a carousel
     or orb (rule 14b).
 17. **hp**: `N hp`, `hp N`, `hN`, `N health`, `health N`. "at N" alone → leave out.
@@ -338,7 +366,10 @@ instead of the list rules (9–14) and the bare-number part of rule 16.
     Other forms (`3.2`, `stage 3` alone) → leave out.
 19. **at**: a selection stage (2-1, 3-2, 4-2) linked to an augment by *at, on, for, from*, or
     "my/the N-M (augment) was/is X". A stage merely next to a name ("2-1 uplink") is the current
-    stage, not `at`. A stage linked to a non-augment ("got a bow at 3-2") → leave the stage out.
+    stage, not `at`. A stage linked to a non-augment ("got a bow at 3-2", "hit kai'sa 2 on 2-1") is
+    the stage: label it (player's call 2026-12-23, replacing "leave the stage out"). The app skips a
+    stage before the stored one, so an earlier round named in passing doesn't move it back
+    (section 2).
 20. A value stated twice → the last one wins (`level 6, actually 7` → 7).
 
 **Never label**
@@ -378,6 +409,18 @@ instead of the list rules (9–14) and the bare-number part of rule 16.
     "undo the last entry i made", "undo to the past round" → `{undo: true}` (one step). Undo of a
     specific thing ("undo the bow") and "scratch that" are deferred (player's calls, 2026-11-19).
 26. "new game" → `{newGame: true}`: the app resets the whole game state (player's call, 2026-11-19).
+27. **Galaxies** (Set 19; player's call, 2026-12-22). The game's galaxy is named like anything held:
+    "the galaxy is golden gala", "galaxy: golden gala", "golden gala this game" →
+    `{set:[{name:"golden gala"}]}`. The words "galaxy", "the galaxy is" and "this game" are cues, not
+    part of the name. The app resolves the name to a galaxy (`src/data/galaxies.json`) and stores it
+    as the game's one galaxy, replacing any earlier one. Event verbs follow the list rules as for any
+    name ("we got gwen's gifts" → `add`), with the same effect. A galaxy only mentioned in a question
+    or plan is left out (rule 21).
+28. **Augments the app skips are still labeled.** An augment named at a selection that can't offer
+    it ("took duplicator deal on 2-1") and an untracked augment ("took blind box on 2-1") are copied
+    like any name, with `at` as usual. Which augments a selection offers, and which the app tracks,
+    are game facts, so the app decides and skips them (section 2, tolerances); the rest of the message
+    is labeled as usual (player's call, 2026-12-23).
 
 ## 6. Ambiguous inputs
 
@@ -432,6 +475,14 @@ instead of the list rules (9–14) and the bare-number part of rule 16.
 | A40 | `u` / `undo` | `{undo:true}` | Alone only |
 | A41 | `next round, 40 gold` | `{next:true, gold:40}` | "next round" works in plain text too |
 | A42 | `undo the bow` / `undo the last entry i made` | `{}` / `{undo:true}` | Undo of a specific thing is deferred; undo of the last entry is in scope (rule 25) |
+| A43 | `the galaxy is golden gala, 2-1` | `{stage:"2-1", set:[{name:"golden gala"}]}` | Rule 27: the galaxy is a name in `set`; the app makes it the galaxy |
+| A44 | `gwen's gifts galaxy` | `{set:[{name:"gwen's gifts"}]}` | Rule 2: the longest name wins, so it isn't the unit Gwen |
+| A45 | `took duplicator deal on 2-1, 30 gold` | `{gold:30, add:[{name:"duplicator deal",at:"2-1"}]}` | Rule 28: labeled as typed; 2-1 doesn't offer it, so the app skips it and still sets the gold |
+| A46 | `took blind box on 2-1` | `{add:[{name:"blind box",at:"2-1"}]}` | Rule 28: Blind Box isn't tracked, so the app skips it; the player enters the augment it gave |
+| A47 | `hit kai'sa 2 on 2-1` | `{stage:"2-1", add:[{name:"kai'sa",stars:2}]}` | Rule 19: a stage tied to a unit is the stage; the app skips it if the stored round is later |
+| A48 | `my opener is jax 2 kennen` | `{clear:["board"], set:[{name:"jax",stars:2},{name:"kennen"}]}` | Rule 13: an opener is the full board, even with fewer units than the level allows |
+| A49 | `I have a draven pair with sword` | `{set:[{name:"sword"}]}` | Rule 7: a pair of a unit is copies, maybe on the bench, so the unit isn't labeled |
+| A50 | `took forcing and got yorick` | `{add:[{name:"forcing"},{name:"yorick"}]}` | Rule 14b: Forcing puts its unit on the board |
 
 ## 7. Open questions
 

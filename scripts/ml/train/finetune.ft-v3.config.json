@@ -8,14 +8,16 @@
   "quantization": "q4f16_1",
   "context_window": 4096,
   "data": {
-    "train_prompts": "prompts/prompt-v2/train.synthetic-v2.jsonl",
-    "val_prompts": "prompts/prompt-v2/val.synthetic-v2.jsonl",
+    "train_prompts": "prompts/prompt-v2/train.synthetic-v3.jsonl",
+    "val_prompts": "prompts/prompt-v2/val.synthetic-v3.jsonl",
     "test_prompts": [
       "prompts/prompt-v2/real.jsonl",
-      "prompts/prompt-v2/synthetic-v1.jsonl"
+      "prompts/prompt-v2/synthetic-v1.jsonl",
+      "prompts/prompt-v2/real-2.jsonl",
+      "prompts/prompt-v2/synthetic-v2.jsonl"
     ],
     "prompt_version": "prompt-v2",
-    "data_version": "v2",
+    "data_version": "v3",
     "val_examples": 256,
     "select_examples": 256,
     "max_train_examples": null

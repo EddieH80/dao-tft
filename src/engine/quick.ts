@@ -10,7 +10,7 @@ import type { AugmentId, ComponentBag, ItemId, StarLevel, UnitId } from "./types
  *
  * - `52`, `g52`, `52g`: gold. `l7`, `lv7`: level. `h64`, `hp64`: HP. `4-2`: stage.
  * - `n` / `next`: next round (stage +1, gold plus income, marked as an estimate).
- * - A name or alias adds a unit, component, item or augment; `-name` removes it.
+ * - A name or alias adds a unit, component, item or augment, or sets the galaxy; `-name` removes it.
  *   A crafted item uses up its two components when both are held; `+name` adds it without.
  * - `jinx2`: a unit at a star level (1-3), added or, if it is on the board, upgraded.
  * - `u` / `undo` on its own undoes the last change.
@@ -30,6 +30,8 @@ export interface QuickState {
   goldEstimated: boolean;
   hp: number | null;
   stage: string | null;
+  /** Set 19's galaxy for this game (src/data/galaxies.json), once named; absent or null before. */
+  galaxy?: string | null;
 }
 
 export interface QuickContext {
@@ -59,12 +61,14 @@ export function augmentProblem(s: Pick<QuickState, "augments">, id: AugmentId, c
 export interface QuickStep {
   text: string;
   ok: boolean;
+  /** Understood but skipped: it changes nothing and doesn't block the rest (an untracked augment, or one not offered). */
+  skipped?: boolean;
 }
 
 export interface QuickResult {
   state: QuickState;
   steps: QuickStep[];
-  /** Every word was understood and can be applied. */
+  /** Every word was understood (or skipped) and something can be applied. */
   ok: boolean;
   /** The line asks to undo the last change instead. */
   undo: boolean;
@@ -79,7 +83,7 @@ const MAX_WORDS = 4;
 /** Shorter prefixes match too much to be useful. */
 const MIN_PREFIX = 2;
 
-export type EntryType = "component" | "item" | "unit" | "augment";
+export type EntryType = "component" | "item" | "unit" | "augment" | "galaxy";
 export interface Entry {
   type: EntryType;
   id: string;
@@ -108,7 +112,15 @@ export class QuickLexicon {
       ...catalog.holdables.map((h) => entry("item", h.id, h.name)),
       ...snapshot.units.map((u) => entry("unit", u.id, u.name)),
       ...snapshot.augments.map((a) => entry("augment", a.id, a.name)),
+      ...catalog.galaxies.map((g) => entry("galaxy", g.id, g.name)),
     ];
+    // An untracked augment's tiers share a name ("Blind Box"); one entry is enough, since naming any changes nothing.
+    this.entries = this.entries.filter(
+      (e, i, all) =>
+        e.type !== "augment" ||
+        catalog.untrackedReason(e.id) === null ||
+        all.findIndex((o) => o.type === "augment" && o.key === e.key && catalog.untrackedReason(o.id) !== null) === i,
+    );
     for (const e of this.entries) this.byKey.set(e.key, [...(this.byKey.get(e.key) ?? []), e]);
     const byId = new Map(this.entries.map((e) => [e.id, e]));
     for (const [alias, id] of Object.entries(aliases.aliases)) {
@@ -337,6 +349,7 @@ export function runQuick(input: string, state: QuickState, ctx: QuickContext): Q
   const steps: QuickStep[] = [];
   const ok = (text: string) => steps.push({ text, ok: true });
   const fail = (text: string) => steps.push({ text, ok: false });
+  const skip = (text: string) => steps.push({ text, ok: true, skipped: true });
   let s: QuickState = { ...state };
 
   for (const a of parseQuick(input, ctx.lexicon)) {
@@ -383,6 +396,7 @@ export function runQuick(input: string, state: QuickState, ctx: QuickContext): Q
       case "remove": {
         const step = change(s, a.kind, a.entry, a.keepComponents, a.stars, ctx);
         if (typeof step === "string") fail(step);
+        else if ("skipped" in step) skip(step.skipped);
         else {
           s = step.state;
           ok(step.text);
@@ -391,10 +405,14 @@ export function runQuick(input: string, state: QuickState, ctx: QuickContext): Q
       }
     }
   }
-  return { state: s, steps, ok: steps.length > 0 && steps.every((x) => x.ok), undo: false };
+  return { state: s, steps, ok: steps.some((x) => !x.skipped) && steps.every((x) => x.ok), undo: false };
 }
 
-/** Adds or removes one named thing; a string is the reason it can't. */
+/**
+ * Adds or removes one named thing; a string is the reason it can't. `skipped` is a thing that is
+ * understood but changes nothing, without blocking the rest of the line: an augment the app doesn't
+ * track (Blind Box), or one the next selection can't offer (player's call, 2026-12-23).
+ */
 function change(
   s: QuickState,
   kind: "add" | "remove",
@@ -402,7 +420,7 @@ function change(
   keepComponents: boolean,
   stars: StarLevel | null,
   ctx: QuickContext,
-): { state: QuickState; text: string } | string {
+): { state: QuickState; text: string } | { skipped: string } | string {
   const { catalog } = ctx;
   const add = kind === "add";
   if (stars !== null && e.type !== "unit") return `Only units have a star level (${e.name})`;
@@ -455,11 +473,17 @@ function change(
       return { state: { ...s, board, stars: starsOn(board, withStars) }, text: `+ ${label}` };
     }
     case "augment": {
+      const untracked = catalog.untrackedReason(e.id);
+      if (untracked) return { skipped: `${e.name} isn't tracked. ${untracked}` };
       const at = s.augments.indexOf(e.id);
       if (!add) {
         if (at < 0) return `${e.name} is not one of your augments`;
         // Later picks depended on this one, as in the augment panel.
         return { state: { ...s, augments: s.augments.slice(0, at) }, text: `− ${e.name}` };
+      }
+      const round = ctx.augmentRounds[s.augments.length];
+      if (round && !s.augments.includes(e.id) && !round.augments.has(e.id)) {
+        return { skipped: `${e.name} isn't offered at ${round.stage}, so it's skipped` };
       }
       const problem = augmentProblem(s, e.id, ctx);
       if (problem) return problem;
@@ -467,6 +491,15 @@ function change(
         state: { ...s, augments: [...s.augments, e.id] },
         text: `+ ${e.name} (${ctx.augmentRounds[s.augments.length].stage} augment)`,
       };
+    }
+    case "galaxy": {
+      // A game has one galaxy: naming one sets it, replacing any earlier one.
+      if (!add) {
+        if (s.galaxy !== e.id) return `${e.name} is not this game's galaxy`;
+        return { state: { ...s, galaxy: null }, text: `− ${e.name} (galaxy)` };
+      }
+      if (s.galaxy === e.id) return `${e.name} is already the galaxy`;
+      return { state: { ...s, galaxy: e.id }, text: `Galaxy: ${e.name}` };
     }
   }
 }

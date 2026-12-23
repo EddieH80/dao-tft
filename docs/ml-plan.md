@@ -43,14 +43,121 @@ engine decides, stop and raise it.
 |---|---|
 | 1. Export test: prove a fine-tuned Llama 3.2 1B loads in WebLLM and keeps its training | Done 2026-12-18 with ft-v1 itself instead of the canary: converted and uploaded (step 6), loaded in WebLLM 0.2.88, and 48.1% exact on real in the browser, against 19.8% for the base model (experiment log) |
 | 2. Game-state contract: exactly what the model outputs | Done: `docs/ml-state-contract.md`, schema in `src/assistant/contract.ts`; no open questions |
-| 3. Data: synthetic generator, plus a hand-written real-world test set | In progress: **data v2** built 2026-12-20 (`npm run ml:data`: train 20,000 and a new val split of 1,000; the synthetic test set stays v1's, frozen). Real-world set: 162 confirmed examples (`real`); a second file, `batch-2.jsonl` (`real-2`), is set up for a fresh batch the player types, not started. Batch 2 will be typed in Set 19 terms on the `set-19` branch, after the app's data moves to Set 19 and `real-2` is repinned (decision log 2026-12-22) |
+| 3. Data: synthetic generator, plus a hand-written real-world test set | In progress: **data v2** built 2026-12-20 (`npm run ml:data`: train 20,000 and a new val split of 1,000; the synthetic test set stays v1's, frozen). Real-world set: 162 confirmed examples (`real`); a second file, `batch-2.jsonl` (`real-2`): 76 messages typed by the player and converted 2026-12-23 with Claude's `draft` labels, none confirmed yet. Batch 2 is typed in Set 19 terms on the `set-19` branch; `real-2` is pinned to `set19-2026-12-22b` (with galaxies, contract rule 27). **Data v3** (Set 19, galaxies) built 2026-12-22 with a new Set 19 test set, synthetic-v2 (decision log 2026-12-22); both regenerated 2026-12-23 under that day's contract calls, pinned to `set19-2026-12-23` |
 | 4. Eval harness and rule-based baseline | Done: `scripts/ml/eval/` (`npm run ml:predict`, `ml:score`, `ml:baseline`), formats in `ml-evals/README.md`, scorer v1; baseline results in `ml-evals/results/`. From 2026-12-22 every test set is pinned to an archived game-data snapshot (`ml-data/snapshots/`), so it keeps its own set's names after the app's data moves on |
 | 5. Base model with prompting | Done: prompt builder `src/assistant/prompt.ts` (prompt-v1, tested), prompt export (`npm run ml:prompts`), Colab runner `scripts/ml/eval/predict_hf.py` (cells in `ml-evals/README.md`). Done 2026-11-19: base model run on Colab and scored. Exact 19.8% on real and 8.9% on synthetic, below `quickbar`; micro F1 24.2% and 37.8% (experiment log) |
-| 6. Fine-tune, error analysis, iterate | In progress (pass bar in the decision log, 2026-11-22): pipeline written (`scripts/ml/train/finetune.py` plus `finetune.config.json`; train prompts from `npm run ml:prompts`; Colab cells in `ml-evals/README.md`). ft-v1 is trained and merged on Colab. On 2026-11-23 it was converted to q4f16_1 on a Mac (`scripts/ml/train/conda_env.yml`; steps in `ml-evals/README.md`) and uploaded to Hugging Face. Scored on 2026-11-24, it **misses the pass bar**: exact 52.5% on real (bar 1 passed), precision 64.5% (bar 2 passed), but schema-valid only 91.4% on real and 91.2% on synthetic (bar 3 failed). Error analysis and the proposed next round are in `docs/ml-error-analysis.md`; the player approved them on 2026-11-25, starting with constrained decoding. That is built (`predict_hf.py --json-schema`, schema from `src/assistant/json-schema.ts`, Colab cells in `ml-evals/README.md`). Run on Colab 2026-12-17 and scored 2026-12-18: **`llama-3.2-1b-ft-v1-json` passes bars 1–3 provisionally** (real exact 52.5%, precision 59.5%, schema-valid 100% on both sets). The constrained base model stays far below it (19.1% exact on real). Bar 4 (browser speed), WebLLM loading and WebLLM's own grammar haven't run. Bar 4 then failed in the browser (step 7), so **ft-v2** (prompt-v2, about 70 tokens; otherwise ft-v1's settings) is set up: `finetune.ft-v2.config.json`, Colab cells in `ml-evals/README.md`. Trained on Colab by the player and scored locally on 2026-12-20: **`llama-3.2-1b-ft-v2-json` passes bars 1–3 provisionally** (real exact 43.8%, precision 55.0%, schema-valid 100% real and 99.95% synthetic), but below ft-v1-json's 52.5% exact on real. Converted and uploaded on the Mac, then run in the browser on real on 2026-12-20: **bar 4 passes (median 266 ms)** and bars 1–3 hold (40.1% exact, 55.8% precision, 99.4% valid). So ft-v2 passes all four bars on real in the browser; the synthetic set hasn't been run there. Accuracy round (decision log 2026-12-20): data v2 is built, and **ft-v3** (data v2, plus choosing the checkpoint by val-pool exact match; otherwise ft-v2's settings) is set up: `finetune.ft-v3.config.json`, Colab cells in `ml-evals/README.md`. Not trained yet; batch 2 should be typed first (decision log). Quick-bar comparison not started |
+| 6. Fine-tune, error analysis, iterate | In progress (pass bar in the decision log, 2026-11-22): pipeline written (`scripts/ml/train/finetune.py` plus `finetune.config.json`; train prompts from `npm run ml:prompts`; Colab cells in `ml-evals/README.md`). ft-v1 is trained and merged on Colab. On 2026-11-23 it was converted to q4f16_1 on a Mac (`scripts/ml/train/conda_env.yml`; steps in `ml-evals/README.md`) and uploaded to Hugging Face. Scored on 2026-11-24, it **misses the pass bar**: exact 52.5% on real (bar 1 passed), precision 64.5% (bar 2 passed), but schema-valid only 91.4% on real and 91.2% on synthetic (bar 3 failed). Error analysis and the proposed next round are in `docs/ml-error-analysis.md`; the player approved them on 2026-11-25, starting with constrained decoding. That is built (`predict_hf.py --json-schema`, schema from `src/assistant/json-schema.ts`, Colab cells in `ml-evals/README.md`). Run on Colab 2026-12-17 and scored 2026-12-18: **`llama-3.2-1b-ft-v1-json` passes bars 1–3 provisionally** (real exact 52.5%, precision 59.5%, schema-valid 100% on both sets). The constrained base model stays far below it (19.1% exact on real). Bar 4 (browser speed), WebLLM loading and WebLLM's own grammar haven't run. Bar 4 then failed in the browser (step 7), so **ft-v2** (prompt-v2, about 70 tokens; otherwise ft-v1's settings) is set up: `finetune.ft-v2.config.json`, Colab cells in `ml-evals/README.md`. Trained on Colab by the player and scored locally on 2026-12-20: **`llama-3.2-1b-ft-v2-json` passes bars 1–3 provisionally** (real exact 43.8%, precision 55.0%, schema-valid 100% real and 99.95% synthetic), but below ft-v1-json's 52.5% exact on real. Converted and uploaded on the Mac, then run in the browser on real on 2026-12-20: **bar 4 passes (median 266 ms)** and bars 1–3 hold (40.1% exact, 55.8% precision, 99.4% valid). So ft-v2 passes all four bars on real in the browser; the synthetic set hasn't been run there. Accuracy round (decision log 2026-12-20): data v2 is built, and **ft-v3** (data v3 since 2026-12-23, Set 19, was data v2; plus choosing the checkpoint by val-pool exact match; otherwise ft-v2's settings) is set up: `finetune.ft-v3.config.json`, Colab cells in `ml-evals/README.md`, scored on `real`, `synthetic-v1`, `real-2` and `synthetic-v2`. Not trained yet; batch 2 is typed and drafted, and must be confirmed before the prompts are exported (decision log). Quick-bar comparison not started |
 | 7. App integration: assistant module, then UI | In progress: browser eval page (`experiments/browser-eval/`) run on real on 2026-12-18. **Bar 4 fails on the player's Mac: median 2.44 s per message**, almost all of it prefill of the ~1,760-token prompt. Bars 1–3 hold in the browser on real (48.1% exact, 57.4% precision, 99.4% valid); synthetic not run in the browser. ft-v2 (prompt-v2) then ran in the browser on 2026-12-20: **bar 4 passes, median 266 ms** (p90 539 ms, max 1.27 s), with bars 1–3 holding on real (40.1% exact). Synthetic not run in the browser. Assistant module and UI not started |
 | 8. Write-up and model card | Not started |
 
 ## Decision log
+
+**2026-12-23: ft-v3 trains on data v3 (Set 19), not data v2** (player's call).
+- **Why:** the app and batch 2 are Set 19, and data v3 has galaxies and the day's contract calls.
+- **Config** (`finetune.ft-v3.config.json`):
+  - Train and val are `train.synthetic-v3.jsonl` and `val.synthetic-v3.jsonl`; `data_version` is v3.
+  - Checkpoint choice uses data v3's val split.
+  - Test sets: `real-2` and `synthetic-v2` (Set 19) were added beside `real` and `synthetic-v1`
+    (Set 18), so it still compares with ft-v1 and ft-v2.
+  - Everything else is unchanged.
+- **Prompt export** (checked in memory, not written): 19,992 train rows (8 match a real test
+  message) and 1,000 val rows, pinned to `set19-2026-12-23`. It writes new file names, so data v2's
+  `train.synthetic-v2.jsonl` is left as it was.
+- **Order:** confirm batch 2, commit, then `npm run ml:prompts`. `real-2.jsonl` is written with
+  confirmed rows only, so ft-v3's predict stage needs batch 2 confirmed first. Colab cells updated.
+
+**2026-12-23: Data v3 and synthetic-v2 regenerated under the day's contract calls** (player's call;
+settles the open question).
+- The generator labels a stage tied to a non-augment ("got a bow at 3-2" → stage 3-2, rule 19).
+  The test-only "pair of" template never applies to a unit (rule 7).
+- Both changes sit behind a generator option, `newerRules`, which `npm run ml:data` turns on from
+  data v3. Off, the generator reproduces data v2 byte for byte (checked: train `d3e1c328…`, val
+  `c00c83c4…`).
+- Data v3 and synthetic-v2 are repinned to `set19-2026-12-23`, the same archive as `real-2`.
+  `set19-2026-12-22b` now pins nothing.
+- **Why it was allowed:** synthetic-v2 was regenerated although "frozen", because no model had
+  trained on it or been scored on it. Only the quick-bar baseline had run, and it was rerun.
+  From now on it is frozen again.
+- The old files are backed up outside the repo (they were gitignored, as are the new ones).
+
+**2026-12-23: The player's calls on batch 2's judgment calls** (contract rules 7, 10, 13, 14b, 19 and
+section 4; A47–A50).
+1. **Opener:** "my opener is" / "opening" / "an X Y Z opener" gives the full board (clear board),
+   even with fewer units than the level allows.
+2. **Slammed:** "slammed" is craft even as a description. With no components stored, the item is
+   just added (as the reducer already does).
+3. **Stage:** a stage tied to a unit ("hit kai'sa 2 on 2-1") is now labeled; it used to be left out.
+   - The assistant's reducer (step 7) skips a stage before the stored one, and sets it when none is
+     stored.
+   - The quick bar's typed `N-M` still sets any round, so players can correct a wrong one.
+4. **Augment choice:** "a 3-2 augment choice of X" is the pick at 3-2.
+5. **Pairs:** a pair of a unit is two copies, maybe on the bench, so the unit isn't labeled unless
+   it's said to be on the board. "2 jinx" (A5) is unchanged.
+6. **Forcing:** it puts its unit on the board. Units from galaxies and other augments go to the
+   bench; items they come with are labeled.
+7. **Trait names:** a bare trait name is its emblem. There are 21 new aliases in `aliases.json`;
+   Ionic Spark is left alone because it is also an item's name.
+- **Archive:** `set19-2026-12-23` was archived with the new aliases, and `real-2` was repinned to it
+  while every row was still a draft. Data v3 and synthetic-v2 stay on `set19-2026-12-22b`.
+- **Known mismatch with generated data (open question below):**
+  - Calls 3 and 5 contradict the generator's `AT_NON_AUGMENT` templates (stage left out): 55 v3 train
+    rows and 3 synthetic-v2 rows.
+  - They also contradict the test-only `count.pair` template on a unit: 1 synthetic-v2 row.
+
+**2026-12-23: Blind Box isn't tracked, augments a selection can't offer are skipped, and batch 2 says
+Elise for Irelia** (player's calls).
+- **Blind Box** (all five ids, Blind Box and Blind Box II tiers) is in a new hand-kept
+  `src/data/untracked-augments.json`.
+  - Why: it costs gold and gives a random augment one tier up, and tracking it would need a
+    conditional 4th augment choice.
+  - The app's selection pools leave it out, so pickers, completions and the engine never offer it.
+  - Naming it gives a neutral "isn't tracked" chip that tells the player to enter the augment it gave
+    and their gold.
+  - "blind box" no longer asks which tier.
+- **An augment a selection can't offer** ("Duplicator Deal on 2-1") is now skipped with a neutral
+  chip, not a red one, so the rest of the line applies. An augment already taken, or a fourth pick,
+  is still an error.
+- **Labels don't change** (contract rule 28, A45, A46). Such augments are copied like any name,
+  because which augments a selection offers and which the app tracks are game facts (core design
+  rule). The app does the skipping.
+- **The ML side keeps the game's raw pools.** `gameAugmentStages` and a catalog without the untracked
+  list keep `CURRENT_DATA` equal to the archives, so data v3 regenerates byte for byte and no repin is
+  needed.
+- **Irelia → Elise** in batch 2's six rows (text and labels): Irelia isn't in Set 19.
+
+**2026-12-22: Data v3 (Set 19) and a Set 19 synthetic test set, synthetic-v2** (player's calls:
+v3 like v2 on Set 19; the test set gets new test-only phrasings for the data v2 features).
+- `DATA_VERSION` is v3, pinned to `set19-2026-12-22b`; same templates and sizes as v2 (20,000 train,
+  1,000 val, seed 1), plus galaxies.
+- **synthetic-v2:** 2,000 examples, `ml-data/v3/test.jsonl`, made once on v3's first run and read back
+  after (a rerun gives byte-identical train and val). Synthetic-v1's test pool predated the data v2
+  features; 26 template groups (and the gold sources) had no test forms. Test forms were written for
+  all of them from the contract rules, never from a real-world example, and synthetic-v2's test pool
+  uses every data v2 feature (`newerTest`). So synthetic-v2 is not directly comparable to
+  synthetic-v1: it is harder and broader. Synthetic-v1 and its forms are unchanged.
+- Train and val keep out of both frozen test sets (`FROZEN_TESTS` in `generate.ts`). The eval harness
+  scores either: `--test synthetic` (v1, Set 18) or `--test synthetic-2` (v2, Set 19).
+- Knock-on: `npm run ml:prompts` now exports v3's train and val. **Don't run it before ft-v3's Set 18
+  prompts are safe**: it overwrites `ml-data/prompts/prompt-v2/train.synthetic-v2.jsonl` (data v2's).
+  Whether ft-v3 trains on v3 (Set 19) instead of v2 is not decided.
+
+**2026-12-22: Galaxies join the contract and the app** (player's call). Set 19's galaxies (one per
+game, changing it for everyone) are tracked.
+- The list is hand-kept in `src/data/galaxies.json`: the player's 25 names. No public source lists
+  them (tactics.tools, TFT Academy, Mobalytics, MetaTFT checked). Effects aren't stored.
+- **Contract rule 27, no schema change:** a galaxy is a name in `set` ("the galaxy is golden gala" →
+  `{set:[{name:"golden gala"}]}`), and the resolver decides it's a galaxy, as it already decides
+  unit vs augment. The model never has to know galaxies; the prompt's name hints say `(galaxy)`.
+  Rule 16b: a galaxy named as a gold source is labeled in `set` too. Set 18 archives have no
+  galaxies, so Set 18 prompt exports and data v2 are unchanged (v2 regenerated byte-identically).
+- App: the catalog, quick bar (a galaxy name sets it, `-name` clears it), store, saved-game check,
+  an economy-step picker and the quick page's state panel know the galaxy. The engine applies the
+  player's rules for each galaxy (`src/data/galaxy-rules.json`, engine-only, not part of the model's
+  job): favored +0.15, slight +0.08, tiny +0.04 by style, unit, hero augment tier or emblems, or
+  unplayable (e.g. Prismatic Opener rules out the 7 hero augment comps).
+- Archives can hold `galaxies.json`. New archive `set19-2026-12-22b` (galaxies, and K/DA's star
+  tiers); `real-2` repinned to it, still before any batch 2 row. The generator has galaxy templates
+  (train, val and test forms) and a galaxy scenario, drawn only when the data has galaxies.
 
 **2026-12-22: The app moved to Set 19 on the `set-19` branch; `real-2` is repinned to it** (player's
 go-ahead).
@@ -1153,6 +1260,18 @@ locally).**
   artifacts and emblems, top items for 90 units.
 - Lint and typecheck clean; 336 tests passing; `npm run build` succeeds with 39 comp pages. The
   engine ranks all 39 comps on a sample Set 19 state (Qiyana, Jax, Kayle → Renegade Reroll first).
+- Data v3 and synthetic-v2 (local, CPU): `npm run ml:data` wrote synthetic-v2 (2,000; sha256
+  `3ebd4994…`), then train 20,000 (`c43ecc42…`) and val 1,000 (`18c450b5…`); a rerun read the test
+  file back and gave identical hashes. Synthetic-v2 by scenario: snapshot 441, quick 362, events 357,
+  mixed 200, gold-change 121, augments 94, board 73, sources 51, hp-change 48, distractor 42, next
+  40, clear 35, galaxy 34, reforge 31, holder 31, left-out 19, undo 12, new-game 9. Train has 632
+  rows with a galaxy. Quick-bar baseline, in memory (not written as a results file): synthetic-v2
+  20.1% exact (402/2,000), precision 99.5%, recall 17.5%; synthetic-v1 unchanged at 17.9% (358,
+  matching its committed result). 348 tests passing; lint and typecheck clean.
+- Galaxies (local, CPU): 25 names, no clash with existing names (Gwen's Gifts vs the unit Gwen is
+  settled by the longest match). Data v2 regenerated from `set18-2026-11-14` matches the hashes in
+  the 2026-12-20 prompt exports (train `d3e1c328…`, val `c00c83c4…`). 345 tests passing; lint and
+  typecheck clean. Archived `set19-2026-12-22b`.
 - K/DA counts star levels (player's note): refetched, K/DA now has breakpoints 3/5/7/10/13/15/21
   marked `countsStars`; nothing else in the snapshot changed. Only True Damage is still without
   breakpoints. The `set19-2026-12-22` archive is left as it was (archives are never overwritten, and
@@ -1164,7 +1283,51 @@ locally).**
   pass; the sample engine run is unchanged.
 - Batch 2: not typed yet; `ml-data/real-test/batch-2.txt` is empty.
 
+**2026-12-23: Batch 2 converted to `batch-2.jsonl` (76 rows, `r2001`–`r2076`, all `draft`).**
+- The player typed 76 messages in Set 19 terms, many with galaxies. Claude drafted every label under
+  the contract and removed `batch-2.txt` (README step 3). Texts were checked to match the typed
+  lines exactly.
+- `npm run ml:check-real`: 0 errors, 22 warnings, none confirmed. Most warnings are expected (typos
+  like "lilia", unit counts from "pair", questions).
+- **Data gaps found:**
+  - **Irelia** isn't in the Set 19 snapshot (94 units), but the player plays her in 6 rows. The
+    player's call: they meant Elise (decision log 2026-12-23).
+  - The three Blind Box tiers share the name "Blind Box", so a plain "blind box" is ambiguous.
+  - Duplicator Deal isn't in the 2-1 pool, but the player took it on 2-1 twice.
+  - Pyramid Scheme isn't in the 2-1 pool either. The Prismatic Opener galaxy likely explains that row.
+- **Judgment calls flagged in row notes for the player:**
+  - "opener" phrasing is read as the full board (clear board).
+  - Descriptive "slammed" is labeled craft.
+  - A stage tied to a unit event ("hit kai'sa 2 on 2-1", "unlocked alune on 4-1") is left out (rule 19).
+  - "a 3-2 augment choice of Chalice of Power" is read as the pick.
+- Same day, after the player's calls (decision log 2026-12-23): Irelia → Elise in six rows, notes on
+  the Blind Box and not-offered rows updated. Check: 0 errors, 16 warnings. 361 tests pass, data v3
+  train and val regenerate byte-identical (c43ecc42…, 18c450b5…).
+- After the player's calls on the judgment calls (decision log 2026-12-23): r2015 and r2071 gain
+  their stage, r2032 and r2052 drop the paired unit, r2058 adds Yorick, notes updated. Checked
+  against the new pin `set19-2026-12-23`: 0 errors, 11 warnings. 363 tests pass; lint and typecheck
+  clean.
+- **Data v3 regenerated** (decision log 2026-12-23), seed 1, pinned to `set19-2026-12-23`:
+  - synthetic-v2 test: 2,000 rows, `9580efd8…`.
+  - Train: 20,000 rows, `fceb1d06…`. Val: 1,000 rows, `14741e91…`.
+  - A rerun reads the test set back and gives identical train and val.
+  - Every `at-item` row now labels its stage: 55 train, 2 val, 3 test.
+  - No unit is labeled with a count from "pair of".
+  - Data v2 still regenerates byte for byte.
+  - Quick-bar baseline on the new synthetic-v2 (actually run, CPU): 19.8% exact (395/2,000),
+    precision 99.5%, recall 17.1%. Results: `ml-evals/results/synthetic-v2/`. This replaces the
+    in-memory 20.1% on the old set.
+  - 365 tests pass; lint and typecheck clean.
+- Next: the player reviews and confirms rows. ft-v3's train prompts are exported after that
+  (decontamination).
+
 ## Open questions
+
+- Settled (decision log 2026-12-23, regenerated): Data v3 and synthetic-v2 predate the 2026-12-23 calls on stage (rule 19) and unit pairs (rule 7).
+  - Affected rows: 55 train rows and 4 of 2,000 synthetic-v2 rows.
+  - Neither has trained or scored a model yet (only the in-memory quick-bar baseline).
+  - So they could be regenerated, with the templates changed and pinned to `set19-2026-12-23`,
+    rather than living with the mismatch. Player's call.
 
 - Bar 4 failed with prompt-v1 on an M5 MacBook Pro, above a mid-range laptop (median 2.44 s).
   prompt-v2 is the response (decision log). ft-v2 passes 2 s in the browser (median 266 ms) and bars 1–3 on real (40.1% exact, against ft-v1's 48.1%). Settled for the M5 Mac; a mid-range non-Apple laptop and the synthetic set in the browser are still unrun. Whether to win back the 8 points (data v2, or prompt-v1 with KV-cache reuse) is the player's call.

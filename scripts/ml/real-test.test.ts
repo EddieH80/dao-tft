@@ -80,7 +80,7 @@ describe("real test set checker", () => {
   it("warns about an augment taken at a selection that doesn't offer it", () => {
     // Beast Within (Sivir) is only offered at 3-2.
     expect(messages(row({ text: "took sivir beast within at 2-1", label: { add: [{ name: "sivir beast within", at: "2-1" }] } }))).toEqual([
-      "warning: Beast Within isn't offered at 2-1",
+      "warning: Beast Within isn't offered at 2-1: the app skips it (fine if typed that way)",
     ]);
   });
 

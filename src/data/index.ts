@@ -8,14 +8,21 @@ import { applyCompAugments } from "./compAugments";
 import compAugmentsJson from "./comp-augments.json";
 import compsTftAcademy from "./comps-tftacademy.json";
 import economyJson from "./economy.json";
+import galaxiesJson from "./galaxies.json";
+import galaxyRulesJson from "./galaxy-rules.json";
+import { resolveGalaxyEffects, validateGalaxyRules } from "@/engine/galaxies";
 import itemStatsJson from "./item-stats.json";
+import untrackedAugmentsJson from "./untracked-augments.json";
 import {
   AliasesSchema,
   CompAugmentsSchema,
   CompSchema,
   EconomyModelSchema,
+  GalaxiesSchema,
+  GalaxyRulesSchema,
   ItemStatsSchema,
   StageAugmentsSchema,
+  UntrackedAugmentsSchema,
   type Comp,
   type Snapshot,
 } from "./schema";
@@ -23,7 +30,19 @@ import snapshotJson from "./snapshot.json";
 import { validateAliases, validateComps } from "./validate";
 
 export const snapshot = snapshotJson as Snapshot;
-export const catalog = new Catalog(snapshot);
+/** Set 19's galaxies, hand-kept; a list for another set fails the build. */
+export const galaxies = GalaxiesSchema.parse(galaxiesJson);
+if (galaxies.set !== snapshot.set) throw new Error(`galaxies.json is for set ${galaxies.set}, the snapshot is set ${snapshot.set}`);
+/** Augments the app ignores (Blind Box): kept out of the selection pools, and naming one changes nothing. */
+export const untrackedAugments = UntrackedAugmentsSchema.parse(untrackedAugmentsJson);
+if (untrackedAugments.set !== snapshot.set) {
+  throw new Error(`untracked-augments.json is for set ${untrackedAugments.set}, the snapshot is set ${snapshot.set}`);
+}
+const unknownUntracked = untrackedAugments.augments.filter((a) => !snapshot.augments.some((s) => s.id === a.id));
+if (unknownUntracked.length) {
+  throw new Error(`Unknown untracked augments: ${unknownUntracked.map((a) => a.id).join(", ")}`);
+}
+export const catalog = new Catalog(snapshot, galaxies.galaxies, untrackedAugments.augments);
 
 // Parsing here means a malformed comp fails `next build` instead of reaching a player.
 // Hand-written comps (src/data/comps/*.json) go here. None yet for Set 19: the Set 18 ones were
@@ -49,8 +68,12 @@ export const aliases = AliasesSchema.parse(aliasesJson);
 const problems = [...withAugments.problems, ...validateComps(comps, catalog), ...validateAliases(aliases, catalog)];
 if (problems.length) throw new Error(`Invalid comp data:\n${problems.join("\n")}`);
 
-/** The three augment selections, in the order they are offered. */
-export const augmentStages = (
+/**
+ * The three augment selections as the game offers them, untracked augments included. The ML
+ * scripts read these (scripts/ml/snapshots.ts), so they match the archives; the app uses
+ * `augmentStages`.
+ */
+export const gameAugmentStages = (
   [
     ["2-1", augments21Json],
     ["3-2", augments32Json],
@@ -63,9 +86,27 @@ export const augmentStages = (
   return { stage, ...pool };
 });
 
+/**
+ * The three augment selections, in the order they are offered, without untracked augments
+ * (Blind Box), so pickers, completions, the quick bar and the engine never offer them.
+ */
+export const augmentStages = gameAugmentStages.map((s) => ({
+  ...s,
+  augments: s.augments.filter((a) => catalog.untrackedReason(a.id) === null),
+}));
+
 export const itemStats = ItemStatsSchema.parse(itemStatsJson);
 export const economyModel = EconomyModelSchema.parse(economyJson);
-export const engine = new TftEngine(catalog, comps, itemStats, economyModel);
+
+/** How each galaxy shifts recommendations: hand-edited, checked against the galaxy list and units. */
+export const galaxyRules = GalaxyRulesSchema.parse(galaxyRulesJson);
+const galaxyProblems = validateGalaxyRules(galaxyRules, catalog);
+if (galaxyProblems.length) throw new Error(`Invalid galaxy rules:\n${galaxyProblems.join("\n")}`);
+// Hero augments are offered at 2-1; their tier there says which galaxies touch a comp built on one.
+const heroTiers = new Map(augmentStages[0].augments.map((a) => [a.id, a.tier]));
+export const galaxyEffects = resolveGalaxyEffects(galaxyRules, comps, catalog, heroTiers);
+
+export const engine = new TftEngine(catalog, comps, itemStats, economyModel, galaxyEffects);
 
 /** The patch the comps, and so the recommendations, are for: TFT Academy's tier list, refreshed daily. */
 export const patch = compsTftAcademy.patch;

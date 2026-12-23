@@ -11,14 +11,18 @@ npm run ml:baseline                                         # both baselines on 
 npm run ml:prompts                                          # the app's prompt for every test example → ml-data/prompts/
 ```
 
-The two test sets are always reported apart:
+The test sets are always reported apart:
 
-- `synthetic-v1`: `ml-data/v1/test.jsonl`, from `npm run ml:data`.
-- `real`: the `confirmed` rows of `ml-data/real-test/examples.jsonl`. It is for evaluation only (see the Project rules).
+- `synthetic-v1` (`--test synthetic`): `ml-data/v1/test.jsonl`, data v1's Set 18 test split, frozen.
+- `synthetic-v2` (`--test synthetic-2`): `ml-data/v3/test.jsonl`, Set 19's, made once by data v3's first
+  `npm run ml:data` and frozen. Unlike synthetic-v1 it covers the data v2 features (gold and HP changes,
+  sources, holders, reforges, left-out values) and galaxies, with test-only phrasings for them.
+- `real`, `real-2`: the `confirmed` rows of `ml-data/real-test/examples.jsonl` (Set 18) and `batch-2.jsonl`
+  (Set 19). For evaluation only (see the Project rules).
 
 **Each test set is pinned to the game data it was made with**, an archive in `ml-data/snapshots/`
-(`SYNTHETIC_TEST_SNAPSHOT` in `scripts/ml/eval/testsets.ts`, `REAL_TEST_SNAPSHOTS` in `scripts/ml/real-test.ts`;
-all three are `set18-2026-11-14` now). Prompt export, the quick-bar baselines, the scorer's quick-bar-line
+(`FROZEN_TESTS` in `scripts/ml/generate.ts`, `REAL_TEST_SNAPSHOTS` in `scripts/ml/real-test.ts`: `synthetic-v1`
+and `real` are `set18-2026-11-14`, `synthetic-v2` and `real-2` are `set19-2026-12-23`). Prompt export, the quick-bar baselines, the scorer's quick-bar-line
 category and the real-set checker all read names from the pin, never from the live `src/data/`, so results stay
 comparable after the app moves to a new set. Train and val prompts read names from their data version's pin
 (`DATA_SNAPSHOTS` in `scripts/ml/generate.ts`), and `npm run ml:data` refuses to write a version from data that
@@ -33,8 +37,8 @@ Line 1 is a header. Each later line is one test example.
 {"id":"r0001","output":"{\"level\":8,\"gold\":50}"}
 ```
 
-- `testSet` is `synthetic-v1` or `real`. `testSetSha256` is the sha256 of the exact file bytes
-  (`ml-data/v1/test.jsonl`, or `ml-data/real-test/examples.jsonl` with drafts included). The scorer refuses
+- `testSet` is `synthetic-v1`, `synthetic-v2`, `real` or `real-2`. `testSetSha256` is the sha256 of the exact
+  file bytes (the frozen test file, or the real file with drafts included). The scorer refuses
   predictions made on another version.
 - `output` is the system's **raw text**, unparsed. A model writer must not repair or re-serialize it: invalid
   JSON is kept so it can be counted.
@@ -529,16 +533,23 @@ boards, more questions and plans). Everything else matches ft-v2: prompt-v2, see
 schedule and batch, so ft-v2 vs ft-v3 measures the data
 (`scripts/ml/train/finetune.ft-v3.config.json`).
 
-One addition: every 250 steps the run scores greedy exact match on 256 rows of data v2's **val** split,
+**Data v3** (Set 19, galaxies; player's call 2026-12-23, replacing data v2). One addition: every 250 steps the run scores greedy exact match on 256 rows of data v3's **val** split,
 whose phrasings neither training nor the test set uses, and saves that step's adapter under
 `evals/step-N/`. At the end the best-scoring step becomes the run's adapter (a tie goes to the later
 step). The log prints each score; `training.json` records them and the chosen step.
 
-The synthetic test set is still `synthetic-v1` (frozen), so the scores compare directly with ft-v1 and
-ft-v2's.
+It is scored on four test sets: the Set 19 ones, `synthetic-v2` and `real-2` (batch 2), which match its
+training data, and the Set 18 ones, `synthetic-v1` and `real`, which compare directly with ft-v1 and
+ft-v2. The model copies names rather than knowing them, so a Set 18 message is still a fair test.
 
-Before Colab: commit, then run `npm run ml:prompts`. Besides the test sets it writes
-`ml-data/prompts/prompt-v2/train.synthetic-v2.jsonl` and `val.synthetic-v2.jsonl`.
+**Confirm batch 2 first.** The export writes `real-2.jsonl` with confirmed rows only, and skips it while
+none are, so cell 6 would stop on the missing file. (Train rows matching any batch-2 text, draft or
+confirmed, are left out either way.)
+
+Before Colab: confirm batch 2, commit, then run `npm run ml:prompts`. Besides the four test sets it writes
+`ml-data/prompts/prompt-v2/train.synthetic-v3.jsonl` (19,992 rows: 8 match a real test message and
+are left out) and `val.synthetic-v3.jsonl` (1,000). Data v2's `train.synthetic-v2.jsonl` is left as
+it was.
 
 ### Colab cells (T4)
 
@@ -569,8 +580,8 @@ login()
 
 ```python
 # 3. Upload (~1 min): scripts/ml/train/finetune.py (changed: val tracking), scripts/ml/train/finetune.ft-v3.config.json,
-#    scripts/ml/eval/predict_hf.py, and from ml-data/prompts/prompt-v2/: train.synthetic-v2.jsonl,
-#    val.synthetic-v2.jsonl, real.jsonl, synthetic-v1.jsonl. The schema file on Drive is unchanged
+#    scripts/ml/eval/predict_hf.py, and from ml-data/prompts/prompt-v2/: train.synthetic-v3.jsonl,
+#    val.synthetic-v3.jsonl, real.jsonl, synthetic-v1.jsonl, real-2.jsonl, synthetic-v2.jsonl. The schema file on Drive is unchanged
 #    (sha256 2cf204564321); upload ml-data/prompts/state-update.schema.json again only if it's missing.
 import os, re
 from google.colab import files
@@ -584,13 +595,13 @@ for name, data in files.upload().items():
     with open(dest, "wb") as f:
         f.write(data)
 !grep -c "val_exact" finetune.py                           # above 0: the new trainer
-!grep -c "synthetic-v2" finetune.ft-v3.config.json         # above 0
-!head -c 160 prompts/prompt-v2/val.synthetic-v2.jsonl; echo # "split":"val"
+!grep -c "synthetic-v3" finetune.ft-v3.config.json         # above 0
+!head -c 160 prompts/prompt-v2/val.synthetic-v3.jsonl; echo # "split":"val"
 !ls -la . prompts/ prompts/prompt-v2/
 ```
 
 ```python
-# 4. Train (estimated under an hour: 1,234 steps of 16 examples). Checkpoints every 50 steps; a val-pool
+# 4. Train (estimated under an hour: 1,250 steps of 16 examples). Checkpoints every 50 steps; a val-pool
 #    score every 250. After a disconnect: run cells 1 and 2, then this cell; it resumes. A finished run is skipped.
 !python finetune.py --config finetune.ft-v3.config.json --stages train
 ```
@@ -601,34 +612,33 @@ for name, data in files.upload().items():
 ```
 
 ```python
-# 6. Free predictions for both test sets
+# 6. Free predictions for the four test sets
 !python finetune.py --config finetune.ft-v3.config.json --stages predict
 ```
 
 ```python
-# 7. Constrained predictions for both test sets (the form the app will use)
-for t in ["real", "synthetic-v1"]:
+# 7. Constrained predictions for the four test sets (the form the app will use)
+for t in ["real", "synthetic-v1", "real-2", "synthetic-v2"]:
     !python predict_hf.py prompts/prompt-v2/{t}.jsonl --model {RUN}/merged --system llama-3.2-1b-ft-v3-json --json-schema prompts/state-update.schema.json --batch-size 32 --out-dir {RUN}/predictions
 ```
 
 ```python
 # 8. Download the predictions and the run record
 from google.colab import files
-for name in [*(f"predictions/llama-3.2-1b-ft-v3{j}.{t}.jsonl" for j in ["", "-json"] for t in ["real", "synthetic-v1"]),
+for name in [*(f"predictions/llama-3.2-1b-ft-v3{j}.{t}.jsonl" for j in ["", "-json"] for t in ["real", "synthetic-v1", "real-2", "synthetic-v2"]),
              "config.json", "data.json", "train_log.jsonl", "training.json", "merge_check.json"]:
     files.download(f"{RUN}/{name}")
 ```
 
-Then, locally, move the four predictions files into `ml-data/predictions/` and score them:
+Then, locally, move the eight predictions files into `ml-data/predictions/` and score them:
 
 ```
-npm run ml:score -- ml-data/predictions/llama-3.2-1b-ft-v3.real.jsonl ml-data/predictions/llama-3.2-1b-ft-v3.synthetic-v1.jsonl ml-data/predictions/llama-3.2-1b-ft-v3-json.real.jsonl ml-data/predictions/llama-3.2-1b-ft-v3-json.synthetic-v1.jsonl
+npm run ml:score -- ml-data/predictions/llama-3.2-1b-ft-v3{,-json}.{real,synthetic-v1,real-2,synthetic-v2}.jsonl
 ```
 
-**When batch 2 (`real-2`) has confirmed rows:** `npm run ml:prompts` also writes
-`ml-data/prompts/prompt-v2/real-2.jsonl`. Upload it and add `"real-2"` to cell 7's list (and run
-`predict_hf.py` on it without `--json-schema` for the free system). ft-v2 can be scored on it the same way,
-from its merged model on Drive, for a fair before and after.
+ft-v2 can be
+scored on `real-2` and `synthetic-v2` the same way, from its merged model on Drive, for a fair before and
+after on Set 19.
 
 ### Convert, upload and the browser check
 

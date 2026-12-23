@@ -30,6 +30,11 @@ describe("knownOnly", () => {
     });
   });
 
+  it("keeps a known galaxy and drops an unknown one", () => {
+    expect(knownOnly({ galaxy: "galaxy-golden-gala" }, catalog, slugs)).toEqual({ galaxy: "galaxy-golden-gala" });
+    expect(knownOnly({ galaxy: "galaxy-gone" }, catalog, slugs)).toEqual({ galaxy: null });
+  });
+
   it("leaves a save with nothing unknown as it was, and copes with missing fields", () => {
     const saved = { board: ["DA_Neeko19"], stars: {}, augments: [augment] };
     expect(knownOnly(saved, catalog, slugs)).toEqual(saved);

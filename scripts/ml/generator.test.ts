@@ -11,8 +11,9 @@ import { SHARED_TEMPLATES, type Template } from "./templates";
 import { loadSnapshot } from "./snapshots";
 import { buildVocab, pluralize, resolveName, romanKey } from "./vocab";
 
-// Set 18 names: the snapshot the current data version was generated from (DATA_SNAPSHOTS).
-const v = buildVocab(loadSnapshot(DATA_SNAPSHOTS[DATA_VERSION]));
+// Set 18 names, frozen: the name tests below assert Set 18 forms. generate() itself runs on the
+// current data version's archive (Set 19 from data v3).
+const v = buildVocab(loadSnapshot(DATA_SNAPSHOTS.v2));
 
 /** An Rng whose picks follow a script (indexes into each list); everything else is seeded. */
 class ScriptRng extends Rng {
@@ -244,7 +245,7 @@ describe("message assembly", () => {
 
   it("puts a linked stage first, a bare list before verbs, and an aside last", () => {
     for (let seed = 1; seed <= 30; seed++) {
-      const out = assemble({ rng: new Rng(seed), pool: "train", v, used: new Set() }, [
+      const out = assemble({ rng: new Rng(seed), pool: "train", v, used: new Set(), newerTest: false, newerRules: false }, [
         piece("should I roll?", () => {}, { last: true }),
         piece("got ie", (b) => b.mention("add", { name: "ie" })),
         piece("bow, sword", (b) => b.mention("set", { name: "bow" }).mention("set", { name: "sword" }), { bare: true, word: false }),
@@ -264,7 +265,7 @@ describe("message assembly", () => {
     expect(hasQuickOnlyToken("h40")).toBe(true);
     expect(hasQuickOnlyToken("lvl 6, 32 gold, 3-2")).toBe(false);
     for (let seed = 1; seed <= 30; seed++) {
-      const out = assemble({ rng: new Rng(seed), pool: "test", v, used: new Set() }, [
+      const out = assemble({ rng: new Rng(seed), pool: "test", v, used: new Set(), newerTest: false, newerRules: false }, [
         piece("g32", (b) => b.scalar("gold", 32), { word: false }),
         piece("h40", (b) => b.scalar("hp", 40), { word: false }),
       ]);
@@ -313,6 +314,8 @@ describe("stats", () => {
 });
 
 describe("generate", () => {
+  // generate() runs on the current data version's names, so its output is checked against them.
+  const current = buildVocab(loadSnapshot(DATA_SNAPSHOTS[DATA_VERSION]));
   const small = () => generate({ seed: 3, train: 600, val: 150, test: 150 });
   const g = small();
 
@@ -357,6 +360,58 @@ describe("generate", () => {
     for (const r of g.test) expect(["gold-change", "hp-change", "sources", "holder", "reforge", "left-out", "new-game"]).not.toContain(r.meta.scenario);
   });
 
+  it("runs on the current data version's archive", () => {
+    expect(DATA_SNAPSHOTS[DATA_VERSION]).toBe("set19-2026-12-23");
+  });
+
+  it("labels a stage tied to a non-augment only under the 2026-12-23 rules (rule 19)", () => {
+    const atItem = (r: { meta: { templates: string[] } }) => r.meta.templates.some((id) => id.startsWith("at-item."));
+    const newer = generate({ seed: 3, train: 4000, newerRules: true }).train.filter(atItem);
+    expect(newer.length).toBeGreaterThan(0);
+    for (const r of newer) expect(r.label.stage, r.text).toBeDefined();
+    // Off, as for data v2: the tied stage is left out (another part of the message may still give one).
+    const older = generate({ seed: 3, train: 4000, data: loadSnapshot(DATA_SNAPSHOTS.v2) }).train.filter(atItem);
+    expect(older.filter((r) => r.label.stage === undefined).length).toBeGreaterThan(0);
+  });
+
+  it("never labels a pair of a unit as a count under the 2026-12-23 rules (rule 7)", () => {
+    const current = buildVocab(loadSnapshot(DATA_SNAPSHOTS[DATA_VERSION]));
+    const t = generate({ seed: 7, test: 3000, newerTest: true, newerRules: true }).test;
+    for (const r of t) {
+      if (!r.meta.templates.includes("count.pair")) continue;
+      for (const m of [...(r.label.set ?? []), ...(r.label.add ?? []), ...(r.label.remove ?? []), ...(r.label.craft ?? [])]) {
+        if (m.count !== 2 || !new RegExp(`pair of ${m.name}`, "i").test(r.text)) continue;
+        const id = resolveName(current.lexicon, m.name);
+        expect(id && current.byId.get(id)?.kind, r.text).not.toBe("unit");
+      }
+    }
+  });
+
+  it("gives synthetic-v2's test pool the data v2 features and galaxies, with test forms only", () => {
+    const t = generate({ seed: 7, test: 1500, newerTest: true }).test;
+    const scenarios = new Set(t.map((r) => r.meta.scenario));
+    for (const s of ["gold-change", "hp-change", "sources", "holder", "reforge", "left-out", "galaxy"]) expect(scenarios, s).toContain(s);
+    const pools = new Map(
+      (Object.values(T) as unknown[])
+        .filter((x): x is Template<unknown>[] => Array.isArray(x) && !!(x as Template<unknown>[])[0]?.id)
+        .flat()
+        .map((x) => [x.id, x.pool]),
+    );
+    for (const r of t) for (const id of r.meta.templates) expect(["train", "val"], `${r.text}: ${id}`).not.toContain(pools.get(id) ?? "both");
+  });
+
+  it("labels a galaxy as a name in set (rule 27)", () => {
+    // Typos are copied as typed (rule 4), so a misspelled galaxy may not resolve; those are skipped.
+    const galaxies = generate({ seed: 8, train: 3000 })
+      .train.filter((r) => !r.meta.typos)
+      .filter((r) => r.meta.templates.some((t) => t.startsWith("galaxy.")));
+    expect(galaxies.length).toBeGreaterThan(20);
+    for (const r of galaxies) {
+      const named = (r.label.set ?? []).filter((m) => resolveName(current.lexicon, m.name)?.startsWith("galaxy-"));
+      expect(named, r.text).toHaveLength(1);
+    }
+  });
+
   it("never repeats an excluded (frozen test) text", () => {
     const exclude = new Deduper();
     for (const r of g.train.slice(0, 50)) exclude.add(r.text);
@@ -397,9 +452,9 @@ describe("generate", () => {
       if (r.meta.typos) continue;
       for (const list of ["set", "remove", "add", "craft"] as const) {
         for (const m of r.label[list] ?? []) {
-          const id = resolveName(v.lexicon, m.name);
+          const id = resolveName(current.lexicon, m.name);
           expect(id, `${r.text}: ${m.name}`).not.toBeNull();
-          const kind = v.byId.get(id!)!.kind;
+          const kind = current.byId.get(id!)!.kind;
           if (m.stars) expect(kind, r.text).toBe("unit");
           if (m.at) expect(kind, r.text).toBe("augment");
           // A count on a unit is labeled kind-free in a bare list (A5).

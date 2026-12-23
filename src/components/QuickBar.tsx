@@ -165,12 +165,18 @@ export function QuickBar() {
               {result.steps.map((s, i) => (
                 <span
                   key={i}
-                  className={`rounded-full border px-2 py-0.5 ${s.ok ? "border-line text-gold-bright" : "border-bad text-bad"}`}
+                  className={`rounded-full border px-2 py-0.5 ${s.skipped ? "border-line text-muted" : s.ok ? "border-line text-gold-bright" : "border-bad text-bad"}`}
                 >
                   {s.text}
                 </span>
               ))}
-              <span className="text-muted">{result.ok ? "Enter to apply" : "Fix the red words to apply"}</span>
+              <span className="text-muted">
+                {result.ok
+                  ? "Enter to apply"
+                  : result.steps.every((s) => s.ok)
+                    ? "Nothing to apply"
+                    : "Fix the red words to apply"}
+              </span>
             </>
           ) : asking ? (
             <span className="text-muted">Enter to {help ? "hide" : "keep"} the commands</span>

@@ -4,7 +4,7 @@ Fine-tunes Llama 3.2 1B Instruct for Dao TFT's assistant (docs/ml-plan.md step 6
 Stages, each reading what the earlier ones wrote under <work_dir>/<run_name>/:
   train    LoRA on the synthetic train split, on the exact prompt the app sends
   merge    fold the adapter into the base weights, then a quick check on held-out train rows
-  predict  predictions for both test sets in the eval harness format (via predict_hf.py)
+  predict  predictions for each test set in the config, in the eval harness format (via predict_hf.py)
   convert  q4f16_1 MLC weights, checked against WebLLM's prebuilt Llama 3.2 1B (as the export test)
   upload   push the converted weights to Hugging Face, as a repo named "Llama-..."
 
@@ -597,7 +597,7 @@ def stage_merge(cfg, d, predict_hf):
 # ---------------------------------------------------------------- predict
 
 def stage_predict(cfg, d, predict_script):
-    stage_header("predict: both test sets, in the eval harness format")
+    stage_header("predict: each test set in the config, in the eval harness format")
     merged = d / "merged"
     if not (merged / "config.json").exists():
         sys.exit("No merged model in this run: run --stages merge first.")

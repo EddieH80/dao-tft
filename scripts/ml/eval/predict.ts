@@ -10,7 +10,7 @@ import { relative, resolve } from "node:path";
 import { serialize } from "../labels";
 import { formatPredictions, gitInfo, type Predictions } from "./predictions";
 import { BASELINES, quickbarUpdate, type Baseline } from "./quickbar";
-import { REAL_TEST_SETS, ROOT, loadTestSet, testSetVocab, type TestSetKey } from "./testsets";
+import { REAL_TEST_SETS, ROOT, SYNTHETIC_TEST_SETS, loadTestSet, testSetVocab, type TestSetKey } from "./testsets";
 
 export function predictBaseline(system: Baseline, test: TestSetKey): Predictions {
   const testSet = loadTestSet(test);
@@ -43,7 +43,7 @@ function main() {
   const system = arg("system");
   const test = arg("test");
   if (!(BASELINES as readonly string[]).includes(system)) throw new Error(`--system must be one of ${BASELINES.join(", ")}`);
-  const tests: string[] = ["synthetic", ...REAL_TEST_SETS];
+  const tests: string[] = [...SYNTHETIC_TEST_SETS, ...REAL_TEST_SETS];
   if (!tests.includes(test)) throw new Error(`--test must be one of ${tests.join(", ")}`);
   const p = predictBaseline(system as Baseline, test as TestSetKey);
   const dir = resolve(ROOT, "ml-data", "predictions");

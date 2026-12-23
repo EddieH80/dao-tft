@@ -18,7 +18,8 @@ Each is scored and reported on its own. No id or text may appear in two files.
 
 Each file is pinned to the game data it was typed against (`REAL_TEST_SNAPSHOTS` in
 `scripts/ml/real-test.ts`, an archive in `ml-data/snapshots/`). `real` is Set 18
-(`set18-2026-11-14`); `real-2` is Set 19 (`set19-2026-12-22`), so **type batch 2 in Set 19 terms**.
+(`set18-2026-11-14`); `real-2` is Set 19 (`set19-2026-12-23`), so **type batch 2 in Set 19 terms**. Galaxies are names
+too: "the galaxy is golden gala" is labeled `{set:[{name:"golden gala"}]}` (contract rule 27).
 The checker, prompt export and scorer read names from the pin. Never repin a file once it has
 confirmed rows.
 

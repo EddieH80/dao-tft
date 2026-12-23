@@ -26,12 +26,14 @@ function alteredArchive(from: string, change: (snapshot: { units: { name: string
   const dir = mkdtempSync(resolve(tmpdir(), "dao-snapshots-"));
   const id = "altered";
   mkdirSync(resolve(dir, id));
-  for (const f of SNAPSHOT_FILES) copyFileSync(resolve(SNAPSHOTS_DIR, from, f), resolve(dir, id, f));
+  // Only the files the source archive has: older ones predate galaxies.json.
+  const files = SNAPSHOT_FILES.filter((f) => snapshotManifest(from).files[f]);
+  for (const f of files) copyFileSync(resolve(SNAPSHOTS_DIR, from, f), resolve(dir, id, f));
   const snapshot = JSON.parse(readFileSync(resolve(dir, id, "snapshot.json"), "utf8"));
   change(snapshot);
   writeFileSync(resolve(dir, id, "snapshot.json"), JSON.stringify(snapshot));
   const manifest: SnapshotManifest = { ...snapshotManifest(from), id };
-  manifest.files = Object.fromEntries(SNAPSHOT_FILES.map((f) => [f, sha256(readFileSync(resolve(dir, id, f)))]));
+  manifest.files = Object.fromEntries(files.map((f) => [f, sha256(readFileSync(resolve(dir, id, f)))]));
   writeFileSync(resolve(dir, id, "manifest.json"), JSON.stringify(manifest));
   return { dir, id };
 }

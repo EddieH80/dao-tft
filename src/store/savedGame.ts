@@ -2,13 +2,14 @@ import { starsOn } from "@/engine/board";
 import type { Catalog } from "@/engine/catalog";
 import type { GameState } from "@/engine/types";
 
-type Saved = Pick<GameState, "components" | "items" | "board" | "stars" | "augments"> & {
+type Saved = Pick<GameState, "components" | "items" | "board" | "stars" | "augments" | "galaxy"> & {
   opponents: (string | null)[];
 };
 
 /**
  * A game saved in the browser, with whatever the current data no longer has taken out: a save from
  * an older set (Set 18 units after the move to Set 19) or patch would otherwise crash the app.
+ * A game saved before galaxies existed has none, and gets null from the store's defaults.
  * Augments are kept up to the first unknown one, since each pick sits at its selection's index.
  */
 export function knownOnly<T extends Partial<Saved>>(saved: T, catalog: Catalog, compSlugs: Set<string>): T {
@@ -26,6 +27,7 @@ export function knownOnly<T extends Partial<Saved>>(saved: T, catalog: Catalog, 
     const unknown = saved.augments.findIndex((id) => !catalog.hasAugment(id));
     out.augments = unknown < 0 ? saved.augments : saved.augments.slice(0, unknown);
   }
+  if (saved.galaxy && !catalog.hasGalaxy(saved.galaxy)) out.galaxy = null;
   if (saved.opponents) out.opponents = saved.opponents.map((slug) => (slug && compSlugs.has(slug) ? slug : null));
   return out;
 }

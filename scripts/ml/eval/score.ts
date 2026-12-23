@@ -15,7 +15,9 @@ import { parsePredictions, type Predictions, type PredictionsHeader } from "./pr
 import {
   REAL_TEST_SETS,
   ROOT,
-  SYNTHETIC_TEST_NAME,
+  SYNTHETIC_KEYS,
+  SYNTHETIC_TEST_SETS,
+  isSynthetic,
   loadTestSet,
   testSetVocab,
   type TestExample,
@@ -289,11 +291,13 @@ export function resultMarkdown(r: Result): string {
   return lines.join("\n") + "\n";
 }
 
-/** "synthetic-v1" → synthetic, "real" → real, "real-2" → real-2; fails for any other synthetic version. */
+/** "synthetic-v1" → synthetic, "synthetic-v2" → synthetic-2, "real" → real, "real-2" → real-2; fails for anything else. */
 export function testSetKey(name: string): TestSetKey {
   if ((REAL_TEST_SETS as string[]).includes(name)) return name as TestSetKey;
-  if (name === SYNTHETIC_TEST_NAME) return "synthetic";
-  throw new Error(`unknown or outdated test set "${name}" (current: ${[...REAL_TEST_SETS, SYNTHETIC_TEST_NAME].join(", ")})`);
+  const synthetic = SYNTHETIC_TEST_SETS.find((k) => SYNTHETIC_KEYS[k] === name);
+  if (synthetic) return synthetic;
+  const known = [...REAL_TEST_SETS, ...SYNTHETIC_TEST_SETS.map((k) => SYNTHETIC_KEYS[k])];
+  throw new Error(`unknown or outdated test set "${name}" (current: ${known.join(", ")})`);
 }
 
 const stamp = (d: Date) => d.toISOString().replace(/[-:]/g, "").replace(/\.\d+Z$/, "");
@@ -318,7 +322,7 @@ export function scoreFile(file: string): { result: Result; path: string } {
   const safe = result.system.replace(/[^A-Za-z0-9._-]/g, "_");
   const name = `${safe}.scorer-v${SCORER_VERSION}.${stamp(new Date(result.scoredAt))}.json`;
   const path = resolve(ROOT, "ml-evals", "results", testSet.name, name);
-  if (key === "synthetic") {
+  if (isSynthetic(key)) {
     const full = resolve(ROOT, "ml-data", "eval-results", testSet.name, name);
     writeNew(full, result);
     const trimmed: Partial<Result> = { ...result };

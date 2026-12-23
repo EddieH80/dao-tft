@@ -10,7 +10,7 @@ import { Icon } from "./Icon";
 
 /** What the player has right now, read-only, so the quick page shows the game and not just the bar. */
 export function GameStatePanel() {
-  const { board, stars, components, items, augments, level, gold, goldEstimated, hp, stage } = useGame(
+  const { board, stars, components, items, augments, level, gold, goldEstimated, hp, stage, galaxy } = useGame(
     useShallow((s) => ({
       board: s.board,
       stars: s.stars,
@@ -22,6 +22,7 @@ export function GameStatePanel() {
       goldEstimated: s.goldEstimated,
       hp: s.hp,
       stage: s.stage,
+      galaxy: s.galaxy,
     })),
   );
 
@@ -45,6 +46,11 @@ export function GameStatePanel() {
         />
         <Stat label="HP" value={hp ?? "—"} />
       </dl>
+      {galaxy && (
+        <p className="mt-2 text-sm">
+          <span className="text-muted">Galaxy:</span> <span className="font-medium">{catalog.galaxyName(galaxy)}</span>
+        </p>
+      )}
 
       <Section title="Board">
         {board.length ? (

@@ -34,8 +34,10 @@ export const REAL_TEST_FILE = REAL_TEST_FILES.real;
  */
 export const REAL_TEST_SNAPSHOTS: Record<RealTestName, string> = {
   real: "set18-2026-11-14",
-  // Typed in Set 19 terms (docs/ml-plan.md, decision log 2026-12-22); repinned before any row existed.
-  "real-2": "set19-2026-12-22",
+  // Typed in Set 19 terms (docs/ml-plan.md, decision log 2026-12-22). Repinned before any row existed,
+  // then again to the archive with galaxies (2026-12-22b), still before any row, and to 2026-12-23
+  // (trait names resolve to emblems) while every row was still a draft.
+  "real-2": "set19-2026-12-23",
 };
 
 /** Names from the archive a real file is pinned to. */
@@ -169,7 +171,7 @@ function labelWarnings(v: Vocab, text: string, label: StateUpdate): string[] {
       if (m.count && kind === "unit") out.push(`${where}: a count on a unit is ignored when applied (A5)`);
       if (m.at) {
         if (kind !== "augment") out.push(`${where} has at ${m.at}, but ${name} isn't an augment`);
-        else if (!v.pools[m.at as Selection].includes(r.id)) out.push(`${name} isn't offered at ${m.at}`);
+        else if (!v.pools[m.at as Selection].includes(r.id)) out.push(`${name} isn't offered at ${m.at}: the app skips it (fine if typed that way)`);
         ats.push(m.at);
       }
       if (list === "craft" && kind !== "item") out.push(`${where}: crafting a non-item is a plain add, right only in a quick-bar line`);

@@ -1,4 +1,12 @@
-import type { Snapshot, SnapshotItem, SnapshotTrait, SnapshotUncraftable, SnapshotUnit } from "@/data/schema";
+import type {
+  Galaxy,
+  Snapshot,
+  SnapshotItem,
+  SnapshotTrait,
+  SnapshotUncraftable,
+  SnapshotUnit,
+  UntrackedAugment,
+} from "@/data/schema";
 import type { ComponentBag, ComponentId } from "./types";
 
 /** Anything a player can hold that is not a component. */
@@ -20,7 +28,20 @@ export class Catalog {
   private readonly augmentNames: Map<string, string>;
   private readonly augmentIcons: Map<string, string>;
 
-  constructor(readonly snapshot: Snapshot) {
+  private readonly galaxyNames: Map<string, string>;
+  private readonly untracked: Map<string, string>;
+
+  /**
+   * `galaxies` is Set 19's hand-kept list (src/data/galaxies.json); other sets have none.
+   * `untrackedAugments` (src/data/untracked-augments.json) are augments the app ignores, like Blind Box.
+   */
+  constructor(
+    readonly snapshot: Snapshot,
+    readonly galaxies: readonly Galaxy[] = [],
+    untrackedAugments: readonly UntrackedAugment[] = [],
+  ) {
+    this.untracked = new Map(untrackedAugments.map((a) => [a.id, a.reason]));
+    this.galaxyNames = new Map(galaxies.map((g) => [g.id, g.name]));
     this.componentIds = snapshot.components.map((c) => c.id);
     this.items = new Map(snapshot.items.map((i) => [i.id, i]));
     this.holdables = [...snapshot.items, ...snapshot.uncraftables].sort((a, b) => a.name.localeCompare(b.name));
@@ -44,6 +65,16 @@ export class Catalog {
   }
   hasAugment(id: string): boolean {
     return this.augmentNames.has(id);
+  }
+  /** What to enter instead of an augment the app doesn't track (Blind Box), or null if it is tracked. */
+  untrackedReason(id: string): string | null {
+    return this.untracked.get(id) ?? null;
+  }
+  hasGalaxy(id: string): boolean {
+    return this.galaxyNames.has(id);
+  }
+  galaxyName(id: string): string {
+    return this.galaxyNames.get(id) ?? id;
   }
 
   item(id: string): SnapshotItem {

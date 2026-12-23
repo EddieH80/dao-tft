@@ -74,10 +74,16 @@ export function RecommendationCard({ rec, rank, ranking, contested, hits, taken 
             ✕ Not playable with your augments. {n}
           </p>
         ))}
+        {rec.galaxyUnplayable.map((n) => (
+          <p key={n} className="mt-1 text-sm font-medium text-bad">
+            ✕ Not playable this game. {n}
+          </p>
+        ))}
       </header>
 
       {(rec.itemNotes.length > 0 ||
         rec.augmentNotes.length > 0 ||
+        rec.galaxyNotes.length > 0 ||
         rec.scoutPenalty > 0 ||
         rec.rerollPenalty > 0 ||
         rec.starredCarry !== null ||
@@ -103,6 +109,11 @@ export function RecommendationCard({ rec, rank, ranking, contested, hits, taken 
             </li>
           )}
           {rec.augmentNotes.map((n) => (
+            <li key={n} className="text-good">
+              + {n}
+            </li>
+          ))}
+          {rec.galaxyNotes.map((n) => (
             <li key={n} className="text-good">
               + {n}
             </li>

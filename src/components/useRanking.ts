@@ -15,6 +15,7 @@ export function useRanking(shown: number) {
   const gold = useGame((s) => s.gold);
   const hp = useGame((s) => s.hp);
   const stage = useGame((s) => s.stage);
+  const galaxy = useGame((s) => s.galaxy);
   const scout = useScout();
 
   // The saved game loads after the first render, so the static HTML matches it.
@@ -23,8 +24,8 @@ export function useRanking(shown: number) {
   }, []);
 
   const state = useMemo(
-    () => ({ components, items, board, stars, augments, scout, level, gold, hp, stage }),
-    [components, items, board, stars, augments, scout, level, gold, hp, stage],
+    () => ({ components, items, board, stars, augments, scout, level, gold, hp, stage, galaxy }),
+    [components, items, board, stars, augments, scout, level, gold, hp, stage, galaxy],
   );
   const ranking = useMemo(() => engine.rank(state), [state]);
   const hits = useMemo(

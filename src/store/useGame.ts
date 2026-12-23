@@ -25,6 +25,8 @@ interface Game extends Omit<GameState, "scout"> {
   augmentSkipped: boolean;
   /** Gold was projected by "next round" rather than entered, so it may be off. */
   goldEstimated: boolean;
+  /** The game's galaxy (Set 19), or null until named. */
+  galaxy: string | null;
 }
 
 interface GameStore extends Game {
@@ -34,6 +36,7 @@ interface GameStore extends Game {
   setGold: (gold: number | null) => void;
   setHp: (hp: number | null) => void;
   setStage: (stage: string | null) => void;
+  setGalaxy: (galaxy: string | null) => void;
   addComponent: (id: ComponentId) => void;
   removeComponent: (id: ComponentId) => void;
   addItem: (id: ItemId) => void;
@@ -67,6 +70,7 @@ export const initial: Game = {
   goldEstimated: false,
   hp: 100,
   stage: "2-1",
+  galaxy: null,
   boardSkipped: false,
   augmentSkipped: false,
   augments: [],
@@ -87,6 +91,7 @@ export const quickStateOf = (s: Game): QuickState => ({
   goldEstimated: s.goldEstimated,
   hp: s.hp,
   stage: s.stage,
+  galaxy: s.galaxy,
 });
 
 let last = { key: "", at: 0 };
@@ -139,6 +144,7 @@ export const useGame = create<GameStore>()(
         setGold: (gold) => change((s) => (s.gold === gold ? s : { gold, goldEstimated: false }), "gold"),
         setHp: (hp) => change((s) => (s.hp === hp ? s : { hp }), "hp"),
         setStage: (stage) => change((s) => (s.stage === stage ? s : { stage })),
+        setGalaxy: (galaxy) => change((s) => (s.galaxy === galaxy ? s : { galaxy })),
         toggleUnit: (id) =>
           change((s) => {
             if (s.board.includes(id)) {

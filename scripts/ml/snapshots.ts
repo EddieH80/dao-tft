@@ -3,8 +3,9 @@
  * existed when it was made (docs/ml-plan.md, decision log 2026-12-22). The app's data (src/data/)
  * refreshes and will move to a new set; a test set typed in Set 18 must keep Set 18's names.
  *
- * An archive is a copy of the name-bearing files: the snapshot, aliases.json and the three augment
- * pools, plus a manifest with their sha256. It is never edited; a new set gets a new archive.
+ * An archive is a copy of the name-bearing files: the snapshot, aliases.json, the three augment
+ * pools and, from Set 19's galaxies on, galaxies.json, plus a manifest with their sha256. It is
+ * never edited; a new set (or a new kind of name) gets a new archive.
  *
  * Usage: npm run ml:archive-snapshot -- --id set18-2026-11-14   (copies the current src/data files)
  */
@@ -12,8 +13,8 @@ import { createHash } from "node:crypto";
 import { execFileSync } from "node:child_process";
 import { copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { relative, resolve } from "node:path";
-import { aliases as currentAliases, augmentStages as currentStages, catalog as currentCatalog } from "../../src/data";
-import { AliasesSchema, StageAugmentsSchema, type Aliases, type Snapshot } from "../../src/data/schema";
+import { aliases as currentAliases, gameAugmentStages as currentStages, catalog as currentCatalog } from "../../src/data";
+import { AliasesSchema, GalaxiesSchema, StageAugmentsSchema, type Aliases, type Snapshot } from "../../src/data/schema";
 import { validateAliases } from "../../src/data/validate";
 import { Catalog } from "../../src/engine/catalog";
 
@@ -27,8 +28,8 @@ const POOL_FILES = [
   ["3-2", "augments-3-2.json"],
   ["4-2", "augments-4-2.json"],
 ] as const;
-/** Every file an archive holds: everything buildVocab reads names from. */
-export const SNAPSHOT_FILES = ["snapshot.json", "aliases.json", ...POOL_FILES.map(([, f]) => f)] as const;
+/** Every file a new archive holds: everything buildVocab reads names from. */
+export const SNAPSHOT_FILES = ["snapshot.json", "aliases.json", ...POOL_FILES.map(([, f]) => f), "galaxies.json"] as const;
 
 /** What buildVocab needs: the catalog, the aliases and the augment pools. */
 export interface GameData {
@@ -49,9 +50,13 @@ export interface SnapshotManifest {
   archivedFrom: { dir: "src/data"; commit: string; dirty: boolean; at: string };
 }
 
+/**
+ * src/data as the game has it, built like an archive: untracked augments (Blind Box) stay in, since
+ * the app, not the model, ignores them (src/data/untracked-augments.json).
+ */
 export const CURRENT_DATA: GameData = {
   id: "current",
-  catalog: currentCatalog,
+  catalog: new Catalog(currentCatalog.snapshot, currentCatalog.galaxies),
   aliases: currentAliases,
   augmentStages: currentStages,
 };
@@ -71,7 +76,11 @@ export function loadSnapshot(id: string, dir = SNAPSHOTS_DIR): GameData {
     return JSON.parse(content.toString("utf8")) as unknown;
   };
   // Same parsing and checks as src/data/index.ts.
-  const catalog = new Catalog(read("snapshot.json") as Snapshot);
+  const snapshot = read("snapshot.json") as Snapshot;
+  // Archives made before galaxies existed have no galaxies.json, and so no galaxies.
+  const galaxies = manifest.files["galaxies.json"] ? GalaxiesSchema.parse(read("galaxies.json")) : null;
+  if (galaxies && galaxies.set !== snapshot.set) throw new Error(`Archive ${id}: galaxies.json is for set ${galaxies.set}`);
+  const catalog = new Catalog(snapshot, galaxies?.galaxies ?? []);
   const aliases = AliasesSchema.parse(read("aliases.json"));
   const problems = validateAliases(aliases, catalog);
   if (problems.length) throw new Error(`Archive ${id}: invalid aliases:\n${problems.join("\n")}`);
