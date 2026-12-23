@@ -1,12 +1,14 @@
 /**
- * Everything a generated message can name, from the current snapshot, the
- * augment pools and aliases.json, with the ways a player might type each name.
+ * Everything a generated message can name, from a snapshot, its augment pools
+ * and aliases.json (the current src/data files unless an archive is given),
+ * with the ways a player might type each name.
  * Every typed form (except deliberate typos) is checked to resolve to its id
  * the way docs/ml-state-contract.md section 4 says the app will resolve it.
  */
-import { aliases, augmentStages, catalog } from "../../src/data";
+import type { Catalog } from "../../src/engine/catalog";
 import { QuickLexicon, normalize } from "../../src/engine/quick";
 import { AUGMENT_SELECTIONS } from "../../src/assistant/contract";
+import { CURRENT_DATA, type GameData } from "./snapshots";
 
 export type Kind = "component" | "item" | "unit" | "augment";
 export type Selection = (typeof AUGMENT_SELECTIONS)[number];
@@ -18,7 +20,7 @@ export interface Surface {
   plural: string | null;
   /** Can appear in a quick-bar line (no digits, at most 4 words, no sign). */
   quickSafe: boolean;
-  source: "name" | "alias" | "prefix";
+  source: "name" | "alias" | "prefix" | "numeral";
 }
 
 export interface Entity {
@@ -38,8 +40,12 @@ export interface Vocab {
   byKind: Record<Kind, Entity[]>;
   byId: Map<string, Entity>;
   lexicon: QuickLexicon;
-  /** Augment ids offered at each selection, from src/data/augments-*.json. */
+  /** Augment ids offered at each selection, from the augments-*.json pools. */
   pools: Record<Selection, string[]>;
+  /** The whole catalog the names came from (the entities leave some names out). */
+  catalog: Catalog;
+  /** Which game data: an archive id (ml-data/snapshots/), or "current" for src/data. */
+  dataId: string;
 }
 
 /** Typed forms for multi-word alias keys (keys are stored without spaces). */
@@ -74,15 +80,33 @@ const RESERVED = new Set([
 const COMMAND = [/^g?\d+g?$/, /^(?:l|lv|lvl)\d+$/, /^(?:h|hp)\d+$/, /^\d+hp$/, /^\d-\d$/, /^(?:n|next|u|undo)$/];
 export const isCommand = (word: string) => COMMAND.some((r) => r.test(word.toLowerCase()));
 
+const ROMAN = ["", "i", "ii", "iii"];
+
+/**
+ * A key ending in 1–3 (optionally then "+") with the number as a roman numeral, or null:
+ * "glasscannon2" → "glasscannonii". Contract rule 2 matches names ignoring roman vs arabic
+ * numerals; the app's resolver needs the same fallback (docs/ml-plan.md, step 7).
+ */
+export function romanKey(key: string): string | null {
+  const m = /^(.*[a-z])([1-3])(\+?)$/.exec(key);
+  return m ? `${m[1]}${ROMAN[Number(m[2])]}${m[3]}` : null;
+}
+
 /**
  * The id a typed name resolves to, or null if it resolves to nothing or to
- * several things: exact alias or name, then a plural fallback, then a unique prefix.
+ * several things: exact alias or name, then the same with a digit read as a roman numeral,
+ * then a plural fallback, then a unique prefix.
  */
 export function resolveName(lexicon: QuickLexicon, text: string): string | null {
   const key = normalize(text);
   if (!key) return null;
   const exact = lexicon.exact(key);
   if (exact.length) return exact.length === 1 ? exact[0].id : null;
+  const roman = romanKey(key);
+  if (roman) {
+    const found = lexicon.exact(roman);
+    if (found.length) return found.length === 1 ? found[0].id : null;
+  }
   for (const cut of [1, 2]) {
     if (key.length > cut + 1 && key.endsWith(cut === 1 ? "s" : "es")) {
       const found = lexicon.exact(key.slice(0, -cut));
@@ -118,7 +142,8 @@ function nameVariants(name: string, kind: Kind): string[] {
 const quickSafe = (text: string) =>
   text.split(/\s+/).length <= 4 && !/\d/.test(text) && !/^[+-]/.test(text) && !/,/.test(text) && !isCommand(text);
 
-export function buildVocab(): Vocab {
+export function buildVocab(data: GameData = CURRENT_DATA): Vocab {
+  const { catalog, aliases, augmentStages } = data;
   const lexicon = new QuickLexicon(catalog, aliases);
   const snapshot = catalog.snapshot;
   const pools = Object.fromEntries(augmentStages.map((s) => [s.stage, s.augments.map((a) => a.id)])) as Record<
@@ -149,6 +174,9 @@ export function buildVocab(): Vocab {
       ...nameVariants(e.name, e.kind).map((t) => [t, "name"] as [string, Surface["source"]]),
       ...(aliasesById.get(e.id) ?? []).map((k) => [aliasDisplay(k), "alias"] as [string, Surface["source"]]),
     ];
+    // A numbered augment typed with a digit (A10): "glass cannon 2" for Glass Cannon II.
+    const numeral = /^(.*\S) (I{1,3})(\+?)$/.exec(e.name);
+    if (numeral && e.kind === "augment") candidates.push([`${strip(numeral[1])} ${numeral[2].length}${numeral[3]}`, "numeral"]);
     // One unique prefix, as players shorten names: the start of a long unit name ("cass" for
     // Cassiopeia), or the first word of a multi-word item ("rabadons", "lunar"). Augments are
     // typed in full or by alias; their first words are too often ordinary words ("level", "time").
@@ -181,5 +209,5 @@ export function buildVocab(): Vocab {
 
   const byKind = { component: [], item: [], unit: [], augment: [] } as Record<Kind, Entity[]>;
   for (const e of entities) byKind[e.kind].push(e);
-  return { entities, byKind, byId: new Map(entities.map((e) => [e.id, e])), lexicon, pools };
+  return { entities, byKind, byId: new Map(entities.map((e) => [e.id, e])), lexicon, pools, catalog, dataId: data.id };
 }

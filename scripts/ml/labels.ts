@@ -22,6 +22,12 @@ export class LabelBuilder {
     return this;
   }
 
+  /** Several changes in one message are summed (rule 16b). */
+  change(key: "goldChange" | "hpChange", delta: number): this {
+    this.scalars[key] = (this.scalars[key] ?? 0) + delta;
+    return this;
+  }
+
   clear(category: Category): this {
     if (!this.cleared.includes(category)) this.cleared.push(category);
     return this;
@@ -36,7 +42,11 @@ export class LabelBuilder {
   }
 
   build(): StateUpdate {
-    return canonical({ ...this.scalars, clear: this.cleared, ...this.lists } as StateUpdate);
+    const scalars = { ...this.scalars };
+    // A total stated in the same message wins, and changes that cancel out say nothing (rules 16b, 17b).
+    if (scalars.gold !== undefined || scalars.goldChange === 0) delete scalars.goldChange;
+    if (scalars.hp !== undefined || scalars.hpChange === 0) delete scalars.hpChange;
+    return canonical({ ...scalars, clear: this.cleared, ...this.lists } as StateUpdate);
   }
 }
 

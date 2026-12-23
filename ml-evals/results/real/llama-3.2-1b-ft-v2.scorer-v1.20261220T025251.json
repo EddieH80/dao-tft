@@ -1,0 +1,2454 @@
+{
+  "scorerVersion": 1,
+  "system": "llama-3.2-1b-ft-v2",
+  "testSet": "real",
+  "testSetSha256": "f7b94f8c895aaa6e2208f6676797fff75e1c4fadda0ee0edc044a31d7af9c34e",
+  "predictions": {
+    "predictions": 1,
+    "system": "llama-3.2-1b-ft-v2",
+    "testSet": "real",
+    "testSetSha256": "f7b94f8c895aaa6e2208f6676797fff75e1c4fadda0ee0edc044a31d7af9c34e",
+    "createdAt": "2026-12-20T01:43:07.589329Z",
+    "git": {
+      "commit": "b29809755c437e08f3c81f1ca952229dfbdd5801",
+      "dirty": false
+    },
+    "notes": "/content/drive/MyDrive/dao-tft/finetune/ft-v2/merged, prompt prompt-v2 (git b29809755c43), WebLLM llama-3_1 template from mlc-ai/Llama-3.2-1B-Instruct-q4f16_1-MLC; greedy, max_new_tokens 256, starting batch 32, sizes run 32/2 (left-padded); bfloat16 on Tesla T4, transformers 5.27.1, torch 2.14.1+cu130; 0 hit max_new_tokens; 25s"
+  },
+  "scoredAt": "2026-12-20T02:52:51.986Z",
+  "summary": {
+    "n": 162,
+    "exact": 69,
+    "exactRate": 0.42592592592592593,
+    "exactVerbatim": 69,
+    "exactVerbatimRate": 0.42592592592592593,
+    "schemaValid": 134,
+    "schemaValidRate": 0.8271604938271605,
+    "micro": {
+      "tp": 153,
+      "predicted": 242,
+      "gold": 240,
+      "precision": 0.6322314049586777,
+      "recall": 0.6375,
+      "f1": 0.6348547717842323
+    }
+  },
+  "fields": {
+    "undo": {
+      "tp": 3,
+      "predicted": 3,
+      "gold": 5,
+      "precision": 1,
+      "recall": 0.6,
+      "f1": 0.7499999999999999
+    },
+    "newGame": {
+      "tp": 0,
+      "predicted": 0,
+      "gold": 1,
+      "precision": null,
+      "recall": 0,
+      "f1": null
+    },
+    "level": {
+      "tp": 11,
+      "predicted": 13,
+      "gold": 13,
+      "precision": 0.8461538461538461,
+      "recall": 0.8461538461538461,
+      "f1": 0.8461538461538461
+    },
+    "next": {
+      "tp": 3,
+      "predicted": 3,
+      "gold": 3,
+      "precision": 1,
+      "recall": 1,
+      "f1": 1
+    },
+    "gold": {
+      "tp": 12,
+      "predicted": 31,
+      "gold": 13,
+      "precision": 0.3870967741935484,
+      "recall": 0.9230769230769231,
+      "f1": 0.5454545454545454
+    },
+    "goldChange": {
+      "tp": 0,
+      "predicted": 0,
+      "gold": 20,
+      "precision": null,
+      "recall": 0,
+      "f1": null
+    },
+    "hp": {
+      "tp": 3,
+      "predicted": 5,
+      "gold": 7,
+      "precision": 0.6,
+      "recall": 0.42857142857142855,
+      "f1": 0.5
+    },
+    "hpChange": {
+      "tp": 0,
+      "predicted": 0,
+      "gold": 2,
+      "precision": null,
+      "recall": 0,
+      "f1": null
+    },
+    "stage": {
+      "tp": 7,
+      "predicted": 7,
+      "gold": 9,
+      "precision": 1,
+      "recall": 0.7777777777777778,
+      "f1": 0.8750000000000001
+    },
+    "clear": {
+      "tp": 8,
+      "predicted": 11,
+      "gold": 12,
+      "precision": 0.7272727272727273,
+      "recall": 0.6666666666666666,
+      "f1": 0.6956521739130435
+    },
+    "set": {
+      "tp": 64,
+      "predicted": 79,
+      "gold": 98,
+      "precision": 0.810126582278481,
+      "recall": 0.6530612244897959,
+      "f1": 0.7231638418079096
+    },
+    "remove": {
+      "tp": 17,
+      "predicted": 19,
+      "gold": 20,
+      "precision": 0.8947368421052632,
+      "recall": 0.85,
+      "f1": 0.8717948717948718
+    },
+    "add": {
+      "tp": 12,
+      "predicted": 26,
+      "gold": 22,
+      "precision": 0.46153846153846156,
+      "recall": 0.5454545454545454,
+      "f1": 0.4999999999999999
+    },
+    "craft": {
+      "tp": 13,
+      "predicted": 45,
+      "gold": 15,
+      "precision": 0.28888888888888886,
+      "recall": 0.8666666666666667,
+      "f1": 0.43333333333333335
+    }
+  },
+  "categories": {
+    "at": {
+      "n": 7,
+      "exact": 4,
+      "exactRate": 0.5714285714285714,
+      "exactVerbatim": 4,
+      "exactVerbatimRate": 0.5714285714285714,
+      "schemaValid": 6,
+      "schemaValidRate": 0.8571428571428571,
+      "micro": {
+        "tp": 5,
+        "predicted": 7,
+        "gold": 8,
+        "precision": 0.7142857142857143,
+        "recall": 0.625,
+        "f1": 0.6666666666666666
+      }
+    },
+    "change": {
+      "n": 22,
+      "exact": 0,
+      "exactRate": 0,
+      "exactVerbatim": 0,
+      "exactVerbatimRate": 0,
+      "schemaValid": 20,
+      "schemaValidRate": 0.9090909090909091,
+      "micro": {
+        "tp": 12,
+        "predicted": 33,
+        "gold": 35,
+        "precision": 0.36363636363636365,
+        "recall": 0.34285714285714286,
+        "f1": 0.3529411764705882
+      }
+    },
+    "clear": {
+      "n": 12,
+      "exact": 7,
+      "exactRate": 0.5833333333333334,
+      "exactVerbatim": 7,
+      "exactVerbatimRate": 0.5833333333333334,
+      "schemaValid": 10,
+      "schemaValidRate": 0.8333333333333334,
+      "micro": {
+        "tp": 40,
+        "predicted": 41,
+        "gold": 48,
+        "precision": 0.975609756097561,
+        "recall": 0.8333333333333334,
+        "f1": 0.8988764044943819
+      }
+    },
+    "command": {
+      "n": 6,
+      "exact": 3,
+      "exactRate": 0.5,
+      "exactVerbatim": 3,
+      "exactVerbatimRate": 0.5,
+      "schemaValid": 4,
+      "schemaValidRate": 0.6666666666666666,
+      "micro": {
+        "tp": 3,
+        "predicted": 3,
+        "gold": 6,
+        "precision": 1,
+        "recall": 0.5,
+        "f1": 0.6666666666666666
+      }
+    },
+    "count": {
+      "n": 5,
+      "exact": 2,
+      "exactRate": 0.4,
+      "exactVerbatim": 2,
+      "exactVerbatimRate": 0.4,
+      "schemaValid": 4,
+      "schemaValidRate": 0.8,
+      "micro": {
+        "tp": 4,
+        "predicted": 10,
+        "gold": 10,
+        "precision": 0.4,
+        "recall": 0.4,
+        "f1": 0.4000000000000001
+      }
+    },
+    "empty": {
+      "n": 34,
+      "exact": 13,
+      "exactRate": 0.38235294117647056,
+      "exactVerbatim": 13,
+      "exactVerbatimRate": 0.38235294117647056,
+      "schemaValid": 24,
+      "schemaValidRate": 0.7058823529411765,
+      "micro": {
+        "tp": 0,
+        "predicted": 18,
+        "gold": 0,
+        "precision": 0,
+        "recall": null,
+        "f1": null
+      }
+    },
+    "lists-only": {
+      "n": 67,
+      "exact": 30,
+      "exactRate": 0.44776119402985076,
+      "exactVerbatim": 30,
+      "exactVerbatimRate": 0.44776119402985076,
+      "schemaValid": 60,
+      "schemaValidRate": 0.8955223880597015,
+      "micro": {
+        "tp": 101,
+        "predicted": 149,
+        "gold": 150,
+        "precision": 0.6778523489932886,
+        "recall": 0.6733333333333333,
+        "f1": 0.6755852842809364
+      }
+    },
+    "next": {
+      "n": 3,
+      "exact": 3,
+      "exactRate": 1,
+      "exactVerbatim": 3,
+      "exactVerbatimRate": 1,
+      "schemaValid": 3,
+      "schemaValidRate": 1,
+      "micro": {
+        "tp": 3,
+        "predicted": 3,
+        "gold": 3,
+        "precision": 1,
+        "recall": 1,
+        "f1": 1
+      }
+    },
+    "plain-text": {
+      "n": 156,
+      "exact": 63,
+      "exactRate": 0.40384615384615385,
+      "exactVerbatim": 63,
+      "exactVerbatimRate": 0.40384615384615385,
+      "schemaValid": 128,
+      "schemaValidRate": 0.8205128205128205,
+      "micro": {
+        "tp": 143,
+        "predicted": 232,
+        "gold": 230,
+        "precision": 0.6163793103448276,
+        "recall": 0.6217391304347826,
+        "f1": 0.6190476190476191
+      }
+    },
+    "question": {
+      "n": 15,
+      "exact": 9,
+      "exactRate": 0.6,
+      "exactVerbatim": 9,
+      "exactVerbatimRate": 0.6,
+      "schemaValid": 15,
+      "schemaValidRate": 1,
+      "micro": {
+        "tp": 2,
+        "predicted": 11,
+        "gold": 4,
+        "precision": 0.18181818181818182,
+        "recall": 0.5,
+        "f1": 0.26666666666666666
+      }
+    },
+    "quick-bar-line": {
+      "n": 6,
+      "exact": 6,
+      "exactRate": 1,
+      "exactVerbatim": 6,
+      "exactVerbatimRate": 1,
+      "schemaValid": 6,
+      "schemaValidRate": 1,
+      "micro": {
+        "tp": 10,
+        "predicted": 10,
+        "gold": 10,
+        "precision": 1,
+        "recall": 1,
+        "f1": 1
+      }
+    },
+    "scalars+lists": {
+      "n": 11,
+      "exact": 2,
+      "exactRate": 0.18181818181818182,
+      "exactVerbatim": 2,
+      "exactVerbatimRate": 0.18181818181818182,
+      "schemaValid": 9,
+      "schemaValidRate": 0.8181818181818182,
+      "micro": {
+        "tp": 17,
+        "predicted": 24,
+        "gold": 30,
+        "precision": 0.7083333333333334,
+        "recall": 0.5666666666666667,
+        "f1": 0.6296296296296297
+      }
+    },
+    "scalars-only": {
+      "n": 44,
+      "exact": 21,
+      "exactRate": 0.4772727272727273,
+      "exactVerbatim": 21,
+      "exactVerbatimRate": 0.4772727272727273,
+      "schemaValid": 37,
+      "schemaValidRate": 0.8409090909090909,
+      "micro": {
+        "tp": 32,
+        "predicted": 48,
+        "gold": 54,
+        "precision": 0.6666666666666666,
+        "recall": 0.5925925925925926,
+        "f1": 0.627450980392157
+      }
+    },
+    "stars": {
+      "n": 28,
+      "exact": 11,
+      "exactRate": 0.39285714285714285,
+      "exactVerbatim": 11,
+      "exactVerbatimRate": 0.39285714285714285,
+      "schemaValid": 26,
+      "schemaValidRate": 0.9285714285714286,
+      "micro": {
+        "tp": 58,
+        "predicted": 79,
+        "gold": 80,
+        "precision": 0.7341772151898734,
+        "recall": 0.725,
+        "f1": 0.7295597484276729
+      }
+    }
+  },
+  "mismatchCount": 93,
+  "mismatches": [
+    {
+      "id": "r0002",
+      "text": "On 2-1 I have cindering 1 pebbles 2 scuttle 1",
+      "gold": {
+        "stage": "2-1",
+        "set": [
+          {
+            "name": "cindering",
+            "stars": 1
+          },
+          {
+            "name": "pebbles",
+            "stars": 2
+          },
+          {
+            "name": "scuttle",
+            "stars": 1
+          }
+        ]
+      },
+      "output": "{\"stage\":\"2-1\",\"set\":[{\"name\":\"cindering\"},{\"name\":\"pebbles\",\"count\":1},{\"name\":\"scuttle\",\"count\":2}]}",
+      "prediction": {
+        "error": "set.1.count: Too small: expected number to be >=2"
+      },
+      "exact": false,
+      "exactVerbatim": false
+    },
+    {
+      "id": "r0003",
+      "text": "Bow chain cloak",
+      "gold": {
+        "set": [
+          {
+            "name": "Bow"
+          },
+          {
+            "name": "chain"
+          },
+          {
+            "name": "cloak"
+          }
+        ]
+      },
+      "output": "{\"craft\":[{\"name\":\"Bow\"},{\"name\":\"chain\"},{\"name\":\"cloak\"}]}",
+      "prediction": {
+        "craft": [
+          {
+            "name": "Bow"
+          },
+          {
+            "name": "chain"
+          },
+          {
+            "name": "cloak"
+          }
+        ]
+      },
+      "exact": false,
+      "exactVerbatim": false
+    },
+    {
+      "id": "r0004",
+      "text": "8 veigars sword belt",
+      "gold": {
+        "set": [
+          {
+            "name": "veigars",
+            "count": 8
+          },
+          {
+            "name": "sword"
+          },
+          {
+            "name": "belt"
+          }
+        ]
+      },
+      "output": "{\"gold\":8,\"craft\":[{\"name\":\"veigars\"},{\"name\":\"sword\"},{\"name\":\"belt\"}]}",
+      "prediction": {
+        "gold": 8,
+        "craft": [
+          {
+            "name": "veigars"
+          },
+          {
+            "name": "sword"
+          },
+          {
+            "name": "belt"
+          }
+        ]
+      },
+      "exact": false,
+      "exactVerbatim": false
+    },
+    {
+      "id": "r0005",
+      "text": "Akali 2 Camille 2 blighting jewel",
+      "gold": {
+        "set": [
+          {
+            "name": "Akali",
+            "stars": 2
+          },
+          {
+            "name": "Camille",
+            "stars": 2
+          },
+          {
+            "name": "blighting jewel"
+          }
+        ]
+      },
+      "output": "{\"craft\":[{\"name\":\"Akali\",\"stars\":2},{\"name\":\"Camille\",\"stars\":2},{\"name\":\"blighting jewel\"}]}",
+      "prediction": {
+        "craft": [
+          {
+            "name": "Akali",
+            "stars": 2
+          },
+          {
+            "name": "Camille",
+            "stars": 2
+          },
+          {
+            "name": "blighting jewel"
+          }
+        ]
+      },
+      "exact": false,
+      "exactVerbatim": false
+    },
+    {
+      "id": "r0007",
+      "text": "No scout no pivot akali 2",
+      "gold": {
+        "set": [
+          {
+            "name": "No scout no pivot"
+          },
+          {
+            "name": "akali",
+            "stars": 2
+          }
+        ]
+      },
+      "output": "{\"set\":[{\"name\":\"no scout\"},{\"name\":\"no pivot\"},{\"name\":\"akali\",\"stars\":2}]}",
+      "prediction": {
+        "set": [
+          {
+            "name": "no scout"
+          },
+          {
+            "name": "no pivot"
+          },
+          {
+            "name": "akali",
+            "stars": 2
+          }
+        ]
+      },
+      "exact": false,
+      "exactVerbatim": false
+    },
+    {
+      "id": "r0008",
+      "text": "Azir 2 guinsoos",
+      "gold": {
+        "set": [
+          {
+            "name": "Azir",
+            "stars": 2
+          },
+          {
+            "name": "guinsoos"
+          }
+        ]
+      },
+      "output": "{\"craft\":[{\"name\":\"Azir\",\"stars\":2},{\"name\":\"guinsoos\"}]}",
+      "prediction": {
+        "craft": [
+          {
+            "name": "Azir",
+            "stars": 2
+          },
+          {
+            "name": "guinsoos"
+          }
+        ]
+      },
+      "exact": false,
+      "exactVerbatim": false
+    },
+    {
+      "id": "r0009",
+      "text": "bel'veth 3 star with titans resolve",
+      "gold": {
+        "set": [
+          {
+            "name": "bel'veth",
+            "stars": 3
+          },
+          {
+            "name": "titans resolve"
+          }
+        ]
+      },
+      "output": "{\"set\":[{\"name\":\"titans resolve\",\"stars\":3},{\"name\":\"bel'veth\",\"stars\":3}]}",
+      "prediction": {
+        "set": [
+          {
+            "name": "titans resolve",
+            "stars": 3
+          },
+          {
+            "name": "bel'veth",
+            "stars": 3
+          }
+        ]
+      },
+      "exact": false,
+      "exactVerbatim": false
+    },
+    {
+      "id": "r0010",
+      "text": "30 gold 2-1 full open",
+      "gold": {
+        "gold": 30,
+        "stage": "2-1"
+      },
+      "output": "{\"gold\":30,\"stage\":\"2-1\",\"full\":true}",
+      "prediction": {
+        "error": "update: Unrecognized key: \"full\""
+      },
+      "exact": false,
+      "exactVerbatim": false
+    },
+    {
+      "id": "r0013",
+      "text": "slammed bow and cloak into kraken slayer with a caitlyn 2",
+      "gold": {
+        "set": [
+          {
+            "name": "caitlyn",
+            "stars": 2
+          }
+        ],
+        "craft": [
+          {
+            "name": "kraken slayer"
+          }
+        ]
+      },
+      "output": "{\"craft\":[{\"name\":\"bow\"},{\"name\":\"cloak\"},{\"name\":\"kraken slayer\"}]}",
+      "prediction": {
+        "craft": [
+          {
+            "name": "bow"
+          },
+          {
+            "name": "cloak"
+          },
+          {
+            "name": "kraken slayer"
+          }
+        ]
+      },
+      "exact": false,
+      "exactVerbatim": false
+    },
+    {
+      "id": "r0019",
+      "text": "lvl 23 50 zyra2",
+      "gold": {
+        "set": [
+          {
+            "name": "zyra",
+            "stars": 2
+          }
+        ]
+      },
+      "output": "{\"level\":23,\"gold\":50,\"craft\":[{\"name\":\"zyra\",\"stars\":2}]}",
+      "prediction": {
+        "error": "level: Too big: expected number to be <=10"
+      },
+      "exact": false,
+      "exactVerbatim": false
+    },
+    {
+      "id": "r0023",
+      "text": "what are the best items for master yi given that I have a guinsso and edge of night",
+      "gold": {},
+      "output": "{\"set\":[{\"name\":\"guinsso\"},{\"name\":\"edge of night\"}]}",
+      "prediction": {
+        "set": [
+          {
+            "name": "guinsso"
+          },
+          {
+            "name": "edge of night"
+          }
+        ]
+      },
+      "exact": false,
+      "exactVerbatim": false
+    },
+    {
+      "id": "r0025",
+      "text": "I leveled up to 8 and rolled 50 gold for sentinel 2",
+      "gold": {
+        "level": 8,
+        "goldChange": -50
+      },
+      "output": "{\"level\":8,\"gold\":50,\"craft\":[{\"name\":\"sentinel\",\"stars\":2}]}",
+      "prediction": {
+        "level": 8,
+        "gold": 50,
+        "craft": [
+          {
+            "name": "sentinel",
+            "stars": 2
+          }
+        ]
+      },
+      "exact": false,
+      "exactVerbatim": false
+    },
+    {
+      "id": "r0028",
+      "text": "rod and bow -rod -bow guinsoos",
+      "gold": {
+        "set": [
+          {
+            "name": "rod"
+          },
+          {
+            "name": "bow"
+          },
+          {
+            "name": "guinsoos"
+          }
+        ],
+        "remove": [
+          {
+            "name": "rod"
+          },
+          {
+            "name": "bow"
+          }
+        ]
+      },
+      "output": "{\"set\":[{\"name\":\"rod\"},{\"name\":\"bow\"}],\"remove\":[{\"name\":\"rod\"},{\"name\":\"bow\"}],\"craft\":[{\"name\":\"guinsoos\"}]}",
+      "prediction": {
+        "set": [
+          {
+            "name": "rod"
+          },
+          {
+            "name": "bow"
+          }
+        ],
+        "remove": [
+          {
+            "name": "rod"
+          },
+          {
+            "name": "bow"
+          }
+        ],
+        "craft": [
+          {
+            "name": "guinsoos"
+          }
+        ]
+      },
+      "exact": false,
+      "exactVerbatim": false
+    },
+    {
+      "id": "r0030",
+      "text": "sold units on my bench for 14 gold",
+      "gold": {
+        "goldChange": 14
+      },
+      "output": "{\"gold\":14,\"remove\":[{\"name\":\"units on bench\"}]}",
+      "prediction": {
+        "gold": 14,
+        "remove": [
+          {
+            "name": "units on bench"
+          }
+        ]
+      },
+      "exact": false,
+      "exactVerbatim": false
+    },
+    {
+      "id": "r0031",
+      "text": "sold akali2 but have camille 2 on my board still",
+      "gold": {
+        "set": [
+          {
+            "name": "camille",
+            "stars": 2
+          }
+        ],
+        "remove": [
+          {
+            "name": "akali",
+            "stars": 2
+          }
+        ]
+      },
+      "output": "{\"remove\":[{\"name\":\"akali\",\"stars\":2}],\"craft\":[{\"name\":\"camille\",\"stars\":2}]}",
+      "prediction": {
+        "remove": [
+          {
+            "name": "akali",
+            "stars": 2
+          }
+        ],
+        "craft": [
+          {
+            "name": "camille",
+            "stars": 2
+          }
+        ]
+      },
+      "exact": false,
+      "exactVerbatim": false
+    },
+    {
+      "id": "r0032",
+      "text": "h64, health 59",
+      "gold": {
+        "hp": 59
+      },
+      "output": "{\"health\":59,\"hp\":64}",
+      "prediction": {
+        "error": "update: Unrecognized key: \"health\""
+      },
+      "exact": false,
+      "exactVerbatim": false
+    },
+    {
+      "id": "r0034",
+      "text": "Last round i lost 15 hp, should I roll down now?",
+      "gold": {
+        "hpChange": -15
+      },
+      "output": "{\"hp\":15}",
+      "prediction": {
+        "hp": 15
+      },
+      "exact": false,
+      "exactVerbatim": false
+    },
+    {
+      "id": "r0036",
+      "text": "undo the last rounds information i entered",
+      "gold": {
+        "undo": true
+      },
+      "output": "{}",
+      "prediction": {},
+      "exact": false,
+      "exactVerbatim": false
+    },
+    {
+      "id": "r0038",
+      "text": "my board is sett 2* ahri 2* morgana sentinel pebbles krugg hecarim 2-star karma",
+      "gold": {
+        "clear": [
+          "board"
+        ],
+        "set": [
+          {
+            "name": "sett",
+            "stars": 2
+          },
+          {
+            "name": "ahri",
+            "stars": 2
+          },
+          {
+            "name": "morgana"
+          },
+          {
+            "name": "sentinel"
+          },
+          {
+            "name": "pebbles"
+          },
+          {
+            "name": "krugg"
+          },
+          {
+            "name": "hecarim",
+            "stars": 2
+          },
+          {
+            "name": "karma"
+          }
+        ]
+      },
+      "output": "{\"clear\":[\"board\"],\"set\":[{\"name\":\"sett\",\"stars\":2},{\"name\":\"ahri\",\"stars\":2},{\"name\":\"morgana\"},{\"name\":\"sentinel\"},{\"name\":\"pebbles\"},{\"name\":\"krugg\"},{\"name\":\"hecarim\",\"stars\":2},{\"name\":\"karma\",\"stars\":2}]}",
+      "prediction": {
+        "clear": [
+          "board"
+        ],
+        "set": [
+          {
+            "name": "sett",
+            "stars": 2
+          },
+          {
+            "name": "ahri",
+            "stars": 2
+          },
+          {
+            "name": "morgana"
+          },
+          {
+            "name": "sentinel"
+          },
+          {
+            "name": "pebbles"
+          },
+          {
+            "name": "krugg"
+          },
+          {
+            "name": "hecarim",
+            "stars": 2
+          },
+          {
+            "name": "karma",
+            "stars": 2
+          }
+        ]
+      },
+      "exact": false,
+      "exactVerbatim": false
+    },
+    {
+      "id": "r0040",
+      "text": "my augments are slammin, solo plate, invested",
+      "gold": {
+        "clear": [
+          "augments"
+        ],
+        "set": [
+          {
+            "name": "slammin"
+          },
+          {
+            "name": "solo plate"
+          },
+          {
+            "name": "invested"
+          }
+        ]
+      },
+      "output": "{\"clear\":[\"augments\"],\"set\":[{\"name\":\"slammin\"},{\"name\":\"solo plate\"}],\"invested\":true}",
+      "prediction": {
+        "error": "update: Unrecognized key: \"invested\""
+      },
+      "exact": false,
+      "exactVerbatim": false
+    },
+    {
+      "id": "r0044",
+      "text": "I took verticality 4 on 4-2",
+      "gold": {
+        "add": [
+          {
+            "name": "verticality",
+            "at": "4-2"
+          }
+        ]
+      },
+      "output": "{\"add\":[{\"name\":\"verticality\",\"stars\":4,\"stage\":\"4-2\"}]}",
+      "prediction": {
+        "error": "add.0.stars: Invalid option: expected one of 1|2|3; add.0: Unrecognized key: \"stage\""
+      },
+      "exact": false,
+      "exactVerbatim": false
+    },
+    {
+      "id": "r0048",
+      "text": "got a azir with a rod from carousel",
+      "gold": {
+        "add": [
+          {
+            "name": "rod"
+          }
+        ]
+      },
+      "output": "{\"add\":[{\"name\":\"azir\"},{\"name\":\"rod\"}]}",
+      "prediction": {
+        "add": [
+          {
+            "name": "azir"
+          },
+          {
+            "name": "rod"
+          }
+        ]
+      },
+      "exact": false,
+      "exactVerbatim": false
+    },
+    {
+      "id": "r0050",
+      "text": "took a ashe with a glove form the carousel",
+      "gold": {
+        "add": [
+          {
+            "name": "glove"
+          }
+        ]
+      },
+      "output": "{\"add\":[{\"name\":\"ashe\"},{\"name\":\"glove form the carousel\"}]}",
+      "prediction": {
+        "add": [
+          {
+            "name": "ashe"
+          },
+          {
+            "name": "glove form the carousel"
+          }
+        ]
+      },
+      "exact": false,
+      "exactVerbatim": false
+    },
+    {
+      "id": "r0051",
+      "text": "picked up my blue orb and got a kha'zix and a hecarim from it",
+      "gold": {},
+      "output": "{\"add\":[{\"name\":\"blue orb\"},{\"name\":\"kha'zix\"},{\"name\":\"hecarim\"}]}",
+      "prediction": {
+        "add": [
+          {
+            "name": "blue orb"
+          },
+          {
+            "name": "kha'zix"
+          },
+          {
+            "name": "hecarim"
+          }
+        ]
+      },
+      "exact": false,
+      "exactVerbatim": false
+    },
+    {
+      "id": "r0052",
+      "text": "bought vi for 3, spent 8 on xp",
+      "gold": {
+        "goldChange": -11,
+        "add": [
+          {
+            "name": "vi"
+          }
+        ]
+      },
+      "output": "{\"xp\":8,\"add\":[{\"name\":\"vi\"}]}",
+      "prediction": {
+        "error": "update: Unrecognized key: \"xp\""
+      },
+      "exact": false,
+      "exactVerbatim": false
+    },
+    {
+      "id": "r0053",
+      "text": "rolled down to 0 gold and hit nothing",
+      "gold": {
+        "gold": 0
+      },
+      "output": "{\"gold\":0,\"add\":[{\"name\":\"nothing\"}]}",
+      "prediction": {
+        "gold": 0,
+        "add": [
+          {
+            "name": "nothing"
+          }
+        ]
+      },
+      "exact": false,
+      "exactVerbatim": false
+    },
+    {
+      "id": "r0055",
+      "text": "sword sword bow",
+      "gold": {
+        "set": [
+          {
+            "name": "sword",
+            "count": 2
+          },
+          {
+            "name": "bow"
+          }
+        ]
+      },
+      "output": "{\"craft\":[{\"name\":\"sword\",\"count\":2},{\"name\":\"bow\"}]}",
+      "prediction": {
+        "craft": [
+          {
+            "name": "sword",
+            "count": 2
+          },
+          {
+            "name": "bow"
+          }
+        ]
+      },
+      "exact": false,
+      "exactVerbatim": false
+    },
+    {
+      "id": "r0057",
+      "text": "I went 8",
+      "gold": {
+        "level": 8
+      },
+      "output": "{}",
+      "prediction": {},
+      "exact": false,
+      "exactVerbatim": false
+    },
+    {
+      "id": "r0058",
+      "text": "I'm 5 right now and slow rolling",
+      "gold": {
+        "level": 5
+      },
+      "output": "{\"level\":5,\"slow\":true}",
+      "prediction": {
+        "error": "update: Unrecognized key: \"slow\""
+      },
+      "exact": false,
+      "exactVerbatim": false
+    },
+    {
+      "id": "r0060",
+      "text": "sold alistar 2 for 5 gold",
+      "gold": {
+        "goldChange": 5,
+        "remove": [
+          {
+            "name": "alistar",
+            "stars": 2
+          }
+        ]
+      },
+      "output": "{\"gold\":5,\"remove\":[{\"name\":\"alistar\",\"stars\":2}]}",
+      "prediction": {
+        "gold": 5,
+        "remove": [
+          {
+            "name": "alistar",
+            "stars": 2
+          }
+        ]
+      },
+      "exact": false,
+      "exactVerbatim": false
+    },
+    {
+      "id": "r0061",
+      "text": "sold veigar for 1 gold",
+      "gold": {
+        "goldChange": 1,
+        "remove": [
+          {
+            "name": "veigar"
+          }
+        ]
+      },
+      "output": "{\"gold\":1,\"remove\":[{\"name\":\"veigar\"}]}",
+      "prediction": {
+        "gold": 1,
+        "remove": [
+          {
+            "name": "veigar"
+          }
+        ]
+      },
+      "exact": false,
+      "exactVerbatim": false
+    },
+    {
+      "id": "r0062",
+      "text": "sold draven 2 for 14 gold",
+      "gold": {
+        "goldChange": 14,
+        "remove": [
+          {
+            "name": "draven",
+            "stars": 2
+          }
+        ]
+      },
+      "output": "{\"gold\":14,\"remove\":[{\"name\":\"draven\",\"stars\":2}]}",
+      "prediction": {
+        "gold": 14,
+        "remove": [
+          {
+            "name": "draven",
+            "stars": 2
+          }
+        ]
+      },
+      "exact": false,
+      "exactVerbatim": false
+    },
+    {
+      "id": "r0063",
+      "text": "sold ornn 2 for 3 gold",
+      "gold": {
+        "goldChange": 3,
+        "remove": [
+          {
+            "name": "ornn",
+            "stars": 2
+          }
+        ]
+      },
+      "output": "{\"gold\":3,\"remove\":[{\"name\":\"ornn\",\"stars\":2}]}",
+      "prediction": {
+        "gold": 3,
+        "remove": [
+          {
+            "name": "ornn",
+            "stars": 2
+          }
+        ]
+      },
+      "exact": false,
+      "exactVerbatim": false
+    },
+    {
+      "id": "r0064",
+      "text": "sold taric 3 for 50 gold",
+      "gold": {
+        "goldChange": 50,
+        "remove": [
+          {
+            "name": "taric",
+            "stars": 3
+          }
+        ]
+      },
+      "output": "{\"gold\":50,\"remove\":[{\"name\":\"taric\",\"stars\":3}]}",
+      "prediction": {
+        "gold": 50,
+        "remove": [
+          {
+            "name": "taric",
+            "stars": 3
+          }
+        ]
+      },
+      "exact": false,
+      "exactVerbatim": false
+    },
+    {
+      "id": "r0065",
+      "text": "sold gnar for 10 gold",
+      "gold": {
+        "goldChange": 10,
+        "remove": [
+          {
+            "name": "gnar"
+          }
+        ]
+      },
+      "output": "{\"gold\":10,\"remove\":[{\"name\":\"gnar\"}]}",
+      "prediction": {
+        "gold": 10,
+        "remove": [
+          {
+            "name": "gnar"
+          }
+        ]
+      },
+      "exact": false,
+      "exactVerbatim": false
+    },
+    {
+      "id": "r0066",
+      "text": "rolled 10 gold",
+      "gold": {
+        "goldChange": -10
+      },
+      "output": "{\"gold\":10}",
+      "prediction": {
+        "gold": 10
+      },
+      "exact": false,
+      "exactVerbatim": false
+    },
+    {
+      "id": "r0067",
+      "text": "rolled 40 gold",
+      "gold": {
+        "goldChange": -40
+      },
+      "output": "{\"gold\":40}",
+      "prediction": {
+        "gold": 40
+      },
+      "exact": false,
+      "exactVerbatim": false
+    },
+    {
+      "id": "r0068",
+      "text": "spend 20 gold in rolls",
+      "gold": {
+        "goldChange": -20
+      },
+      "output": "{\"gold\":20}",
+      "prediction": {
+        "gold": 20
+      },
+      "exact": false,
+      "exactVerbatim": false
+    },
+    {
+      "id": "r0070",
+      "text": "spent 24 gold on EXP to level to 7",
+      "gold": {
+        "level": 7,
+        "goldChange": -24
+      },
+      "output": "{\"level\":7,\"gold\":24}",
+      "prediction": {
+        "level": 7,
+        "gold": 24
+      },
+      "exact": false,
+      "exactVerbatim": false
+    },
+    {
+      "id": "r0071",
+      "text": "used 10 gold to level to 6",
+      "gold": {
+        "level": 6,
+        "goldChange": -10
+      },
+      "output": "{\"level\":6,\"gold\":10}",
+      "prediction": {
+        "level": 6,
+        "gold": 10
+      },
+      "exact": false,
+      "exactVerbatim": false
+    },
+    {
+      "id": "r0072",
+      "text": "spent 80 gold on xp to go 10",
+      "gold": {
+        "level": 10,
+        "goldChange": -80
+      },
+      "output": "{\"level\":10,\"gold\":80}",
+      "prediction": {
+        "level": 10,
+        "gold": 80
+      },
+      "exact": false,
+      "exactVerbatim": false
+    },
+    {
+      "id": "r0073",
+      "text": "spent 8 gold and 4 gold on xp",
+      "gold": {
+        "goldChange": -12
+      },
+      "output": "{\"gold\":8}",
+      "prediction": {
+        "gold": 8
+      },
+      "exact": false,
+      "exactVerbatim": false
+    },
+    {
+      "id": "r0074",
+      "text": "rolled 2 gold then rolled 10 gold",
+      "gold": {
+        "goldChange": -12
+      },
+      "output": "{\"roll\":true,\"gold\":2, \"gold\":10}",
+      "prediction": {
+        "error": "update: Unrecognized key: \"roll\""
+      },
+      "exact": false,
+      "exactVerbatim": false
+    },
+    {
+      "id": "r0075",
+      "text": "sold veigar 2 and alistar 3 for 20 gold",
+      "gold": {
+        "goldChange": 20,
+        "remove": [
+          {
+            "name": "veigar",
+            "stars": 2
+          },
+          {
+            "name": "alistar",
+            "stars": 3
+          }
+        ]
+      },
+      "output": "{\"gold\":20,\"remove\":[{\"name\":\"veigar\",\"stars\":2},{\"name\":\"alistar\",\"stars\":3}]}",
+      "prediction": {
+        "gold": 20,
+        "remove": [
+          {
+            "name": "veigar",
+            "stars": 2
+          },
+          {
+            "name": "alistar",
+            "stars": 3
+          }
+        ]
+      },
+      "exact": false,
+      "exactVerbatim": false
+    },
+    {
+      "id": "r0078",
+      "text": "got a vi off of carousel with a sword on it",
+      "gold": {
+        "add": [
+          {
+            "name": "sword"
+          }
+        ]
+      },
+      "output": "{\"add\":[{\"name\":\"vi\"},{\"name\":\"sword\"}]}",
+      "prediction": {
+        "add": [
+          {
+            "name": "vi"
+          },
+          {
+            "name": "sword"
+          }
+        ]
+      },
+      "exact": false,
+      "exactVerbatim": false
+    },
+    {
+      "id": "r0079",
+      "text": "got 2 master yis from a blue orb",
+      "gold": {},
+      "output": "{\"add\":[{\"name\":\"master yis\",\"count\":2}]}",
+      "prediction": {
+        "add": [
+          {
+            "name": "master yis",
+            "count": 2
+          }
+        ]
+      },
+      "exact": false,
+      "exactVerbatim": false
+    },
+    {
+      "id": "r0082",
+      "text": "health 10",
+      "gold": {
+        "hp": 10
+      },
+      "output": "{\"health\":10}",
+      "prediction": {
+        "error": "update: Unrecognized key: \"health\""
+      },
+      "exact": false,
+      "exactVerbatim": false
+    },
+    {
+      "id": "r0083",
+      "text": "health 80",
+      "gold": {
+        "hp": 80
+      },
+      "output": "{\"health\":80}",
+      "prediction": {
+        "error": "update: Unrecognized key: \"health\""
+      },
+      "exact": false,
+      "exactVerbatim": false
+    },
+    {
+      "id": "r0085",
+      "text": "Given that I have a guinsoo slammed already, what compositions should I play?",
+      "gold": {},
+      "output": "{\"set\":[{\"name\":\"guinsoo slammed already\"}]}",
+      "prediction": {
+        "set": [
+          {
+            "name": "guinsoo slammed already"
+          }
+        ]
+      },
+      "exact": false,
+      "exactVerbatim": false
+    },
+    {
+      "id": "r0086",
+      "text": "Given that I took slammin on 2-1, should I play a reroll comp?",
+      "gold": {},
+      "output": "{\"add\":[{\"name\":\"slammin\",\"at\":\"2-1\"}]}",
+      "prediction": {
+        "add": [
+          {
+            "name": "slammin",
+            "at": "2-1"
+          }
+        ]
+      },
+      "exact": false,
+      "exactVerbatim": false
+    },
+    {
+      "id": "r0087",
+      "text": "Given that my components are sword, bow, glove, should I play an AD carry from here?",
+      "gold": {},
+      "output": "{\"clear\":[\"components\"],\"set\":[{\"name\":\"sword\"},{\"name\":\"bow\"},{\"name\":\"glove\"}]}",
+      "prediction": {
+        "clear": [
+          "components"
+        ],
+        "set": [
+          {
+            "name": "sword"
+          },
+          {
+            "name": "bow"
+          },
+          {
+            "name": "glove"
+          }
+        ]
+      },
+      "exact": false,
+      "exactVerbatim": false
+    },
+    {
+      "id": "r0089",
+      "text": "oooga booga",
+      "gold": {},
+      "output": "{\"craft\":[{\"name\":\"oooga booga\"}]}",
+      "prediction": {
+        "craft": [
+          {
+            "name": "oooga booga"
+          }
+        ]
+      },
+      "exact": false,
+      "exactVerbatim": false
+    },
+    {
+      "id": "r0093",
+      "text": ";alskdjflqjeflkqjfklewjqf",
+      "gold": {},
+      "output": "{\"clear\":[\"set\"]}",
+      "prediction": {
+        "error": "clear.0: Invalid option: expected one of \"components\"|\"items\"|\"board\"|\"augments\""
+      },
+      "exact": false,
+      "exactVerbatim": false
+    },
+    {
+      "id": "r0101",
+      "text": "undo to the past round",
+      "gold": {
+        "undo": true
+      },
+      "output": "{\"undo\":true,\"to\":\"the past round\"}",
+      "prediction": {
+        "error": "update: Unrecognized key: \"to\""
+      },
+      "exact": false,
+      "exactVerbatim": false
+    },
+    {
+      "id": "r0104",
+      "text": "i finished my glove into jeweled gauntlet by using the rod i got off of carousel",
+      "gold": {
+        "add": [
+          {
+            "name": "rod"
+          }
+        ],
+        "craft": [
+          {
+            "name": "jeweled gauntlet"
+          }
+        ]
+      },
+      "output": "{\"add\":[{\"name\":\"rod\"}],\"craft\":[{\"name\":\"glove\"},{\"name\":\"jeweled gauntlet\"}]}",
+      "prediction": {
+        "add": [
+          {
+            "name": "rod"
+          }
+        ],
+        "craft": [
+          {
+            "name": "glove"
+          },
+          {
+            "name": "jeweled gauntlet"
+          }
+        ]
+      },
+      "exact": false,
+      "exactVerbatim": false
+    },
+    {
+      "id": "r0107",
+      "text": "slammed chain on teemo",
+      "gold": {},
+      "output": "{\"craft\":[{\"name\":\"chain\"}]}",
+      "prediction": {
+        "craft": [
+          {
+            "name": "chain"
+          }
+        ]
+      },
+      "exact": false,
+      "exactVerbatim": false
+    },
+    {
+      "id": "r0108",
+      "text": "slammed rod onto my veigar and then got a tear off of carousel to finish the archangel",
+      "gold": {
+        "add": [
+          {
+            "name": "tear"
+          }
+        ],
+        "craft": [
+          {
+            "name": "archangel"
+          }
+        ]
+      },
+      "output": "{\"add\":[{\"name\":\"tear off of carousel\"}],\"craft\":[{\"name\":\"rod\"},{\"name\":\"veigar\"}]}",
+      "prediction": {
+        "add": [
+          {
+            "name": "tear off of carousel"
+          }
+        ],
+        "craft": [
+          {
+            "name": "rod"
+          },
+          {
+            "name": "veigar"
+          }
+        ]
+      },
+      "exact": false,
+      "exactVerbatim": false
+    },
+    {
+      "id": "r0109",
+      "text": "reforged my tear into a sword",
+      "gold": {
+        "remove": [
+          {
+            "name": "tear"
+          }
+        ],
+        "add": [
+          {
+            "name": "sword"
+          }
+        ]
+      },
+      "output": "{\"craft\":[{\"name\":\"tear\"},{\"name\":\"sword\"}]}",
+      "prediction": {
+        "craft": [
+          {
+            "name": "tear"
+          },
+          {
+            "name": "sword"
+          }
+        ]
+      },
+      "exact": false,
+      "exactVerbatim": false
+    },
+    {
+      "id": "r0110",
+      "text": "used reforger on my rabadons and got a gargoyle",
+      "gold": {
+        "remove": [
+          {
+            "name": "rabadons"
+          }
+        ],
+        "add": [
+          {
+            "name": "gargoyle"
+          }
+        ]
+      },
+      "output": "{\"add\":[{\"name\":\"reforger\"},{\"name\":\"gargoyle\"}],\"craft\":[{\"name\":\"rabadons\"}]}",
+      "prediction": {
+        "add": [
+          {
+            "name": "reforger"
+          },
+          {
+            "name": "gargoyle"
+          }
+        ],
+        "craft": [
+          {
+            "name": "rabadons"
+          }
+        ]
+      },
+      "exact": false,
+      "exactVerbatim": false
+    },
+    {
+      "id": "r0111",
+      "text": "item reforged my cloak into a tear",
+      "gold": {
+        "remove": [
+          {
+            "name": "cloak"
+          }
+        ],
+        "add": [
+          {
+            "name": "tear"
+          }
+        ]
+      },
+      "output": "{\"craft\":[{\"name\":\"item reforged\"},{\"name\":\"cloak\"}]}",
+      "prediction": {
+        "craft": [
+          {
+            "name": "item reforged"
+          },
+          {
+            "name": "cloak"
+          }
+        ]
+      },
+      "exact": false,
+      "exactVerbatim": false
+    },
+    {
+      "id": "r0112",
+      "text": "lost my bow from pandoras items, which rolled into a rod",
+      "gold": {
+        "set": [
+          {
+            "name": "pandoras items"
+          }
+        ],
+        "remove": [
+          {
+            "name": "bow"
+          }
+        ],
+        "add": [
+          {
+            "name": "rod"
+          }
+        ]
+      },
+      "output": "{\"remove\":[{\"name\":\"bow\"}],\"craft\":[{\"name\":\"rod\"}]}",
+      "prediction": {
+        "remove": [
+          {
+            "name": "bow"
+          }
+        ],
+        "craft": [
+          {
+            "name": "rod"
+          }
+        ]
+      },
+      "exact": false,
+      "exactVerbatim": false
+    },
+    {
+      "id": "r0113",
+      "text": "don't have a tear anymore because i made an archangel",
+      "gold": {
+        "craft": [
+          {
+            "name": "archangel"
+          }
+        ]
+      },
+      "output": "{\"remove\":[{\"name\":\"tear\"}],\"craft\":[{\"name\":\"archangel\"}]}",
+      "prediction": {
+        "remove": [
+          {
+            "name": "tear"
+          }
+        ],
+        "craft": [
+          {
+            "name": "archangel"
+          }
+        ]
+      },
+      "exact": false,
+      "exactVerbatim": false
+    },
+    {
+      "id": "r0115",
+      "text": "don't have a chain anymore because pandora's items changed it into a belt",
+      "gold": {
+        "set": [
+          {
+            "name": "pandora's items"
+          }
+        ],
+        "remove": [
+          {
+            "name": "chain"
+          }
+        ],
+        "add": [
+          {
+            "name": "belt"
+          }
+        ]
+      },
+      "output": "{\"remove\":[{\"name\":\"chain\"}],\"craft\":[{\"name\":\"belt\"}]}",
+      "prediction": {
+        "remove": [
+          {
+            "name": "chain"
+          }
+        ],
+        "craft": [
+          {
+            "name": "belt"
+          }
+        ]
+      },
+      "exact": false,
+      "exactVerbatim": false
+    },
+    {
+      "id": "r0117",
+      "text": "playing aphelios nidalee kog'maw sentinel amumu varus vi diana",
+      "gold": {
+        "clear": [
+          "board"
+        ],
+        "set": [
+          {
+            "name": "aphelios"
+          },
+          {
+            "name": "nidalee"
+          },
+          {
+            "name": "kog'maw"
+          },
+          {
+            "name": "sentinel"
+          },
+          {
+            "name": "amumu"
+          },
+          {
+            "name": "varus"
+          },
+          {
+            "name": "vi"
+          },
+          {
+            "name": "diana"
+          }
+        ]
+      },
+      "output": "{\"set\":[{\"name\":\"aphelios\"},{\"name\":\"nidalee\"},{\"name\":\"kog'maw\"},{\"name\":\"sentinel\"},{\"name\":\"amumu\"},{\"name\":\"varus\"},{\"name\":\"vi\"},{\"name\":\"diana\"}]}",
+      "prediction": {
+        "set": [
+          {
+            "name": "aphelios"
+          },
+          {
+            "name": "nidalee"
+          },
+          {
+            "name": "kog'maw"
+          },
+          {
+            "name": "sentinel"
+          },
+          {
+            "name": "amumu"
+          },
+          {
+            "name": "varus"
+          },
+          {
+            "name": "vi"
+          },
+          {
+            "name": "diana"
+          }
+        ]
+      },
+      "exact": false,
+      "exactVerbatim": false
+    },
+    {
+      "id": "r0120",
+      "text": "my team is just an akali 2 camille 2* and leona 1, it's ass",
+      "gold": {
+        "clear": [
+          "board"
+        ],
+        "set": [
+          {
+            "name": "akali",
+            "stars": 2
+          },
+          {
+            "name": "camille",
+            "stars": 2
+          },
+          {
+            "name": "leona",
+            "stars": 1
+          }
+        ]
+      },
+      "output": "{\"set\":[{\"name\":\"akali\",\"stars\":2},{\"name\":\"camille\",\"stars\":2},{\"name\":\"leona\",\"stars\":1}]}",
+      "prediction": {
+        "set": [
+          {
+            "name": "akali",
+            "stars": 2
+          },
+          {
+            "name": "camille",
+            "stars": 2
+          },
+          {
+            "name": "leona",
+            "stars": 1
+          }
+        ]
+      },
+      "exact": false,
+      "exactVerbatim": false
+    },
+    {
+      "id": "r0121",
+      "text": "my board is ass",
+      "gold": {},
+      "output": "{\"clear\":[\"board\"],\"set\":[{\"name\":\"ass\"}]}",
+      "prediction": {
+        "clear": [
+          "board"
+        ],
+        "set": [
+          {
+            "name": "ass"
+          }
+        ]
+      },
+      "exact": false,
+      "exactVerbatim": false
+    },
+    {
+      "id": "r0124",
+      "text": "i got sivir/nidalee beast within on 3-2",
+      "gold": {
+        "add": [
+          {
+            "name": "sivir/nidalee beast within",
+            "at": "3-2"
+          }
+        ]
+      },
+      "output": "{\"add\":[{\"name\":\"sivir/nidalee\"},{\"name\":\"beast within\",\"at\":\"3-2\"}]}",
+      "prediction": {
+        "add": [
+          {
+            "name": "sivir/nidalee"
+          },
+          {
+            "name": "beast within",
+            "at": "3-2"
+          }
+        ]
+      },
+      "exact": false,
+      "exactVerbatim": false
+    },
+    {
+      "id": "r0126",
+      "text": "i got a sprykin emblem from my spreading roots on 2-1, what should i play?",
+      "gold": {
+        "set": [
+          {
+            "name": "spreading roots",
+            "at": "2-1"
+          }
+        ],
+        "add": [
+          {
+            "name": "sprykin emblem"
+          }
+        ]
+      },
+      "output": "{\"add\":[{\"name\":\"sprykin emblem\"}]}",
+      "prediction": {
+        "add": [
+          {
+            "name": "sprykin emblem"
+          }
+        ]
+      },
+      "exact": false,
+      "exactVerbatim": false
+    },
+    {
+      "id": "r0130",
+      "text": "i lost on round 3-7",
+      "gold": {},
+      "output": "{\"stage\":\"round 3-7\",\"remove\":[{\"name\":\"on\"}]}",
+      "prediction": {
+        "error": "stage: a stage like 4-2"
+      },
+      "exact": false,
+      "exactVerbatim": false
+    },
+    {
+      "id": "r0131",
+      "text": "i lost to kruggs on 3-8 and now i have no additional components going into stage 4",
+      "gold": {},
+      "output": "{\"stage\":\"4\",\"remove\":[{\"name\":\"kruggs\",\"at\":\"3-8\"}]}",
+      "prediction": {
+        "error": "stage: a stage like 4-2; remove.0.at: Invalid option: expected one of \"2-1\"|\"3-2\"|\"4-2\""
+      },
+      "exact": false,
+      "exactVerbatim": false
+    },
+    {
+      "id": "r0135",
+      "text": "hp 2000",
+      "gold": {},
+      "output": "{\"hp\":2000}",
+      "prediction": {
+        "error": "hp: Too big: expected number to be <=100"
+      },
+      "exact": false,
+      "exactVerbatim": false
+    },
+    {
+      "id": "r0136",
+      "text": "800 gold",
+      "gold": {},
+      "output": "{\"gold\":800}",
+      "prediction": {
+        "error": "gold: Too big: expected number to be <=250"
+      },
+      "exact": false,
+      "exactVerbatim": false
+    },
+    {
+      "id": "r0138",
+      "text": "I'm at 45",
+      "gold": {},
+      "output": "{\"level\":45}",
+      "prediction": {
+        "error": "level: Too big: expected number to be <=10"
+      },
+      "exact": false,
+      "exactVerbatim": false
+    },
+    {
+      "id": "r0140",
+      "text": "i have some swords",
+      "gold": {},
+      "output": "{\"set\":[{\"name\":\"swords\"}]}",
+      "prediction": {
+        "set": [
+          {
+            "name": "swords"
+          }
+        ]
+      },
+      "exact": false,
+      "exactVerbatim": false
+    },
+    {
+      "id": "r0141",
+      "text": "i have 8 chains, wait nvm i have 4 chains",
+      "gold": {
+        "set": [
+          {
+            "name": "chains",
+            "count": 4
+          }
+        ]
+      },
+      "output": "{\"chains\":4}",
+      "prediction": {
+        "error": "update: Unrecognized key: \"chains\""
+      },
+      "exact": false,
+      "exactVerbatim": false
+    },
+    {
+      "id": "r0142",
+      "text": "i lost my gargoyle stoneplate and infinity edge because i have salvage bin, so i made steadfast heart and bt instead",
+      "gold": {
+        "set": [
+          {
+            "name": "salvage bin"
+          }
+        ],
+        "remove": [
+          {
+            "name": "gargoyle stoneplate"
+          },
+          {
+            "name": "infinity edge"
+          }
+        ],
+        "craft": [
+          {
+            "name": "steadfast heart"
+          },
+          {
+            "name": "bt"
+          }
+        ]
+      },
+      "output": "{\"set\":[{\"name\":\"salvage bin\"}],\"remove\":[{\"name\":\"gargoyle stoneplate\"},{\"name\":\"infinity edge\"}],\"craft\":[{\"name\":\"steadfast heart\"}]}",
+      "prediction": {
+        "set": [
+          {
+            "name": "salvage bin"
+          }
+        ],
+        "remove": [
+          {
+            "name": "gargoyle stoneplate"
+          },
+          {
+            "name": "infinity edge"
+          }
+        ],
+        "craft": [
+          {
+            "name": "steadfast heart"
+          }
+        ]
+      },
+      "exact": false,
+      "exactVerbatim": false
+    },
+    {
+      "id": "r0143",
+      "text": "i have galio 4",
+      "gold": {
+        "set": [
+          {
+            "name": "galio"
+          }
+        ]
+      },
+      "output": "{\"set\":[{\"name\":\"galio\",\"stars\":4}]}",
+      "prediction": {
+        "error": "set.0.stars: Invalid option: expected one of 1|2|3"
+      },
+      "exact": false,
+      "exactVerbatim": false
+    },
+    {
+      "id": "r0144",
+      "text": "akali 4 from worth the wait",
+      "gold": {
+        "set": [
+          {
+            "name": "akali"
+          },
+          {
+            "name": "worth the wait"
+          }
+        ]
+      },
+      "output": "{\"gold\":4,\"craft\":[{\"name\":\"akali\"},{\"name\":\"worth the wait\"}]}",
+      "prediction": {
+        "gold": 4,
+        "craft": [
+          {
+            "name": "akali"
+          },
+          {
+            "name": "worth the wait"
+          }
+        ]
+      },
+      "exact": false,
+      "exactVerbatim": false
+    },
+    {
+      "id": "r0145",
+      "text": "i just got an azir 4",
+      "gold": {
+        "add": [
+          {
+            "name": "azir"
+          }
+        ]
+      },
+      "output": "{\"add\":[{\"name\":\"azir\",\"stars\":4}]}",
+      "prediction": {
+        "error": "add.0.stars: Invalid option: expected one of 1|2|3"
+      },
+      "exact": false,
+      "exactVerbatim": false
+    },
+    {
+      "id": "r0146",
+      "text": "my board: 3 star azir, 3 star rammus and some other units",
+      "gold": {
+        "set": [
+          {
+            "name": "azir",
+            "stars": 3
+          },
+          {
+            "name": "rammus",
+            "stars": 3
+          }
+        ]
+      },
+      "output": "{\"clear\":[\"board\"],\"set\":[{\"name\":\"azir\",\"stars\":3},{\"name\":\"rammus\",\"stars\":3}]}",
+      "prediction": {
+        "clear": [
+          "board"
+        ],
+        "set": [
+          {
+            "name": "azir",
+            "stars": 3
+          },
+          {
+            "name": "rammus",
+            "stars": 3
+          }
+        ]
+      },
+      "exact": false,
+      "exactVerbatim": false
+    },
+    {
+      "id": "r0149",
+      "text": "there are 8 sentinels out of the pool so I can't use it in my ahri/morgana comp",
+      "gold": {},
+      "output": "{\"set\":[{\"name\":\"sentinels\",\"count\":8}]}",
+      "prediction": {
+        "set": [
+          {
+            "name": "sentinels",
+            "count": 8
+          }
+        ]
+      },
+      "exact": false,
+      "exactVerbatim": false
+    },
+    {
+      "id": "r0151",
+      "text": "if i can survive until 5-1 i will go 9 and roll down",
+      "gold": {},
+      "output": "{\"level\":9,\"stage\":\"5-1\",\"roll\":true}",
+      "prediction": {
+        "error": "update: Unrecognized key: \"roll\""
+      },
+      "exact": false,
+      "exactVerbatim": false
+    },
+    {
+      "id": "r0152",
+      "text": "i'm on a 5 win streak going into stage 2 neutrals",
+      "gold": {},
+      "output": "{\"win\":5,\"stage\":\"2 neutrals\"}",
+      "prediction": {
+        "error": "stage: a stage like 4-2; update: Unrecognized key: \"win\""
+      },
+      "exact": false,
+      "exactVerbatim": false
+    },
+    {
+      "id": "r0153",
+      "text": "i'm on a 10 loss streak and am planning to level to 8 on 4-1 and roll for 2 star 4-costs",
+      "gold": {},
+      "output": "{\"level\":8,\"stage\":\"4-1\",\"loss\":10,\"craft\":[{\"name\":\"2-star 4-costs\"}]}",
+      "prediction": {
+        "error": "update: Unrecognized key: \"loss\""
+      },
+      "exact": false,
+      "exactVerbatim": false
+    },
+    {
+      "id": "r0154",
+      "text": "i'm 8 xp off of going 9",
+      "gold": {},
+      "output": "{\"level\":8,\"xp\":9}",
+      "prediction": {
+        "error": "update: Unrecognized key: \"xp\""
+      },
+      "exact": false,
+      "exactVerbatim": false
+    },
+    {
+      "id": "r0155",
+      "text": "i have 5 veigar copies on my bench along with the 3 copies on my board, so i'm one off of 3-star",
+      "gold": {
+        "set": [
+          {
+            "name": "veigar",
+            "stars": 2
+          }
+        ]
+      },
+      "output": "{\"level\":2,\"set\":[{\"name\":\"veigar\",\"count\":5},{\"name\":\"board\",\"count\":3}]}",
+      "prediction": {
+        "level": 2,
+        "set": [
+          {
+            "name": "veigar",
+            "count": 5
+          },
+          {
+            "name": "board",
+            "count": 3
+          }
+        ]
+      },
+      "exact": false,
+      "exactVerbatim": false
+    },
+    {
+      "id": "r0156",
+      "text": "+10 gold from gold subscription",
+      "gold": {
+        "goldChange": 10
+      },
+      "output": "{}",
+      "prediction": {},
+      "exact": false,
+      "exactVerbatim": false
+    },
+    {
+      "id": "r0157",
+      "text": "5 gold from an orb",
+      "gold": {
+        "goldChange": 5
+      },
+      "output": "{\"gold\":5}",
+      "prediction": {
+        "gold": 5
+      },
+      "exact": false,
+      "exactVerbatim": false
+    },
+    {
+      "id": "r0158",
+      "text": "new game",
+      "gold": {
+        "newGame": true
+      },
+      "output": "{\"new\":true}",
+      "prediction": {
+        "error": "update: Unrecognized key: \"new\""
+      },
+      "exact": false,
+      "exactVerbatim": false
+    },
+    {
+      "id": "r0160",
+      "text": "lost 15 hp from that last round",
+      "gold": {
+        "hpChange": -15
+      },
+      "output": "{\"hp\":15}",
+      "prediction": {
+        "hp": 15
+      },
+      "exact": false,
+      "exactVerbatim": false
+    },
+    {
+      "id": "r0161",
+      "text": "after stage 2, i lost 30 hp total so i'm at 70 hp",
+      "gold": {
+        "hp": 70
+      },
+      "output": "{\"hp\":70,\"stage\":\"2\"}",
+      "prediction": {
+        "error": "stage: a stage like 4-2"
+      },
+      "exact": false,
+      "exactVerbatim": false
+    },
+    {
+      "id": "r0162",
+      "text": "it's only stage 1 so i don't have any augments yet",
+      "gold": {
+        "clear": [
+          "augments"
+        ]
+      },
+      "output": "{\"stage\":\"1\",\"clear\":[\"augments\"]}",
+      "prediction": {
+        "error": "stage: a stage like 4-2"
+      },
+      "exact": false,
+      "exactVerbatim": false
+    },
+    {
+      "id": "r0163",
+      "text": "it's stage 3-5 so i'm still waiting for my last augment, it needs to be good or i'm eighth",
+      "gold": {
+        "stage": "3-5"
+      },
+      "output": "{\"level\":8,\"stage\":\"3-5\"}",
+      "prediction": {
+        "level": 8,
+        "stage": "3-5"
+      },
+      "exact": false,
+      "exactVerbatim": false
+    }
+  ]
+}

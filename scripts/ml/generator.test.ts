@@ -8,7 +8,7 @@ import { Rng } from "./rng";
 import { splitStats } from "./stats";
 import * as T from "./templates";
 import { SHARED_TEMPLATES, type Template } from "./templates";
-import { buildVocab, pluralize, resolveName } from "./vocab";
+import { buildVocab, pluralize, resolveName, romanKey } from "./vocab";
 
 const v = buildVocab();
 
@@ -56,6 +56,13 @@ describe("labels", () => {
     expect(JSON.stringify(canonical({ add: [{ at: "2-1", name: "uplink" }] }))).toBe('{"add":[{"name":"uplink","at":"2-1"}]}');
   });
 
+  it("sums gold and HP changes, and lets a stated total win (rules 16b, 17b)", () => {
+    expect(new LabelBuilder().change("goldChange", 2).change("goldChange", -10).build()).toEqual({ goldChange: -8 });
+    expect(new LabelBuilder().change("goldChange", -10).scalar("gold", 10).build()).toEqual({ gold: 10 });
+    expect(new LabelBuilder().change("goldChange", 5).change("goldChange", -5).build()).toEqual({});
+    expect(new LabelBuilder().change("hpChange", -12).scalar("hp", 40).build()).toEqual({ hp: 40 });
+  });
+
   it("clears each category once, in the order said", () => {
     expect(new LabelBuilder().clear("items").clear("board").clear("items").build()).toEqual({ clear: ["items", "board"] });
   });
@@ -91,6 +98,11 @@ describe("names", () => {
     expect(resolveName(v.lexicon, "prismatic tons of stats")).toBe("DA_TonsOfStatsII");
     expect(resolveName(v.lexicon, "tons of stats")).toBeNull(); // two augments share the name
     expect(resolveName(v.lexicon, "jnx")).toBeNull();
+    // A digit reads as a roman numeral (rule 2, A10).
+    expect(resolveName(v.lexicon, "glass cannon 2")).toBe("DA_GlassCannon_Gold");
+    expect(resolveName(v.lexicon, "band of thieves 2+")).toBe("DA_BandOfThievesIIPlus");
+    expect(romanKey("glasscannon2")).toBe("glasscannonii");
+    expect(romanKey("2")).toBeNull();
   });
 
   it("pluralizes only simple names", () => {
@@ -126,6 +138,8 @@ describe("names", () => {
     expect(typo(new ScriptRng([1, 1]), "sword")).toBe("swrod");
     expect(typo(new ScriptRng([1, 2]), "sword")).toBe("swoord");
     expect(typo(new ScriptRng([0, 0]), "kz")).toBe("kz"); // too short to slip
+    // The last letter of "makeshift armor i" is a word of its own, so it's never a choice.
+    for (let i = 0; i < 13; i++) for (let op = 0; op < 3; op++) expect(typo(new ScriptRng([i, op]), "makeshift armor i")).toMatch(/ i$/);
   });
 });
 
@@ -154,6 +168,24 @@ describe("templates", () => {
       COUNT: ["bow", "bows", 2],
       STARS: ["jinx", 2],
       STARRED: ["jinx", 2],
+      ARTICLE: ["bow"],
+      VAGUE: ["bows"],
+      SALE: ["jinx", 3],
+      BUY_FOR: ["jinx", 3],
+      XP_LEVEL: [8, 7],
+      FROM_SOURCE: ["a bow", "carousel"],
+      UNIT_FROM_SOURCE: ["a jinx", "carousel"],
+      CAROUSEL_CARRY: ["a jinx", "a bow"],
+      AT_NON_AUGMENT: ["a bow", "3-2"],
+      HOLDER: ["ie", "ashe"],
+      REFORGE: ["tear", "sword"],
+      USED_UP: ["sword", "ie"],
+      AUGMENT_SWAP: ["pandora's items", "chain", "belt"],
+      BAD_STAGE: [3, 2],
+      GOLD_GAIN: [7],
+      GOLD_SPEND: [7],
+      ROLL_TO: [7],
+      AT_NUMBER: [45],
       CRAFT: ["ie", ["sword", "glove"]],
       CORRECTION: ["level 6", 7],
       DISTRACTOR: [{ unit: "ashe", component: "bow", item: "ie" }],
@@ -172,9 +204,11 @@ describe("templates", () => {
     };
     for (const [name, all] of Object.entries(categories)) {
       const ts = all.map((t) => ({ ...t, f: sample(name, t) }));
-      const train = new Set(ts.filter((t) => t.pool === "train").map((t) => t.f));
-      const test = ts.filter((t) => t.pool === "test").map((t) => t.f);
-      for (const s of test) expect(train.has(s), `${name}: ${s}`).toBe(false);
+      const of = (pool: string) => ts.filter((t) => t.pool === pool).map((t) => t.f);
+      const train = new Set(of("train"));
+      const val = new Set(of("val"));
+      for (const s of of("test")) expect(train.has(s) || val.has(s), `${name}: ${s}`).toBe(false);
+      for (const s of of("val")) expect(train.has(s), `${name}: ${s}`).toBe(false);
     }
   });
 
@@ -277,7 +311,7 @@ describe("stats", () => {
 });
 
 describe("generate", () => {
-  const small = () => generate({ seed: 3, train: 400, test: 150 });
+  const small = () => generate({ seed: 3, train: 600, val: 150, test: 150 });
   const g = small();
 
   it("is the same for the same seed", () => {
@@ -287,9 +321,10 @@ describe("generate", () => {
   });
 
   it("makes the requested counts, with every label valid and its target serialized", () => {
-    expect(g.train).toHaveLength(400);
+    expect(g.train).toHaveLength(600);
+    expect(g.val).toHaveLength(150);
     expect(g.test).toHaveLength(150);
-    for (const r of [...g.train, ...g.test]) {
+    for (const r of [...g.train, ...g.val, ...g.test]) {
       expect(StateUpdateSchema.safeParse(r.label).success, r.text).toBe(true);
       expect(r.target).toBe(serialize(r.label));
     }
@@ -297,9 +332,11 @@ describe("generate", () => {
     expect(g.test.at(-1)!.id).toBe("test-000150");
   });
 
-  it("keeps the splits apart: no shared text, near or exact, and no shared phrasing", () => {
+  it("keeps the splits apart: no shared text, near or exact, and no held-out phrasing in train", () => {
     const seen = new Deduper();
     g.train.forEach((r) => seen.add(r.text));
+    for (const r of g.val) expect(seen.check(r.text), r.text).toBeNull();
+    g.val.forEach((r) => seen.add(r.text));
     for (const r of g.test) expect(seen.check(r.text), r.text).toBeNull();
     const pools = new Map(
       (Object.values(T) as unknown[])
@@ -307,18 +344,54 @@ describe("generate", () => {
         .flat()
         .map((t) => [t.id, t.pool]),
     );
-    for (const [split, other] of [
-      ["train", "test"],
-      ["test", "train"],
-    ] as const) {
+    // Val may borrow train forms for a slot with no val form; nothing else crosses.
+    const forbidden = { train: ["val", "test"], val: ["test"], test: ["train", "val"] } as const;
+    for (const split of ["train", "val", "test"] as const) {
       for (const r of g[split]) {
-        for (const id of r.meta.templates) expect(pools.get(id) ?? "both", `${r.text}: ${id}`).not.toBe(other);
+        for (const id of r.meta.templates) expect(forbidden[split], `${r.text}: ${id}`).not.toContain(pools.get(id) ?? "both");
       }
     }
+    // Data v2's new scenarios have no test forms, so the frozen-test pool never generates them.
+    for (const r of g.test) expect(["gold-change", "hp-change", "sources", "holder", "reforge", "left-out", "new-game"]).not.toContain(r.meta.scenario);
+  });
+
+  it("never repeats an excluded (frozen test) text", () => {
+    const exclude = new Deduper();
+    for (const r of g.train.slice(0, 50)) exclude.add(r.text);
+    const again = generate({ seed: 3, train: 600, exclude });
+    for (const r of again.train) expect(exclude.check(r.text), r.text).toBeNull();
+  });
+
+  it("labels the data v2 gap cases as the contract says", () => {
+    const big = generate({ seed: 5, train: 4000 }).train;
+    const of = (scenario: string) => big.filter((r) => r.meta.scenario === scenario);
+    for (const r of of("gold-change")) {
+      // A change, unless a stated total won or a gain and a cost cancelled out (rule 16b).
+      const cancelled = /sold|selling|orb/.test(r.text) && /rolled|spent|bought|spend|paid|put \d/.test(r.text);
+      if (!cancelled) expect(r.label.goldChange !== undefined || r.label.gold !== undefined, r.text).toBe(true);
+      if (r.label.goldChange && r.label.goldChange > 0) expect(r.text, r.text).toMatch(/sold|selling|orb|cashed/);
+    }
+    for (const r of of("hp-change")) expect(r.label.hpChange !== undefined || r.label.hp !== undefined, r.text).toBe(true);
+    // "I'm at 45" is nothing (A21); another clause may still state a level.
+    for (const r of big.filter((r) => r.meta.templates.some((t) => t.startsWith("at-n.")))) {
+      const n = Number(/\bat (\d+)(?! ?(?:gold|g\b|hp|HP))/.exec(r.text)?.[1]);
+      for (const key of ["level", "gold", "hp"] as const) expect(r.label[key], r.text).not.toBe(n);
+    }
+    for (const r of big.filter((r) => r.meta.templates.includes("range.stars"))) {
+      for (const m of r.label.set ?? []) expect(m.stars, r.text).toBeUndefined();
+    }
+    // A unit from a carousel or orb isn't added (rule 14b); a "next round" in a story isn't next (rule 25).
+    for (const r of big.filter((r) => r.meta.templates.some((t) => t.startsWith("src-unit.")) && !r.meta.typos)) {
+      if (r.meta.templates.some((t) => /^(add-unit|starred|buy)\./.test(t))) continue; // another clause adds a unit
+      for (const m of r.label.add ?? []) expect(v.byId.get(resolveName(v.lexicon, m.name)!)?.kind, r.text).not.toBe("unit");
+    }
+    for (const r of big.filter((r) => r.meta.templates.some((t) => t.startsWith("story.")))) expect(r.label.next, r.text).toBeUndefined();
+    for (const r of of("new-game")) expect(r.label).toEqual({ newGame: true });
+    expect(of("gold-change").length).toBeGreaterThan(100);
   });
 
   it("names only things that resolve, with numbers on the right kinds (unless a typo was made)", () => {
-    for (const r of [...g.train, ...g.test]) {
+    for (const r of [...g.train, ...g.val, ...g.test]) {
       if (r.meta.typos) continue;
       for (const list of ["set", "remove", "add", "craft"] as const) {
         for (const m of r.label[list] ?? []) {
@@ -327,7 +400,8 @@ describe("generate", () => {
           const kind = v.byId.get(id!)!.kind;
           if (m.stars) expect(kind, r.text).toBe("unit");
           if (m.at) expect(kind, r.text).toBe("augment");
-          if (m.count) expect(["component", "item"], r.text).toContain(kind);
+          // A count on a unit is labeled kind-free in a bare list (A5).
+          if (m.count) expect(list === "set" ? ["component", "item", "unit"] : ["component", "item"], r.text).toContain(kind);
           if (list === "craft" && r.meta.mode === "plain") expect(kind, r.text).toBe("item");
         }
       }
