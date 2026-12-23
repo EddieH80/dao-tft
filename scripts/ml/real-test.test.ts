@@ -77,6 +77,13 @@ describe("real test set checker", () => {
     ]);
   });
 
+  it("reads \"stage N neutrals\" as round N-7 (rule 18)", () => {
+    expect(messages(row({ text: "going into stage 3 neutrals", label: { stage: "3-7" } }))).toEqual([]);
+    expect(messages(row({ text: "going into stage 3 neutrals", label: { stage: "3-6" } }))).toEqual([
+      "warning: stage 3-6 isn't in the text",
+    ]);
+  });
+
   it("warns about an augment taken at a selection that doesn't offer it", () => {
     // Beast Within (Sivir) is only offered at 3-2.
     expect(messages(row({ text: "took sivir beast within at 2-1", label: { add: [{ name: "sivir beast within", at: "2-1" }] } }))).toEqual([

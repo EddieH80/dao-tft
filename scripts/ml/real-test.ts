@@ -132,7 +132,9 @@ function labelWarnings(v: Vocab, text: string, label: StateUpdate): string[] {
   if (label.newGame && !/new game/i.test(text)) out.push(`newGame is set, but the text doesn't say "new game" (rule 26)`);
   if (label.stage) {
     const [s, r] = label.stage.split("-");
-    if (!text.includes(label.stage) && !new RegExp(`stage\\s*${s}\\s*round\\s*${r}`, "i").test(text)) {
+    // "stage 3 neutrals" is round 3-7, the stage's neutral round (rule 18).
+    const neutrals = r === "7" && new RegExp(`stage\\s*${s}\\s*neutrals?\\b`, "i").test(text);
+    if (!text.includes(label.stage) && !neutrals && !new RegExp(`stage\\s*${s}\\s*round\\s*${r}`, "i").test(text)) {
       out.push(`stage ${label.stage} isn't in the text`);
     }
   }

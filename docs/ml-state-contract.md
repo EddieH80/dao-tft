@@ -318,7 +318,9 @@ instead of the list rules (9–14) and the bare-number part of rule 16.
     (player's call, 2026-12-23).
 14. A unit named only as an item's holder isn't labeled: `slammed IE on ashe` → craft IE. It is
     labeled, in `set`, when it has a star level (`jg teemo 2`, `slammed … with a caitlyn 2`): a star
-    level is board information. In a full board list it is labeled too, as a board member.
+    level is board information. In a full board list it is labeled too, as a board member. So is a
+    unit named as the player's item carrier ("gnar as my item carrier" → set gnar): that is a board
+    role, not just where one item went (player's call, 2026-12-23).
 14b. Units gained from somewhere (carousel, an orb) go to the bench, which isn't tracked, so they
     aren't labeled unless the player says they're on the board: `got a vi off of carousel with a
     sword on it` → add sword; `got 2 master yis from a blue orb` → `{}` (player's call, 2026-11-19).
@@ -331,6 +333,12 @@ instead of the list rules (9–14) and the bare-number part of rule 16.
     Items that come with a bench unit are labeled ("got miss fortune holding an ie" → add ie). One
     augment puts its unit on the board: **Forcing** ("took forcing and got yorick" → add forcing, add
     yorick; player's call, 2026-12-23). Units from a galaxy or other augments stay on the bench.
+14c. **Unlocked units are on the board.** "I've unlocked alune", "just unlocked thresh" → `set` the
+    unit ("unlocked" states a holding; it isn't an event verb). So is a unit the player says they're
+    playing to progress an unlock ("played gu feng with xayah, wukong should unlock next round" → set
+    xayah). A unit that is only about to unlock ("about to unlock janna") isn't labeled (rule 21), nor
+    is one named as the purpose of holding an item ("annie holding a rod so tibbers is unlocked":
+    Tibbers is going to unlock, not unlocked yet) (player's calls, 2026-12-23).
 
 **Scalars**
 
@@ -363,7 +371,8 @@ instead of the list rules (9–14) and the bare-number part of rule 16.
     → −15. A total in the same message wins ("lost 30 hp total so i'm at 70 hp" → hp 70) (player's
     call, 2026-11-19).
 18. **stage**: `N-M` not linked to a mention, `stage N-M`, `on/at N-M`, `it's N-M`, `stage N round M`.
-    Other forms (`3.2`, `stage 3` alone) → leave out.
+    "(going into) stage N neutrals" is round N-7, each stage's neutral round (player's call,
+    2026-12-23). Other forms (`3.2`, `stage 3` alone) → leave out.
 19. **at**: a selection stage (2-1, 3-2, 4-2) linked to an augment by *at, on, for, from*, or
     "my/the N-M (augment) was/is X". A stage merely next to a name ("2-1 uplink") is the current
     stage, not `at`. A stage linked to a non-augment ("got a bow at 3-2", "hit kai'sa 2 on 2-1") is
@@ -420,7 +429,9 @@ instead of the list rules (9–14) and the bare-number part of rule 16.
     it ("took duplicator deal on 2-1") and an untracked augment ("took blind box on 2-1") are copied
     like any name, with `at` as usual. Which augments a selection offers, and which the app tracks,
     are game facts, so the app decides and skips them (section 2, tolerances); the rest of the message
-    is labeled as usual (player's call, 2026-12-23).
+    is labeled as usual (player's call, 2026-12-23). The augment Blind Box rolls into takes Blind
+    Box's selection: "took blind box on 2-1 into bulk shipping" → add blind box, add bulk shipping at
+    2-1 (player's call, 2026-12-23).
 
 ## 6. Ambiguous inputs
 
@@ -479,6 +490,7 @@ instead of the list rules (9–14) and the bare-number part of rule 16.
 | A44 | `gwen's gifts galaxy` | `{set:[{name:"gwen's gifts"}]}` | Rule 2: the longest name wins, so it isn't the unit Gwen |
 | A45 | `took duplicator deal on 2-1, 30 gold` | `{gold:30, add:[{name:"duplicator deal",at:"2-1"}]}` | Rule 28: labeled as typed; 2-1 doesn't offer it, so the app skips it and still sets the gold |
 | A46 | `took blind box on 2-1` | `{add:[{name:"blind box",at:"2-1"}]}` | Rule 28: Blind Box isn't tracked, so the app skips it; the player enters the augment it gave |
+| A46b | `took blind box on 2-1 into bulk shipping` | `{add:[{name:"blind box"},{name:"bulk shipping",at:"2-1"}]}` | Rule 28: the rolled augment takes Blind Box's selection |
 | A47 | `hit kai'sa 2 on 2-1` | `{stage:"2-1", add:[{name:"kai'sa",stars:2}]}` | Rule 19: a stage tied to a unit is the stage; the app skips it if the stored round is later |
 | A48 | `my opener is jax 2 kennen` | `{clear:["board"], set:[{name:"jax",stars:2},{name:"kennen"}]}` | Rule 13: an opener is the full board, even with fewer units than the level allows |
 | A49 | `I have a draven pair with sword` | `{set:[{name:"sword"}]}` | Rule 7: a pair of a unit is copies, maybe on the bench, so the unit isn't labeled |
