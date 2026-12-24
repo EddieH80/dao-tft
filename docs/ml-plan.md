@@ -47,10 +47,30 @@ engine decides, stop and raise it.
 | 4. Eval harness and rule-based baseline | Done: `scripts/ml/eval/` (`npm run ml:predict`, `ml:score`, `ml:baseline`), formats in `ml-evals/README.md`, scorer v1; baseline results in `ml-evals/results/`. From 2026-12-22 every test set is pinned to an archived game-data snapshot (`ml-data/snapshots/`), so it keeps its own set's names after the app's data moves on |
 | 5. Base model with prompting | Done: prompt builder `src/assistant/prompt.ts` (prompt-v1, tested), prompt export (`npm run ml:prompts`), Colab runner `scripts/ml/eval/predict_hf.py` (cells in `ml-evals/README.md`). Done 2026-11-19: base model run on Colab and scored. Exact 19.8% on real and 8.9% on synthetic, below `quickbar`; micro F1 24.2% and 37.8% (experiment log) |
 | 6. Fine-tune, error analysis, iterate | In progress (pass bar in the decision log, 2026-11-22): pipeline written (`scripts/ml/train/finetune.py` plus `finetune.config.json`; train prompts from `npm run ml:prompts`; Colab cells in `ml-evals/README.md`). ft-v1 is trained and merged on Colab. On 2026-11-23 it was converted to q4f16_1 on a Mac (`scripts/ml/train/conda_env.yml`; steps in `ml-evals/README.md`) and uploaded to Hugging Face. Scored on 2026-11-24, it **misses the pass bar**: exact 52.5% on real (bar 1 passed), precision 64.5% (bar 2 passed), but schema-valid only 91.4% on real and 91.2% on synthetic (bar 3 failed). Error analysis and the proposed next round are in `docs/ml-error-analysis.md`; the player approved them on 2026-11-25, starting with constrained decoding. That is built (`predict_hf.py --json-schema`, schema from `src/assistant/json-schema.ts`, Colab cells in `ml-evals/README.md`). Run on Colab 2026-12-17 and scored 2026-12-18: **`llama-3.2-1b-ft-v1-json` passes bars 1–3 provisionally** (real exact 52.5%, precision 59.5%, schema-valid 100% on both sets). The constrained base model stays far below it (19.1% exact on real). Bar 4 (browser speed), WebLLM loading and WebLLM's own grammar haven't run. Bar 4 then failed in the browser (step 7), so **ft-v2** (prompt-v2, about 70 tokens; otherwise ft-v1's settings) is set up: `finetune.ft-v2.config.json`, Colab cells in `ml-evals/README.md`. Trained on Colab by the player and scored locally on 2026-12-20: **`llama-3.2-1b-ft-v2-json` passes bars 1–3 provisionally** (real exact 43.8%, precision 55.0%, schema-valid 100% real and 99.95% synthetic), but below ft-v1-json's 52.5% exact on real. Converted and uploaded on the Mac, then run in the browser on real on 2026-12-20: **bar 4 passes (median 266 ms)** and bars 1–3 hold (40.1% exact, 55.8% precision, 99.4% valid). So ft-v2 passes all four bars on real in the browser; the synthetic set hasn't been run there. Accuracy round (decision log 2026-12-20): data v2 is built, and **ft-v3** (data v3 since 2026-12-23, Set 19, was data v2; plus choosing the checkpoint by val-pool exact match; otherwise ft-v2's settings) is set up: `finetune.ft-v3.config.json`, Colab cells in `ml-evals/README.md`, scored on `real`, `synthetic-v1`, `real-2` and `synthetic-v2`. Trained on Colab by the player on 2026-12-23 (step 1000 chosen) and converted and uploaded on the Mac the same day. Scored: **`ft-v3-json` passes bars 1–3** (bar 4 passed in the browser 2026-12-23: median 230 ms, 67.9% exact on real) (real exact 69.8%, precision 75.4%, schema-valid 99.4% real / 100% synthetic; real-2 25.0% exact, micro F1 79.4%; experiment log). Quick-bar comparison not started |
-| 7. App integration: assistant module, then UI | In progress: browser eval page (`experiments/browser-eval/`) run on real on 2026-12-18. **Bar 4 fails on the player's Mac: median 2.44 s per message**, almost all of it prefill of the ~1,760-token prompt. Bars 1–3 hold in the browser on real (48.1% exact, 57.4% precision, 99.4% valid); synthetic not run in the browser. ft-v2 (prompt-v2) then ran in the browser on 2026-12-20: **bar 4 passes, median 266 ms** (p90 539 ms, max 1.27 s), with bars 1–3 holding on real (40.1% exact). ft-v3 in the browser on 2026-12-23: **median 230 ms, 67.9% exact on real**, 100% valid. Synthetic not run in the browser. Assistant: Phase 0 done 2026-12-23 (WebLLM from npm, pinned model, worker; browser-checked by the player); Phase 1a reducer refactor done (behavior-preserving); reply-to-chips path next; widget UI not started |
+| 7. App integration: assistant module, then UI | In progress: browser eval page (`experiments/browser-eval/`) run on real on 2026-12-18. **Bar 4 fails on the player's Mac: median 2.44 s per message**, almost all of it prefill of the ~1,760-token prompt. Bars 1–3 hold in the browser on real (48.1% exact, 57.4% precision, 99.4% valid); synthetic not run in the browser. ft-v2 (prompt-v2) then ran in the browser on 2026-12-20: **bar 4 passes, median 266 ms** (p90 539 ms, max 1.27 s), with bars 1–3 holding on real (40.1% exact). ft-v3 in the browser on 2026-12-23: **median 230 ms, 67.9% exact on real**, 100% valid. Synthetic not run in the browser. Assistant: Phase 0 done 2026-12-23 (WebLLM from npm, pinned model, worker; browser-checked by the player); Phase 1a reducer refactor done (behavior-preserving); Phase 1b reply-to-chips path built and tested offline (three new tolerances await the player's confirmation); widget UI (Phase 2) not started |
 | 8. Write-up and model card | Not started |
 
 ## Decision log
+
+**2026-12-23: Three red chips become neutral or amber tolerances (proposed by Claude; the player
+confirmed the augment, `at` and prefix rules the same day, and reopened "already on the board").** Replaying every ft-v3 reply through the reducer from a fresh game, the red
+(blocking) chips were: board full (real-2 19, synthetic-v2 60), `at` on a non-augment (12, 3), a unit
+already on the board at those stars (7, 0) and an augment past the next open pick (1, 68). A red chip
+blocks the whole reply until dropped, which is the right cost only for a real conflict.
+- **Already on the board / galaxy already set:** a neutral no-op chip in any list, not just `set`. The
+  model can't see the state, so "added jinx" for a held Jinx is a restatement, not a conflict.
+- **Augment past the next open pick:** skipped with "X not added: add your 2-1 augment first"; the rest of
+  the reply applies.
+- **`at` on a non-augment:** ignored; the mention applies with an amber `(check: ignored "2-1")` chip.
+- **Board full stays red:** applying it would mean choosing which unit to drop.
+- **Prefix matches to augments and galaxies are asked** ("Did you mean Frontline Foundation for
+  "frontline"?"); units, items and components still apply on a unique prefix. Found by a test: an
+  unknown word often prefixes a long augment name.
+- Contract section 2 (tolerances) and section 4 (step 5) updated.
+- **Player's reply (2026-12-23):** rules 2 and 3 and the prefix rule are fine. On "already on the board":
+  players can field several copies of the same unit, so adding one that's already there shouldn't be
+  refused. The app's board holds one copy per unit (`board: UnitId[]` with stars keyed by unit id), so
+  this is an open question (see Open questions).
 
 **2026-12-23: The assistant is a floating chat widget, bottom right, on the Guided and Quick pages**
 (player's call, with a reference layout: a collapsible chat window in the bottom-right corner).
@@ -1556,9 +1576,40 @@ locally).**
     `pickAugment.test.ts`; 378 tests pass, lint and typecheck clean. `runQuick` run on every message in
     synthetic-v1, synthetic-v2, data v3's val split and both real files, from an empty and a busy game state
     (10,476 runs), gives byte-identical chips, flags and states before and after.
-- Next: Phase 1b, the reply-to-chips path (resolver additions, new fields, routing, the number check).
+- Then: Phase 1b, the reply-to-chips path (resolver additions, new fields, routing, the number check).
+- **Step 7 Phase 1b, the reply-to-chips path (local, CPU)**, on `assistant-apply` (from `quick-reducer`):
+  - `src/assistant/route.ts`: the command-only whitelist (`u`, `n`, `lv7`, `hp40`, `38g`, `3-2`, a bare
+    number only beside another command); anything else goes to the model.
+  - `src/assistant/resolve.ts`: exact → roman numeral → plural → unique prefix, plus name-plus-number and
+    "did you mean" suggestions (spelling distance 1 for 5–7 letters, 2 for 8+, or a shared word of 4+
+    letters; at most 3). A test checks it against the generator's `resolveName` on over 1,000 forms.
+  - `src/assistant/numbers.ts`: the number check as amber flags (TS port of the prototype; same counts).
+  - `src/assistant/apply.ts`: `parseReply` (zod), `planReply` (fixed order, number-check notes) and
+    `reduceReply` (chips with tones ok / check / skipped / ask / error, destructive marks, drops and
+    choices, reduced against the state at apply time through the quick bar's steps).
+  - `src/assistant/messages.ts`: the app's prompt. A required test checks it, and a local test compares it
+    byte for byte with `ml-data/prompts/prompt-v2` for every file pinned to the current snapshot (real-2
+    and synthetic-v2, 2,076 rows: identical).
+  - Offline replay of the recorded ft-v3 replies (`ft-v3-json`, Colab predictions, not new GPU runs)
+    through the reducer from a fresh game, after the tolerances: 0 crashes. Red chips left are board-full
+    only (real-2 20 on 19 replies, real 3, synthetic-v2 60) plus 1 star-on-item on synthetic-v2. Replies
+    that can't apply (nothing to apply, or a red chip): real-2 19 of 76, real 50 of 162 (mostly all-skipped
+    replies, since real messages assume state an empty game lacks), synthetic-v2 100 of 2,000. 1 invalid
+    reply on real, as scored before.
+  - 448 tests pass; lint and typecheck clean. Not run in the browser: no UI uses it yet.
+- Next: Phase 2, the floating widget (router + model + fallback + timeout, chips, Beta label, copy
+  action, lazy load, idle unload, device-lost handling).
 
 ## Open questions
+
+- Several copies of one unit on the board (player, 2026-12-23). Today the board model, board picker, quick
+  bar and reducer all hold one copy per unit, with stars keyed by unit id. Allowing copies changes the
+  state shape and its saved form, the picker, `fitBoard`, `remove` (which copy) and trait counting, and
+  needs a rule for what "jinx 2" means with Jinx already on the board (upgrade it or add a second
+  copy). Player's calls (2026-12-23): build copies as their own engine-wide PR after Phase 1b (store,
+  picker, quick bar and assistant together); with Jinx already on the board, a starred mention like
+  "jinx 2" asks each time whether to upgrade it or add another copy. Until then, the assistant shows
+  "already on your board" as a neutral chip, not a red one.
 
 - Settled (decision log 2026-12-23, regenerated): Data v3 and synthetic-v2 predate the 2026-12-23 calls on stage (rule 19) and unit pairs (rule 7).
   - Affected rows: 55 train rows and 4 of 2,000 synthetic-v2 rows.

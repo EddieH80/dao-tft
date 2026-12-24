@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { StateUpdateSchema } from "@/assistant/contract";
 import type { Assistant, LoadProgress, Support } from "@/assistant/engine";
 import { DOWNLOAD_MB, MODEL, modelId } from "@/assistant/model";
-import { buildPrompt } from "@/assistant/prompt";
+import { messagesFor } from "@/assistant/messages";
 import { aliases, catalog } from "@/data";
 import { QuickLexicon } from "@/engine/quick";
 import { Panel } from "./ui";
@@ -104,7 +104,7 @@ export function DevAssistant() {
   const ask = () =>
     run("Asking", async () => {
       if (!assistant.current) throw new Error("load the model first");
-      const messages = buildPrompt(text, lexicon, MODEL.promptVersion);
+      const messages = messagesFor(text, lexicon);
       const { text: raw, ms } = await assistant.current.ask(messages);
       let verdict: string;
       try {

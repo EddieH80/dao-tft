@@ -151,8 +151,12 @@ full board. `add` runs before `craft` so "got a sword and made IE" can use the n
 
 - `count` on a unit is ignored ("2 jinx" means the unit goes on the board, stars unchanged; see your answer).
 - `stars` in `remove` is ignored ("sold my 2 star jinx").
-- A unit in `set` that's already on the board with no `stars`, or an augment in `set` that's
-  already taken, is a no-op, not an error.
+- A unit already on the board with no `stars` (or the same stars), or a galaxy that's already set,
+  is a no-op with a neutral chip in any list (`set`, `add`, `craft`), not an error. An augment in
+  `set` that's already taken is a no-op too; in `add` it is still an error. (Open: the player
+  points out a board can hold several copies of a unit, which the app's one-copy board model doesn't
+  allow yet. Planned as its own PR; then a starred mention of a held unit asks: upgrade it or add
+  another copy. See the plan's open questions.)
 - `remove` of something not held is a no-op with a neutral chip, not an error.
 - An augment whose `at` names a selection that can't offer it is skipped with a neutral chip,
   `Duplicator Deal isn't offered at 2-1, so it's skipped`, and the rest of the update still applies.
@@ -161,10 +165,16 @@ full board. `add` runs before `craft` so "got a sword and made IE" can use the n
 - An untracked augment (Blind Box, `src/data/untracked-augments.json`) changes nothing: a neutral
   chip tells the player to enter the augment it gave and their gold instead. Blind Box would need a
   conditional 4th augment choice (player's call, 2026-12-23).
-- `stars` on a non-unit, `count` on an augment, or `at` on a non-augment is an error chip, as in
-  the quick bar. (`craft` of a non-item is a plain add, so quick-bar lines label kind-free.)
+- An augment past the next open selection (Prismatic Tons of Stats `at: "3-2"` with no 2-1 pick) is
+  skipped with a neutral chip, `… not added: add your 2-1 augment first`, and the rest still applies.
+  (Proposed by Claude, confirmed by the player 2026-12-23.)
+- `at` on a non-augment is ignored: the mention applies and its chip turns amber, `(check: ignored
+  "2-1")`. (Proposed by Claude, confirmed by the player 2026-12-23.)
+- `stars` on a non-unit (after the number fallback, section 4 step 4) and `count` on an augment are
+  error chips, as in the quick bar. A full board is an error chip too. (`craft` of a non-item is a
+  plain add, so quick-bar lines label kind-free.)
 
-### Changes this needs in step 7 (not done here)
+### Changes this needed in step 7 (done in Phases 1a and 1b, 2026-12-23)
 
 - Export the per-action reducer from `quick.ts` (`change` and the scalar cases of `runQuick`) so the
   quick bar and the assistant share one implementation.
@@ -226,7 +236,10 @@ app resolves them with the existing `QuickLexicon` (built from the snapshot and 
 4. **New:** a number fallback for `stars` on something that isn't a unit. Retry with the number
    appended as a digit and as a roman numeral (`glass cannon` + 2 → `glasscannon2`, `glasscannonii`),
    in case a labeler or the model split a numbered name.
-5. `lexicon.prefix(key)`: the unique name starting with the key (`kha` → Kha'Zix).
+5. `lexicon.prefix(key)`: the unique name starting with the key (`kha` → Kha'Zix). A prefix match
+   to an augment or galaxy is asked, not applied: `Did you mean Frontline Foundation for
+   "frontline"?`, because an unknown word often prefixes a long augment name (Claude's call, confirmed
+   by the player 2026-12-23; units, items and components apply directly).
 6. No match → the app asks instead of failing. It suggests the closest current names, by spelling
    (`cindering` → Cinderling, `krugg` → Krug) or by a shared word (`kraken slayer` → Kraken's Fury).
    The chip reads `Did you mean Kraken's Fury?`, and the player taps a suggestion or dismisses it.
