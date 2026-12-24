@@ -48,13 +48,13 @@ engine decides, stop and raise it.
 | 5. Base model with prompting | Done: prompt builder `src/assistant/prompt.ts` (prompt-v1, tested), prompt export (`npm run ml:prompts`), Colab runner `scripts/ml/eval/predict_hf.py` (cells in `ml-evals/README.md`). Done 2026-11-19: base model run on Colab and scored. Exact 19.8% on real and 8.9% on synthetic, below `quickbar`; micro F1 24.2% and 37.8% (experiment log) |
 | 6. Fine-tune, error analysis, iterate | In progress (pass bar in the decision log, 2026-11-22): pipeline written (`scripts/ml/train/finetune.py` plus `finetune.config.json`; train prompts from `npm run ml:prompts`; Colab cells in `ml-evals/README.md`). ft-v1 is trained and merged on Colab. On 2026-11-23 it was converted to q4f16_1 on a Mac (`scripts/ml/train/conda_env.yml`; steps in `ml-evals/README.md`) and uploaded to Hugging Face. Scored on 2026-11-24, it **misses the pass bar**: exact 52.5% on real (bar 1 passed), precision 64.5% (bar 2 passed), but schema-valid only 91.4% on real and 91.2% on synthetic (bar 3 failed). Error analysis and the proposed next round are in `docs/ml-error-analysis.md`; the player approved them on 2026-11-25, starting with constrained decoding. That is built (`predict_hf.py --json-schema`, schema from `src/assistant/json-schema.ts`, Colab cells in `ml-evals/README.md`). Run on Colab 2026-12-17 and scored 2026-12-18: **`llama-3.2-1b-ft-v1-json` passes bars 1–3 provisionally** (real exact 52.5%, precision 59.5%, schema-valid 100% on both sets). The constrained base model stays far below it (19.1% exact on real). Bar 4 (browser speed), WebLLM loading and WebLLM's own grammar haven't run. Bar 4 then failed in the browser (step 7), so **ft-v2** (prompt-v2, about 70 tokens; otherwise ft-v1's settings) is set up: `finetune.ft-v2.config.json`, Colab cells in `ml-evals/README.md`. Trained on Colab by the player and scored locally on 2026-12-20: **`llama-3.2-1b-ft-v2-json` passes bars 1–3 provisionally** (real exact 43.8%, precision 55.0%, schema-valid 100% real and 99.95% synthetic), but below ft-v1-json's 52.5% exact on real. Converted and uploaded on the Mac, then run in the browser on real on 2026-12-20: **bar 4 passes (median 266 ms)** and bars 1–3 hold (40.1% exact, 55.8% precision, 99.4% valid). So ft-v2 passes all four bars on real in the browser; the synthetic set hasn't been run there. Accuracy round (decision log 2026-12-20): data v2 is built, and **ft-v3** (data v3 since 2026-12-23, Set 19, was data v2; plus choosing the checkpoint by val-pool exact match; otherwise ft-v2's settings) is set up: `finetune.ft-v3.config.json`, Colab cells in `ml-evals/README.md`, scored on `real`, `synthetic-v1`, `real-2` and `synthetic-v2`. Trained on Colab by the player on 2026-12-23 (step 1000 chosen) and converted and uploaded on the Mac the same day. Scored: **`ft-v3-json` passes bars 1–3** (bar 4 passed in the browser 2026-12-23: median 230 ms, 67.9% exact on real) (real exact 69.8%, precision 75.4%, schema-valid 99.4% real / 100% synthetic; real-2 25.0% exact, micro F1 79.4%; experiment log). Quick-bar comparison not started |
 | 7. App integration: assistant module, then UI | In progress: browser eval page (`experiments/browser-eval/`) run on real on 2026-12-18. **Bar 4 fails on the player's Mac: median 2.44 s per message**, almost all of it prefill of the ~1,760-token prompt. Bars 1–3 hold in the browser on real (48.1% exact, 57.4% precision, 99.4% valid); synthetic not run in the browser. ft-v2 (prompt-v2) then ran in the browser on 2026-12-20: **bar 4 passes, median 266 ms** (p90 539 ms, max 1.27 s), with bars 1–3 holding on real (40.1% exact). ft-v3 in the browser on 2026-12-23: **median 230 ms, 67.9% exact on real**, 100% valid. Synthetic not run in the browser. Assistant: Phase 0 done 2026-12-23 (WebLLM from npm, pinned model, worker; browser-checked by the player); Phase 1a reducer refactor done (behavior-preserving); Phase 1b reply-to-chips path done; Phase 2 floating widget built (browser check pending); Phase 3 app-path eval done 2026-12-24 (in the browser through the app: real-2 19.7% exact, micro F1 74.6%; real 69.1% routed; replies on real byte-identical to the eval page's) |
-| 8. What-if questions: the engine re-ranks a hypothetical game and the app says what changed | **Proposed 2026-12-24, awaiting the player's review** (decision log 2026-12-24, open questions). Nothing built or run |
+| 8. What-if questions: the engine re-ranks a hypothetical game and the app says what changed | **Approved by the player 2026-12-24** (decision log 2026-12-24): 8a engine diff, then 8b widget; 8c "A or B?" in a later version; 8d only if needed. A `real-whatif` batch will be typed by the player. Nothing built or run yet |
 | 9. Write-up and model card | Not started |
 
 ## Decision log
 
-**2026-12-24: Proposed step 8, what-if questions (proposed by Claude, from the player's question about
-using the chatbot beyond reading the game state; not yet reviewed).**
+**2026-12-24: Step 8, what-if questions (proposed by Claude, from the player's question about using the
+chatbot beyond reading the game state; approved by the player the same day, see the reply at the end).**
 
 *What it is.* The player asks "what if I take Bodyguard Training?", "what if I hit a tear?" or "what if I go
 7 now?". The app plays that change on a copy of the game, the engine ranks both games, and the widget
@@ -124,7 +124,14 @@ the engine has, rather than adding a new kind of judgement.
 - The widget gets busier. The card shows the top changes only, with the rest under a toggle, in
   keeping with the 2026-12-24 trimming.
 
-Open questions for the player are listed under Open questions.
+- **Player's reply (2026-12-24):**
+  1. The step and its order are approved.
+  2. A what-if is asked only with a leading phrase ("what if", "if I", "suppose"). No "Preview" button on
+     replies.
+  3. The card shows the new top comp plus up to 3 changes, with the rest under a toggle.
+  4. "A or B?" (8c) waits for a later version, after 8b has been used.
+  5. The player will type a `real-whatif` batch (around 40–60 messages) for evaluation. Claude drafts its
+     labels; only the player confirms them.
 
 **2026-12-24: Two widget hint examples echo real-2 test rows (the player's call).** The player asked for
 two more examples in the empty-chat hint: "ziggs 2 kobuko 2 elise 1 annie 1 yunara 1" (nearly the units of
@@ -1781,21 +1788,14 @@ locally).**
       real about 69%, real-2 about 20% exact and about 75% of details (was about 25% and 80%, from Colab).
 - **2026-12-24: Step 8 (what-if questions) written up as a proposal.** Planning only: no code, training,
   conversion or browser run. Read for it: `TftEngine` (`rank`, `hitNext`, `adviseAugments`), the
-  `Recommendation` fields, `useRanking` and the reply path (`planReply`, `reduceReply`). Design and open
-  questions: decision log 2026-12-24, Open questions.
+  `Recommendation` fields, `useRanking` and the reply path (`planReply`, `reduceReply`). Design and the
+  player's calls (approved the same day): decision log 2026-12-24.
 
 ## Open questions
 
-- Step 8 (what-if questions), proposed 2026-12-24; the player's calls before 8a starts:
-  1. Approve the step and its order (8a engine diff, 8b widget, 8c "A or B?", 8d model explanations only
-     if needed)?
-  2. How a what-if is asked: only by a leading phrase ("what if", "if I", "suppose"), or also with a
-     "Preview" button next to Apply on every reply, so any message can be tried first? Claude suggests
-     both.
-  3. How much the card shows: Claude suggests the new top comp plus up to 3 changes, with the rest under
-     a toggle.
-  4. Is "A or B?" (8c) wanted in the first version, or after 8b has been used for a while?
-  5. Will the player type a `real-whatif` batch (around 40–60 messages) for evaluation?
+- Settled (decision log 2026-12-24): step 8 (what-if questions) is approved. A what-if is asked by a
+  leading phrase only; the card shows the new top comp plus up to 3 changes; "A or B?" comes later; the
+  player will type a `real-whatif` batch.
 
 - Several copies of one unit on the board (player, 2026-12-23). Today the board model, board picker, quick
   bar and reducer all hold one copy per unit, with stars keyed by unit id. Allowing copies changes the
