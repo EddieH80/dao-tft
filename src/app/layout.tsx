@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Geist, Geist_Mono } from "next/font/google";
+import { AssistantWidget } from "@/components/AssistantWidget";
 import { NavLinks } from "@/components/NavLinks";
 import { StartOver } from "@/components/StartOver";
 import { patch } from "@/data";
@@ -41,6 +42,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           </nav>
         </header>
         <div className="flex-1">{children}</div>
+        {/* Mounted here so the conversation and the loaded model survive moving between pages. */}
+        <AssistantWidget />
         <footer className="border-t border-line px-4 py-6 text-center text-xs text-muted">
           Dao TFT is an independent portfolio project and is not endorsed by Riot Games. Teamfight Tactics and Riot
           Games are trademarks of Riot Games, Inc. Game data and icons from Community Dragon.

@@ -60,7 +60,8 @@ export function QuickBar() {
 
   // Alt-tabbing back into the browser lands in the bar.
   useEffect(() => {
-    const focus = () => input.current?.focus();
+    // Not while the player is typing to the assistant: alt-tabbing back should leave them there.
+    const focus = () => document.activeElement?.closest("[data-assistant]") || input.current?.focus();
     const onVisible = () => document.visibilityState === "visible" && focus();
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "/" && !isTyping(e.target)) {
