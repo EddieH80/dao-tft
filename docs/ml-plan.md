@@ -1631,6 +1631,18 @@ locally).**
     clean; `next build` succeeds. WebLLM (6.2 MB) and the grammar (80 KB) stay out of every page's
     first-load scripts; those grew from 1.19–1.23 MB to 1.26–1.30 MB with the widget in the layout.
   - **Browser check: pending** (the player's, on the production build).
+  - 2026-12-24, from the player's screenshot ("too much text and overwhelming"): the description of the
+    assistant (what it is, the 705 MB download, nothing sent, the quick bar until installed) moved under
+    Details; the window body shows only a low-space warning before installing. "Built with Llama" stays
+    always visible (the Llama license asks for prominent attribution). Then, at the player's request, the
+    summary line went away: "Built with Llama" sits centered at the top of the chat area (not scrolling),
+    and the summary sentence ("check each chip before applying") moved into Details.
+    The empty-chat hint now reads, in the player's words: Describe a part or your entire game state, in your
+    own words: "lvl 6 on 3-2 with 40 gold, guinsoos rageblade and 93 hp". I show what I understood as chips
+    you can leave out or approve.
+    The box's hint is now a styled overlay (a native placeholder can't style parts of itself): the keys
+    (Enter, ↑, ↓) are set apart as key caps from their descriptions, "Enter sends message · ↑/↓ to recall
+    messages". "Enter on an empty box applies" left the hint; the behaviour is unchanged.
 - Then: Phase 3, the app-path eval.
 - **Step 7 Phase 3, the app-path eval (local, CPU; the browser run is pending)**, on `assistant-eval` (from
   `assistant-widget`):
