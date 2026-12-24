@@ -73,9 +73,16 @@ text → model → JSON.parse → StateUpdateSchema.safeParse → resolve names 
                     └── any failure here: fall back to runQuick(text) ──┘
 ```
 
-0. **Every message goes to the model** when it's loaded, including quick-bar syntax (decided
-   2026-11-14: no routing around it). Quick-bar lines are labeled to mean what the quick bar would
-   do (rules 22–25), so they keep working.
+0. **Command-only lines go to the quick bar; every other message goes to the model** when it's loaded
+   (changed 2026-12-23, player's call; was "every message goes to the model", 2026-11-14). A line goes
+   to the quick bar only if **every** token matches a whitelisted command pattern: `u`/`undo`,
+   `n`/`next`, `l7`/`lv7`/`lvl7`, `h64`/`hp64`/`64hp`, `g52`/`52g`, a stage `4-2`, and a bare number
+   only when the line has at least one other command (`n 38`). A lone bare number (`52`) goes to the
+   model. Any other token, including a typo that resolves no name ("akli 2"), sends the whole line to
+   the model, so a line is never routed for lacking names. Why: ft-v3 returns `{}` for "u" and "next",
+   silently dropping undo and next round. Labels are unchanged: quick-bar lines are still labeled to
+   mean what the quick bar would do (rules 22–25), and the model still has to learn them for commands
+   mixed into longer messages (data v4).
 1. **Validate.** Bad JSON or a failed `safeParse` means the output is discarded and the quick bar
    parses the text instead (project rule). `{undo: true}` skips the remaining steps and calls
    `useGame.undo()`.
