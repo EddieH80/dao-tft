@@ -47,10 +47,89 @@ engine decides, stop and raise it.
 | 4. Eval harness and rule-based baseline | Done: `scripts/ml/eval/` (`npm run ml:predict`, `ml:score`, `ml:baseline`), formats in `ml-evals/README.md`, scorer v1; baseline results in `ml-evals/results/`. From 2026-12-22 every test set is pinned to an archived game-data snapshot (`ml-data/snapshots/`), so it keeps its own set's names after the app's data moves on |
 | 5. Base model with prompting | Done: prompt builder `src/assistant/prompt.ts` (prompt-v1, tested), prompt export (`npm run ml:prompts`), Colab runner `scripts/ml/eval/predict_hf.py` (cells in `ml-evals/README.md`). Done 2026-11-19: base model run on Colab and scored. Exact 19.8% on real and 8.9% on synthetic, below `quickbar`; micro F1 24.2% and 37.8% (experiment log) |
 | 6. Fine-tune, error analysis, iterate | In progress (pass bar in the decision log, 2026-11-22): pipeline written (`scripts/ml/train/finetune.py` plus `finetune.config.json`; train prompts from `npm run ml:prompts`; Colab cells in `ml-evals/README.md`). ft-v1 is trained and merged on Colab. On 2026-11-23 it was converted to q4f16_1 on a Mac (`scripts/ml/train/conda_env.yml`; steps in `ml-evals/README.md`) and uploaded to Hugging Face. Scored on 2026-11-24, it **misses the pass bar**: exact 52.5% on real (bar 1 passed), precision 64.5% (bar 2 passed), but schema-valid only 91.4% on real and 91.2% on synthetic (bar 3 failed). Error analysis and the proposed next round are in `docs/ml-error-analysis.md`; the player approved them on 2026-11-25, starting with constrained decoding. That is built (`predict_hf.py --json-schema`, schema from `src/assistant/json-schema.ts`, Colab cells in `ml-evals/README.md`). Run on Colab 2026-12-17 and scored 2026-12-18: **`llama-3.2-1b-ft-v1-json` passes bars 1–3 provisionally** (real exact 52.5%, precision 59.5%, schema-valid 100% on both sets). The constrained base model stays far below it (19.1% exact on real). Bar 4 (browser speed), WebLLM loading and WebLLM's own grammar haven't run. Bar 4 then failed in the browser (step 7), so **ft-v2** (prompt-v2, about 70 tokens; otherwise ft-v1's settings) is set up: `finetune.ft-v2.config.json`, Colab cells in `ml-evals/README.md`. Trained on Colab by the player and scored locally on 2026-12-20: **`llama-3.2-1b-ft-v2-json` passes bars 1–3 provisionally** (real exact 43.8%, precision 55.0%, schema-valid 100% real and 99.95% synthetic), but below ft-v1-json's 52.5% exact on real. Converted and uploaded on the Mac, then run in the browser on real on 2026-12-20: **bar 4 passes (median 266 ms)** and bars 1–3 hold (40.1% exact, 55.8% precision, 99.4% valid). So ft-v2 passes all four bars on real in the browser; the synthetic set hasn't been run there. Accuracy round (decision log 2026-12-20): data v2 is built, and **ft-v3** (data v3 since 2026-12-23, Set 19, was data v2; plus choosing the checkpoint by val-pool exact match; otherwise ft-v2's settings) is set up: `finetune.ft-v3.config.json`, Colab cells in `ml-evals/README.md`, scored on `real`, `synthetic-v1`, `real-2` and `synthetic-v2`. Trained on Colab by the player on 2026-12-23 (step 1000 chosen) and converted and uploaded on the Mac the same day. Scored: **`ft-v3-json` passes bars 1–3** (bar 4 passed in the browser 2026-12-23: median 230 ms, 67.9% exact on real) (real exact 69.8%, precision 75.4%, schema-valid 99.4% real / 100% synthetic; real-2 25.0% exact, micro F1 79.4%; experiment log). Quick-bar comparison not started |
-| 7. App integration: assistant module, then UI | In progress: browser eval page (`experiments/browser-eval/`) run on real on 2026-12-18. **Bar 4 fails on the player's Mac: median 2.44 s per message**, almost all of it prefill of the ~1,760-token prompt. Bars 1–3 hold in the browser on real (48.1% exact, 57.4% precision, 99.4% valid); synthetic not run in the browser. ft-v2 (prompt-v2) then ran in the browser on 2026-12-20: **bar 4 passes, median 266 ms** (p90 539 ms, max 1.27 s), with bars 1–3 holding on real (40.1% exact). ft-v3 in the browser on 2026-12-23: **median 230 ms, 67.9% exact on real**, 100% valid. Synthetic not run in the browser. Assistant module and UI not started |
+| 7. App integration: assistant module, then UI | In progress: browser eval page (`experiments/browser-eval/`) run on real on 2026-12-18. **Bar 4 fails on the player's Mac: median 2.44 s per message**, almost all of it prefill of the ~1,760-token prompt. Bars 1–3 hold in the browser on real (48.1% exact, 57.4% precision, 99.4% valid); synthetic not run in the browser. ft-v2 (prompt-v2) then ran in the browser on 2026-12-20: **bar 4 passes, median 266 ms** (p90 539 ms, max 1.27 s), with bars 1–3 holding on real (40.1% exact). ft-v3 in the browser on 2026-12-23: **median 230 ms, 67.9% exact on real**, 100% valid. Synthetic not run in the browser. Assistant: Phase 0 done 2026-12-23 (WebLLM from npm, pinned model, worker; browser-checked by the player); reducer refactor next; UI not started |
 | 8. Write-up and model card | Not started |
 
 ## Decision log
+
+**2026-12-23: Command-only lines go to the quick bar, by whitelist; the panel ships as Beta**
+(player's calls; changes the 2026-11-14 "every message goes to the model" decision and contract
+section 2, step 0).
+- **Routing.** A line goes to the quick bar only if every token matches a whitelisted command
+  pattern (contract section 2, step 0). Not "contains no resolved names": with that test a typo like
+  "akli 2" would resolve nothing, be routed, and become gold 2. Lone bare numbers stay with the model
+  at first (ft-v3 is exact on real's "70" and "40g"); a bare number next to another command (`n 38`,
+  the quick bar's most common line) is routed. Based on the failure mode (undo and next silently
+  dropped), not on the 8-vs-6 count over 12 lines, which is too small to mean much.
+- **Data v4 item:** ft-v3 must learn to flag `undo` and `next`, so commands inside longer messages work.
+- **What gets scored:** the app-path eval scores router plus model as one system, since that is what
+  players get. Model-only figures stay as before for comparison.
+- **Beta label.** The panel is labeled Beta. Its main wording: "Usually gets most details right; check
+  each chip before applying." The measured figures, model id and test-set sizes sit under a details
+  toggle, without false precision (76 messages is roughly ±10 points on exact match). The figures are
+  stored in config next to the pinned model id, so a model swap updates both in one place.
+- **"Copy this example."** Copies a complete, pinnable record shaped like a real-test row: text, the
+  corrected update, the model id, the app's data snapshot and date, `status: "draft"`. Clipboard only;
+  nothing is sent. Only the player marks rows confirmed. These rows are a biased sample (mostly the
+  model's failures, with labels anchored on its output), so they form their own batch for error
+  analysis, never mixed into a randomly typed batch used for headline numbers, and never used for
+  training or generator templates.
+- Work starts on `assistant-panel`, off `main` after #30.
+
+**2026-12-23: Step 7's design, from the player's review of the plan** (player's calls).
+- **The preview is the only defense against wrong output.** Constrained decoding makes replies valid
+  essentially always, so the quick-bar fallback only catches errors, never a valid but wrong reply.
+  Nothing in the pipeline detects those; the player's review of the chips does. Green means "resolved
+  and passed the schema", not "correct", and the UI must not present it as verified.
+- **Chip-level apply.** Each chip in a reply's preview can be dropped by tapping it; Enter applies the
+  rest as one undo step. Destructive chips are more prominent than additive ones: `clear` shows the
+  replacement ("Board: 7 units → 5"), and `newGame` needs its own confirmation inside the preview.
+  Checked in code: `useGame.reset` is `change(() => initial)`, one history entry, so it undoes in one step.
+- **Resolve at apply time.** A reply waiting in preview is reduced against the state when it is
+  applied, not when it was sent, so edits made in between (quick bar, guided page) are respected.
+- **Fuzzy names only suggest.** "Did you mean …?" is a choice the player taps; a fuzzy match is never
+  substituted, so a copied phrase like "frontline" can't quietly become a unit.
+- **Empty replies** read "I didn't find anything to update (I can't answer questions yet)".
+- **Loading.** Opt-in download. After that, the cached model loads lazily when the player first
+  focuses the panel's input or opens the panel, never on page load (players are alt-tabbed out of
+  live games, and the TFT client competes for the GPU). The model is unloaded after a long idle period.
+  A WebGPU device-lost error rebuilds the engine. A message sent while the model is loading, or a
+  request that takes longer than about 3 s, goes to the quick bar instead.
+- **Capability check** requests a WebGPU adapter and checks `shader-f16` and buffer limits before
+  offering the download, so no one downloads 700 MB to a browser that can't run it.
+- **Pinned model.** Weights load from a fixed Hugging Face commit (`…/resolve/<sha>/`, which WebLLM
+  0.2.88's `cleanModelUrl` keeps as given) and the model id includes the commit, so a later upload to
+  the repo can't change the model for anyone, and the cache is versioned with it. ft-v3's commit:
+  `2e9426513d96ef2bb80e2dd7ab5b9a00fca02eb9`.
+- **Storage.** `navigator.storage.persist()` is requested on opt-in; a denial is handled, and a model
+  the browser evicted shows "the browser removed the model" with a re-download button, not a silent
+  re-download.
+- **Number check** (measured below): numbers in a reply that the message doesn't support get an amber
+  "check this" chip. They are flagged, never dropped.
+- **Prompt parity is a required test:** the app's message builder must equal the `npm run ml:prompts`
+  export byte for byte. Because the export is gitignored, that comparison runs locally (skipped in CI,
+  like the existing data-dependent tests), and a CI test pins the app's path to `buildPrompt` with
+  `PROMPT_VERSION`.
+- **Required app-path eval:** a dev-only page runs `real` and `real-2` through the app's own bundled
+  worker and writes predictions files for `npm run ml:score`. real-2 gives the first browser number on
+  the current set.
+- **Sequencing:** Phase 0 (bundling check) first; then the quick-bar reducer refactor as its own
+  behavior-preserving PR with the quick-bar tests unchanged; then the assistant on top.
+
+**2026-12-23: Step 7's assistant ships ft-v3 in its own chat-style panel, with WebLLM as an npm
+dependency** (player's calls, after ft-v3 passed all four bars in the browser).
+- Model: ft-v3 (`edhu8045/Llama-3.2-1B-dao-tft-ft-v3-q4f16_1-MLC`), prompt-v2, constrained decoding.
+- UI: a chat-style panel of its own, not the quick bar's input. The quick bar stays as it is and is the
+  fallback (project rule).
+- Download: opt-in (already a project rule). The player was told it is ~705 MB, stored once per browser
+  in the site's cache, removable.
+- WebLLM: `@mlc-ai/web-llm` pinned to 0.2.88 (the version measured) from npm, bundled and lazy-loaded
+  only after opt-in, instead of loading it from jsDelivr at runtime as the eval page does. Why: version
+  locked and reviewed with the rest of the app, no third-party code served at runtime, typed and testable.
+  Cost: bundling it in a Web Worker under Turbopack is unproven, so it is checked first.
+- The EBNF grammar (decision 2026-12-18) is built ahead of time from the fixed schema, so the app doesn't
+  load web-xgrammar at runtime. Weights still come from Hugging Face and the model library from WebLLM's
+  prebuilt record.
 
 **2026-12-23: Batch 2 reviewed and confirmed (76/76), with the player's calls from the review**
 (contract rules 14, 14c, 18, 28; A46b).
@@ -1401,8 +1480,57 @@ locally).**
   - So **ft-v3 passes all four bars on real in the browser**, the first fine-tune to do so above ft-v1's
     accuracy. Synthetic and real-2 not run in the browser.
   - Result: `ml-evals/results/real/llama-3.2-1b-ft-v3-webllm-json.scorer-v1.20261223T204524.json`.
-- Next (player's call): step 7's assistant module with ft-v3, or data v4 aimed at the real-2 error
-  patterns above.
+- **Number check, measured offline before any UI** (CPU, local, on ft-v3-json's Colab predictions).
+  Prototype rule: level, gold and HP must appear in the message as a number (digits or words, "pair",
+  "couple"); a gold or HP change may also be the sum or difference of two numbers there; a count may
+  also be how often the name is written ("tear tear"); a stage or `at` must appear as "N-M", "stage N
+  round M", or "stage N neutrals" for N-7. Tuned on **synthetic-v2 only**, then frozen and run on the
+  real sets.
+  - synthetic-v2: 0 false alarms; 23 of the 165 wrong replies with a wrong number flagged.
+  - real (held out): **0 false alarms**; 4 of 16 caught (r0032 stage 6-4 from "h64", r0084 rod ×11,
+    r0131 stage 3-7, r0145 azir 1 from "azir 4").
+  - real-2 (held out): **0 false alarms**; 7 of 28 caught (tear ×19, yuumi ×12, alune at 4-2, and four
+    items given `at` 2-1).
+  - So it ships as an amber chip. It catches about a quarter of wrong numbers; most wrong numbers are
+    real numbers from the message put in the wrong field, which it can't see.
+  - Input-side check ("a number above 250 sends the message to the quick bar"): not adopted. ft-v3 is
+    already exact on real's "hp 2000" and "800 gold"; on synthetic-v2 it would reroute 20 rows of which 8
+    were exact; and real-2's "22000 damage" is ordinary text.
+- **Routing quick-bar lines first, measured** (real; real-2 has no line the quick bar parses fully). On
+  the 12 real lines the quick bar parses with no red chip, the quick bar is exact on 6 and ft-v3-json on 8.
+  The quick bar reads "Akali 2" as gold 2 (a bare number is gold), which is wrong for natural text, so
+  routing every parsable line first would lose rows. But ft-v3 returns `{}` for "u" (r0035) and "next"
+  (r0098), dropping undo and next-round. Proposal for the player: route only lines made entirely of
+  commands with no names (`u`, `n`, numbers, `l7`, `h64`, `4-2`) to the quick bar.
+- Player's calls on routing and Beta: decision log 2026-12-23.
+- **Step 7 Phase 0, bundling check (local, CPU; no browser run yet)**, on `assistant-panel`:
+  - `@mlc-ai/web-llm` 0.2.88 pinned exactly in `dependencies`; `@mlc-ai/web-xgrammar` 0.1.27 (the version
+    WebLLM bundles) in `devDependencies`, used only at build time. `npm audit`'s findings predate this
+    (they are in `next` 16.3.8 and `semver`).
+  - `npm run assistant:grammar` (`scripts/assistant-grammar.ts`) writes `src/assistant/grammar.generated.ts`
+    with the browser eval's exact call. From schema sha256 `2cf204564321` (the file the browser runs used)
+    it gives 74,625 characters, byte-identical on a rerun; `grammar.test.ts` fails if the schema or the
+    web-xgrammar version changes without a rebuild.
+  - `src/assistant/model.ts` pins the weights to commit `2e94265` and the compiled library to
+    binary-mlc-llm-libs commit `146ed9c` (WebLLM's record points at `main`; same bytes on 2026-12-23,
+    sha256 `8dbd7e81…`), with WebLLM's integrity check on the library. It also adds `shader-f16` as a
+    required feature (the base record doesn't list it) and holds the panel's quoted figures.
+  - `src/assistant/engine.ts`: capability check (adapter, shader-f16, maxBufferSize ≥ 256 MB), storage
+    estimate, persist request, cache check and removal, load in a Web Worker
+    (`assistant.worker.ts`), and grammar-constrained `ask`. WebLLM is imported lazily.
+  - Dev page `/dev/assistant` (404 in production unless built with `ASSISTANT_DEV_PAGE=1`).
+  - `next build` (Turbopack) succeeds with the worker. WebLLM is a separate 6.0 MB chunk, the engine and
+    grammar a 79 KB chunk and the worker entry 2 KB; none of `/`, `/quick`, `/about` or `/dev/assistant`
+    references them in its first-load scripts (each 1.19–1.23 MB, the app's data included).
+  - 373 tests pass; lint and typecheck clean.
+  - **Browser check by the player (2026-12-23, Chrome on the M5 Mac, production build with
+    `ASSISTANT_DEV_PAGE=1`; reported in chat):** support check, download with progress, asking, cache reload
+    and removal all worked through the app's bundled worker; a reload loaded from the cache in about 2 s.
+    Per-message timings and persistence grant weren't reported. Found and fixed: the dev page only learned
+    the cache state on "Check support", so after a reload its button read "Download and load"; it now looks
+    the cache up on opening (the panel needs the same).
+  - **Phase 0 is done:** WebLLM bundles from npm under Turbopack and runs from the app's worker.
+- Next: the quick-bar reducer refactor as its own behavior-preserving PR (step 7 Phase 1).
 
 ## Open questions
 
@@ -1436,6 +1564,12 @@ locally).**
 - Settled: the trailing-space bug is fixed in data v2 (decision log 2026-12-20).
 - Worth trying later: WebLLM's JSON-schema constrained decoding (`response_format`) as a separate
   system. Greedy free-text decoding is the baseline here.
+
+- Data v4 gaps (from ft-v3's results and step 7): `undo` and `next` (ft-v3 returns `{}` for "u" and
+  "next"; whole command lines are routed to the quick bar, but commands inside longer messages need
+  the model); real-2's patterns (board clears, stages inside board messages, "slammed X on Y", phrases
+  copied as names, invented counts); the 2026-12-23 rules without templates (neutrals, unlocked units,
+  item carrier, Blind Box carry-over, pairs).
 
 - Synthetic-data gaps: only one undo example per split survives dedupe ("u" / "undo"). Not
   generated yet: a count on a unit (A5), numbered augment names typed with digits (A10), "no X" for a
