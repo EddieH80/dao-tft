@@ -658,3 +658,30 @@ The quick-bar parser (`src/engine/quick.ts`'s `parseQuick`), read as a contract 
 
 Neither predicts `set`, `clear`, `newGame`, `goldChange`, `hpChange` or `at`. Both read `jinx 2` as gold 2,
 as the quick bar does. Neither has game state, so state checks like a full board are skipped.
+
+## The app path (step 7 Phase 3)
+
+What players get is the router plus the model, not the model alone (`docs/ml-plan.md`, decision log
+2026-12-23). Per message: a command-only line goes to the quick bar (`src/assistant/route.ts`), a reply
+over the widget's 3 s limit or one that isn't a valid update falls back to the quick bar, and otherwise
+the model's reply counts. The quick bar's part is read as `quickbar` reads it. Shared code:
+`scripts/ml/eval/routed.ts`. Such systems end in `-routed`.
+
+**From a recorded run** (no per-message times, so no timeout):
+
+```bash
+npm run ml:route -- ml-data/predictions/llama-3.2-1b-ft-v3-json.real-2.jsonl
+npm run ml:score -- ml-data/predictions/llama-3.2-1b-ft-v3-json-routed.real-2.jsonl
+```
+
+**In the browser, through the app** (`/dev/eval`): the app's bundled worker, pinned model and prebuilt
+grammar, one message at a time, with the timeout applied from measured times.
+
+1. `npm run ml:prompts` if `ml-data/prompts/prompt-v2/` is missing or stale.
+2. `ASSISTANT_DEV_PAGE=1 npm run build && npm start`, then open `http://localhost:3000/dev/eval` in desktop
+   Chrome (close GPU-heavy apps; keep the laptop plugged in).
+3. Choose `ml-data/prompts/prompt-v2/real-2.jsonl` (then `real.jsonl`). The page reports on how many rows
+   the app's own prompt equals the export: all of them for a set pinned to the app's data (real-2 today);
+   `real` is Set 18, so its export's names are sent and the count is expected to be low.
+4. Run, download both files (model-only `llama-3.2-1b-ft-v3-app-json` and routed
+   `llama-3.2-1b-ft-v3-app-json-routed`), move them to `ml-data/predictions/` and score both.

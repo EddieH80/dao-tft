@@ -47,10 +47,18 @@ engine decides, stop and raise it.
 | 4. Eval harness and rule-based baseline | Done: `scripts/ml/eval/` (`npm run ml:predict`, `ml:score`, `ml:baseline`), formats in `ml-evals/README.md`, scorer v1; baseline results in `ml-evals/results/`. From 2026-12-22 every test set is pinned to an archived game-data snapshot (`ml-data/snapshots/`), so it keeps its own set's names after the app's data moves on |
 | 5. Base model with prompting | Done: prompt builder `src/assistant/prompt.ts` (prompt-v1, tested), prompt export (`npm run ml:prompts`), Colab runner `scripts/ml/eval/predict_hf.py` (cells in `ml-evals/README.md`). Done 2026-11-19: base model run on Colab and scored. Exact 19.8% on real and 8.9% on synthetic, below `quickbar`; micro F1 24.2% and 37.8% (experiment log) |
 | 6. Fine-tune, error analysis, iterate | In progress (pass bar in the decision log, 2026-11-22): pipeline written (`scripts/ml/train/finetune.py` plus `finetune.config.json`; train prompts from `npm run ml:prompts`; Colab cells in `ml-evals/README.md`). ft-v1 is trained and merged on Colab. On 2026-11-23 it was converted to q4f16_1 on a Mac (`scripts/ml/train/conda_env.yml`; steps in `ml-evals/README.md`) and uploaded to Hugging Face. Scored on 2026-11-24, it **misses the pass bar**: exact 52.5% on real (bar 1 passed), precision 64.5% (bar 2 passed), but schema-valid only 91.4% on real and 91.2% on synthetic (bar 3 failed). Error analysis and the proposed next round are in `docs/ml-error-analysis.md`; the player approved them on 2026-11-25, starting with constrained decoding. That is built (`predict_hf.py --json-schema`, schema from `src/assistant/json-schema.ts`, Colab cells in `ml-evals/README.md`). Run on Colab 2026-12-17 and scored 2026-12-18: **`llama-3.2-1b-ft-v1-json` passes bars 1–3 provisionally** (real exact 52.5%, precision 59.5%, schema-valid 100% on both sets). The constrained base model stays far below it (19.1% exact on real). Bar 4 (browser speed), WebLLM loading and WebLLM's own grammar haven't run. Bar 4 then failed in the browser (step 7), so **ft-v2** (prompt-v2, about 70 tokens; otherwise ft-v1's settings) is set up: `finetune.ft-v2.config.json`, Colab cells in `ml-evals/README.md`. Trained on Colab by the player and scored locally on 2026-12-20: **`llama-3.2-1b-ft-v2-json` passes bars 1–3 provisionally** (real exact 43.8%, precision 55.0%, schema-valid 100% real and 99.95% synthetic), but below ft-v1-json's 52.5% exact on real. Converted and uploaded on the Mac, then run in the browser on real on 2026-12-20: **bar 4 passes (median 266 ms)** and bars 1–3 hold (40.1% exact, 55.8% precision, 99.4% valid). So ft-v2 passes all four bars on real in the browser; the synthetic set hasn't been run there. Accuracy round (decision log 2026-12-20): data v2 is built, and **ft-v3** (data v3 since 2026-12-23, Set 19, was data v2; plus choosing the checkpoint by val-pool exact match; otherwise ft-v2's settings) is set up: `finetune.ft-v3.config.json`, Colab cells in `ml-evals/README.md`, scored on `real`, `synthetic-v1`, `real-2` and `synthetic-v2`. Trained on Colab by the player on 2026-12-23 (step 1000 chosen) and converted and uploaded on the Mac the same day. Scored: **`ft-v3-json` passes bars 1–3** (bar 4 passed in the browser 2026-12-23: median 230 ms, 67.9% exact on real) (real exact 69.8%, precision 75.4%, schema-valid 99.4% real / 100% synthetic; real-2 25.0% exact, micro F1 79.4%; experiment log). Quick-bar comparison not started |
-| 7. App integration: assistant module, then UI | In progress: browser eval page (`experiments/browser-eval/`) run on real on 2026-12-18. **Bar 4 fails on the player's Mac: median 2.44 s per message**, almost all of it prefill of the ~1,760-token prompt. Bars 1–3 hold in the browser on real (48.1% exact, 57.4% precision, 99.4% valid); synthetic not run in the browser. ft-v2 (prompt-v2) then ran in the browser on 2026-12-20: **bar 4 passes, median 266 ms** (p90 539 ms, max 1.27 s), with bars 1–3 holding on real (40.1% exact). ft-v3 in the browser on 2026-12-23: **median 230 ms, 67.9% exact on real**, 100% valid. Synthetic not run in the browser. Assistant: Phase 0 done 2026-12-23 (WebLLM from npm, pinned model, worker; browser-checked by the player); Phase 1a reducer refactor done (behavior-preserving); Phase 1b reply-to-chips path done; Phase 2 floating widget built (browser check pending); app-path eval (Phase 3) not started |
+| 7. App integration: assistant module, then UI | In progress: browser eval page (`experiments/browser-eval/`) run on real on 2026-12-18. **Bar 4 fails on the player's Mac: median 2.44 s per message**, almost all of it prefill of the ~1,760-token prompt. Bars 1–3 hold in the browser on real (48.1% exact, 57.4% precision, 99.4% valid); synthetic not run in the browser. ft-v2 (prompt-v2) then ran in the browser on 2026-12-20: **bar 4 passes, median 266 ms** (p90 539 ms, max 1.27 s), with bars 1–3 holding on real (40.1% exact). ft-v3 in the browser on 2026-12-23: **median 230 ms, 67.9% exact on real**, 100% valid. Synthetic not run in the browser. Assistant: Phase 0 done 2026-12-23 (WebLLM from npm, pinned model, worker; browser-checked by the player); Phase 1a reducer refactor done (behavior-preserving); Phase 1b reply-to-chips path done; Phase 2 floating widget built (browser check pending); Phase 3 app-path eval done 2026-12-24 (in the browser through the app: real-2 19.7% exact, micro F1 74.6%; real 69.1% routed; replies on real byte-identical to the eval page's) |
 | 8. Write-up and model card | Not started |
 
 ## Decision log
+
+**2026-12-24: Two widget hint examples echo real-2 test rows (the player's call).** The player asked for
+two more examples in the empty-chat hint: "ziggs 2 kobuko 2 elise 1 annie 1 yunara 1" (nearly the units of
+confirmed r2001) and "bodyguard training on 2-1, level 4 with shojin slammed on zoe 2, taric 1, renekton 1,
+sett 2 with an open rod" (the pattern of r2017 and r2004). Claude flagged the Project rule that the real
+set is never used as prompt examples; the player chose to add them as written. They are shown to players
+only and never sent to the model, so the eval stays clean. Watch for messages that copy them coming back
+through "Copy as example": they shouldn't go into training or a new real batch.
 
 **2026-12-23: Three red chips become neutral or amber tolerances (proposed by Claude; the player
 confirmed the augment, `at` and prefix rules the same day, and reopened "already on the board").** Replaying every ft-v3 reply through the reducer from a fresh game, the red
@@ -1631,7 +1639,72 @@ locally).**
     clean; `next build` succeeds. WebLLM (6.2 MB) and the grammar (80 KB) stay out of every page's
     first-load scripts; those grew from 1.19–1.23 MB to 1.26–1.30 MB with the widget in the layout.
   - **Browser check: pending** (the player's, on the production build).
-- Next: Phase 3, the app-path eval page (router plus model through the app's worker, on real and real-2).
+  - 2026-12-24, from the player's screenshot ("too much text and overwhelming"): the description of the
+    assistant (what it is, the 705 MB download, nothing sent, the quick bar until installed) moved under
+    Details; the window body shows only a low-space warning before installing. "Built with Llama" stays
+    always visible (the Llama license asks for prominent attribution). Then, at the player's request, the
+    summary line went away: "Built with Llama" sits centered at the top of the chat area (not scrolling),
+    and the summary sentence ("check each chip before applying") moved into Details.
+    The empty-chat hint now reads, in the player's words: Describe a part or your entire game state, in your
+    own words: "lvl 6 on 3-2 with 40 gold, guinsoos rageblade and 93 hp". I show what I understood as chips
+    you can leave out or approve.
+    The box's hint is now a styled overlay (a native placeholder can't style parts of itself): the keys
+    (Enter, ↑, ↓) are set apart as key caps from their descriptions, "Enter sends message · ↑/↓ to recall
+    messages". "Enter on an empty box applies" left the hint; the behaviour is unchanged.
+    The example message then moved out of the description into its own box below it, labelled "Example"
+    (the description's colon became a period).
+    The box became "Examples" with two more from the player (decision log 2026-12-24).
+- Then: Phase 3, the app-path eval.
+- **Step 7 Phase 3, the app-path eval (local, CPU; the browser run is pending)**, on `assistant-eval` (from
+  `assistant-widget`):
+  - `scripts/ml/eval/routed.ts`: the app path per message, shared by the CLI and the page. Command-only
+    lines go to the quick bar (read as `quickbar`, app-faithful), replies over 3 s (when timed) or invalid
+    fall back to it, otherwise the model's reply. Systems end in `-routed`.
+  - `npm run ml:route` (`route-predictions.ts`): a recorded predictions file to its routed file (no timeout:
+    recorded runs have no per-message times).
+  - `/dev/eval` (`src/components/DevEval.tsx`, gated like `/dev/assistant`): an exported prompt-v2 file through
+    the app's worker, pinned model and grammar, one message at a time with no warm-up, then routed with the
+    measured times. Downloads `llama-3.2-1b-ft-v3-app-json` (model-only) and `…-routed` (app path). It sends
+    the export's messages (the test set's pinned names; `real` is Set 18) and reports on how many rows the
+    app's own prompt is identical (expected all on real-2). Helpers in `scripts/ml/eval/app-eval.ts`.
+  - **Routed scores from recorded replies (CPU only; the replies are the Colab and browser runs already
+    logged, not new runs):**
+
+    | System | Test set | Exact | Micro F1 | Valid | Routed to the quick bar |
+    |---|---|---|---|---|---|
+    | ft-v3-json-routed (Colab replies) | real | 71.0% (was 69.8%) | 78.9% | 100% | 3 command lines, 1 invalid |
+    | ft-v3-json-routed (Colab replies) | real-2 | 25.0% (unchanged) | 79.4% | 100% | none |
+    | ft-v3-json-routed (Colab replies) | synthetic-v2 | 62.4% (was 62.0%) | 88.6% | 100% | 26 command lines |
+    | ft-v3-webllm-json-routed (browser run 2 replies) | real | 69.1% (was 67.9%) | 78.8% | 100% | 3 command lines |
+
+    Routing helps a little where command lines exist and never hurts on these sets. real-2 has no
+    command-only line, so it is unchanged: its gap (25% exact against about 79% of details) is the model's.
+  - Checks: 467 tests pass (4 new in `app-eval.test.ts`, one of them local-only against the real-2 export);
+    lint and typecheck clean; `ASSISTANT_DEV_PAGE=1 next build` builds `/dev/eval`.
+  - **Browser run of `/dev/eval` (run by the player on 2026-12-24, Chrome 159 on the M5 Mac, GPU "apple
+    metal-3", production build with `ASSISTANT_DEV_PAGE=1`; scored locally):**
+
+    | System | Test set | Exact | Micro P / R / F1 | Valid | Median / p90 / max | Routed to the quick bar |
+    |---|---|---|---|---|---|---|
+    | ft-v3-app-json (model only) | real-2 | 19.7% (15) | 78.0 / 71.4 / 74.6% | 100% | 718 / 1,275 / 2,536 ms | – |
+    | ft-v3-app-json-routed (app path) | real-2 | 19.7% (15) | 78.0 / 71.4 / 74.6% | 100% | same | none (no command lines, invalid or slow replies) |
+    | ft-v3-app-json (model only) | real | 67.9% (110) | 74.9 / 82.1 / 78.3% | 100% | 213 / 456 / 2,387 ms | – |
+    | ft-v3-app-json-routed (app path) | real | 69.1% (112) | 75.1 / 82.9 / 78.8% | 100% | same | 3 command lines |
+
+    - The app's own prompt equalled the export on 76/76 real-2 rows and 115/162 real rows (real is Set 18, so
+      the export's Set 18 names were sent, as planned).
+    - **The app reproduces the eval page exactly:** on real, all 162 replies are byte-identical to browser run 2
+      (`experiments/browser-eval`, 2026-12-23). So bundling WebLLM from npm, the app's worker and the prebuilt
+      grammar change nothing.
+    - **real-2 is lower in the browser than on Colab:** 19.7% exact against 25.0%, and recall 71.4% against
+      78.5%. Only 28 of 76 replies are identical to Colab's, against 137 of 162 on real. The difference is the
+      browser model itself (q4f16_1 weights, WebLLM's xgrammar 0.1.27 against bf16 and 0.2.9 on Colab), not the
+      app, and it shows on real-2's long messages: the browser drops more units from long `set` lists. Most
+      differing rows differ in `set`. Not yet analysed row by row.
+    - real-2 is slower: median 718 ms against 213 ms on real, because its messages are longer (more names, so
+      longer prompts and replies). Bar 4 (median ≤ 2 s) still passes; no reply went over the widget's 3 s limit.
+    - The widget's quoted figures (`MODEL.measured` in `src/assistant/model.ts`) now use these app-path numbers:
+      real about 69%, real-2 about 20% exact and about 75% of details (was about 25% and 80%, from Colab).
 
 ## Open questions
 

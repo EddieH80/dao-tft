@@ -57,6 +57,13 @@ function BetaPill() {
   );
 }
 
+/** Shown in an empty chat. The last two echo real-2 test rows; the player approved that (decision log 2026-12-24). */
+const EXAMPLES = [
+  "lvl 6 on 3-2 with 40 gold, guinsoos rageblade and 93 hp",
+  "ziggs 2 kobuko 2 elise 1 annie 1 yunara 1",
+  "bodyguard training on 2-1, level 4 with shojin slammed on zoe 2, taric 1, renekton 1, sett 2 with an open rod",
+];
+
 function AssistantWindow({ onClose }: { onClose: () => void }) {
   const [details, setDetails] = useState(false);
   const entries = useConversation((s) => s.entries);
@@ -95,15 +102,25 @@ function AssistantWindow({ onClose }: { onClose: () => void }) {
           –
         </button>
       </header>
-      <p className="border-b border-line px-3 py-1.5 text-xs text-muted">{MODEL.measured.summary}</p>
       {details && <Details />}
-      <div className="min-h-0 flex-1 space-y-3 overflow-y-auto px-3 py-3">
+      <p className="px-3 pt-2 text-center text-[10px] text-muted">Built with Llama</p>
+      <div className="min-h-0 flex-1 space-y-3 overflow-y-auto px-3 pt-2 pb-3">
         <StatusCard />
         {entries.length === 0 && (
-          <p className="text-xs text-muted">
-            Tell me what changed, in your own words: <span className="text-gold-bright">“took ie and a bow, 32 gold, lost 8 hp”</span>.
-            I show what I understood as chips; tap a chip to leave it out, then apply.
-          </p>
+          <div className="space-y-2 text-xs text-muted">
+            <p>
+              Describe a part or your entire game state, in your own words. I show what I understood as chips you can
+              leave out or approve.
+            </p>
+            <div className="rounded-md border border-line bg-panel-2 px-2 py-1.5">
+              <p className="text-[10px] tracking-wider uppercase">Examples</p>
+              <ul className="mt-1 space-y-1 text-gold-bright">
+                {EXAMPLES.map((x) => (
+                  <li key={x}>“{x}”</li>
+                ))}
+              </ul>
+            </div>
+          </div>
         )}
         {entries.map((e) => (
           <EntryView key={e.id} entry={e} />
@@ -119,6 +136,11 @@ function Details() {
   const persisted = useAssistantRuntime((s) => s.persisted);
   return (
     <div className="space-y-2 border-b border-line bg-panel-2 px-3 py-2 text-xs text-muted">
+      <p>
+        The assistant is a small AI model (Llama 3.2 1B, fine-tuned for this site) that runs on your own GPU. It’s a
+        one-time download of about {DOWNLOAD_MB} MB, kept in this browser until you uninstall it. Nothing you type is
+        sent anywhere. Until it’s installed, the quick bar reads your messages.
+      </p>
       <ul className="space-y-1">
         {MODEL.measured.details.map((d) => (
           <li key={d.testSet}>
@@ -127,10 +149,12 @@ function Details() {
         ))}
       </ul>
       <p>
-        Model <span className="font-mono">{modelId()}</span>, running on your GPU; nothing you type leaves this computer.
-        Green chips passed the checks, which doesn’t make them right. Built with Llama.
+        {MODEL.measured.summary} Green chips passed the checks, which doesn’t make them right. Model{" "}
+        <span className="font-mono">{modelId()}</span>.
       </p>
-      {persisted === false && <p>The browser didn’t promise to keep the model, so it may remove it if space runs low.</p>}
+      {persisted === false && (
+        <p>The browser didn’t promise to keep the model, so it may remove it if space runs low.</p>
+      )}
     </div>
   );
 }
@@ -206,18 +230,12 @@ function StatusView({ status, onRetry }: { status: ModelStatus; onRetry: () => v
         </p>
       );
     case "offer":
-      return (
-        <div className={card}>
-          <p>
-            The assistant is a small AI model (Llama 3.2 1B, fine-tuned for this site) that runs on your own GPU. It’s a
-            one-time download of about {DOWNLOAD_MB} MB, kept in this browser until you remove it. Nothing you type is sent
-            anywhere. Install it with the button above; until then, the quick bar reads your messages. Built with Llama.
-          </p>
-          {status.enough === false && (
-            <p className="mt-1 text-warn">The browser reports less free space than the model needs, so the download may fail.</p>
-          )}
-        </div>
-      );
+      // What the assistant is and what installing it means sit under Details; only a problem shows here.
+      return status.enough === false ? (
+        <p className={`${card} text-warn`}>
+          The browser reports less free space than the model needs, so installing may fail.
+        </p>
+      ) : null;
     case "evicted":
       return (
         <div className={card}>
@@ -310,28 +328,39 @@ function Composer() {
   return (
     <div className="border-t border-line p-2">
       <div className="flex items-end gap-2">
-        <textarea
-          ref={input}
-          rows={2}
-          value={text}
-          onFocus={wake}
-          onChange={(e) => {
-            setText(e.target.value);
-            setRecalled(null);
-          }}
-          onKeyDown={(e) => {
-            if ((e.key === "ArrowUp" || e.key === "ArrowDown") && !e.shiftKey && !e.altKey && !e.metaKey && !e.ctrlKey) {
-              if (recall(e.key === "ArrowUp" ? "up" : "down", e.currentTarget)) e.preventDefault();
-            } else if (e.key === "Enter" && !e.shiftKey) {
-              e.preventDefault();
-              void send();
-            }
-          }}
-          placeholder="What changed? Enter sends · ↑ recalls a message · Enter on an empty box applies"
-          aria-label="Message to the assistant"
-          maxLength={500}
-          className="min-w-0 flex-1 resize-none rounded-md border border-line bg-ink px-2 py-1.5 text-sm placeholder:text-muted focus:border-gold"
-        />
+        <div className="relative min-w-0 flex-1">
+          <textarea
+            ref={input}
+            rows={2}
+            value={text}
+            onFocus={wake}
+            onChange={(e) => {
+              setText(e.target.value);
+              setRecalled(null);
+            }}
+            onKeyDown={(e) => {
+              if ((e.key === "ArrowUp" || e.key === "ArrowDown") && !e.shiftKey && !e.altKey && !e.metaKey && !e.ctrlKey) {
+                if (recall(e.key === "ArrowUp" ? "up" : "down", e.currentTarget)) e.preventDefault();
+              } else if (e.key === "Enter" && !e.shiftKey) {
+                e.preventDefault();
+                void send();
+              }
+            }}
+            aria-label="Message to the assistant"
+            aria-describedby="assistant-keys"
+            maxLength={500}
+            className="block w-full resize-none rounded-md border border-line bg-ink px-2 py-1.5 text-sm focus:border-gold"
+          />
+          {/* A styled placeholder: a native one can't set the keys apart from their descriptions. */}
+          <p
+            id="assistant-keys"
+            aria-hidden={text !== ""}
+            className={`pointer-events-none absolute inset-x-2 top-1.5 text-sm text-muted ${text ? "invisible" : ""}`}
+          >
+            <Key>Enter</Key> sends message <span aria-hidden>·</span> <Key label="up arrow">↑</Key>/
+            <Key label="down arrow">↓</Key> to recall messages
+          </p>
+        </div>
         <button
           type="button"
           onClick={() => void send()}
@@ -342,6 +371,18 @@ function Composer() {
         </button>
       </div>
     </div>
+  );
+}
+
+/** One keyboard key, set apart from the words around it. */
+function Key({ children, label }: { children: React.ReactNode; label?: string }) {
+  return (
+    <kbd
+      aria-label={label}
+      className="rounded border border-line bg-panel-2 px-1 py-px font-mono text-[11px] text-gold-bright"
+    >
+      {children}
+    </kbd>
   );
 }
 
@@ -360,7 +401,11 @@ function applyEntry(entry: Entry) {
   if (r.action.kind === "state") game.apply(r.action.state);
   else if (r.action.kind === "undo") game.undo();
   else game.reset();
-  useConversation.getState().close(entry.id, "applied", r.chips.filter((c) => !c.dropped));
+  useConversation.getState().close(
+    entry.id,
+    "applied",
+    r.chips.filter((c) => !c.dropped),
+  );
 }
 
 function EntryView({ entry }: { entry: Entry }) {
@@ -374,7 +419,13 @@ function EntryView({ entry }: { entry: Entry }) {
 
 function ReplyView({ entry }: { entry: Entry }) {
   const state = useGame(useShallow(quickStateOf));
-  const { toggleDrop, choose, close } = useConversation(useShallow((s) => ({ toggleDrop: s.toggleDrop, choose: s.choose, close: s.close })));
+  const { toggleDrop, choose, close } = useConversation(
+    useShallow((s) => ({
+      toggleDrop: s.toggleDrop,
+      choose: s.choose,
+      close: s.close,
+    })),
+  );
   const [confirming, setConfirming] = useState(false);
   const [copied, setCopied] = useState(false);
   const reply = entry.reply!;
@@ -416,11 +467,19 @@ function ReplyView({ entry }: { entry: Entry }) {
       <div className="mt-2 flex flex-wrap items-center gap-2 text-xs">
         {live && r.action?.kind === "newGame" ? (
           confirming ? (
-            <button type="button" onClick={() => applyEntry(entry)} className="rounded-md border border-bad px-2.5 py-1 font-semibold text-bad">
+            <button
+              type="button"
+              onClick={() => applyEntry(entry)}
+              className="rounded-md border border-bad px-2.5 py-1 font-semibold text-bad"
+            >
               Yes, start a new game
             </button>
           ) : (
-            <button type="button" onClick={() => setConfirming(true)} className="rounded-md border border-bad px-2.5 py-1 text-bad">
+            <button
+              type="button"
+              onClick={() => setConfirming(true)}
+              className="rounded-md border border-bad px-2.5 py-1 text-bad"
+            >
               Start a new game…
             </button>
           )
@@ -434,12 +493,20 @@ function ReplyView({ entry }: { entry: Entry }) {
               className="rounded-md border border-gold px-2.5 py-1 font-semibold text-gold-bright hover:bg-panel-2 disabled:border-line disabled:font-normal disabled:text-muted"
               title={r.canApply ? "Apply the chips that aren't crossed out (one undo step)" : undefined}
             >
-              {r.canApply ? "Apply" : r.chips.some((c) => c.tone === "error" && !c.dropped) ? "Tap red chips to leave them out" : "Nothing to apply"}
+              {r.canApply
+                ? "Apply"
+                : r.chips.some((c) => c.tone === "error" && !c.dropped)
+                  ? "Tap red chips to leave them out"
+                  : "Nothing to apply"}
             </button>
           )
         )}
         {live && (
-          <button type="button" onClick={() => close(entry.id, "dismissed")} className="text-muted hover:text-gold-bright">
+          <button
+            type="button"
+            onClick={() => close(entry.id, "dismissed")}
+            className="text-muted hover:text-gold-bright"
+          >
             Dismiss
           </button>
         )}
@@ -498,7 +565,8 @@ function Chip({
       >
         {label}
       </button>
-      {chip.options && !chip.dropped &&
+      {chip.options &&
+        !chip.dropped &&
         chip.options.map((o) => (
           <button
             key={o.value}

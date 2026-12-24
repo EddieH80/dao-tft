@@ -1,0 +1,3554 @@
+{
+  "scorerVersion": 1,
+  "system": "llama-3.2-1b-ft-v3-json-routed",
+  "testSet": "real-2",
+  "testSetSha256": "edf885657243e0b05443e523d26bf1473fd8c4a4274c03c007b325cc17fc8da8",
+  "predictions": {
+    "predictions": 1,
+    "system": "llama-3.2-1b-ft-v3-json-routed",
+    "testSet": "real-2",
+    "testSetSha256": "edf885657243e0b05443e523d26bf1473fd8c4a4274c03c007b325cc17fc8da8",
+    "createdAt": "2026-12-24T15:41:12.716Z",
+    "git": {
+      "commit": "91bec117caae1f22858244af57cdd47e4a3e456f",
+      "dirty": true
+    },
+    "notes": "App path from llama-3.2-1b-ft-v3-json (routed: 76 model, 0 command lines to the quick bar, 0 invalid and 0 over 3 s fell back to the quick bar; no timeout: no per-message times). Model run notes: /content/drive/MyDrive/dao-tft/finetune/ft-v3/merged, prompt prompt-v2 (git f41f9c03da3d), WebLLM llama-3_1 template from mlc-ai/Llama-3.2-1B-Instruct-q4f16_1-MLC; greedy, JSON-schema constrained (xgrammar 0.2.9, state-update.schema.json sha256 2cf204564321, compact), max_new_tokens 256, starting batch 32, sizes run 32/12 (left-padded); bfloat16 on Tesla T4, transformers 5.27.1, torch 2.14.1+cu130; 0 hit max_new_tokens; 32s"
+  },
+  "scoredAt": "2026-12-24T15:41:18.695Z",
+  "summary": {
+    "n": 76,
+    "exact": 19,
+    "exactRate": 0.25,
+    "exactVerbatim": 19,
+    "exactVerbatimRate": 0.25,
+    "schemaValid": 76,
+    "schemaValidRate": 1,
+    "micro": {
+      "tp": 398,
+      "predicted": 496,
+      "gold": 507,
+      "precision": 0.8024193548387096,
+      "recall": 0.7850098619329389,
+      "f1": 0.7936191425722832
+    }
+  },
+  "fields": {
+    "undo": {
+      "tp": 0,
+      "predicted": 0,
+      "gold": 0,
+      "precision": null,
+      "recall": null,
+      "f1": null
+    },
+    "newGame": {
+      "tp": 0,
+      "predicted": 0,
+      "gold": 0,
+      "precision": null,
+      "recall": null,
+      "f1": null
+    },
+    "level": {
+      "tp": 22,
+      "predicted": 24,
+      "gold": 23,
+      "precision": 0.9166666666666666,
+      "recall": 0.9565217391304348,
+      "f1": 0.9361702127659574
+    },
+    "next": {
+      "tp": 0,
+      "predicted": 0,
+      "gold": 0,
+      "precision": null,
+      "recall": null,
+      "f1": null
+    },
+    "gold": {
+      "tp": 22,
+      "predicted": 22,
+      "gold": 22,
+      "precision": 1,
+      "recall": 1,
+      "f1": 1
+    },
+    "goldChange": {
+      "tp": 0,
+      "predicted": 0,
+      "gold": 0,
+      "precision": null,
+      "recall": null,
+      "f1": null
+    },
+    "hp": {
+      "tp": 9,
+      "predicted": 9,
+      "gold": 9,
+      "precision": 1,
+      "recall": 1,
+      "f1": 1
+    },
+    "hpChange": {
+      "tp": 0,
+      "predicted": 0,
+      "gold": 0,
+      "precision": null,
+      "recall": null,
+      "f1": null
+    },
+    "stage": {
+      "tp": 21,
+      "predicted": 22,
+      "gold": 36,
+      "precision": 0.9545454545454546,
+      "recall": 0.5833333333333334,
+      "f1": 0.7241379310344828
+    },
+    "clear": {
+      "tp": 10,
+      "predicted": 13,
+      "gold": 31,
+      "precision": 0.7692307692307693,
+      "recall": 0.3225806451612903,
+      "f1": 0.45454545454545453
+    },
+    "set": {
+      "tp": 293,
+      "predicted": 335,
+      "gold": 346,
+      "precision": 0.8746268656716418,
+      "recall": 0.846820809248555,
+      "f1": 0.8604992657856095
+    },
+    "remove": {
+      "tp": 0,
+      "predicted": 2,
+      "gold": 1,
+      "precision": 0,
+      "recall": 0,
+      "f1": 0
+    },
+    "add": {
+      "tp": 15,
+      "predicted": 46,
+      "gold": 26,
+      "precision": 0.32608695652173914,
+      "recall": 0.5769230769230769,
+      "f1": 0.41666666666666663
+    },
+    "craft": {
+      "tp": 6,
+      "predicted": 23,
+      "gold": 13,
+      "precision": 0.2608695652173913,
+      "recall": 0.46153846153846156,
+      "f1": 0.33333333333333337
+    }
+  },
+  "categories": {
+    "at": {
+      "n": 10,
+      "exact": 2,
+      "exactRate": 0.2,
+      "exactVerbatim": 2,
+      "exactVerbatimRate": 0.2,
+      "schemaValid": 10,
+      "schemaValidRate": 1,
+      "micro": {
+        "tp": 47,
+        "predicted": 63,
+        "gold": 71,
+        "precision": 0.746031746031746,
+        "recall": 0.6619718309859155,
+        "f1": 0.7014925373134329
+      }
+    },
+    "clear": {
+      "n": 31,
+      "exact": 4,
+      "exactRate": 0.12903225806451613,
+      "exactVerbatim": 4,
+      "exactVerbatimRate": 0.12903225806451613,
+      "schemaValid": 31,
+      "schemaValidRate": 1,
+      "micro": {
+        "tp": 184,
+        "predicted": 226,
+        "gold": 249,
+        "precision": 0.8141592920353983,
+        "recall": 0.7389558232931727,
+        "f1": 0.7747368421052632
+      }
+    },
+    "lists-only": {
+      "n": 40,
+      "exact": 11,
+      "exactRate": 0.275,
+      "exactVerbatim": 11,
+      "exactVerbatimRate": 0.275,
+      "schemaValid": 40,
+      "schemaValidRate": 1,
+      "micro": {
+        "tp": 165,
+        "predicted": 224,
+        "gold": 223,
+        "precision": 0.7366071428571429,
+        "recall": 0.7399103139013453,
+        "f1": 0.738255033557047
+      }
+    },
+    "plain-text": {
+      "n": 76,
+      "exact": 19,
+      "exactRate": 0.25,
+      "exactVerbatim": 19,
+      "exactVerbatimRate": 0.25,
+      "schemaValid": 76,
+      "schemaValidRate": 1,
+      "micro": {
+        "tp": 398,
+        "predicted": 496,
+        "gold": 507,
+        "precision": 0.8024193548387096,
+        "recall": 0.7850098619329389,
+        "f1": 0.7936191425722832
+      }
+    },
+    "question": {
+      "n": 2,
+      "exact": 1,
+      "exactRate": 0.5,
+      "exactVerbatim": 1,
+      "exactVerbatimRate": 0.5,
+      "schemaValid": 2,
+      "schemaValidRate": 1,
+      "micro": {
+        "tp": 7,
+        "predicted": 8,
+        "gold": 8,
+        "precision": 0.875,
+        "recall": 0.875,
+        "f1": 0.875
+      }
+    },
+    "scalars+lists": {
+      "n": 33,
+      "exact": 8,
+      "exactRate": 0.24242424242424243,
+      "exactVerbatim": 8,
+      "exactVerbatimRate": 0.24242424242424243,
+      "schemaValid": 33,
+      "schemaValidRate": 1,
+      "micro": {
+        "tp": 227,
+        "predicted": 263,
+        "gold": 276,
+        "precision": 0.8631178707224335,
+        "recall": 0.822463768115942,
+        "f1": 0.8423005565862708
+      }
+    },
+    "scalars-only": {
+      "n": 3,
+      "exact": 0,
+      "exactRate": 0,
+      "exactVerbatim": 0,
+      "exactVerbatimRate": 0,
+      "schemaValid": 3,
+      "schemaValidRate": 1,
+      "micro": {
+        "tp": 6,
+        "predicted": 9,
+        "gold": 8,
+        "precision": 0.6666666666666666,
+        "recall": 0.75,
+        "f1": 0.7058823529411765
+      }
+    },
+    "stars": {
+      "n": 48,
+      "exact": 13,
+      "exactRate": 0.2708333333333333,
+      "exactVerbatim": 13,
+      "exactVerbatimRate": 0.2708333333333333,
+      "schemaValid": 48,
+      "schemaValidRate": 1,
+      "micro": {
+        "tp": 296,
+        "predicted": 356,
+        "gold": 370,
+        "precision": 0.8314606741573034,
+        "recall": 0.8,
+        "f1": 0.8154269972451791
+      }
+    }
+  },
+  "mismatchCount": 57,
+  "mismatches": [
+    {
+      "id": "r2004",
+      "text": "my board is crazy on 2-1, it's karthus gnar olaf 2 annie with a shojin on karthus and open rod",
+      "gold": {
+        "stage": "2-1",
+        "clear": [
+          "board"
+        ],
+        "set": [
+          {
+            "name": "karthus"
+          },
+          {
+            "name": "gnar"
+          },
+          {
+            "name": "olaf",
+            "stars": 2
+          },
+          {
+            "name": "annie"
+          },
+          {
+            "name": "shojin"
+          },
+          {
+            "name": "rod"
+          }
+        ]
+      },
+      "output": "{\"set\":[{\"name\":\"karthus\"},{\"name\":\"gnar\"},{\"name\":\"olaf\",\"stars\":2},{\"name\":\"annie\"},{\"name\":\"shojin\"},{\"name\":\"rod\"}]}",
+      "prediction": {
+        "set": [
+          {
+            "name": "karthus"
+          },
+          {
+            "name": "gnar"
+          },
+          {
+            "name": "olaf",
+            "stars": 2
+          },
+          {
+            "name": "annie"
+          },
+          {
+            "name": "shojin"
+          },
+          {
+            "name": "rod"
+          }
+        ]
+      },
+      "exact": false,
+      "exactVerbatim": false
+    },
+    {
+      "id": "r2005",
+      "text": "my opener is kayn 2 sett 2 with an ie slammed on kayn and bow, filled out with elise 1 and katarina 1",
+      "gold": {
+        "clear": [
+          "board"
+        ],
+        "set": [
+          {
+            "name": "kayn",
+            "stars": 2
+          },
+          {
+            "name": "sett",
+            "stars": 2
+          },
+          {
+            "name": "bow"
+          },
+          {
+            "name": "elise",
+            "stars": 1
+          },
+          {
+            "name": "katarina",
+            "stars": 1
+          }
+        ],
+        "craft": [
+          {
+            "name": "ie"
+          }
+        ]
+      },
+      "output": "{\"clear\":[\"board\"],\"set\":[{\"name\":\"kayn\",\"stars\":2},{\"name\":\"sett\",\"stars\":2},{\"name\":\"ie\"},{\"name\":\"bow\"}],\"add\":[{\"name\":\"elise\",\"stars\":1},{\"name\":\"katarina\",\"stars\":1}],\"craft\":[{\"name\":\"kayn\"}]}",
+      "prediction": {
+        "clear": [
+          "board"
+        ],
+        "set": [
+          {
+            "name": "kayn",
+            "stars": 2
+          },
+          {
+            "name": "sett",
+            "stars": 2
+          },
+          {
+            "name": "ie"
+          },
+          {
+            "name": "bow"
+          }
+        ],
+        "add": [
+          {
+            "name": "elise",
+            "stars": 1
+          },
+          {
+            "name": "katarina",
+            "stars": 1
+          }
+        ],
+        "craft": [
+          {
+            "name": "kayn"
+          }
+        ]
+      },
+      "exact": false,
+      "exactVerbatim": false
+    },
+    {
+      "id": "r2006",
+      "text": "i unlocked Samira and am playing nasus 1 kennen 2 frontline with samira 1 gnar 2 backline",
+      "gold": {
+        "clear": [
+          "board"
+        ],
+        "set": [
+          {
+            "name": "nasus",
+            "stars": 1
+          },
+          {
+            "name": "kennen",
+            "stars": 2
+          },
+          {
+            "name": "samira",
+            "stars": 1
+          },
+          {
+            "name": "gnar",
+            "stars": 2
+          }
+        ]
+      },
+      "output": "{\"set\":[{\"name\":\"nasus\",\"stars\":1},{\"name\":\"kennen\",\"stars\":2},{\"name\":\"frontline\"},{\"name\":\"samira\",\"stars\":1},{\"name\":\"gnar\",\"stars\":2}],\"add\":[{\"name\":\"Samira\"}]}",
+      "prediction": {
+        "set": [
+          {
+            "name": "nasus",
+            "stars": 1
+          },
+          {
+            "name": "kennen",
+            "stars": 2
+          },
+          {
+            "name": "frontline"
+          },
+          {
+            "name": "samira",
+            "stars": 1
+          },
+          {
+            "name": "gnar",
+            "stars": 2
+          }
+        ],
+        "add": [
+          {
+            "name": "Samira"
+          }
+        ]
+      },
+      "exact": false,
+      "exactVerbatim": false
+    },
+    {
+      "id": "r2008",
+      "text": "i'm playing ziggs 2 with guinsoos, yunara annie elise and am thinking of angling Kayle from this spot",
+      "gold": {
+        "clear": [
+          "board"
+        ],
+        "set": [
+          {
+            "name": "ziggs",
+            "stars": 2
+          },
+          {
+            "name": "guinsoos"
+          },
+          {
+            "name": "yunara"
+          },
+          {
+            "name": "annie"
+          },
+          {
+            "name": "elise"
+          }
+        ]
+      },
+      "output": "{\"set\":[{\"name\":\"ziggs\",\"stars\":2},{\"name\":\"guinsoos\"},{\"name\":\"yunara\"},{\"name\":\"annie\"},{\"name\":\"elise\"}]}",
+      "prediction": {
+        "set": [
+          {
+            "name": "ziggs",
+            "stars": 2
+          },
+          {
+            "name": "guinsoos"
+          },
+          {
+            "name": "yunara"
+          },
+          {
+            "name": "annie"
+          },
+          {
+            "name": "elise"
+          }
+        ]
+      },
+      "exact": false,
+      "exactVerbatim": false
+    },
+    {
+      "id": "r2009",
+      "text": "my 2-1 board is senna, qiyana, kennen 2 and lilia with a shojin slammed and open chain",
+      "gold": {
+        "stage": "2-1",
+        "clear": [
+          "board"
+        ],
+        "set": [
+          {
+            "name": "senna"
+          },
+          {
+            "name": "qiyana"
+          },
+          {
+            "name": "kennen",
+            "stars": 2
+          },
+          {
+            "name": "lilia"
+          },
+          {
+            "name": "chain"
+          }
+        ],
+        "craft": [
+          {
+            "name": "shojin"
+          }
+        ]
+      },
+      "output": "{\"set\":[{\"name\":\"senna\",\"at\":\"2-1\"},{\"name\":\"qiyana\"},{\"name\":\"kennen\",\"stars\":2},{\"name\":\"lilia\"},{\"name\":\"shojin\"}]}",
+      "prediction": {
+        "set": [
+          {
+            "name": "senna",
+            "at": "2-1"
+          },
+          {
+            "name": "qiyana"
+          },
+          {
+            "name": "kennen",
+            "stars": 2
+          },
+          {
+            "name": "lilia"
+          },
+          {
+            "name": "shojin"
+          }
+        ]
+      },
+      "exact": false,
+      "exactVerbatim": false
+    },
+    {
+      "id": "r2011",
+      "text": "my opener is yunara 2 sett 2 olaf 1 with a guinsoo's slammed on yunara and open chain",
+      "gold": {
+        "clear": [
+          "board"
+        ],
+        "set": [
+          {
+            "name": "yunara",
+            "stars": 2
+          },
+          {
+            "name": "sett",
+            "stars": 2
+          },
+          {
+            "name": "olaf",
+            "stars": 1
+          },
+          {
+            "name": "chain"
+          }
+        ],
+        "craft": [
+          {
+            "name": "guinsoo's"
+          }
+        ]
+      },
+      "output": "{\"set\":[{\"name\":\"yunara\",\"stars\":2},{\"name\":\"sett\",\"stars\":2},{\"name\":\"olaf\",\"stars\":1},{\"name\":\"guinsoo's\"},{\"name\":\"chain\"}],\"craft\":[{\"name\":\"yunara\"},{\"name\":\"open\"},{\"name\":\"chain\"}]}",
+      "prediction": {
+        "set": [
+          {
+            "name": "yunara",
+            "stars": 2
+          },
+          {
+            "name": "sett",
+            "stars": 2
+          },
+          {
+            "name": "olaf",
+            "stars": 1
+          },
+          {
+            "name": "guinsoo's"
+          },
+          {
+            "name": "chain"
+          }
+        ],
+        "craft": [
+          {
+            "name": "yunara"
+          },
+          {
+            "name": "open"
+          },
+          {
+            "name": "chain"
+          }
+        ]
+      },
+      "exact": false,
+      "exactVerbatim": false
+    },
+    {
+      "id": "r2013",
+      "text": "my board is crazy on 2-1, it's draven 2 lucian 2 sett 2 olaf with an ie on draven and open bow",
+      "gold": {
+        "stage": "2-1",
+        "clear": [
+          "board"
+        ],
+        "set": [
+          {
+            "name": "draven",
+            "stars": 2
+          },
+          {
+            "name": "lucian",
+            "stars": 2
+          },
+          {
+            "name": "sett",
+            "stars": 2
+          },
+          {
+            "name": "olaf"
+          },
+          {
+            "name": "ie"
+          },
+          {
+            "name": "bow"
+          }
+        ]
+      },
+      "output": "{\"set\":[{\"name\":\"draven\",\"stars\":2},{\"name\":\"lucian\",\"stars\":2},{\"name\":\"sett\",\"stars\":2},{\"name\":\"olaf\"},{\"name\":\"ie\",\"at\":\"2-1\"},{\"name\":\"bow\"}]}",
+      "prediction": {
+        "set": [
+          {
+            "name": "draven",
+            "stars": 2
+          },
+          {
+            "name": "lucian",
+            "stars": 2
+          },
+          {
+            "name": "sett",
+            "stars": 2
+          },
+          {
+            "name": "olaf"
+          },
+          {
+            "name": "ie",
+            "at": "2-1"
+          },
+          {
+            "name": "bow"
+          }
+        ]
+      },
+      "exact": false,
+      "exactVerbatim": false
+    },
+    {
+      "id": "r2014",
+      "text": "ziggs 2 holding a rod so kobuko is unlocked, playing kobuko 1 elise 1 frontline with open tear and glove",
+      "gold": {
+        "set": [
+          {
+            "name": "ziggs",
+            "stars": 2
+          },
+          {
+            "name": "rod"
+          },
+          {
+            "name": "kobuko",
+            "stars": 1
+          },
+          {
+            "name": "elise",
+            "stars": 1
+          },
+          {
+            "name": "tear"
+          },
+          {
+            "name": "glove"
+          }
+        ]
+      },
+      "output": "{\"set\":[{\"name\":\"ziggs\",\"stars\":2},{\"name\":\"kobuko\",\"stars\":1},{\"name\":\"elise\",\"stars\":1},{\"name\":\"tear\",\"count\":19},{\"name\":\"glove\"}]}",
+      "prediction": {
+        "set": [
+          {
+            "name": "ziggs",
+            "stars": 2
+          },
+          {
+            "name": "kobuko",
+            "stars": 1
+          },
+          {
+            "name": "elise",
+            "stars": 1
+          },
+          {
+            "name": "tear",
+            "count": 19
+          },
+          {
+            "name": "glove"
+          }
+        ]
+      },
+      "exact": false,
+      "exactVerbatim": false
+    },
+    {
+      "id": "r2015",
+      "text": "i hit kai'sa 2 on 2-1 with a guinsoo's slammed, taric 2 and kennen 2 frontline with open sword",
+      "gold": {
+        "stage": "2-1",
+        "set": [
+          {
+            "name": "taric",
+            "stars": 2
+          },
+          {
+            "name": "kennen",
+            "stars": 2
+          },
+          {
+            "name": "sword"
+          }
+        ],
+        "add": [
+          {
+            "name": "kai'sa",
+            "stars": 2
+          }
+        ],
+        "craft": [
+          {
+            "name": "guinsoo's"
+          }
+        ]
+      },
+      "output": "{\"set\":[{\"name\":\"taric\",\"stars\":2},{\"name\":\"kennen\",\"stars\":2},{\"name\":\"sword\"}],\"add\":[{\"name\":\"kai'sa\",\"at\":\"2-1\"}],\"craft\":[{\"name\":\"guinsoo's\"}]}",
+      "prediction": {
+        "set": [
+          {
+            "name": "taric",
+            "stars": 2
+          },
+          {
+            "name": "kennen",
+            "stars": 2
+          },
+          {
+            "name": "sword"
+          }
+        ],
+        "add": [
+          {
+            "name": "kai'sa",
+            "at": "2-1"
+          }
+        ],
+        "craft": [
+          {
+            "name": "guinsoo's"
+          }
+        ]
+      },
+      "exact": false,
+      "exactVerbatim": false
+    },
+    {
+      "id": "r2017",
+      "text": "my 2-1 board is varus ezreal sett 2 renekton with a shojin slammed on varus and open glove",
+      "gold": {
+        "stage": "2-1",
+        "clear": [
+          "board"
+        ],
+        "set": [
+          {
+            "name": "varus"
+          },
+          {
+            "name": "ezreal"
+          },
+          {
+            "name": "sett",
+            "stars": 2
+          },
+          {
+            "name": "renekton"
+          },
+          {
+            "name": "glove"
+          }
+        ],
+        "craft": [
+          {
+            "name": "shojin"
+          }
+        ]
+      },
+      "output": "{\"set\":[{\"name\":\"varus\",\"at\":\"2-1\"},{\"name\":\"ezreal\"},{\"name\":\"sett\",\"stars\":2},{\"name\":\"renekton\"},{\"name\":\"shojin\"}],\"craft\":[{\"name\":\"varus\"},{\"name\":\"glove\"}]}",
+      "prediction": {
+        "set": [
+          {
+            "name": "varus",
+            "at": "2-1"
+          },
+          {
+            "name": "ezreal"
+          },
+          {
+            "name": "sett",
+            "stars": 2
+          },
+          {
+            "name": "renekton"
+          },
+          {
+            "name": "shojin"
+          }
+        ],
+        "craft": [
+          {
+            "name": "varus"
+          },
+          {
+            "name": "glove"
+          }
+        ]
+      },
+      "exact": false,
+      "exactVerbatim": false
+    },
+    {
+      "id": "r2018",
+      "text": "annie 2 holding a rod for tibbers, karthus 1 lillia 2 kennen 1 with open tear and cloak",
+      "gold": {
+        "set": [
+          {
+            "name": "annie",
+            "stars": 2
+          },
+          {
+            "name": "rod"
+          },
+          {
+            "name": "karthus",
+            "stars": 1
+          },
+          {
+            "name": "lillia",
+            "stars": 2
+          },
+          {
+            "name": "kennen",
+            "stars": 1
+          },
+          {
+            "name": "tear"
+          },
+          {
+            "name": "cloak"
+          }
+        ]
+      },
+      "output": "{\"set\":[{\"name\":\"annie\",\"stars\":2},{\"name\":\"tibbers\"},{\"name\":\"karthus\",\"stars\":1},{\"name\":\"lillia\",\"stars\":2},{\"name\":\"kennen\",\"stars\":1},{\"name\":\"tear\"},{\"name\":\"cloak\"}]}",
+      "prediction": {
+        "set": [
+          {
+            "name": "annie",
+            "stars": 2
+          },
+          {
+            "name": "tibbers"
+          },
+          {
+            "name": "karthus",
+            "stars": 1
+          },
+          {
+            "name": "lillia",
+            "stars": 2
+          },
+          {
+            "name": "kennen",
+            "stars": 1
+          },
+          {
+            "name": "tear"
+          },
+          {
+            "name": "cloak"
+          }
+        ]
+      },
+      "exact": false,
+      "exactVerbatim": false
+    },
+    {
+      "id": "r2019",
+      "text": "my opener is zoe 2 taric 2 with a shojin on zoe, filled out with neeko 1 and lux 1",
+      "gold": {
+        "clear": [
+          "board"
+        ],
+        "set": [
+          {
+            "name": "zoe",
+            "stars": 2
+          },
+          {
+            "name": "taric",
+            "stars": 2
+          },
+          {
+            "name": "shojin"
+          },
+          {
+            "name": "neeko",
+            "stars": 1
+          },
+          {
+            "name": "lux",
+            "stars": 1
+          }
+        ]
+      },
+      "output": "{\"clear\":[\"board\"],\"set\":[{\"name\":\"zoe\",\"stars\":2},{\"name\":\"taric\",\"stars\":2},{\"name\":\"shojin\",\"at\":\"2-1\"},{\"name\":\"neeko\",\"stars\":1},{\"name\":\"lux\",\"stars\":1}]}",
+      "prediction": {
+        "clear": [
+          "board"
+        ],
+        "set": [
+          {
+            "name": "zoe",
+            "stars": 2
+          },
+          {
+            "name": "taric",
+            "stars": 2
+          },
+          {
+            "name": "shojin",
+            "at": "2-1"
+          },
+          {
+            "name": "neeko",
+            "stars": 1
+          },
+          {
+            "name": "lux",
+            "stars": 1
+          }
+        ]
+      },
+      "exact": false,
+      "exactVerbatim": false
+    },
+    {
+      "id": "r2020",
+      "text": "malzahar 2 and syndra 1 on 2-1 backed by elise 2 and taric 2, archangel's slammed on malz and open belt",
+      "gold": {
+        "stage": "2-1",
+        "set": [
+          {
+            "name": "malzahar",
+            "stars": 2
+          },
+          {
+            "name": "syndra",
+            "stars": 1
+          },
+          {
+            "name": "elise",
+            "stars": 2
+          },
+          {
+            "name": "taric",
+            "stars": 2
+          },
+          {
+            "name": "belt"
+          }
+        ],
+        "craft": [
+          {
+            "name": "archangel's"
+          }
+        ]
+      },
+      "output": "{\"set\":[{\"name\":\"malzahar\",\"stars\":2},{\"name\":\"syndra\",\"at\":\"2-1\"},{\"name\":\"elise\",\"stars\":2},{\"name\":\"taric\",\"stars\":2},{\"name\":\"archangel's\"},{\"name\":\"belt\"}],\"craft\":[{\"name\":\"malz\"}]}",
+      "prediction": {
+        "set": [
+          {
+            "name": "malzahar",
+            "stars": 2
+          },
+          {
+            "name": "syndra",
+            "at": "2-1"
+          },
+          {
+            "name": "elise",
+            "stars": 2
+          },
+          {
+            "name": "taric",
+            "stars": 2
+          },
+          {
+            "name": "archangel's"
+          },
+          {
+            "name": "belt"
+          }
+        ],
+        "craft": [
+          {
+            "name": "malz"
+          }
+        ]
+      },
+      "exact": false,
+      "exactVerbatim": false
+    },
+    {
+      "id": "r2023",
+      "text": "my board is crazy on 2-1, it's briar 2 viego 1 kayn 2 sett 2 with an ie on briar and sparring glove left over",
+      "gold": {
+        "stage": "2-1",
+        "clear": [
+          "board"
+        ],
+        "set": [
+          {
+            "name": "briar",
+            "stars": 2
+          },
+          {
+            "name": "viego",
+            "stars": 1
+          },
+          {
+            "name": "kayn",
+            "stars": 2
+          },
+          {
+            "name": "sett",
+            "stars": 2
+          },
+          {
+            "name": "ie"
+          },
+          {
+            "name": "sparring glove"
+          }
+        ]
+      },
+      "output": "{\"set\":[{\"name\":\"briar\",\"stars\":2},{\"name\":\"viego\",\"stars\":1},{\"name\":\"kayn\",\"stars\":2},{\"name\":\"sett\",\"stars\":2},{\"name\":\"ie\"},{\"name\":\"sparring glove\"}]}",
+      "prediction": {
+        "set": [
+          {
+            "name": "briar",
+            "stars": 2
+          },
+          {
+            "name": "viego",
+            "stars": 1
+          },
+          {
+            "name": "kayn",
+            "stars": 2
+          },
+          {
+            "name": "sett",
+            "stars": 2
+          },
+          {
+            "name": "ie"
+          },
+          {
+            "name": "sparring glove"
+          }
+        ]
+      },
+      "exact": false,
+      "exactVerbatim": false
+    },
+    {
+      "id": "r2025",
+      "text": "I'm going to prioritize econ so am playing no units on my board",
+      "gold": {
+        "clear": [
+          "board"
+        ]
+      },
+      "output": "{\"clear\":[\"board\"],\"set\":[{\"name\":\"no units\"}]}",
+      "prediction": {
+        "clear": [
+          "board"
+        ],
+        "set": [
+          {
+            "name": "no units"
+          }
+        ]
+      },
+      "exact": false,
+      "exactVerbatim": false
+    },
+    {
+      "id": "r2026",
+      "text": "i'm full open on 2-1",
+      "gold": {
+        "stage": "2-1"
+      },
+      "output": "{\"stage\":\"2-1\",\"clear\":[\"board\"]}",
+      "prediction": {
+        "stage": "2-1",
+        "clear": [
+          "board"
+        ]
+      },
+      "exact": false,
+      "exactVerbatim": false
+    },
+    {
+      "id": "r2027",
+      "text": "It's Cheaper Levels and I took Advanced Loan on 2-1 with a gnar olaf taric opener",
+      "gold": {
+        "clear": [
+          "board"
+        ],
+        "set": [
+          {
+            "name": "Cheaper Levels"
+          },
+          {
+            "name": "gnar"
+          },
+          {
+            "name": "olaf"
+          },
+          {
+            "name": "taric"
+          }
+        ],
+        "add": [
+          {
+            "name": "Advanced Loan",
+            "at": "2-1"
+          }
+        ]
+      },
+      "output": "{\"set\":[{\"name\":\"Cheaper Levels\"}],\"add\":[{\"name\":\"Advanced Loan\",\"at\":\"2-1\"},{\"name\":\"gnar olaf taric opener\"}]}",
+      "prediction": {
+        "set": [
+          {
+            "name": "Cheaper Levels"
+          }
+        ],
+        "add": [
+          {
+            "name": "Advanced Loan",
+            "at": "2-1"
+          },
+          {
+            "name": "gnar olaf taric opener"
+          }
+        ]
+      },
+      "exact": false,
+      "exactVerbatim": false
+    },
+    {
+      "id": "r2028",
+      "text": "I've got a strong opener with a jax 2, kennen 2, and yunara 1 on the Completed Item Anvil portal",
+      "gold": {
+        "clear": [
+          "board"
+        ],
+        "set": [
+          {
+            "name": "jax",
+            "stars": 2
+          },
+          {
+            "name": "kennen",
+            "stars": 2
+          },
+          {
+            "name": "yunara",
+            "stars": 1
+          },
+          {
+            "name": "Completed Item Anvil"
+          }
+        ]
+      },
+      "output": "{\"set\":[{\"name\":\"jax\",\"stars\":2},{\"name\":\"kennen\",\"stars\":2},{\"name\":\"yunara\",\"stars\":1},{\"name\":\"Completed Item Anvil portal\"}]}",
+      "prediction": {
+        "set": [
+          {
+            "name": "jax",
+            "stars": 2
+          },
+          {
+            "name": "kennen",
+            "stars": 2
+          },
+          {
+            "name": "yunara",
+            "stars": 1
+          },
+          {
+            "name": "Completed Item Anvil portal"
+          }
+        ]
+      },
+      "exact": false,
+      "exactVerbatim": false
+    },
+    {
+      "id": "r2030",
+      "text": "it's scuttle party and I took Blind Box on 2-1 into Bulk Shipping with a Kayn Sett elise opener",
+      "gold": {
+        "clear": [
+          "board"
+        ],
+        "set": [
+          {
+            "name": "scuttle party"
+          },
+          {
+            "name": "Kayn"
+          },
+          {
+            "name": "Sett"
+          },
+          {
+            "name": "elise"
+          }
+        ],
+        "add": [
+          {
+            "name": "Blind Box"
+          },
+          {
+            "name": "Bulk Shipping",
+            "at": "2-1"
+          }
+        ]
+      },
+      "output": "{\"set\":[{\"name\":\"scuttle party\"}],\"add\":[{\"name\":\"Blind Box\",\"at\":\"2-1\"},{\"name\":\"Bulk Shipping\"},{\"name\":\"Kayn Sett elise opener\"}]}",
+      "prediction": {
+        "set": [
+          {
+            "name": "scuttle party"
+          }
+        ],
+        "add": [
+          {
+            "name": "Blind Box",
+            "at": "2-1"
+          },
+          {
+            "name": "Bulk Shipping"
+          },
+          {
+            "name": "Kayn Sett elise opener"
+          }
+        ]
+      },
+      "exact": false,
+      "exactVerbatim": false
+    },
+    {
+      "id": "r2031",
+      "text": "The galaxy is Prismatic Party and I didn't hit any upgrades so I'm opening into some Fast 8 composition with components chain, cloak, belt",
+      "gold": {
+        "set": [
+          {
+            "name": "Prismatic Party"
+          },
+          {
+            "name": "chain"
+          },
+          {
+            "name": "cloak"
+          },
+          {
+            "name": "belt"
+          }
+        ]
+      },
+      "output": "{\"set\":[{\"name\":\"Prismatic Party\"}]}",
+      "prediction": {
+        "set": [
+          {
+            "name": "Prismatic Party"
+          }
+        ]
+      },
+      "exact": false,
+      "exactVerbatim": false
+    },
+    {
+      "id": "r2032",
+      "text": "It's 3 cost start and I already have a Draven pair with sword glove and bow, I think I will play Draven reroll from here",
+      "gold": {
+        "set": [
+          {
+            "name": "3 cost start"
+          },
+          {
+            "name": "sword"
+          },
+          {
+            "name": "glove"
+          },
+          {
+            "name": "bow"
+          }
+        ]
+      },
+      "output": "{\"set\":[{\"name\":\"3 cost start\"},{\"name\":\"Draven\",\"count\":2},{\"name\":\"sword\"},{\"name\":\"glove\"},{\"name\":\"bow\"}],\"add\":[{\"name\":\"Draven reroll\"}]}",
+      "prediction": {
+        "set": [
+          {
+            "name": "3 cost start"
+          },
+          {
+            "name": "Draven",
+            "count": 2
+          },
+          {
+            "name": "sword"
+          },
+          {
+            "name": "glove"
+          },
+          {
+            "name": "bow"
+          }
+        ],
+        "add": [
+          {
+            "name": "Draven reroll"
+          }
+        ]
+      },
+      "exact": false,
+      "exactVerbatim": false
+    },
+    {
+      "id": "r2033",
+      "text": "It's reroll subscription and I have lilia 2 and neeko 2 already with a kennen on my board - planning to roll on 2-3 for Seraphine and play K/DA RR",
+      "gold": {
+        "set": [
+          {
+            "name": "reroll subscription"
+          },
+          {
+            "name": "lilia",
+            "stars": 2
+          },
+          {
+            "name": "neeko",
+            "stars": 2
+          },
+          {
+            "name": "kennen"
+          }
+        ]
+      },
+      "output": "{\"set\":[{\"name\":\"reroll subscription\"},{\"name\":\"lilia\",\"stars\":2},{\"name\":\"neeko\",\"stars\":2},{\"name\":\"kennen\"}],\"craft\":[{\"name\":\"Seraphine\"},{\"name\":\"K/DA RR\"}]}",
+      "prediction": {
+        "set": [
+          {
+            "name": "reroll subscription"
+          },
+          {
+            "name": "lilia",
+            "stars": 2
+          },
+          {
+            "name": "neeko",
+            "stars": 2
+          },
+          {
+            "name": "kennen"
+          }
+        ],
+        "craft": [
+          {
+            "name": "Seraphine"
+          },
+          {
+            "name": "K/DA RR"
+          }
+        ]
+      },
+      "exact": false,
+      "exactVerbatim": false
+    },
+    {
+      "id": "r2034",
+      "text": "It's gold subscription and I have 6 copies of Katarina, my board being Katarina 2 Kayn 2 and Sett 2 with rod glove chain",
+      "gold": {
+        "clear": [
+          "board"
+        ],
+        "set": [
+          {
+            "name": "gold subscription"
+          },
+          {
+            "name": "Katarina",
+            "stars": 2
+          },
+          {
+            "name": "Kayn",
+            "stars": 2
+          },
+          {
+            "name": "Sett",
+            "stars": 2
+          },
+          {
+            "name": "rod"
+          },
+          {
+            "name": "glove"
+          },
+          {
+            "name": "chain"
+          }
+        ]
+      },
+      "output": "{\"set\":[{\"name\":\"gold subscription\"},{\"name\":\"Katarina\",\"count\":6},{\"name\":\"Kayn\",\"count\":2},{\"name\":\"Sett\",\"count\":2},{\"name\":\"rod\"},{\"name\":\"glove\"},{\"name\":\"chain\"}]}",
+      "prediction": {
+        "set": [
+          {
+            "name": "gold subscription"
+          },
+          {
+            "name": "Katarina",
+            "count": 6
+          },
+          {
+            "name": "Kayn",
+            "count": 2
+          },
+          {
+            "name": "Sett",
+            "count": 2
+          },
+          {
+            "name": "rod"
+          },
+          {
+            "name": "glove"
+          },
+          {
+            "name": "chain"
+          }
+        ]
+      },
+      "exact": false,
+      "exactVerbatim": false
+    },
+    {
+      "id": "r2036",
+      "text": "It's Augment Crescendo and I took Duplicator Deal on 2-1 with a ziggs 2 lillia elise opener, holding a tear on ziggs to unlock kobuko",
+      "gold": {
+        "clear": [
+          "board"
+        ],
+        "set": [
+          {
+            "name": "Augment Crescendo"
+          },
+          {
+            "name": "ziggs",
+            "stars": 2
+          },
+          {
+            "name": "lillia"
+          },
+          {
+            "name": "elise"
+          },
+          {
+            "name": "tear"
+          }
+        ],
+        "add": [
+          {
+            "name": "Duplicator Deal",
+            "at": "2-1"
+          }
+        ]
+      },
+      "output": "{\"set\":[{\"name\":\"Augment Crescendo\"}],\"add\":[{\"name\":\"Duplicator Deal\",\"at\":\"2-1\"},{\"name\":\"ziggs\",\"stars\":2},{\"name\":\"lillia\"},{\"name\":\"elise opener\"}]}",
+      "prediction": {
+        "set": [
+          {
+            "name": "Augment Crescendo"
+          }
+        ],
+        "add": [
+          {
+            "name": "Duplicator Deal",
+            "at": "2-1"
+          },
+          {
+            "name": "ziggs",
+            "stars": 2
+          },
+          {
+            "name": "lillia"
+          },
+          {
+            "name": "elise opener"
+          }
+        ]
+      },
+      "exact": false,
+      "exactVerbatim": false
+    },
+    {
+      "id": "r2037",
+      "text": "The galaxy is Golden Gala and I'm sitting on 30 gold at 2-1 with a varus olaf sett opener and open sword tear",
+      "gold": {
+        "gold": 30,
+        "stage": "2-1",
+        "clear": [
+          "board"
+        ],
+        "set": [
+          {
+            "name": "Golden Gala"
+          },
+          {
+            "name": "varus"
+          },
+          {
+            "name": "olaf"
+          },
+          {
+            "name": "sett"
+          },
+          {
+            "name": "sword"
+          },
+          {
+            "name": "tear"
+          }
+        ]
+      },
+      "output": "{\"gold\":30,\"set\":[{\"name\":\"Golden Gala\"},{\"name\":\"varus\"},{\"name\":\"olaf\"},{\"name\":\"sett opener\"},{\"name\":\"sword\"},{\"name\":\"tear\"}]}",
+      "prediction": {
+        "gold": 30,
+        "set": [
+          {
+            "name": "Golden Gala"
+          },
+          {
+            "name": "varus"
+          },
+          {
+            "name": "olaf"
+          },
+          {
+            "name": "sett opener"
+          },
+          {
+            "name": "sword"
+          },
+          {
+            "name": "tear"
+          }
+        ]
+      },
+      "exact": false,
+      "exactVerbatim": false
+    },
+    {
+      "id": "r2038",
+      "text": "it's Scouting Party and I can see two other players going K/DA, so I'm pivoting off my neeko lillia pair into kayn sett heartsteel with chain and belt",
+      "gold": {
+        "set": [
+          {
+            "name": "Scouting Party"
+          },
+          {
+            "name": "chain"
+          },
+          {
+            "name": "belt"
+          }
+        ]
+      },
+      "output": "{\"set\":[{\"name\":\"Scouting Party\"}],\"remove\":[{\"name\":\"neeko\"},{\"name\":\"lillia\"}],\"add\":[{\"name\":\"kayn\"},{\"name\":\"sett\"},{\"name\":\"heartsteel\"},{\"name\":\"chain\"},{\"name\":\"belt\"}]}",
+      "prediction": {
+        "set": [
+          {
+            "name": "Scouting Party"
+          }
+        ],
+        "remove": [
+          {
+            "name": "neeko"
+          },
+          {
+            "name": "lillia"
+          }
+        ],
+        "add": [
+          {
+            "name": "kayn"
+          },
+          {
+            "name": "sett"
+          },
+          {
+            "name": "heartsteel"
+          },
+          {
+            "name": "chain"
+          },
+          {
+            "name": "belt"
+          }
+        ]
+      },
+      "exact": false,
+      "exactVerbatim": false
+    },
+    {
+      "id": "r2039",
+      "text": "I've got a Component Anvils start with zoe 2 taric 1 and an extra spatula - should I make a beach pop emblem or slam a rod item?",
+      "gold": {
+        "set": [
+          {
+            "name": "Component Anvils"
+          },
+          {
+            "name": "zoe",
+            "stars": 2
+          },
+          {
+            "name": "taric",
+            "stars": 1
+          },
+          {
+            "name": "spatula"
+          }
+        ]
+      },
+      "output": "{\"set\":[{\"name\":\"Component Anvils\"},{\"name\":\"zoe\",\"stars\":2},{\"name\":\"taric\",\"stars\":1},{\"name\":\"spatula\",\"count\":2}]}",
+      "prediction": {
+        "set": [
+          {
+            "name": "Component Anvils"
+          },
+          {
+            "name": "zoe",
+            "stars": 2
+          },
+          {
+            "name": "taric",
+            "stars": 1
+          },
+          {
+            "name": "spatula",
+            "count": 2
+          }
+        ]
+      },
+      "exact": false,
+      "exactVerbatim": false
+    },
+    {
+      "id": "r2040",
+      "text": "It's Golden Finale and I'm loss streaking with a full open board of camille gnar olaf elise, components rod glove belt",
+      "gold": {
+        "clear": [
+          "board"
+        ],
+        "set": [
+          {
+            "name": "Golden Finale"
+          },
+          {
+            "name": "camille"
+          },
+          {
+            "name": "gnar"
+          },
+          {
+            "name": "olaf"
+          },
+          {
+            "name": "elise"
+          },
+          {
+            "name": "rod"
+          },
+          {
+            "name": "glove"
+          },
+          {
+            "name": "belt"
+          }
+        ]
+      },
+      "output": "{\"set\":[{\"name\":\"Golden Finale\"},{\"name\":\"camille\"},{\"name\":\"gnar\"},{\"name\":\"olaf\"},{\"name\":\"elise\"},{\"name\":\"rod\"},{\"name\":\"glove\"},{\"name\":\"belt\"}]}",
+      "prediction": {
+        "set": [
+          {
+            "name": "Golden Finale"
+          },
+          {
+            "name": "camille"
+          },
+          {
+            "name": "gnar"
+          },
+          {
+            "name": "olaf"
+          },
+          {
+            "name": "elise"
+          },
+          {
+            "name": "rod"
+          },
+          {
+            "name": "glove"
+          },
+          {
+            "name": "belt"
+          }
+        ]
+      },
+      "exact": false,
+      "exactVerbatim": false
+    },
+    {
+      "id": "r2041",
+      "text": "it's Golden Prelude and I hit lucian 2, playing lucian 2 sett 2 kennen 1 with an ie slammed",
+      "gold": {
+        "clear": [
+          "board"
+        ],
+        "set": [
+          {
+            "name": "Golden Prelude"
+          },
+          {
+            "name": "lucian",
+            "stars": 2
+          },
+          {
+            "name": "sett",
+            "stars": 2
+          },
+          {
+            "name": "kennen",
+            "stars": 1
+          }
+        ],
+        "craft": [
+          {
+            "name": "ie"
+          }
+        ]
+      },
+      "output": "{\"set\":[{\"name\":\"Golden Prelude\"},{\"name\":\"lucian\",\"stars\":2},{\"name\":\"sett\",\"stars\":2},{\"name\":\"kennen\",\"stars\":1},{\"name\":\"ie\"}],\"craft\":[{\"name\":\"lucian\",\"stars\":2},{\"name\":\"sett\",\"stars\":2},{\"name\":\"kennen\",\"stars\":1},{\"name\":\"ie\"}]}",
+      "prediction": {
+        "set": [
+          {
+            "name": "Golden Prelude"
+          },
+          {
+            "name": "lucian",
+            "stars": 2
+          },
+          {
+            "name": "sett",
+            "stars": 2
+          },
+          {
+            "name": "kennen",
+            "stars": 1
+          },
+          {
+            "name": "ie"
+          }
+        ],
+        "craft": [
+          {
+            "name": "lucian",
+            "stars": 2
+          },
+          {
+            "name": "sett",
+            "stars": 2
+          },
+          {
+            "name": "kennen",
+            "stars": 1
+          },
+          {
+            "name": "ie"
+          }
+        ]
+      },
+      "exact": false,
+      "exactVerbatim": false
+    },
+    {
+      "id": "r2042",
+      "text": "Item Forge galaxy, I took a guinsoo's from the forge and slammed it on yunara 2 with olaf 2 and taric 1 frontline",
+      "gold": {
+        "set": [
+          {
+            "name": "Item Forge"
+          },
+          {
+            "name": "yunara",
+            "stars": 2
+          },
+          {
+            "name": "olaf",
+            "stars": 2
+          },
+          {
+            "name": "taric",
+            "stars": 1
+          }
+        ],
+        "add": [
+          {
+            "name": "guinsoo's"
+          }
+        ]
+      },
+      "output": "{\"set\":[{\"name\":\"Item Forge\"}],\"add\":[{\"name\":\"guinsoo's\"}],\"craft\":[{\"name\":\"yunara\",\"stars\":2},{\"name\":\"olaf\",\"stars\":2},{\"name\":\"taric\",\"stars\":1}]}",
+      "prediction": {
+        "set": [
+          {
+            "name": "Item Forge"
+          }
+        ],
+        "add": [
+          {
+            "name": "guinsoo's"
+          }
+        ],
+        "craft": [
+          {
+            "name": "yunara",
+            "stars": 2
+          },
+          {
+            "name": "olaf",
+            "stars": 2
+          },
+          {
+            "name": "taric",
+            "stars": 1
+          }
+        ]
+      },
+      "exact": false,
+      "exactVerbatim": false
+    },
+    {
+      "id": "r2043",
+      "text": "It's 2 Cost Start and I got a Qiyana, so I'm building around qiyana 2 kayn 1 sett 1 with sword glove",
+      "gold": {
+        "set": [
+          {
+            "name": "2 Cost Start"
+          },
+          {
+            "name": "qiyana",
+            "stars": 2
+          },
+          {
+            "name": "kayn",
+            "stars": 1
+          },
+          {
+            "name": "sett",
+            "stars": 1
+          },
+          {
+            "name": "sword"
+          },
+          {
+            "name": "glove"
+          }
+        ]
+      },
+      "output": "{\"set\":[{\"name\":\"2 Cost Start\"},{\"name\":\"kayn\",\"stars\":1},{\"name\":\"sett\",\"stars\":1},{\"name\":\"sword\"},{\"name\":\"glove\"}],\"add\":[{\"name\":\"Qiyana\"}]}",
+      "prediction": {
+        "set": [
+          {
+            "name": "2 Cost Start"
+          },
+          {
+            "name": "kayn",
+            "stars": 1
+          },
+          {
+            "name": "sett",
+            "stars": 1
+          },
+          {
+            "name": "sword"
+          },
+          {
+            "name": "glove"
+          }
+        ],
+        "add": [
+          {
+            "name": "Qiyana"
+          }
+        ]
+      },
+      "exact": false,
+      "exactVerbatim": false
+    },
+    {
+      "id": "r2045",
+      "text": "it's Beat Drop and I'm opening illaoi 2 draven 1 with open sword bow, planning to set the mixer toward health and AD",
+      "gold": {
+        "clear": [
+          "board"
+        ],
+        "set": [
+          {
+            "name": "Beat Drop"
+          },
+          {
+            "name": "illaoi",
+            "stars": 2
+          },
+          {
+            "name": "draven",
+            "stars": 1
+          },
+          {
+            "name": "sword"
+          },
+          {
+            "name": "bow"
+          }
+        ]
+      },
+      "output": "{\"set\":[{\"name\":\"Beat Drop\"},{\"name\":\"open sword\"},{\"name\":\"bow\"}],\"craft\":[{\"name\":\"illaoi\",\"stars\":2},{\"name\":\"draven\",\"stars\":1}]}",
+      "prediction": {
+        "set": [
+          {
+            "name": "Beat Drop"
+          },
+          {
+            "name": "open sword"
+          },
+          {
+            "name": "bow"
+          }
+        ],
+        "craft": [
+          {
+            "name": "illaoi",
+            "stars": 2
+          },
+          {
+            "name": "draven",
+            "stars": 1
+          }
+        ]
+      },
+      "exact": false,
+      "exactVerbatim": false
+    },
+    {
+      "id": "r2046",
+      "text": "it's Prismatic Finale and I'm saving econ for stage 3 with a karthus annie kennen lillia opener and open rod tear chain",
+      "gold": {
+        "clear": [
+          "board"
+        ],
+        "set": [
+          {
+            "name": "Prismatic Finale"
+          },
+          {
+            "name": "karthus"
+          },
+          {
+            "name": "annie"
+          },
+          {
+            "name": "kennen"
+          },
+          {
+            "name": "lillia"
+          },
+          {
+            "name": "rod"
+          },
+          {
+            "name": "tear"
+          },
+          {
+            "name": "chain"
+          }
+        ]
+      },
+      "output": "{\"set\":[{\"name\":\"Prismatic Finale\"},{\"name\":\"karthus\"},{\"name\":\"annie\"},{\"name\":\"kennen\"},{\"name\":\"lillia\"},{\"name\":\"rod\"},{\"name\":\"tear\"},{\"name\":\"chain\"}]}",
+      "prediction": {
+        "set": [
+          {
+            "name": "Prismatic Finale"
+          },
+          {
+            "name": "karthus"
+          },
+          {
+            "name": "annie"
+          },
+          {
+            "name": "kennen"
+          },
+          {
+            "name": "lillia"
+          },
+          {
+            "name": "rod"
+          },
+          {
+            "name": "tear"
+          },
+          {
+            "name": "chain"
+          }
+        ]
+      },
+      "exact": false,
+      "exactVerbatim": false
+    },
+    {
+      "id": "r2047",
+      "text": "Prismatic Opener galaxy and I took Pyramid Scheme on 2-1 with annie 2 holding a rod so tibbers is unlocked, along with lux neeko and taric",
+      "gold": {
+        "set": [
+          {
+            "name": "Prismatic Opener"
+          },
+          {
+            "name": "annie",
+            "stars": 2
+          },
+          {
+            "name": "rod"
+          },
+          {
+            "name": "lux"
+          },
+          {
+            "name": "neeko"
+          },
+          {
+            "name": "taric"
+          }
+        ],
+        "add": [
+          {
+            "name": "Pyramid Scheme",
+            "at": "2-1"
+          }
+        ]
+      },
+      "output": "{\"set\":[{\"name\":\"Prismatic Opener\"},{\"name\":\"annie\",\"stars\":2},{\"name\":\"rod\"},{\"name\":\"tibbers\"},{\"name\":\"lux\"},{\"name\":\"neeko\"},{\"name\":\"taric\"}],\"add\":[{\"name\":\"Pyramid Scheme\",\"at\":\"2-1\"}]}",
+      "prediction": {
+        "set": [
+          {
+            "name": "Prismatic Opener"
+          },
+          {
+            "name": "annie",
+            "stars": 2
+          },
+          {
+            "name": "rod"
+          },
+          {
+            "name": "tibbers"
+          },
+          {
+            "name": "lux"
+          },
+          {
+            "name": "neeko"
+          },
+          {
+            "name": "taric"
+          }
+        ],
+        "add": [
+          {
+            "name": "Pyramid Scheme",
+            "at": "2-1"
+          }
+        ]
+      },
+      "exact": false,
+      "exactVerbatim": false
+    },
+    {
+      "id": "r2048",
+      "text": "It's Star Attraction and I got Miss Fortune holding an ie, so I'm playing yunara elise sett with sword bow until I can field her in Stage 4",
+      "gold": {
+        "clear": [
+          "board"
+        ],
+        "set": [
+          {
+            "name": "Star Attraction"
+          },
+          {
+            "name": "yunara"
+          },
+          {
+            "name": "elise"
+          },
+          {
+            "name": "sett"
+          },
+          {
+            "name": "sword"
+          },
+          {
+            "name": "bow"
+          }
+        ],
+        "add": [
+          {
+            "name": "ie"
+          }
+        ]
+      },
+      "output": "{\"set\":[{\"name\":\"Star Attraction\"},{\"name\":\"yunara\"},{\"name\":\"elise\"},{\"name\":\"sett\"},{\"name\":\"sword\"},{\"name\":\"bow\"}],\"add\":[{\"name\":\"Miss Fortune\"},{\"name\":\"ie\"}]}",
+      "prediction": {
+        "set": [
+          {
+            "name": "Star Attraction"
+          },
+          {
+            "name": "yunara"
+          },
+          {
+            "name": "elise"
+          },
+          {
+            "name": "sett"
+          },
+          {
+            "name": "sword"
+          },
+          {
+            "name": "bow"
+          }
+        ],
+        "add": [
+          {
+            "name": "Miss Fortune"
+          },
+          {
+            "name": "ie"
+          }
+        ]
+      },
+      "exact": false,
+      "exactVerbatim": false
+    },
+    {
+      "id": "r2050",
+      "text": "The galaxy is Prismatic Tour and I got neeko, ziggs and taric from it, took Cheat Code II on 2-1 with open bow belt",
+      "gold": {
+        "set": [
+          {
+            "name": "Prismatic Tour"
+          },
+          {
+            "name": "bow"
+          },
+          {
+            "name": "belt"
+          }
+        ],
+        "add": [
+          {
+            "name": "Cheat Code II",
+            "at": "2-1"
+          }
+        ]
+      },
+      "output": "{\"set\":[{\"name\":\"Prismatic Tour\"}],\"add\":[{\"name\":\"neeko\"},{\"name\":\"ziggs\"},{\"name\":\"taric\"},{\"name\":\"Cheat Code II\",\"at\":\"2-1\"},{\"name\":\"open bow belt\"}]}",
+      "prediction": {
+        "set": [
+          {
+            "name": "Prismatic Tour"
+          }
+        ],
+        "add": [
+          {
+            "name": "neeko"
+          },
+          {
+            "name": "ziggs"
+          },
+          {
+            "name": "taric"
+          },
+          {
+            "name": "Cheat Code II",
+            "at": "2-1"
+          },
+          {
+            "name": "open bow belt"
+          }
+        ]
+      },
+      "exact": false,
+      "exactVerbatim": false
+    },
+    {
+      "id": "r2051",
+      "text": "I'm level 6 50 gold on 3-2 with ziggs 2, annie 2, yunara 2, elise 1, sett 2, taric 2 with a guinsoo on ziggs, a gargoyle on annie, and a 3-2 augment choice of Chalice of Power",
+      "gold": {
+        "level": 6,
+        "gold": 50,
+        "stage": "3-2",
+        "set": [
+          {
+            "name": "ziggs",
+            "stars": 2
+          },
+          {
+            "name": "annie",
+            "stars": 2
+          },
+          {
+            "name": "yunara",
+            "stars": 2
+          },
+          {
+            "name": "elise",
+            "stars": 1
+          },
+          {
+            "name": "sett",
+            "stars": 2
+          },
+          {
+            "name": "taric",
+            "stars": 2
+          },
+          {
+            "name": "guinsoo"
+          },
+          {
+            "name": "gargoyle"
+          },
+          {
+            "name": "Chalice of Power",
+            "at": "3-2"
+          }
+        ]
+      },
+      "output": "{\"level\":6,\"gold\":50,\"stage\":\"3-2\",\"set\":[{\"name\":\"ziggs\",\"stars\":2},{\"name\":\"annie\",\"stars\":2},{\"name\":\"yunara\",\"stars\":2},{\"name\":\"elise\",\"stars\":1},{\"name\":\"sett\",\"stars\":2},{\"name\":\"taric\",\"stars\":2},{\"name\":\"gargoyle\"},{\"name\":\"Chalice of Power\",\"at\":\"3-2\"}]}",
+      "prediction": {
+        "level": 6,
+        "gold": 50,
+        "stage": "3-2",
+        "set": [
+          {
+            "name": "ziggs",
+            "stars": 2
+          },
+          {
+            "name": "annie",
+            "stars": 2
+          },
+          {
+            "name": "yunara",
+            "stars": 2
+          },
+          {
+            "name": "elise",
+            "stars": 1
+          },
+          {
+            "name": "sett",
+            "stars": 2
+          },
+          {
+            "name": "taric",
+            "stars": 2
+          },
+          {
+            "name": "gargoyle"
+          },
+          {
+            "name": "Chalice of Power",
+            "at": "3-2"
+          }
+        ]
+      },
+      "exact": false,
+      "exactVerbatim": false
+    },
+    {
+      "id": "r2052",
+      "text": "I'm broke this game and am most likely going to be play Jax Seraphine RR because it's 3-1 and i'm Level 5 40 gold with a jax pair and seraphine unlocked",
+      "gold": {
+        "level": 5,
+        "gold": 40,
+        "stage": "3-1",
+        "set": [
+          {
+            "name": "seraphine"
+          }
+        ]
+      },
+      "output": "{\"level\":5,\"gold\":40,\"stage\":\"3-1\",\"set\":[{\"name\":\"jax\",\"count\":2},{\"name\":\"seraphine\"}]}",
+      "prediction": {
+        "level": 5,
+        "gold": 40,
+        "stage": "3-1",
+        "set": [
+          {
+            "name": "jax",
+            "count": 2
+          },
+          {
+            "name": "seraphine"
+          }
+        ]
+      },
+      "exact": false,
+      "exactVerbatim": false
+    },
+    {
+      "id": "r2053",
+      "text": "It's Gold Subscription and I took Calculated Loss on 2-1 so I'm Level 6 60 gold on 3-1, planning to go 7 on 3-2 and roll for upgrades to try to win Stage 3",
+      "gold": {
+        "level": 6,
+        "gold": 60,
+        "stage": "3-1",
+        "set": [
+          {
+            "name": "Gold Subscription"
+          }
+        ],
+        "add": [
+          {
+            "name": "Calculated Loss",
+            "at": "2-1"
+          }
+        ]
+      },
+      "output": "{\"level\":6,\"gold\":60,\"set\":[{\"name\":\"Gold Subscription\"}],\"add\":[{\"name\":\"Calculated Loss\",\"at\":\"2-1\"}]}",
+      "prediction": {
+        "level": 6,
+        "gold": 60,
+        "set": [
+          {
+            "name": "Gold Subscription"
+          }
+        ],
+        "add": [
+          {
+            "name": "Calculated Loss",
+            "at": "2-1"
+          }
+        ]
+      },
+      "exact": false,
+      "exactVerbatim": false
+    },
+    {
+      "id": "r2054",
+      "text": "I'm Level 7 30 gold on 3-5 with a 3 win-streak playing around a Pentakill board with Gnar as my item carrier as I pivot into the Vayne Graves board",
+      "gold": {
+        "level": 7,
+        "gold": 30,
+        "stage": "3-5",
+        "set": [
+          {
+            "name": "Gnar"
+          }
+        ]
+      },
+      "output": "{\"level\":7,\"gold\":30,\"stage\":\"3-5\",\"set\":[{\"name\":\"Pentakill\"},{\"name\":\"Gnar\"}],\"add\":[{\"name\":\"Vayne\"},{\"name\":\"Graves\"}]}",
+      "prediction": {
+        "level": 7,
+        "gold": 30,
+        "stage": "3-5",
+        "set": [
+          {
+            "name": "Pentakill"
+          },
+          {
+            "name": "Gnar"
+          }
+        ],
+        "add": [
+          {
+            "name": "Vayne"
+          },
+          {
+            "name": "Graves"
+          }
+        ]
+      },
+      "exact": false,
+      "exactVerbatim": false
+    },
+    {
+      "id": "r2055",
+      "text": "i'm on a 10 loss streak going into Stage 3 neutrals, my entire board is one star trash but I've unlocked Alune and have a Garen so I'm planning to go to Level 8 on 4-1 and roll for the Ahri Alune board to try to stabilize",
+      "gold": {
+        "stage": "3-7",
+        "set": [
+          {
+            "name": "Alune"
+          },
+          {
+            "name": "Garen"
+          }
+        ]
+      },
+      "output": "{\"level\":8,\"clear\":[\"board\"],\"set\":[{\"name\":\"Garen\"}],\"add\":[{\"name\":\"Alune\"}]}",
+      "prediction": {
+        "level": 8,
+        "clear": [
+          "board"
+        ],
+        "set": [
+          {
+            "name": "Garen"
+          }
+        ],
+        "add": [
+          {
+            "name": "Alune"
+          }
+        ]
+      },
+      "exact": false,
+      "exactVerbatim": false
+    },
+    {
+      "id": "r2056",
+      "text": "I'm going into Stage 2 neutrals on a 5 loss with 73 HP, Level 4, 40 gold so I'm pretty happy",
+      "gold": {
+        "level": 4,
+        "gold": 40,
+        "hp": 73,
+        "stage": "2-7"
+      },
+      "output": "{\"level\":4,\"gold\":40,\"hp\":73}",
+      "prediction": {
+        "level": 4,
+        "gold": 40,
+        "hp": 73
+      },
+      "exact": false,
+      "exactVerbatim": false
+    },
+    {
+      "id": "r2057",
+      "text": "After my Level 8 rolldown on 4-2 I hit Jinx 2, Shyvana 2, and 1 copy of Yuumi alongside the rest of the board (Galio 2, Lucian, Braum 1, Annie, Mel 1) but now I'm 0 gold and since I'm 40 HP I'll probably just stay on 8 and roll for the rest of the game",
+      "gold": {
+        "level": 8,
+        "gold": 0,
+        "hp": 40,
+        "stage": "4-2",
+        "clear": [
+          "board"
+        ],
+        "set": [
+          {
+            "name": "Galio",
+            "stars": 2
+          },
+          {
+            "name": "Lucian"
+          },
+          {
+            "name": "Braum",
+            "stars": 1
+          },
+          {
+            "name": "Annie"
+          },
+          {
+            "name": "Mel",
+            "stars": 1
+          }
+        ],
+        "add": [
+          {
+            "name": "Jinx",
+            "stars": 2
+          },
+          {
+            "name": "Shyvana",
+            "stars": 2
+          },
+          {
+            "name": "Yuumi"
+          }
+        ]
+      },
+      "output": "{\"level\":8,\"gold\":0,\"hp\":40,\"set\":[{\"name\":\"Galio\",\"stars\":2},{\"name\":\"Lucian\"},{\"name\":\"Braum\",\"stars\":1},{\"name\":\"Annie\"},{\"name\":\"Mel\",\"stars\":1}],\"add\":[{\"name\":\"Jinx\",\"stars\":2},{\"name\":\"Shyvana\",\"stars\":2},{\"name\":\"Yuumi\",\"count\":12}]}",
+      "prediction": {
+        "level": 8,
+        "gold": 0,
+        "hp": 40,
+        "set": [
+          {
+            "name": "Galio",
+            "stars": 2
+          },
+          {
+            "name": "Lucian"
+          },
+          {
+            "name": "Braum",
+            "stars": 1
+          },
+          {
+            "name": "Annie"
+          },
+          {
+            "name": "Mel",
+            "stars": 1
+          }
+        ],
+        "add": [
+          {
+            "name": "Jinx",
+            "stars": 2
+          },
+          {
+            "name": "Shyvana",
+            "stars": 2
+          },
+          {
+            "name": "Yuumi",
+            "count": 12
+          }
+        ]
+      },
+      "exact": false,
+      "exactVerbatim": false
+    },
+    {
+      "id": "r2058",
+      "text": "On 3-2 I took forcing and got Yorick so I'm planning on playing the Kayle board, but my issue is that I have 0 bows and have a infinity edge and last whisper slammed already",
+      "gold": {
+        "remove": [
+          {
+            "name": "bows"
+          }
+        ],
+        "add": [
+          {
+            "name": "forcing",
+            "at": "3-2"
+          },
+          {
+            "name": "Yorick"
+          }
+        ],
+        "craft": [
+          {
+            "name": "infinity edge"
+          },
+          {
+            "name": "last whisper"
+          }
+        ]
+      },
+      "output": "{\"stage\":\"3-2\",\"set\":[{\"name\":\"infinity edge\"},{\"name\":\"last whisper\"}],\"add\":[{\"name\":\"forcing\"}]}",
+      "prediction": {
+        "stage": "3-2",
+        "set": [
+          {
+            "name": "infinity edge"
+          },
+          {
+            "name": "last whisper"
+          }
+        ],
+        "add": [
+          {
+            "name": "forcing"
+          }
+        ]
+      },
+      "exact": false,
+      "exactVerbatim": false
+    },
+    {
+      "id": "r2059",
+      "text": "I played a classical opener in the early game so I've unlocked Thresh and have AD items slammed like Deathblade and Infinity Edge",
+      "gold": {
+        "set": [
+          {
+            "name": "Thresh"
+          }
+        ],
+        "craft": [
+          {
+            "name": "Deathblade"
+          },
+          {
+            "name": "Infinity Edge"
+          }
+        ]
+      },
+      "output": "{\"add\":[{\"name\":\"classical opener\"}],\"craft\":[{\"name\":\"Deathblade\"},{\"name\":\"Infinity Edge\"}]}",
+      "prediction": {
+        "add": [
+          {
+            "name": "classical opener"
+          }
+        ],
+        "craft": [
+          {
+            "name": "Deathblade"
+          },
+          {
+            "name": "Infinity Edge"
+          }
+        ]
+      },
+      "exact": false,
+      "exactVerbatim": false
+    },
+    {
+      "id": "r2060",
+      "text": "I slammed Shojin and JG in the early game for tempo and am currently 92 HP Level 7 on 3-6 with 35 gold and a Swain 2, Galio 1, Zoe 2, Annie 1, Ziggs 1, Ekko 1, Neeko 1 board",
+      "gold": {
+        "level": 7,
+        "gold": 35,
+        "hp": 92,
+        "stage": "3-6",
+        "clear": [
+          "board"
+        ],
+        "set": [
+          {
+            "name": "Swain",
+            "stars": 2
+          },
+          {
+            "name": "Galio",
+            "stars": 1
+          },
+          {
+            "name": "Zoe",
+            "stars": 2
+          },
+          {
+            "name": "Annie",
+            "stars": 1
+          },
+          {
+            "name": "Ziggs",
+            "stars": 1
+          },
+          {
+            "name": "Ekko",
+            "stars": 1
+          },
+          {
+            "name": "Neeko",
+            "stars": 1
+          }
+        ],
+        "craft": [
+          {
+            "name": "Shojin"
+          },
+          {
+            "name": "JG"
+          }
+        ]
+      },
+      "output": "{\"level\":7,\"gold\":35,\"hp\":92,\"stage\":\"3-6\",\"set\":[{\"name\":\"Swain\",\"stars\":2},{\"name\":\"Galio\",\"stars\":1},{\"name\":\"Zoe\",\"stars\":2},{\"name\":\"Annie\",\"stars\":1},{\"name\":\"Ziggs\",\"stars\":1},{\"name\":\"Ekko\",\"stars\":1},{\"name\":\"Neeko\",\"stars\":1}],\"craft\":[{\"name\":\"Shojin\"},{\"name\":\"JG\"}]}",
+      "prediction": {
+        "level": 7,
+        "gold": 35,
+        "hp": 92,
+        "stage": "3-6",
+        "set": [
+          {
+            "name": "Swain",
+            "stars": 2
+          },
+          {
+            "name": "Galio",
+            "stars": 1
+          },
+          {
+            "name": "Zoe",
+            "stars": 2
+          },
+          {
+            "name": "Annie",
+            "stars": 1
+          },
+          {
+            "name": "Ziggs",
+            "stars": 1
+          },
+          {
+            "name": "Ekko",
+            "stars": 1
+          },
+          {
+            "name": "Neeko",
+            "stars": 1
+          }
+        ],
+        "craft": [
+          {
+            "name": "Shojin"
+          },
+          {
+            "name": "JG"
+          }
+        ]
+      },
+      "exact": false,
+      "exactVerbatim": false
+    },
+    {
+      "id": "r2061",
+      "text": "I'm level 7 20 gold on 3-5 with draven 2, illaoi 2, kai'sa 2, braum 2, olaf 1, galio 1 and an ie on draven, planning to econ back to 50 and slow roll for draven 3",
+      "gold": {
+        "level": 7,
+        "gold": 20,
+        "stage": "3-5",
+        "set": [
+          {
+            "name": "draven",
+            "stars": 2
+          },
+          {
+            "name": "illaoi",
+            "stars": 2
+          },
+          {
+            "name": "kai'sa",
+            "stars": 2
+          },
+          {
+            "name": "braum",
+            "stars": 2
+          },
+          {
+            "name": "olaf",
+            "stars": 1
+          },
+          {
+            "name": "galio",
+            "stars": 1
+          },
+          {
+            "name": "ie"
+          }
+        ]
+      },
+      "output": "{\"level\":7,\"gold\":20,\"stage\":\"3-5\",\"set\":[{\"name\":\"draven\",\"stars\":2},{\"name\":\"illaoi\",\"stars\":2},{\"name\":\"kai'sa\",\"stars\":2},{\"name\":\"braum\",\"stars\":2},{\"name\":\"olaf\",\"stars\":1},{\"name\":\"galio\",\"stars\":1},{\"name\":\"ie\",\"at\":\"2-1\"}]}",
+      "prediction": {
+        "level": 7,
+        "gold": 20,
+        "stage": "3-5",
+        "set": [
+          {
+            "name": "draven",
+            "stars": 2
+          },
+          {
+            "name": "illaoi",
+            "stars": 2
+          },
+          {
+            "name": "kai'sa",
+            "stars": 2
+          },
+          {
+            "name": "braum",
+            "stars": 2
+          },
+          {
+            "name": "olaf",
+            "stars": 1
+          },
+          {
+            "name": "galio",
+            "stars": 1
+          },
+          {
+            "name": "ie",
+            "at": "2-1"
+          }
+        ]
+      },
+      "exact": false,
+      "exactVerbatim": false
+    },
+    {
+      "id": "r2063",
+      "text": "I'm on a 6 win-streak at level 7 on 4-1 with 52 gold and I just need one more rock or trickshot star level for the vayne unlock, so I'm leveling to 8 and rolling here",
+      "gold": {
+        "level": 7,
+        "gold": 52,
+        "stage": "4-1"
+      },
+      "output": "{\"level\":8,\"gold\":52,\"stage\":\"4-1\",\"set\":[{\"name\":\"rock\"}]}",
+      "prediction": {
+        "level": 8,
+        "gold": 52,
+        "stage": "4-1",
+        "set": [
+          {
+            "name": "rock"
+          }
+        ]
+      },
+      "exact": false,
+      "exactVerbatim": false
+    },
+    {
+      "id": "r2064",
+      "text": "I'm level 8 0 gold on 4-2 after rolling down and hit thresh 2, jhin 1, katarina 2, nasus 2, renata 1, samira 2 with a deathblade on jhin, I'm 55 HP so I'll stay 8 and econ back up",
+      "gold": {
+        "level": 8,
+        "gold": 0,
+        "hp": 55,
+        "stage": "4-2",
+        "set": [
+          {
+            "name": "deathblade"
+          }
+        ],
+        "add": [
+          {
+            "name": "thresh",
+            "stars": 2
+          },
+          {
+            "name": "jhin",
+            "stars": 1
+          },
+          {
+            "name": "katarina",
+            "stars": 2
+          },
+          {
+            "name": "nasus",
+            "stars": 2
+          },
+          {
+            "name": "renata",
+            "stars": 1
+          },
+          {
+            "name": "samira",
+            "stars": 2
+          }
+        ]
+      },
+      "output": "{\"level\":8,\"gold\":0,\"hp\":55,\"stage\":\"4-2\",\"set\":[{\"name\":\"jhin\",\"stars\":1},{\"name\":\"katarina\",\"stars\":2},{\"name\":\"nasus\",\"stars\":2},{\"name\":\"renata\",\"stars\":1},{\"name\":\"samira\",\"stars\":2},{\"name\":\"deathblade\",\"at\":\"4-2\"}],\"add\":[{\"name\":\"thresh\",\"stars\":2}]}",
+      "prediction": {
+        "level": 8,
+        "gold": 0,
+        "hp": 55,
+        "stage": "4-2",
+        "set": [
+          {
+            "name": "jhin",
+            "stars": 1
+          },
+          {
+            "name": "katarina",
+            "stars": 2
+          },
+          {
+            "name": "nasus",
+            "stars": 2
+          },
+          {
+            "name": "renata",
+            "stars": 1
+          },
+          {
+            "name": "samira",
+            "stars": 2
+          },
+          {
+            "name": "deathblade",
+            "at": "4-2"
+          }
+        ],
+        "add": [
+          {
+            "name": "thresh",
+            "stars": 2
+          }
+        ]
+      },
+      "exact": false,
+      "exactVerbatim": false
+    },
+    {
+      "id": "r2067",
+      "text": "I'm 3-2 level 6 30 gold with zoe 2, taric 2, ashe 1, renekton 1, syndra 1 and a shojin on zoe, I'm only one beach pop away from unlocking zac on 7",
+      "gold": {
+        "level": 6,
+        "gold": 30,
+        "stage": "3-2",
+        "set": [
+          {
+            "name": "zoe",
+            "stars": 2
+          },
+          {
+            "name": "taric",
+            "stars": 2
+          },
+          {
+            "name": "ashe",
+            "stars": 1
+          },
+          {
+            "name": "renekton",
+            "stars": 1
+          },
+          {
+            "name": "syndra",
+            "stars": 1
+          },
+          {
+            "name": "shojin"
+          }
+        ]
+      },
+      "output": "{\"level\":6,\"gold\":30,\"stage\":\"3-2\",\"set\":[{\"name\":\"zoe\",\"stars\":2},{\"name\":\"taric\",\"stars\":2},{\"name\":\"ashe\",\"stars\":1},{\"name\":\"renekton\",\"stars\":1},{\"name\":\"syndra\",\"stars\":1},{\"name\":\"shojin\",\"at\":\"3-2\"}]}",
+      "prediction": {
+        "level": 6,
+        "gold": 30,
+        "stage": "3-2",
+        "set": [
+          {
+            "name": "zoe",
+            "stars": 2
+          },
+          {
+            "name": "taric",
+            "stars": 2
+          },
+          {
+            "name": "ashe",
+            "stars": 1
+          },
+          {
+            "name": "renekton",
+            "stars": 1
+          },
+          {
+            "name": "syndra",
+            "stars": 1
+          },
+          {
+            "name": "shojin",
+            "at": "3-2"
+          }
+        ]
+      },
+      "exact": false,
+      "exactVerbatim": false
+    },
+    {
+      "id": "r2070",
+      "text": "I'm on a 4 loss streak with 63 HP level 6 on 3-3, my board is camille 2, jax 2, qiyana 1, renekton 2, sett 1 with a bt on camille and open glove sword, should I level here or keep streaking",
+      "gold": {
+        "level": 6,
+        "hp": 63,
+        "stage": "3-3",
+        "clear": [
+          "board"
+        ],
+        "set": [
+          {
+            "name": "camille",
+            "stars": 2
+          },
+          {
+            "name": "jax",
+            "stars": 2
+          },
+          {
+            "name": "qiyana",
+            "stars": 1
+          },
+          {
+            "name": "renekton",
+            "stars": 2
+          },
+          {
+            "name": "sett",
+            "stars": 1
+          },
+          {
+            "name": "bt"
+          },
+          {
+            "name": "glove"
+          },
+          {
+            "name": "sword"
+          }
+        ]
+      },
+      "output": "{\"level\":6,\"hp\":63,\"stage\":\"3-3\",\"clear\":[\"board\"],\"set\":[{\"name\":\"camille\",\"stars\":2},{\"name\":\"jax\",\"stars\":2},{\"name\":\"qiyana\",\"stars\":1},{\"name\":\"renekton\",\"stars\":2},{\"name\":\"sett\",\"stars\":1},{\"name\":\"bt\",\"at\":\"2-1\"},{\"name\":\"glove\"},{\"name\":\"sword\"}]}",
+      "prediction": {
+        "level": 6,
+        "hp": 63,
+        "stage": "3-3",
+        "clear": [
+          "board"
+        ],
+        "set": [
+          {
+            "name": "camille",
+            "stars": 2
+          },
+          {
+            "name": "jax",
+            "stars": 2
+          },
+          {
+            "name": "qiyana",
+            "stars": 1
+          },
+          {
+            "name": "renekton",
+            "stars": 2
+          },
+          {
+            "name": "sett",
+            "stars": 1
+          },
+          {
+            "name": "bt",
+            "at": "2-1"
+          },
+          {
+            "name": "glove"
+          },
+          {
+            "name": "sword"
+          }
+        ]
+      },
+      "exact": false,
+      "exactVerbatim": false
+    },
+    {
+      "id": "r2071",
+      "text": "I just unlocked alune on 4-1 from my heartsteel and prodigy units, I'm level 8 60 gold with kayn 2, sett 2, ezreal 2, k'sante 1, neeko 2, so I'm rolling for alune 2 to unlock aphelios",
+      "gold": {
+        "level": 8,
+        "gold": 60,
+        "stage": "4-1",
+        "set": [
+          {
+            "name": "alune"
+          },
+          {
+            "name": "kayn",
+            "stars": 2
+          },
+          {
+            "name": "sett",
+            "stars": 2
+          },
+          {
+            "name": "ezreal",
+            "stars": 2
+          },
+          {
+            "name": "k'sante",
+            "stars": 1
+          },
+          {
+            "name": "neeko",
+            "stars": 2
+          }
+        ]
+      },
+      "output": "{\"level\":8,\"gold\":60,\"set\":[{\"name\":\"heartsteel\"},{\"name\":\"prodigy\"},{\"name\":\"kayn\",\"stars\":2},{\"name\":\"sett\",\"stars\":2},{\"name\":\"ezreal\",\"stars\":2},{\"name\":\"k'sante\",\"stars\":1},{\"name\":\"neeko\",\"stars\":2}],\"add\":[{\"name\":\"alune\",\"at\":\"4-2\"}]}",
+      "prediction": {
+        "level": 8,
+        "gold": 60,
+        "set": [
+          {
+            "name": "heartsteel"
+          },
+          {
+            "name": "prodigy"
+          },
+          {
+            "name": "kayn",
+            "stars": 2
+          },
+          {
+            "name": "sett",
+            "stars": 2
+          },
+          {
+            "name": "ezreal",
+            "stars": 2
+          },
+          {
+            "name": "k'sante",
+            "stars": 1
+          },
+          {
+            "name": "neeko",
+            "stars": 2
+          }
+        ],
+        "add": [
+          {
+            "name": "alune",
+            "at": "4-2"
+          }
+        ]
+      },
+      "exact": false,
+      "exactVerbatim": false
+    },
+    {
+      "id": "r2072",
+      "text": "It's 3-2 and I'm level 6 40 gold with ziggs 2 holding a guinsoo, yunara 2, lucian 1, kennen 2, sett 2, but my 3-2 augment choices are all AP so I'm thinking playing Kayle from here",
+      "gold": {
+        "level": 6,
+        "gold": 40,
+        "stage": "3-2",
+        "set": [
+          {
+            "name": "ziggs",
+            "stars": 2
+          },
+          {
+            "name": "guinsoo"
+          },
+          {
+            "name": "yunara",
+            "stars": 2
+          },
+          {
+            "name": "lucian",
+            "stars": 1
+          },
+          {
+            "name": "kennen",
+            "stars": 2
+          },
+          {
+            "name": "sett",
+            "stars": 2
+          }
+        ]
+      },
+      "output": "{\"level\":6,\"gold\":40,\"stage\":\"3-2\",\"set\":[{\"name\":\"ziggs\",\"stars\":2},{\"name\":\"yunara\",\"stars\":2},{\"name\":\"lucian\",\"stars\":1},{\"name\":\"kennen\",\"stars\":2},{\"name\":\"sett\",\"stars\":2}]}",
+      "prediction": {
+        "level": 6,
+        "gold": 40,
+        "stage": "3-2",
+        "set": [
+          {
+            "name": "ziggs",
+            "stars": 2
+          },
+          {
+            "name": "yunara",
+            "stars": 2
+          },
+          {
+            "name": "lucian",
+            "stars": 1
+          },
+          {
+            "name": "kennen",
+            "stars": 2
+          },
+          {
+            "name": "sett",
+            "stars": 2
+          }
+        ]
+      },
+      "exact": false,
+      "exactVerbatim": false
+    },
+    {
+      "id": "r2073",
+      "text": "I'm level 9 on 5-1 with 40 HP and 30 gold, board is jinx 2, yuumi 2, galio 2, annie 2, tibbers 1, mel 1, braum 1, lucian 1, gwen 1, rolling for gwen 2 or a 5 cost upgrade",
+      "gold": {
+        "level": 9,
+        "gold": 30,
+        "hp": 40,
+        "stage": "5-1",
+        "clear": [
+          "board"
+        ],
+        "set": [
+          {
+            "name": "jinx",
+            "stars": 2
+          },
+          {
+            "name": "yuumi",
+            "stars": 2
+          },
+          {
+            "name": "galio",
+            "stars": 2
+          },
+          {
+            "name": "annie",
+            "stars": 2
+          },
+          {
+            "name": "tibbers",
+            "stars": 1
+          },
+          {
+            "name": "mel",
+            "stars": 1
+          },
+          {
+            "name": "braum",
+            "stars": 1
+          },
+          {
+            "name": "lucian",
+            "stars": 1
+          },
+          {
+            "name": "gwen",
+            "stars": 1
+          }
+        ]
+      },
+      "output": "{\"level\":9,\"gold\":30,\"hp\":40,\"clear\":[\"board\"],\"set\":[{\"name\":\"jinx\",\"stars\":2},{\"name\":\"yuumi\",\"stars\":2},{\"name\":\"galio\",\"stars\":2},{\"name\":\"annie\",\"stars\":2},{\"name\":\"tibbers\",\"stars\":1},{\"name\":\"mel\",\"stars\":1},{\"name\":\"braum\",\"stars\":1},{\"name\":\"lucian\",\"stars\":1},{\"name\":\"gwen\",\"stars\":1}]}",
+      "prediction": {
+        "level": 9,
+        "gold": 30,
+        "hp": 40,
+        "clear": [
+          "board"
+        ],
+        "set": [
+          {
+            "name": "jinx",
+            "stars": 2
+          },
+          {
+            "name": "yuumi",
+            "stars": 2
+          },
+          {
+            "name": "galio",
+            "stars": 2
+          },
+          {
+            "name": "annie",
+            "stars": 2
+          },
+          {
+            "name": "tibbers",
+            "stars": 1
+          },
+          {
+            "name": "mel",
+            "stars": 1
+          },
+          {
+            "name": "braum",
+            "stars": 1
+          },
+          {
+            "name": "lucian",
+            "stars": 1
+          },
+          {
+            "name": "gwen",
+            "stars": 1
+          }
+        ]
+      },
+      "exact": false,
+      "exactVerbatim": false
+    },
+    {
+      "id": "r2074",
+      "text": "I played gu feng in the early game with xayah from the shop and I'm at 22000 damage on 3-6 level 7, so wukong should unlock next round and I'm saving my items for him",
+      "gold": {
+        "level": 7,
+        "stage": "3-6",
+        "set": [
+          {
+            "name": "xayah"
+          }
+        ]
+      },
+      "output": "{\"level\":7,\"stage\":\"3-6\",\"set\":[{\"name\":\"xayah\"}],\"add\":[{\"name\":\"gu feng\"}]}",
+      "prediction": {
+        "level": 7,
+        "stage": "3-6",
+        "set": [
+          {
+            "name": "xayah"
+          }
+        ],
+        "add": [
+          {
+            "name": "gu feng"
+          }
+        ]
+      },
+      "exact": false,
+      "exactVerbatim": false
+    },
+    {
+      "id": "r2075",
+      "text": "I'm level 7 on 4-1 with 35 HP and 45 gold, board is kai'sa 2, draven 1, senna 2, lucian 2, sett 2, olaf 2, kennen 1 with guinsoo and ie on kai'sa, should I go 8 or roll on 7",
+      "gold": {
+        "level": 7,
+        "gold": 45,
+        "hp": 35,
+        "stage": "4-1",
+        "clear": [
+          "board"
+        ],
+        "set": [
+          {
+            "name": "kai'sa",
+            "stars": 2
+          },
+          {
+            "name": "draven",
+            "stars": 1
+          },
+          {
+            "name": "senna",
+            "stars": 2
+          },
+          {
+            "name": "lucian",
+            "stars": 2
+          },
+          {
+            "name": "sett",
+            "stars": 2
+          },
+          {
+            "name": "olaf",
+            "stars": 2
+          },
+          {
+            "name": "kennen",
+            "stars": 1
+          },
+          {
+            "name": "guinsoo"
+          },
+          {
+            "name": "ie"
+          }
+        ]
+      },
+      "output": "{\"level\":7,\"gold\":45,\"hp\":35,\"clear\":[\"board\"],\"set\":[{\"name\":\"kai'sa\",\"stars\":2},{\"name\":\"draven\",\"stars\":1},{\"name\":\"senna\",\"stars\":2},{\"name\":\"lucian\",\"stars\":2},{\"name\":\"sett\",\"stars\":2},{\"name\":\"olaf\",\"stars\":2},{\"name\":\"kennen\",\"stars\":1},{\"name\":\"guinsoo\"},{\"name\":\"ie\",\"at\":\"2-1\"}]}",
+      "prediction": {
+        "level": 7,
+        "gold": 45,
+        "hp": 35,
+        "clear": [
+          "board"
+        ],
+        "set": [
+          {
+            "name": "kai'sa",
+            "stars": 2
+          },
+          {
+            "name": "draven",
+            "stars": 1
+          },
+          {
+            "name": "senna",
+            "stars": 2
+          },
+          {
+            "name": "lucian",
+            "stars": 2
+          },
+          {
+            "name": "sett",
+            "stars": 2
+          },
+          {
+            "name": "olaf",
+            "stars": 2
+          },
+          {
+            "name": "kennen",
+            "stars": 1
+          },
+          {
+            "name": "guinsoo"
+          },
+          {
+            "name": "ie",
+            "at": "2-1"
+          }
+        ]
+      },
+      "exact": false,
+      "exactVerbatim": false
+    },
+    {
+      "id": "r2076",
+      "text": "I'm going to try to unlock vladimir so I'm level 8 on 4-3 with only braum in the 2 front rows and all my carries in the back, 30 gold and 60 HP so I can afford the loss",
+      "gold": {
+        "level": 8,
+        "gold": 30,
+        "hp": 60,
+        "stage": "4-3",
+        "set": [
+          {
+            "name": "braum"
+          }
+        ]
+      },
+      "output": "{\"level\":8,\"gold\":30,\"hp\":60,\"stage\":\"4-3\",\"clear\":[\"board\"],\"set\":[{\"name\":\"braum\",\"count\":2}]}",
+      "prediction": {
+        "level": 8,
+        "gold": 30,
+        "hp": 60,
+        "stage": "4-3",
+        "clear": [
+          "board"
+        ],
+        "set": [
+          {
+            "name": "braum",
+            "count": 2
+          }
+        ]
+      },
+      "exact": false,
+      "exactVerbatim": false
+    }
+  ]
+}
