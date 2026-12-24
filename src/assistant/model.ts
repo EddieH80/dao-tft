@@ -59,14 +59,14 @@ export const MODEL: AssistantModel = {
       {
         testSet: "Set 18 messages (real)",
         messages: 162,
-        exactMatch: "about 68%",
-        note: "whole message exactly right, in this browser setup (WebLLM, 2026-12-23)",
+        exactMatch: "about 69%",
+        note: "whole message exactly right, through the app in the browser, quick-bar routing included (2026-12-24)",
       },
       {
         testSet: "Set 19 messages (real-2)",
         messages: 76,
-        exactMatch: "about 25%",
-        note: "whole message exactly right; about 80% of individual details right (Colab, 2026-12-23). Small set: roughly ±10 points",
+        exactMatch: "about 20%",
+        note: "whole message exactly right; about 75% of individual details right, through the app in the browser (2026-12-24). Small set: roughly ±10 points",
       },
     ],
   },
