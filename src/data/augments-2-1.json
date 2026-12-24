@@ -1,7 +1,7 @@
 {
   "patch": "19.2",
   "source": "https://tactics.tools/info/augments",
-  "checkedAt": "2026-12-22",
+  "checkedAt": "2026-12-24",
   "note": "Augments that can be offered at the 2-1 selection (from tactics.tools; npm run fetch-tactics-set).",
   "augments": [
     {

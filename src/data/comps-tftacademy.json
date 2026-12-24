@@ -1,7 +1,7 @@
 {
   "source": "https://tftacademy.com/tierlist/comps",
   "patch": "19.2b",
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-24",
   "comps": [
     {
       "slug": "renegade-reroll",
@@ -151,7 +151,7 @@
     {
       "slug": "draven-kaisa",
       "name": "Draven Kai'Sa",
-      "tier": "A",
+      "tier": "S",
       "style": "reroll-3",
       "summary": "A 3-Cost Reroll comp carried by Draven and Kai'Sa, with Braum tanking.",
       "playWhen": [
@@ -257,6 +257,14 @@
       "frontlineAlternatives": [],
       "keyItems": [
         {
+          "item": "DA_Artifact_GoldCollector",
+          "unit": "DA_Draven19"
+        },
+        {
+          "item": "DA_Artifact_SilvermereDawn",
+          "unit": "DA_Draven19"
+        },
+        {
           "item": "DA_Artifact_TitanicHydra",
           "unit": "DA_KaiSa19"
         },
@@ -267,25 +275,17 @@
         {
           "item": "DA_IllBeats19_Emblem",
           "unit": "DA_KaiSa19"
-        },
-        {
-          "item": "DA_Artifact_GoldCollector",
-          "unit": "DA_Draven19"
-        },
-        {
-          "item": "DA_Artifact_SilvermereDawn",
-          "unit": "DA_Draven19"
         }
       ],
       "academyAugments": [
-        "da_swordsmith1",
+        "da_allthatshimmers",
+        "da_shimmerscaleessence",
         "da_swordoverflow",
         "da_champdeliveryplus",
         "da_focusedfire",
         "da_soloplate",
-        "da_allthatshimmers",
         "da_legionofthrees",
-        "da_shimmerscaleessence"
+        "da_livingforge"
       ]
     },
     {
@@ -412,9 +412,9 @@
         "da_forgedinstrength",
         "da_heroicgrabbag",
         "da_submittothepit",
-        "da_statsonstats",
-        "da_statsonstatsii",
-        "da_boxinglessons"
+        "da_boxinglessons",
+        "da_threefourtime",
+        "da_cookingpot"
       ]
     },
     {
@@ -1062,27 +1062,22 @@
           "weight": 3
         },
         {
-          "item": "DA_WarmogsArmor",
-          "unit": "DA_KSante19",
-          "weight": 2
-        },
-        {
           "item": "DA_ProtectorsVow",
           "unit": "DA_KSante19",
           "weight": 2
         },
         {
-          "item": "DA_SpiritVisage",
+          "item": "DA_Evenshroud",
           "unit": "DA_KSante19",
           "weight": 2
         },
         {
-          "item": "DA_Morellonomicon",
-          "unit": "DA_Yone19",
+          "item": "DA_SunfireCape",
+          "unit": "DA_KSante19",
           "weight": 2
         },
         {
-          "item": "DA_LastWhisper",
+          "item": "DA_ThiefsGloves",
           "unit": "DA_Yone19",
           "weight": 2
         },
@@ -1120,7 +1115,7 @@
       "stages": [
         {
           "stage": "Stage 2",
-          "tip": "Play around a win streak Hearsteel opener with Kayn / Ezreal holding items. Try not to overgreed damage items because we want 2x tank item sets."
+          "tip": "Play around a win streak Hearsteel opener with Kayn / Ezreal holding items. Try not to overgreed carry items because we want 2 full tank item sets."
         },
         {
           "stage": "Stage 3",
@@ -1148,9 +1143,9 @@
         "da_tacticianskitchen",
         "da_royalties",
         "da_verticalityii",
-        "da_advancedloanplus",
-        "da_advancedloan",
-        "da_slammin"
+        "da_slammin",
+        "da_beltoverflow",
+        "da_18_fourcing"
       ]
     },
     {
@@ -1927,9 +1922,128 @@
       ]
     },
     {
+      "slug": "malzahar-prodigy",
+      "name": "Malzahar Prodigy",
+      "tier": "B",
+      "style": "reroll-3",
+      "summary": "A 3-Cost Reroll comp carried by Malzahar, with Amumu tanking.",
+      "playWhen": [
+        "You find early copies of Malzahar and can slow roll at level 7",
+        "You have components for Rabadon's Deathcap"
+      ],
+      "carries": [
+        "DA_Malzahar19"
+      ],
+      "frontline": [
+        "DA_Amumu19"
+      ],
+      "endBoard": [
+        "DA_Neeko19",
+        "DA_Lux19",
+        "DA_Braum19",
+        "DA_Ekko19",
+        "DA_Amumu19",
+        "DA_Malzahar19",
+        "DA_Alune19",
+        "DA_DrMundo19"
+      ],
+      "targetItems": [
+        {
+          "item": "DA_RabadonsDeathcap",
+          "unit": "DA_Malzahar19",
+          "weight": 3
+        },
+        {
+          "item": "DA_JeweledGauntlet",
+          "unit": "DA_Malzahar19",
+          "weight": 3
+        },
+        {
+          "item": "DA_StrikersFlail",
+          "unit": "DA_Malzahar19",
+          "weight": 3
+        },
+        {
+          "item": "DA_GargoyleStoneplate",
+          "unit": "DA_Amumu19",
+          "weight": 2
+        },
+        {
+          "item": "DA_SpiritVisage",
+          "unit": "DA_Amumu19",
+          "weight": 2
+        },
+        {
+          "item": "DA_WarmogsArmor",
+          "unit": "DA_Amumu19",
+          "weight": 2
+        },
+        {
+          "item": "DA_Morellonomicon",
+          "unit": "DA_Alune19",
+          "weight": 2
+        },
+        {
+          "item": "DA_BlueBuff",
+          "unit": "DA_Alune19",
+          "weight": 2
+        },
+        {
+          "item": "TFT_Emblem_CHANGEME",
+          "unit": "DA_Amumu19",
+          "weight": 1
+        }
+      ],
+      "opener": {
+        "units": [
+          "DA_Kennen19",
+          "DA_Neeko19",
+          "DA_Lillia19",
+          "DA_Malzahar19"
+        ],
+        "note": "Ideally play around a Malzahar opener that can win streak."
+      },
+      "slams": [],
+      "stages": [
+        {
+          "stage": "Stage 2",
+          "tip": "Ideally play around a Malzahar opener that can win streak. This composition is very Rod hungry so take Rod augments / carousels."
+        },
+        {
+          "stage": "Stage 3",
+          "tip": "Add more Prodigy and frontline as you go. Finish Malzahar items by end of stage. If you are very rich, you can level to 7 early on 3-5 and roll for upgrades."
+        },
+        {
+          "stage": "Stage 4",
+          "tip": "Aim to have Malazahar 2 and upgraded frontline tank 2* by 4-1. Then econ up and slow roll for 3*. Once you finish, push levels for Managers or Baron Nashor."
+        }
+      ],
+      "frontlineAlternatives": [],
+      "keyItems": [
+        {
+          "item": "TFT_Emblem_CHANGEME",
+          "unit": "DA_Amumu19"
+        },
+        {
+          "item": "DA_Artifact_EternalPact",
+          "unit": "DA_Malzahar19"
+        }
+      ],
+      "academyAugments": [
+        "da_staffsmith1",
+        "da_staffsmith",
+        "da_cookingpot",
+        "da_deadliercaps",
+        "da_wandoverflow",
+        "da_chaliceofpoweraugment",
+        "da_soloplate",
+        "da_heroicgrabbagplusplus"
+      ]
+    },
+    {
       "slug": "k-da-re-roll",
       "name": "K/DA RE/ROLL",
-      "tier": "B",
+      "tier": "C",
       "style": "reroll-1",
       "summary": "A 1-Cost Reroll comp carried by Evelynn and Seraphine, with Gragas tanking.",
       "playWhen": [
@@ -2047,125 +2161,6 @@
         "da_staffsmith",
         "da_staffsmith1",
         "da_noscoutnopivot"
-      ]
-    },
-    {
-      "slug": "malzahar-prodigy",
-      "name": "Malzahar Prodigy",
-      "tier": "B",
-      "style": "reroll-3",
-      "summary": "A 3-Cost Reroll comp carried by Malzahar, with Amumu tanking.",
-      "playWhen": [
-        "You find early copies of Malzahar and can slow roll at level 7",
-        "You have components for Rabadon's Deathcap"
-      ],
-      "carries": [
-        "DA_Malzahar19"
-      ],
-      "frontline": [
-        "DA_Amumu19"
-      ],
-      "endBoard": [
-        "DA_Neeko19",
-        "DA_Lux19",
-        "DA_Braum19",
-        "DA_Ekko19",
-        "DA_Amumu19",
-        "DA_Malzahar19",
-        "DA_Alune19",
-        "DA_DrMundo19"
-      ],
-      "targetItems": [
-        {
-          "item": "DA_RabadonsDeathcap",
-          "unit": "DA_Malzahar19",
-          "weight": 3
-        },
-        {
-          "item": "DA_JeweledGauntlet",
-          "unit": "DA_Malzahar19",
-          "weight": 3
-        },
-        {
-          "item": "DA_StrikersFlail",
-          "unit": "DA_Malzahar19",
-          "weight": 3
-        },
-        {
-          "item": "DA_GargoyleStoneplate",
-          "unit": "DA_Amumu19",
-          "weight": 2
-        },
-        {
-          "item": "DA_SpiritVisage",
-          "unit": "DA_Amumu19",
-          "weight": 2
-        },
-        {
-          "item": "DA_WarmogsArmor",
-          "unit": "DA_Amumu19",
-          "weight": 2
-        },
-        {
-          "item": "DA_Morellonomicon",
-          "unit": "DA_Alune19",
-          "weight": 2
-        },
-        {
-          "item": "DA_BlueBuff",
-          "unit": "DA_Alune19",
-          "weight": 2
-        },
-        {
-          "item": "TFT_Emblem_CHANGEME",
-          "unit": "DA_Amumu19",
-          "weight": 1
-        }
-      ],
-      "opener": {
-        "units": [
-          "DA_Kennen19",
-          "DA_Neeko19",
-          "DA_Lillia19",
-          "DA_Malzahar19"
-        ],
-        "note": "Ideally play around a Malzahar opener that can win streak."
-      },
-      "slams": [],
-      "stages": [
-        {
-          "stage": "Stage 2",
-          "tip": "Ideally play around a Malzahar opener that can win streak. This composition is very Rod hungry so take Rod augments / carousels."
-        },
-        {
-          "stage": "Stage 3",
-          "tip": "Add more Prodigy and frontline as you go. Finish Malzahar items by end of stage. If you are very rich, you can level to 7 early on 3-5 and roll for upgrades."
-        },
-        {
-          "stage": "Stage 4",
-          "tip": "Aim to have Malazahar 2 and upgraded frontline tank 2* by 4-1. Then econ up and slow roll for 3*. Once you finish, push levels for Managers or Baron Nashor."
-        }
-      ],
-      "frontlineAlternatives": [],
-      "keyItems": [
-        {
-          "item": "TFT_Emblem_CHANGEME",
-          "unit": "DA_Amumu19"
-        },
-        {
-          "item": "DA_Artifact_EternalPact",
-          "unit": "DA_Malzahar19"
-        }
-      ],
-      "academyAugments": [
-        "da_staffsmith1",
-        "da_staffsmith",
-        "da_cookingpot",
-        "da_deadliercaps",
-        "da_wandoverflow",
-        "da_chaliceofpoweraugment",
-        "da_soloplate",
-        "da_heroicgrabbagplusplus"
       ]
     },
     {
@@ -2542,8 +2537,8 @@
       "opener": {
         "units": [
           "DA_Kobuko19",
-          "DA_Ziggs19",
           "DA_Zoe19",
+          "DA_Ziggs19",
           "DA_Renekton19"
         ],
         "note": "Open early Collab and play for a win streak."
@@ -2681,109 +2676,126 @@
       ]
     },
     {
-      "slug": "hyperpop-reroll",
-      "name": "Hyperpop Reroll",
+      "slug": "ap-juggs",
+      "name": "AP Juggs",
       "tier": "C",
-      "style": "reroll-1",
-      "summary": "A 1-Cost Reroll comp carried by Ziggs and Seraphine, with Kobuko tanking.",
+      "style": "fast-8",
+      "summary": "A 4-Cost Fast 8 comp carried by Yuumi and Taliyah, with Zac tanking.",
       "playWhen": [
-        "You find early copies of Ziggs and can slow roll at level 5 or 6",
-        "You have components for Guinsoo's Rageblade"
+        "You can reach level 8 on time with enough gold to roll for Yuumi",
+        "You have components for Archangel's Staff"
       ],
       "carries": [
-        "DA_Ziggs19",
-        "DA_Seraphine19_Indie"
+        "DA_Yuumi19",
+        "DA_Taliyah19"
       ],
       "frontline": [
-        "DA_Kobuko19",
-        "DA_Swain19"
+        "DA_Annie19",
+        "DA_Braum19",
+        "DA_Yorick19",
+        "DA_Zac19"
       ],
       "endBoard": [
-        "DA_Kobuko19",
-        "DA_Ziggs19",
-        "DA_Tristana19",
-        "DA_Seraphine19_Indie",
-        "DA_Teemo19",
-        "DA_Lulu19",
-        "DA_Swain19"
+        "DA_Taric19",
+        "DA_Annie19",
+        "DA_Braum19",
+        "DA_Ekko19",
+        "DA_Yorick19",
+        "DA_Yuumi19",
+        "DA_Zac19",
+        "DA_Taliyah19"
       ],
       "targetItems": [
         {
-          "item": "DA_GuinsoosRageblade",
-          "unit": "DA_Ziggs19",
+          "item": "DA_ArchangelsStaff",
+          "unit": "DA_Yuumi19",
           "weight": 3
         },
         {
-          "item": "DA_JeweledGauntlet",
-          "unit": "DA_Ziggs19",
+          "item": "DA_BlueBuff",
+          "unit": "DA_Yuumi19",
           "weight": 3
         },
         {
-          "item": "DA_StrikersFlail",
-          "unit": "DA_Ziggs19",
+          "item": "DA_HextechGunblade",
+          "unit": "DA_Yuumi19",
           "weight": 3
         },
         {
           "item": "DA_GargoyleStoneplate",
-          "unit": "DA_Kobuko19",
+          "unit": "DA_Zac19",
+          "weight": 2
+        },
+        {
+          "item": "DA_IonicSpark",
+          "unit": "DA_Zac19",
           "weight": 2
         },
         {
           "item": "DA_SpiritVisage",
-          "unit": "DA_Kobuko19",
-          "weight": 2
-        },
-        {
-          "item": "DA_VoidStaff",
-          "unit": "DA_Seraphine19_Indie",
-          "weight": 2
-        },
-        {
-          "item": "DA_Morellonomicon",
-          "unit": "DA_Seraphine19_Indie",
+          "unit": "DA_Zac19",
           "weight": 2
         },
         {
           "item": "DA_SpearOfShojin",
-          "unit": "DA_Seraphine19_Indie",
+          "unit": "DA_Taliyah19",
+          "weight": 2
+        },
+        {
+          "item": "DA_JeweledGauntlet",
+          "unit": "DA_Taliyah19",
+          "weight": 2
+        },
+        {
+          "item": "DA_StrikersFlail",
+          "unit": "DA_Taliyah19",
           "weight": 2
         }
       ],
       "opener": {
         "units": [
-          "DA_Ziggs19",
-          "DA_Kobuko19",
-          "DA_Lulu19",
-          "DA_Seraphine19_Indie"
+          "DA_Taric19",
+          "DA_Zoe19",
+          "DA_Annie19",
+          "DA_Renekton19"
         ],
-        "note": "Roll 4 times before Stage 2 carousel to unlock Seraphine and field her."
+        "note": "Open with a strong AP opener, preferably around Juggernauts and Beach Pop."
       },
       "slams": [],
       "stages": [
         {
           "stage": "Stage 2",
-          "tip": "Roll 4 times before Stage 2 carousel to unlock Seraphine and field her. Always field max Hyperpop to generate hype. Slam Ziggs / Kobuko items."
+          "tip": "Open with a strong AP opener, preferably around Juggernauts and Beach Pop. Slam generic AP items and Tank items for a win streak."
         },
         {
           "stage": "Stage 3",
-          "tip": "Slow roll above 50g on level 5 for Ziggs, Kobuko, Seraphine, and Lulu. Finish 3 items Ziggs and Kobuko."
+          "tip": "Ideally start holding more Juggernauts to pair with the Beach Pop opener. If ahead, unlock level to 7 early to unlock Zac."
         },
         {
           "stage": "Stage 4",
-          "tip": "Finish your 4th 3* and start leveling for more frontline. Level up for Choreographer or Arcanist. Teemo 2 with items caps your board."
+          "tip": "Level and roll for 6 Juggernauts + Yuumi. You can push 9 when you hit upgraded item holders. Leftover AP on Taliyah."
         }
       ],
       "frontlineAlternatives": [],
-      "keyItems": [],
+      "keyItems": [
+        {
+          "item": "DA_Artifact_BlightingJewel",
+          "unit": "DA_Yuumi19"
+        },
+        {
+          "item": "DA_Artifact_LichBane",
+          "unit": "DA_Yuumi19"
+        }
+      ],
       "academyAugments": [
-        "da_glitterbomb19_rerollexe",
-        "da_casterapprentice",
-        "da_prismaticticket",
-        "da_staffsmith1",
+        "da_boxinglessons",
+        "da_gildedsteel",
+        "da_bodyguardtraining",
+        "da_seraphimsstaff",
         "da_staffsmith",
-        "da_soloplate",
-        "da_earlylearnings",
-        "da_noscoutnopivot"
+        "da_ascension",
+        "da_holdtheline",
+        "da_cyberneticuplink_gold"
       ]
     },
     {
@@ -2903,6 +2915,112 @@
         "da_baronslair",
         "da_19_choreographercrown",
         "da_calculatedloss"
+      ]
+    },
+    {
+      "slug": "hyperpop-reroll",
+      "name": "Hyperpop Reroll",
+      "tier": "C",
+      "style": "reroll-1",
+      "summary": "A 1-Cost Reroll comp carried by Ziggs and Seraphine, with Kobuko tanking.",
+      "playWhen": [
+        "You find early copies of Ziggs and can slow roll at level 5 or 6",
+        "You have components for Guinsoo's Rageblade"
+      ],
+      "carries": [
+        "DA_Ziggs19",
+        "DA_Seraphine19_Indie"
+      ],
+      "frontline": [
+        "DA_Kobuko19",
+        "DA_Swain19"
+      ],
+      "endBoard": [
+        "DA_Kobuko19",
+        "DA_Ziggs19",
+        "DA_Tristana19",
+        "DA_Seraphine19_Indie",
+        "DA_Teemo19",
+        "DA_Lulu19",
+        "DA_Swain19"
+      ],
+      "targetItems": [
+        {
+          "item": "DA_GuinsoosRageblade",
+          "unit": "DA_Ziggs19",
+          "weight": 3
+        },
+        {
+          "item": "DA_JeweledGauntlet",
+          "unit": "DA_Ziggs19",
+          "weight": 3
+        },
+        {
+          "item": "DA_StrikersFlail",
+          "unit": "DA_Ziggs19",
+          "weight": 3
+        },
+        {
+          "item": "DA_GargoyleStoneplate",
+          "unit": "DA_Kobuko19",
+          "weight": 2
+        },
+        {
+          "item": "DA_SpiritVisage",
+          "unit": "DA_Kobuko19",
+          "weight": 2
+        },
+        {
+          "item": "DA_VoidStaff",
+          "unit": "DA_Seraphine19_Indie",
+          "weight": 2
+        },
+        {
+          "item": "DA_Morellonomicon",
+          "unit": "DA_Seraphine19_Indie",
+          "weight": 2
+        },
+        {
+          "item": "DA_SpearOfShojin",
+          "unit": "DA_Seraphine19_Indie",
+          "weight": 2
+        }
+      ],
+      "opener": {
+        "units": [
+          "DA_Ziggs19",
+          "DA_Kobuko19",
+          "DA_Lulu19",
+          "DA_Seraphine19_Indie"
+        ],
+        "note": "Roll 4 times before Stage 2 carousel to unlock Seraphine and field her."
+      },
+      "slams": [],
+      "stages": [
+        {
+          "stage": "Stage 2",
+          "tip": "Roll 4 times before Stage 2 carousel to unlock Seraphine and field her. Always field max Hyperpop to generate hype. Slam Ziggs / Kobuko items."
+        },
+        {
+          "stage": "Stage 3",
+          "tip": "Slow roll above 50g on level 5 for Ziggs, Kobuko, Seraphine, and Lulu. Finish 3 items Ziggs and Kobuko."
+        },
+        {
+          "stage": "Stage 4",
+          "tip": "Finish your 4th 3* and start leveling for more frontline. Level up for Choreographer or Arcanist. Teemo 2 with items caps your board."
+        }
+      ],
+      "frontlineAlternatives": [],
+      "keyItems": [],
+      "academyAugments": [
+        "da_glitterbomb19_rerollexe",
+        "da_casterapprentice",
+        "da_prismaticticket",
+        "da_staffsmith1",
+        "da_staffsmith",
+        "da_soloplate",
+        "da_earlylearnings",
+        "da_noscoutnopivot"
       ]
     },
     {
@@ -4063,10 +4181,11 @@
         "da_speedydoublekill",
         "da_buriedtreasuresiii",
         "da_wandoverflow",
-        "da_thatsthatespresso",
-        "da_sololeveling",
-        "da_backupbows",
-        "da_allthatshimmers"
+        "da_allthatshimmers",
+        "da_heroicgrabbagplusplus",
+        "da_champdeliveryplusplus",
+        "da_staffsmith",
+        "da_portableforge"
       ]
     },
     {
