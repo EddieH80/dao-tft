@@ -339,70 +339,87 @@ export function advanceRound(state: QuickState, model: EconomyModel): QuickState
   return { ...state, stage, gold, goldEstimated: state.goldEstimated || paid };
 }
 
+/**
+ * What one action does to a state: the new state and its chip text, a skip (understood, changes
+ * nothing, doesn't block the rest), or the reason it can't (a string, shown as a red chip).
+ *
+ * The steps below are the quick bar's per-action reducer. `runQuick` applies them word by word, and the
+ * assistant applies a model reply through the same steps (docs/ml-state-contract.md, section 2).
+ */
+export type QuickStepResult = { state: QuickState; text: string } | { skipped: string } | string;
+
+/** `52`, `g52`: sets gold, no longer an estimate. */
+export function goldStep(s: QuickState, value: number): QuickStepResult {
+  if (value > MAX_GOLD) return `Gold ${value} is more than ${MAX_GOLD}`;
+  return { state: { ...s, gold: value, goldEstimated: false }, text: `Gold ${value}` };
+}
+
+/** `h64`: sets HP. */
+export function hpStep(s: QuickState, value: number): QuickStepResult {
+  if (value > MAX_HP) return `HP ${value} is more than ${MAX_HP}`;
+  return { state: { ...s, hp: value }, text: `HP ${value}` };
+}
+
+/** `l7`: sets the level, dropping the last-added units if the board no longer fits. */
+export function levelStep(s: QuickState, value: number, catalog: Catalog): QuickStepResult {
+  if (value < MIN_LEVEL || value > MAX_LEVEL) return `Level ${value} is not ${MIN_LEVEL}-${MAX_LEVEL}`;
+  const { board, stars, dropped } = fitBoard(s.board, s.stars, value, s.items);
+  return { state: { ...s, level: value, board, stars }, text: `Level ${value}` + droppedNote(dropped, catalog) };
+}
+
+/** `4-2`: sets the round, which must be one the economy model knows. */
+export function stageStep(s: QuickState, value: string, model: EconomyModel): QuickStepResult {
+  if (!stageLabels(model).includes(value)) return `No round ${value}`;
+  return { state: { ...s, stage: value }, text: `Round ${value}` };
+}
+
+/** `n`: the next round, with gold projected (`advanceRound`). */
+export function nextStep(s: QuickState, model: EconomyModel): QuickStepResult {
+  const state = advanceRound(s, model);
+  return { state, text: `Next round: ${state.stage}` + (state.gold !== null ? `, ~${state.gold} gold` : "") };
+}
+
 /** Works out what `input` does to `state`, word by word, without changing anything. */
 export function runQuick(input: string, state: QuickState, ctx: QuickContext): QuickResult {
   const line = input.trim().toLowerCase();
   if (line === "u" || line === "undo") return { state, steps: [{ text: "Undo", ok: true }], ok: true, undo: true };
 
   const { catalog, model } = ctx;
-  const stages = new Set(stageLabels(model));
   const steps: QuickStep[] = [];
-  const ok = (text: string) => steps.push({ text, ok: true });
-  const fail = (text: string) => steps.push({ text, ok: false });
-  const skip = (text: string) => steps.push({ text, ok: true, skipped: true });
   let s: QuickState = { ...state };
+  const record = (r: QuickStepResult) => {
+    if (typeof r === "string") steps.push({ text: r, ok: false });
+    else if ("skipped" in r) steps.push({ text: r.skipped, ok: true, skipped: true });
+    else {
+      s = r.state;
+      steps.push({ text: r.text, ok: true });
+    }
+  };
 
   for (const a of parseQuick(input, ctx.lexicon)) {
     switch (a.kind) {
       case "error":
-        fail(a.text);
+        record(a.text);
         break;
       case "gold":
-        if (a.value > MAX_GOLD) fail(`Gold ${a.value} is more than ${MAX_GOLD}`);
-        else {
-          s = { ...s, gold: a.value, goldEstimated: false };
-          ok(`Gold ${a.value}`);
-        }
+        record(goldStep(s, a.value));
         break;
       case "hp":
-        if (a.value > MAX_HP) fail(`HP ${a.value} is more than ${MAX_HP}`);
-        else {
-          s = { ...s, hp: a.value };
-          ok(`HP ${a.value}`);
-        }
+        record(hpStep(s, a.value));
         break;
-      case "level": {
-        if (a.value < MIN_LEVEL || a.value > MAX_LEVEL) {
-          fail(`Level ${a.value} is not ${MIN_LEVEL}-${MAX_LEVEL}`);
-          break;
-        }
-        const { board, stars, dropped } = fitBoard(s.board, s.stars, a.value, s.items);
-        s = { ...s, level: a.value, board, stars };
-        ok(`Level ${a.value}` + droppedNote(dropped, catalog));
+      case "level":
+        record(levelStep(s, a.value, catalog));
         break;
-      }
       case "stage":
-        if (!stages.has(a.value)) fail(`No round ${a.value}`);
-        else {
-          s = { ...s, stage: a.value };
-          ok(`Round ${a.value}`);
-        }
+        record(stageStep(s, a.value, model));
         break;
       case "next":
-        s = advanceRound(s, model);
-        ok(`Next round: ${s.stage}` + (s.gold !== null ? `, ~${s.gold} gold` : ""));
+        record(nextStep(s, model));
         break;
       case "add":
-      case "remove": {
-        const step = change(s, a.kind, a.entry, a.keepComponents, a.stars, ctx);
-        if (typeof step === "string") fail(step);
-        else if ("skipped" in step) skip(step.skipped);
-        else {
-          s = step.state;
-          ok(step.text);
-        }
+      case "remove":
+        record(changeStep(s, a.kind, a.entry, a.keepComponents, a.stars, ctx));
         break;
-      }
     }
   }
   return { state: s, steps, ok: steps.some((x) => !x.skipped) && steps.every((x) => x.ok), undo: false };
@@ -413,14 +430,14 @@ export function runQuick(input: string, state: QuickState, ctx: QuickContext): Q
  * understood but changes nothing, without blocking the rest of the line: an augment the app doesn't
  * track (Blind Box), or one the next selection can't offer (player's call, 2026-12-23).
  */
-function change(
+export function changeStep(
   s: QuickState,
   kind: "add" | "remove",
   e: Entry,
   keepComponents: boolean,
   stars: StarLevel | null,
   ctx: QuickContext,
-): { state: QuickState; text: string } | { skipped: string } | string {
+): QuickStepResult {
   const { catalog } = ctx;
   const add = kind === "add";
   if (stars !== null && e.type !== "unit") return `Only units have a star level (${e.name})`;
