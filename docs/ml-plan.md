@@ -47,7 +47,7 @@ engine decides, stop and raise it.
 | 4. Eval harness and rule-based baseline | Done: `scripts/ml/eval/` (`npm run ml:predict`, `ml:score`, `ml:baseline`), formats in `ml-evals/README.md`, scorer v1; baseline results in `ml-evals/results/`. From 2026-12-22 every test set is pinned to an archived game-data snapshot (`ml-data/snapshots/`), so it keeps its own set's names after the app's data moves on |
 | 5. Base model with prompting | Done: prompt builder `src/assistant/prompt.ts` (prompt-v1, tested), prompt export (`npm run ml:prompts`), Colab runner `scripts/ml/eval/predict_hf.py` (cells in `ml-evals/README.md`). Done 2026-11-19: base model run on Colab and scored. Exact 19.8% on real and 8.9% on synthetic, below `quickbar`; micro F1 24.2% and 37.8% (experiment log) |
 | 6. Fine-tune, error analysis, iterate | In progress (pass bar in the decision log, 2026-11-22): pipeline written (`scripts/ml/train/finetune.py` plus `finetune.config.json`; train prompts from `npm run ml:prompts`; Colab cells in `ml-evals/README.md`). ft-v1 is trained and merged on Colab. On 2026-11-23 it was converted to q4f16_1 on a Mac (`scripts/ml/train/conda_env.yml`; steps in `ml-evals/README.md`) and uploaded to Hugging Face. Scored on 2026-11-24, it **misses the pass bar**: exact 52.5% on real (bar 1 passed), precision 64.5% (bar 2 passed), but schema-valid only 91.4% on real and 91.2% on synthetic (bar 3 failed). Error analysis and the proposed next round are in `docs/ml-error-analysis.md`; the player approved them on 2026-11-25, starting with constrained decoding. That is built (`predict_hf.py --json-schema`, schema from `src/assistant/json-schema.ts`, Colab cells in `ml-evals/README.md`). Run on Colab 2026-12-17 and scored 2026-12-18: **`llama-3.2-1b-ft-v1-json` passes bars 1–3 provisionally** (real exact 52.5%, precision 59.5%, schema-valid 100% on both sets). The constrained base model stays far below it (19.1% exact on real). Bar 4 (browser speed), WebLLM loading and WebLLM's own grammar haven't run. Bar 4 then failed in the browser (step 7), so **ft-v2** (prompt-v2, about 70 tokens; otherwise ft-v1's settings) is set up: `finetune.ft-v2.config.json`, Colab cells in `ml-evals/README.md`. Trained on Colab by the player and scored locally on 2026-12-20: **`llama-3.2-1b-ft-v2-json` passes bars 1–3 provisionally** (real exact 43.8%, precision 55.0%, schema-valid 100% real and 99.95% synthetic), but below ft-v1-json's 52.5% exact on real. Converted and uploaded on the Mac, then run in the browser on real on 2026-12-20: **bar 4 passes (median 266 ms)** and bars 1–3 hold (40.1% exact, 55.8% precision, 99.4% valid). So ft-v2 passes all four bars on real in the browser; the synthetic set hasn't been run there. Accuracy round (decision log 2026-12-20): data v2 is built, and **ft-v3** (data v3 since 2026-12-23, Set 19, was data v2; plus choosing the checkpoint by val-pool exact match; otherwise ft-v2's settings) is set up: `finetune.ft-v3.config.json`, Colab cells in `ml-evals/README.md`, scored on `real`, `synthetic-v1`, `real-2` and `synthetic-v2`. Trained on Colab by the player on 2026-12-23 (step 1000 chosen) and converted and uploaded on the Mac the same day. Scored: **`ft-v3-json` passes bars 1–3** (bar 4 passed in the browser 2026-12-23: median 230 ms, 67.9% exact on real) (real exact 69.8%, precision 75.4%, schema-valid 99.4% real / 100% synthetic; real-2 25.0% exact, micro F1 79.4%; experiment log). Quick-bar comparison not started |
-| 7. App integration: assistant module, then UI | In progress: browser eval page (`experiments/browser-eval/`) run on real on 2026-12-18. **Bar 4 fails on the player's Mac: median 2.44 s per message**, almost all of it prefill of the ~1,760-token prompt. Bars 1–3 hold in the browser on real (48.1% exact, 57.4% precision, 99.4% valid); synthetic not run in the browser. ft-v2 (prompt-v2) then ran in the browser on 2026-12-20: **bar 4 passes, median 266 ms** (p90 539 ms, max 1.27 s), with bars 1–3 holding on real (40.1% exact). ft-v3 in the browser on 2026-12-23: **median 230 ms, 67.9% exact on real**, 100% valid. Synthetic not run in the browser. Assistant: Phase 0 done 2026-12-23 (WebLLM from npm, pinned model, worker; browser-checked by the player); Phase 1a reducer refactor done (behavior-preserving); Phase 1b reply-to-chips path built and tested offline (three new tolerances await the player's confirmation); widget UI (Phase 2) not started |
+| 7. App integration: assistant module, then UI | In progress: browser eval page (`experiments/browser-eval/`) run on real on 2026-12-18. **Bar 4 fails on the player's Mac: median 2.44 s per message**, almost all of it prefill of the ~1,760-token prompt. Bars 1–3 hold in the browser on real (48.1% exact, 57.4% precision, 99.4% valid); synthetic not run in the browser. ft-v2 (prompt-v2) then ran in the browser on 2026-12-20: **bar 4 passes, median 266 ms** (p90 539 ms, max 1.27 s), with bars 1–3 holding on real (40.1% exact). ft-v3 in the browser on 2026-12-23: **median 230 ms, 67.9% exact on real**, 100% valid. Synthetic not run in the browser. Assistant: Phase 0 done 2026-12-23 (WebLLM from npm, pinned model, worker; browser-checked by the player); Phase 1a reducer refactor done (behavior-preserving); Phase 1b reply-to-chips path done; Phase 2 floating widget built (browser check pending); app-path eval (Phase 3) not started |
 | 8. Write-up and model card | Not started |
 
 ## Decision log
@@ -1597,8 +1597,41 @@ locally).**
     replies, since real messages assume state an empty game lacks), synthetic-v2 100 of 2,000. 1 invalid
     reply on real, as scored before.
   - 448 tests pass; lint and typecheck clean. Not run in the browser: no UI uses it yet.
-- Next: Phase 2, the floating widget (router + model + fallback + timeout, chips, Beta label, copy
-  action, lazy load, idle unload, device-lost handling).
+- Then: Phase 2, the floating widget.
+- **Step 7 Phase 2, the floating widget (local, CPU checks only so far)**, on `assistant-widget` (from `main`
+  after #33):
+  - `src/components/AssistantWidget.tsx`, mounted once in the root layout, shown on `/` and `/quick`: a
+    launcher in the bottom-right corner opens a 380 × 560 window (a full-height sheet on narrow screens)
+    that collapses back (Esc or –). Beta label with the summary line; an Install / Uninstall button sits in
+    the header, always visible (player's call: Install with the size when not downloaded or evicted,
+    disabled with the reason when the GPU can't run it; Uninstall, after a confirm, once downloaded); a
+    details toggle shows the measured figures, model id, "Built with Llama" and the persistence state.
+  - Replies are chips: tap to leave one out, tap a suggestion to answer an ask chip, Apply (or Enter on an
+    empty box) applies the rest as one undo step. A new-game reply needs its own second click and Enter
+    never applies it. Empty replies say "I didn't find anything to update (I can't answer questions yet)".
+    Quick-bar replies are labeled with why the quick bar read them. ↑ in the box recalls the visible messages one by one, newest first, stopping at the oldest; ↓ walks back and, past the newest, returns to what was being typed (blank if nothing) (player's call). "Copy as example" copies a draft row
+    (`src/assistant/example.ts`: the reply minus dropped chips, names as copied, a note with the model id,
+    the data set and fetch date, and "own batch, never training").
+  - `src/assistant/pipeline.ts`: command-only lines go to the quick bar; with no model ready (not
+    downloaded, loading, unloaded) the quick bar reads the message; otherwise the model is asked with a
+    3 s limit, and a timeout, error or invalid reply falls back to the quick bar. An error also restarts
+    the engine before the next message (this is how a lost WebGPU device is handled: WebLLM unloads itself
+    when the device is lost, so the next request fails and the engine is rebuilt).
+  - `src/assistant/conversation.ts`: the conversation, the newest 5 messages (player's call), in memory for the visit (survives switching pages,
+    not a full reload). Open replies are reduced against the game state each time they show or apply.
+  - `src/assistant/runtime.ts`: opening the widget or focusing its input wakes it, never page load. Not
+    downloaded: GPU check (no WebLLM import), then the opt-in offer with size and free space. Downloaded
+    before (remembered in localStorage by model id): cache check first, so an evicted model shows "the
+    browser removed the model" with a re-download button, then load. Persistence requested on opt-in.
+    Unloaded after 15 minutes without a message (Claude's number; the design said "a long idle period").
+  - `engine-support.ts` split out of `engine.ts` so the offer doesn't load the engine or grammar chunk.
+  - The quick bar no longer grabs focus on alt-tab back when the player was typing in the widget.
+  - Checks: 463 tests pass (15 new in `pipeline.test.ts`: routing, fallbacks, timeout abort, restart
+    flag, state-at-apply-time, drops, empty and command replies, the copied row); lint and typecheck
+    clean; `next build` succeeds. WebLLM (6.2 MB) and the grammar (80 KB) stay out of every page's
+    first-load scripts; those grew from 1.19–1.23 MB to 1.26–1.30 MB with the widget in the layout.
+  - **Browser check: pending** (the player's, on the production build).
+- Next: Phase 3, the app-path eval page (router plus model through the app's worker, on real and real-2).
 
 ## Open questions
 
