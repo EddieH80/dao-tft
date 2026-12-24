@@ -2,6 +2,7 @@ import { useMemo } from "react";
 import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
 import { catalog, compBySlug, comps, economyModel } from "@/data";
+import { pickAugmentAt } from "@/engine/augments";
 import { fitBoard, starsOn, teamSize } from "@/engine/board";
 import { advanceRound, type QuickState } from "@/engine/quick";
 import { scoutFromOpponents } from "@/engine/scout";
@@ -163,10 +164,8 @@ export const useGame = create<GameStore>()(
         skipAugment: () => change((s) => (s.augmentSkipped ? s : { augmentSkipped: true })),
         pickAugment: (selection, id) =>
           change((s) => {
-            // Clearing a pick also clears the later ones, which depended on it.
-            if (s.augments[selection] === id) return { augments: s.augments.slice(0, selection) };
-            if (selection > s.augments.length || s.augments.some((a, i) => a === id && i !== selection)) return s;
-            return { augments: [...s.augments.slice(0, selection), id, ...s.augments.slice(selection + 1)] };
+            const augments = pickAugmentAt(s.augments, selection, id);
+            return augments ? { augments } : s;
           }),
         setOpponent: (index, slug) =>
           change((s) => ({ opponents: s.opponents.map((o, i) => (i === index ? slug : o)) })),

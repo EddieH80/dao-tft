@@ -51,3 +51,15 @@ export function tagRecommendations(withAugments: Recommendation[], baseline: Rec
     }
   });
 }
+
+/**
+ * The augment panel's pick rule, as a pure function so the store and the assistant share it: picking
+ * `id` at selection `selection` (0 = 2-1, 1 = 3-2, 2 = 4-2). Picking the augment already there clears it
+ * and the later picks, which depended on it. A selection past the next open one, or an augment already
+ * taken at another selection, changes nothing. Returns the new list, or null when nothing changes.
+ */
+export function pickAugmentAt(augments: AugmentId[], selection: number, id: AugmentId): AugmentId[] | null {
+  if (augments[selection] === id) return augments.slice(0, selection);
+  if (selection > augments.length || augments.some((a, i) => a === id && i !== selection)) return null;
+  return [...augments.slice(0, selection), id, ...augments.slice(selection + 1)];
+}

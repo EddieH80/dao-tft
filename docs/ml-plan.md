@@ -47,10 +47,24 @@ engine decides, stop and raise it.
 | 4. Eval harness and rule-based baseline | Done: `scripts/ml/eval/` (`npm run ml:predict`, `ml:score`, `ml:baseline`), formats in `ml-evals/README.md`, scorer v1; baseline results in `ml-evals/results/`. From 2026-12-22 every test set is pinned to an archived game-data snapshot (`ml-data/snapshots/`), so it keeps its own set's names after the app's data moves on |
 | 5. Base model with prompting | Done: prompt builder `src/assistant/prompt.ts` (prompt-v1, tested), prompt export (`npm run ml:prompts`), Colab runner `scripts/ml/eval/predict_hf.py` (cells in `ml-evals/README.md`). Done 2026-11-19: base model run on Colab and scored. Exact 19.8% on real and 8.9% on synthetic, below `quickbar`; micro F1 24.2% and 37.8% (experiment log) |
 | 6. Fine-tune, error analysis, iterate | In progress (pass bar in the decision log, 2026-11-22): pipeline written (`scripts/ml/train/finetune.py` plus `finetune.config.json`; train prompts from `npm run ml:prompts`; Colab cells in `ml-evals/README.md`). ft-v1 is trained and merged on Colab. On 2026-11-23 it was converted to q4f16_1 on a Mac (`scripts/ml/train/conda_env.yml`; steps in `ml-evals/README.md`) and uploaded to Hugging Face. Scored on 2026-11-24, it **misses the pass bar**: exact 52.5% on real (bar 1 passed), precision 64.5% (bar 2 passed), but schema-valid only 91.4% on real and 91.2% on synthetic (bar 3 failed). Error analysis and the proposed next round are in `docs/ml-error-analysis.md`; the player approved them on 2026-11-25, starting with constrained decoding. That is built (`predict_hf.py --json-schema`, schema from `src/assistant/json-schema.ts`, Colab cells in `ml-evals/README.md`). Run on Colab 2026-12-17 and scored 2026-12-18: **`llama-3.2-1b-ft-v1-json` passes bars 1–3 provisionally** (real exact 52.5%, precision 59.5%, schema-valid 100% on both sets). The constrained base model stays far below it (19.1% exact on real). Bar 4 (browser speed), WebLLM loading and WebLLM's own grammar haven't run. Bar 4 then failed in the browser (step 7), so **ft-v2** (prompt-v2, about 70 tokens; otherwise ft-v1's settings) is set up: `finetune.ft-v2.config.json`, Colab cells in `ml-evals/README.md`. Trained on Colab by the player and scored locally on 2026-12-20: **`llama-3.2-1b-ft-v2-json` passes bars 1–3 provisionally** (real exact 43.8%, precision 55.0%, schema-valid 100% real and 99.95% synthetic), but below ft-v1-json's 52.5% exact on real. Converted and uploaded on the Mac, then run in the browser on real on 2026-12-20: **bar 4 passes (median 266 ms)** and bars 1–3 hold (40.1% exact, 55.8% precision, 99.4% valid). So ft-v2 passes all four bars on real in the browser; the synthetic set hasn't been run there. Accuracy round (decision log 2026-12-20): data v2 is built, and **ft-v3** (data v3 since 2026-12-23, Set 19, was data v2; plus choosing the checkpoint by val-pool exact match; otherwise ft-v2's settings) is set up: `finetune.ft-v3.config.json`, Colab cells in `ml-evals/README.md`, scored on `real`, `synthetic-v1`, `real-2` and `synthetic-v2`. Trained on Colab by the player on 2026-12-23 (step 1000 chosen) and converted and uploaded on the Mac the same day. Scored: **`ft-v3-json` passes bars 1–3** (bar 4 passed in the browser 2026-12-23: median 230 ms, 67.9% exact on real) (real exact 69.8%, precision 75.4%, schema-valid 99.4% real / 100% synthetic; real-2 25.0% exact, micro F1 79.4%; experiment log). Quick-bar comparison not started |
-| 7. App integration: assistant module, then UI | In progress: browser eval page (`experiments/browser-eval/`) run on real on 2026-12-18. **Bar 4 fails on the player's Mac: median 2.44 s per message**, almost all of it prefill of the ~1,760-token prompt. Bars 1–3 hold in the browser on real (48.1% exact, 57.4% precision, 99.4% valid); synthetic not run in the browser. ft-v2 (prompt-v2) then ran in the browser on 2026-12-20: **bar 4 passes, median 266 ms** (p90 539 ms, max 1.27 s), with bars 1–3 holding on real (40.1% exact). ft-v3 in the browser on 2026-12-23: **median 230 ms, 67.9% exact on real**, 100% valid. Synthetic not run in the browser. Assistant: Phase 0 done 2026-12-23 (WebLLM from npm, pinned model, worker; browser-checked by the player); reducer refactor next; UI not started |
+| 7. App integration: assistant module, then UI | In progress: browser eval page (`experiments/browser-eval/`) run on real on 2026-12-18. **Bar 4 fails on the player's Mac: median 2.44 s per message**, almost all of it prefill of the ~1,760-token prompt. Bars 1–3 hold in the browser on real (48.1% exact, 57.4% precision, 99.4% valid); synthetic not run in the browser. ft-v2 (prompt-v2) then ran in the browser on 2026-12-20: **bar 4 passes, median 266 ms** (p90 539 ms, max 1.27 s), with bars 1–3 holding on real (40.1% exact). ft-v3 in the browser on 2026-12-23: **median 230 ms, 67.9% exact on real**, 100% valid. Synthetic not run in the browser. Assistant: Phase 0 done 2026-12-23 (WebLLM from npm, pinned model, worker; browser-checked by the player); Phase 1a reducer refactor done (behavior-preserving); reply-to-chips path next; widget UI not started |
 | 8. Write-up and model card | Not started |
 
 ## Decision log
+
+**2026-12-23: The assistant is a floating chat widget, bottom right, on the Guided and Quick pages**
+(player's call, with a reference layout: a collapsible chat window in the bottom-right corner).
+- **Placement.** A launcher button in the bottom-right corner opens a chat window anchored there
+  (about 380 × 560 px on desktop; a full-height sheet on narrow screens). It collapses back to the
+  launcher. Replaces "a panel on the Quick page".
+- **Persists across Guided (`/`) and Quick (`/quick`).** It is mounted once in the root layout, which
+  Next keeps mounted across client-side navigation, so the conversation, any reply waiting in preview,
+  and the loaded model survive switching pages. Both pages share one game store, so an update applied
+  from the widget shows on either page. Not shown on About or comp pages (Claude's default; easy to change).
+- **Loading is unchanged:** opening the widget (or focusing its input) is what loads the cached model;
+  the launcher itself loads nothing. Closing it keeps the model until the idle unload.
+- Everything else from the design entries below holds: chip-level preview and apply, the Beta label
+  and wording, command routing, fallbacks, the number check, the copy action.
 
 **2026-12-23: Command-only lines go to the quick bar, by whitelist; the panel ships as Beta**
 (player's calls; changes the 2026-11-14 "every message goes to the model" decision and contract
@@ -1530,7 +1544,19 @@ locally).**
     the cache state on "Check support", so after a reload its button read "Download and load"; it now looks
     the cache up on opening (the panel needs the same).
   - **Phase 0 is done:** WebLLM bundles from npm under Turbopack and runs from the app's worker.
-- Next: the quick-bar reducer refactor as its own behavior-preserving PR (step 7 Phase 1).
+- **Step 7 Phase 1a, the quick bar's reducer refactor (local, CPU; behavior-preserving)**, on `quick-reducer`
+  (from `assistant-panel`):
+  - `src/engine/quick.ts` exports the per-action steps the assistant will reuse: `goldStep`, `hpStep`,
+    `levelStep`, `stageStep`, `nextStep` and `changeStep` (was the private `change`), all returning
+    `QuickStepResult` (new state and chip text, a skip, or a red-chip reason). `runQuick` now just records
+    each step's result.
+  - `pickAugmentAt` (`src/engine/augments.ts`): the augment panel's pick rule moved out of
+    `useGame.pickAugment` unchanged, for the contract's `at`; the store calls it.
+  - Checks: `quick.test.ts`, `untracked.test.ts` and `galaxy.test.ts` byte-identical and passing; new
+    `pickAugment.test.ts`; 378 tests pass, lint and typecheck clean. `runQuick` run on every message in
+    synthetic-v1, synthetic-v2, data v3's val split and both real files, from an empty and a busy game state
+    (10,476 runs), gives byte-identical chips, flags and states before and after.
+- Next: Phase 1b, the reply-to-chips path (resolver additions, new fields, routing, the number check).
 
 ## Open questions
 
