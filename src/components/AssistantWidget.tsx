@@ -57,6 +57,13 @@ function BetaPill() {
   );
 }
 
+/** Shown in an empty chat. The last two echo real-2 test rows; the player approved that (decision log 2026-12-24). */
+const EXAMPLES = [
+  "lvl 6 on 3-2 with 40 gold, guinsoos rageblade and 93 hp",
+  "ziggs 2 kobuko 2 elise 1 annie 1 yunara 1",
+  "bodyguard training on 2-1, level 4 with shojin slammed on zoe 2, taric 1, renekton 1, sett 2 with an open rod",
+];
+
 function AssistantWindow({ onClose }: { onClose: () => void }) {
   const [details, setDetails] = useState(false);
   const entries = useConversation((s) => s.entries);
@@ -100,11 +107,20 @@ function AssistantWindow({ onClose }: { onClose: () => void }) {
       <div className="min-h-0 flex-1 space-y-3 overflow-y-auto px-3 pt-2 pb-3">
         <StatusCard />
         {entries.length === 0 && (
-          <p className="text-xs text-muted">
-            Describe a part or your entire game state, in your own words:{" "}
-            <span className="text-gold-bright">“lvl 6 on 3-2 with 40 gold, guinsoos rageblade and 93 hp”</span>. I show
-            what I understood as chips you can leave out or approve.
-          </p>
+          <div className="space-y-2 text-xs text-muted">
+            <p>
+              Describe a part or your entire game state, in your own words. I show what I understood as chips you can
+              leave out or approve.
+            </p>
+            <div className="rounded-md border border-line bg-panel-2 px-2 py-1.5">
+              <p className="text-[10px] tracking-wider uppercase">Examples</p>
+              <ul className="mt-1 space-y-1 text-gold-bright">
+                {EXAMPLES.map((x) => (
+                  <li key={x}>“{x}”</li>
+                ))}
+              </ul>
+            </div>
+          </div>
         )}
         {entries.map((e) => (
           <EntryView key={e.id} entry={e} />

@@ -52,6 +52,14 @@ engine decides, stop and raise it.
 
 ## Decision log
 
+**2026-12-24: Two widget hint examples echo real-2 test rows (the player's call).** The player asked for
+two more examples in the empty-chat hint: "ziggs 2 kobuko 2 elise 1 annie 1 yunara 1" (nearly the units of
+confirmed r2001) and "bodyguard training on 2-1, level 4 with shojin slammed on zoe 2, taric 1, renekton 1,
+sett 2 with an open rod" (the pattern of r2017 and r2004). Claude flagged the Project rule that the real
+set is never used as prompt examples; the player chose to add them as written. They are shown to players
+only and never sent to the model, so the eval stays clean. Watch for messages that copy them coming back
+through "Copy as example": they shouldn't go into training or a new real batch.
+
 **2026-12-23: Three red chips become neutral or amber tolerances (proposed by Claude; the player
 confirmed the augment, `at` and prefix rules the same day, and reopened "already on the board").** Replaying every ft-v3 reply through the reducer from a fresh game, the red
 (blocking) chips were: board full (real-2 19, synthetic-v2 60), `at` on a non-augment (12, 3), a unit
@@ -1643,6 +1651,9 @@ locally).**
     The box's hint is now a styled overlay (a native placeholder can't style parts of itself): the keys
     (Enter, ↑, ↓) are set apart as key caps from their descriptions, "Enter sends message · ↑/↓ to recall
     messages". "Enter on an empty box applies" left the hint; the behaviour is unchanged.
+    The example message then moved out of the description into its own box below it, labelled "Example"
+    (the description's colon became a period).
+    The box became "Examples" with two more from the player (decision log 2026-12-24).
 - Then: Phase 3, the app-path eval.
 - **Step 7 Phase 3, the app-path eval (local, CPU; the browser run is pending)**, on `assistant-eval` (from
   `assistant-widget`):
