@@ -79,13 +79,23 @@ export function AugmentDock() {
               key={pool.stage}
               data-slot={i}
               title={picked ? `${pool.stage}: ${augmentLabel(picked)}` : `${pool.stage}: pick your augment`}
-              className={`flex h-[45px] w-[45px] items-center justify-center rounded-md border text-[11px] font-semibold ${
-                picked
-                  ? "border-gold bg-panel-2"
-                  : `border-dashed border-line text-muted hover:border-gold hover:text-gold-bright ${locked ? "opacity-50" : ""}`
-              }`}
+              className="flex w-16 flex-col items-center gap-0.5"
             >
-              {picked ? <Icon src={catalog.augmentIcon(picked)} label={augmentLabel(picked)} size={38} /> : pool.stage}
+              <span
+                className={`flex h-[45px] w-[45px] items-center justify-center rounded-md border text-[11px] font-semibold ${
+                  picked
+                    ? "border-gold bg-panel-2"
+                    : `border-dashed border-line text-muted hover:border-gold hover:text-gold-bright ${locked ? "opacity-50" : ""}`
+                }`}
+              >
+                {picked ? <Icon src={catalog.augmentIcon(picked)} label={augmentLabel(picked)} size={38} /> : pool.stage}
+              </span>
+              {/* The name, up to two lines; the full name is in the tooltip. */}
+              {picked && (
+                <span className="line-clamp-2 w-full text-center text-[9px] leading-tight text-gold-bright">
+                  {augmentLabel(picked)}
+                </span>
+              )}
             </span>
           );
         })}
