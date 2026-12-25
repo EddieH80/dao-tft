@@ -33,14 +33,14 @@ function augmentLabel(id: string): string {
   return (nameCounts.get(name) ?? 0) > 1 ? `${name} (${id.split("_").pop()})` : name;
 }
 
-export function AugmentPanel() {
+export function AugmentPanel({ step }: { step: number }) {
   const augments = useGame((s) => s.augments);
   const skipped = useGame((s) => s.augmentSkipped);
   const skip = useGame((s) => s.skipAugment);
 
   return (
     <FlowNode
-      step={3}
+      step={step}
       wide
       title="Your augments"
       hint={`Click the augment you took at each selection, in order · patch ${augmentStages[0].patch}`}

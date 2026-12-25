@@ -17,13 +17,15 @@ Both pages share one game, saved in the browser, so a reload keeps it. The heade
 
 The page is a flowchart, and each step appears once the one before it is answered. When two panels sit side by side, lines from each join and lead down to the next step.
 
+At the top, a **Galaxy** dropdown (Set 19): the galaxy announced at the start of the game. It's optional and blocks nothing.
+
 1. **Components** and **Held items**, side by side: the item components you hold, plus any completed items, artifacts or emblems.
 2. **Economy** and **Current Board**, side by side. These are meant to be kept up to date as you play.
    - *Economy*: your level, stage (starting at 2-1), and optionally gold and HP. Each field has − and + buttons; the stage buttons step one round at a time. Once gold is in, the panel lists which comp styles are realistic, a stretch, or not realistic at that economy.
    - *Current Board*: units with star levels, with active traits shown as you go. Your level caps the board, and each held Tactician's Cape, Crown or Shield adds a slot (the count reads e.g. `8/8 units (level 7 + 1 from Tactician's item)`). Lowering your level or removing a Tactician's item drops the units added last.
 3. **Augments**: the augment you took at 2-1, 3-2 and 4-2. Each picker lists only what that selection can offer, and shows how each offer would move the ranking before you take it.
 
-Then the results: search for and pick each opponent's comp on the left, and the top three compositions appear on the right (two more are collapsed below). Each card shows:
+Then the results: the top three compositions (two more are collapsed below). An **Opponents** button in the bottom-left corner opens a small window, at any point in the flow, where you search for and pick each opponent's comp; contested comps rank lower, and the cards re-rank as you pick. Each card shows:
 
 - **Slam now**: the completed items worth crafting.
 - **Hit next**: which component (carousel, creep round) moves the comp furthest.
@@ -77,7 +79,7 @@ The score is shown as a fit grade: S ≥ 0.85, A ≥ 0.65, B ≥ 0.45, C ≥ 0.2
 | Input | Effect |
 |---|---|
 | **Augments** ([`comp-augments.json`](src/data/comp-augments.json)) | Each comp lists augments with a strength: `core` +0.3, `strong` +0.2, `good` +0.1, `avoid` −0.1, or `unplayable` (graded D, listed last). Bonuses add up to at most +0.5. |
-| **Galaxy** ([`galaxy-rules.json`](src/data/galaxy-rules.json)) | Set 19's galaxy for the game, picked in the Economy step or typed in the quick bar. Each galaxy's rules favor comps by style, unit, hero augment tier or emblems: `favored` +0.15, `slight` +0.08, `tiny` +0.04 (set in the file), or `unplayable` (graded D, listed last). A comp gets its galaxy's strongest matching rule once. |
+| **Galaxy** ([`galaxy-rules.json`](src/data/galaxy-rules.json)) | Set 19's galaxy for the game, picked at the top of the guided flow or typed in the quick bar. Each galaxy's rules favor comps by style, unit, hero augment tier or emblems: `favored` +0.15, `slight` +0.08, `tiny` +0.04 (set in the file), or `unplayable` (graded D, listed last). A comp gets its galaxy's strongest matching rule once. |
 | **Held artifacts and emblems** ([`items.ts`](src/engine/items.ts)) | One fills an item slot on the unit that wears it (TFT Academy's holder, or tactics.tools' best carry). It also adds +0.2 if TFT Academy builds it in the comp, plus the placement gain tactics.tools measures (×0.6 on the carry, ×0.3 on another unit), or +0.08 for an emblem of a trait the comp runs. Capped at 0.4 per item and 0.45 for all. |
 | **Items with no holder** | A held item that no unit in the comp would use well costs 1.5 grades. Item roles (tank, AD, AP, hybrid) decide when no guide does, so Deathblade sinks an AP comp and Sunfire Cape sinks nothing. Tactician's items ([`board.ts`](src/engine/board.ts)) never count against a comp, since an extra board slot helps every comp. |
 | **Board** | Up to +0.05 at levels 3–6, +0.1 at 7, +0.15 from 8. A unit the comp plays counts fully; one sharing a trait counts half. Early boards are cheap to replace; items are not. |

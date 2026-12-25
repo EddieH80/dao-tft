@@ -1,14 +1,14 @@
 "use client";
 
 import { useId, useMemo, useState, type ReactNode } from "react";
-import { catalog, economyModel, engine } from "@/data";
+import { economyModel, engine } from "@/data";
 import { COMP_STYLES } from "@/data/schema";
 import { stageLabels, type Verdict } from "@/engine/economy";
 import { LEVELS, useGame } from "@/store/useGame";
 import { FlowNode } from "./flow";
 
-/** Level, stage, gold, HP and galaxy, and which comp styles that economy can reach. */
-export function EconomyPicker() {
+/** Level, stage, gold and HP, and which comp styles that economy can reach. */
+export function EconomyPicker({ step }: { step: number }) {
   const board = useGame((s) => s.board);
   const stars = useGame((s) => s.stars);
   const level = useGame((s) => s.level);
@@ -20,8 +20,6 @@ export function EconomyPicker() {
   const setGold = useGame((s) => s.setGold);
   const setHp = useGame((s) => s.setHp);
   const setStage = useGame((s) => s.setStage);
-  const galaxy = useGame((s) => s.galaxy);
-  const setGalaxy = useGame((s) => s.setGalaxy);
   const outlooks = useMemo(
     () => engine.styleOutlooks({ level, gold, hp, stage }, board, stars),
     [level, gold, hp, stage, board, stars],
@@ -29,7 +27,7 @@ export function EconomyPicker() {
 
   return (
     <FlowNode
-      step={2}
+      step={step}
       title="Economy"
       hint="Keep this updated as you play; recommendations follow your level, gold, HP and stage"
     >
@@ -59,7 +57,6 @@ export function EconomyPicker() {
         <StageField value={stage} onChange={setStage} />
         <NumberField label="Gold" value={gold} onChange={setGold} max={200} estimated={goldEstimated} />
         <NumberField label="HP" value={hp} onChange={setHp} max={100} />
-        {catalog.galaxies.length > 0 && <GalaxyField value={galaxy} onChange={setGalaxy} />}
       </div>
       {outlooks.size > 0 ? (
         <p className="mb-3 text-xs text-muted" aria-live="polite">
@@ -81,32 +78,6 @@ export function EconomyPicker() {
         </p>
       )}
     </FlowNode>
-  );
-}
-
-/** The game's galaxy (Set 19): one per game, from the hand-kept list. */
-function GalaxyField({ value, onChange }: { value: string | null; onChange: (galaxy: string | null) => void }) {
-  const id = useId();
-  const options = [...catalog.galaxies].sort((a, b) => a.name.localeCompare(b.name));
-  return (
-    <div className="flex items-center gap-2">
-      <label htmlFor={id} className="text-muted">
-        Galaxy
-      </label>
-      <select
-        id={id}
-        value={value ?? ""}
-        onChange={(e) => onChange(e.target.value || null)}
-        className="h-7 rounded-md border border-line bg-ink px-1.5 text-sm focus:border-gold focus:outline-none"
-      >
-        <option value="">Not set</option>
-        {options.map((g) => (
-          <option key={g.id} value={g.id}>
-            {g.name}
-          </option>
-        ))}
-      </select>
-    </div>
   );
 }
 

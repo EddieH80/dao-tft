@@ -46,47 +46,6 @@ export function Connector() {
 }
 
 /**
- * A connector whose arrowhead lands `shift` right of centre on wide screens,
- * for a next node that sits off-centre beside a side column. Straight when the layout stacks.
- */
-export function ElbowConnector({ shift }: { shift: string }) {
-  return (
-    <>
-      <div className="lg:hidden">
-        <Connector />
-      </div>
-      <div aria-hidden className="animate-pop relative hidden h-10 lg:block">
-        <div className={`absolute left-1/2 top-0 h-1/2 w-px ${LINE}`} />
-        <div className={`absolute left-1/2 top-1/2 h-px ${LINE}`} style={{ width: shift }} />
-        <div
-          className="absolute top-1/2 flex h-1/2 -translate-x-1/2 flex-col items-center"
-          style={{ left: `calc(50% + ${shift} + 0.5px)` }}
-        >
-          <div className={`w-px flex-1 ${LINE}`} />
-          <div className="h-0 w-0 border-x-[5px] border-t-[7px] border-x-transparent border-t-gold/70" />
-        </div>
-      </div>
-    </>
-  );
-}
-
-/** Points right at the next node on wide screens, down when the layout stacks. */
-export function SideArrow() {
-  return (
-    <div aria-hidden className="flex shrink-0 items-center">
-      <div className="flex h-8 flex-col items-center lg:hidden">
-        <div className={`w-px flex-1 ${LINE}`} />
-        <div className="h-0 w-0 border-x-[5px] border-t-[7px] border-x-transparent border-t-gold/70" />
-      </div>
-      <div className="hidden w-10 items-center lg:flex">
-        <div className={`h-px flex-1 ${LINE}`} />
-        <div className="h-0 w-0 border-y-[5px] border-l-[7px] border-y-transparent border-l-gold/70" />
-      </div>
-    </div>
-  );
-}
-
-/**
  * One parent splitting into several children, like an org chart. The bars only
  * draw on wide screens; on narrow ones the children simply stack.
  */
@@ -153,6 +112,36 @@ export function Merge({ into, children }: { into: boolean; children: ReactNode }
         </>
       )}
     </div>
+  );
+}
+
+/**
+ * One centred node splitting into `n` side-by-side nodes below it (a `Merge` row): a stem,
+ * a bar, and an arrow into the middle of each. Straight when the layout stacks.
+ */
+export function Split({ n }: { n: number }) {
+  const gap = 1; // rem, matches Merge's gap-4
+  const inset = `calc((100% - ${(n - 1) * gap}rem) / ${2 * n})`;
+  return (
+    <>
+      <div className="lg:hidden">
+        <Connector />
+      </div>
+      <div aria-hidden className="animate-pop mx-auto hidden max-w-5xl lg:block">
+        <div className={`mx-auto h-5 w-px ${LINE}`} />
+        <div className="relative h-px">
+          <span className={`absolute inset-y-0 ${LINE}`} style={{ left: inset, right: inset }} />
+        </div>
+        <div className="grid gap-4" style={{ gridTemplateColumns: `repeat(${n}, minmax(0, 1fr))` }}>
+          {Array.from({ length: n }, (_, i) => (
+            <div key={i} className="flex h-5 flex-col items-center">
+              <div className={`w-px flex-1 ${LINE}`} />
+              <div className="h-0 w-0 border-x-[5px] border-t-[7px] border-x-transparent border-t-gold/70" />
+            </div>
+          ))}
+        </div>
+      </div>
+    </>
   );
 }
 

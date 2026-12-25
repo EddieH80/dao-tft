@@ -13,7 +13,7 @@ import { CollapsibleGroup } from "./ui";
 /** Every unit cost in the set, ascending: 1 to 5, plus Set 19's 7-cost unlockables. */
 const COSTS = [...new Set(catalog.snapshot.units.map((u) => u.cost))].sort((a, b) => a - b);
 
-export function BoardPicker() {
+export function BoardPicker({ step }: { step: number }) {
   const [filter, setFilter] = useState("");
   const [openCosts, setOpenCosts] = useState<Set<number>>(new Set());
   const board = useGame((s) => s.board);
@@ -51,7 +51,7 @@ export function BoardPicker() {
 
   return (
     <FlowNode
-      step={2}
+      step={step}
       title="Current Board"
       hint="Keep this updated as you play; recommendations follow your units and their star levels"
     >

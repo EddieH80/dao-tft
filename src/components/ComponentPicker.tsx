@@ -30,7 +30,7 @@ const ORDER = (() => {
   return ids;
 })();
 
-export function ComponentPicker() {
+export function ComponentPicker({ step }: { step: number }) {
   const components = useGame((s) => s.components);
   const add = useGame((s) => s.addComponent);
   const remove = useGame((s) => s.removeComponent);
@@ -38,7 +38,7 @@ export function ComponentPicker() {
 
   return (
     <FlowNode
-      step={1}
+      step={step}
       title="Your item components"
       hint={total ? `${total} component${total === 1 ? "" : "s"} · right-click to remove one` : "Click each component you are holding"}
     >

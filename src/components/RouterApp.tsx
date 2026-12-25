@@ -1,23 +1,24 @@
 "use client";
 
 import { bagSize } from "@/engine/catalog";
+import { catalog } from "@/data";
 import { initial, useGame } from "@/store/useGame";
 import { AugmentPanel } from "./AugmentPanel";
 import { BoardPicker } from "./BoardPicker";
 import { ComponentPicker } from "./ComponentPicker";
 import { EconomyPicker } from "./EconomyPicker";
+import { GalaxyPicker } from "./GalaxyPicker";
 import { HeldItemsPicker } from "./HeldItemsPicker";
-import { Branch, ElbowConnector, FlowLabel, Merge, SideArrow } from "./flow";
+import { Branch, Connector, FlowLabel, Merge, Split } from "./flow";
 import { RecommendationCard } from "./RecommendationCard";
-import { ScoutPanel } from "./ScoutPanel";
+import { OpponentsWidget } from "./OpponentsWidget";
 import { useRanking } from "./useRanking";
 
 const BRANCHES = 3;
 const EXTRA = 2;
 
-// On wide screens the opponents take a left column (lg:w-72 panel, w-10 side arrow, gap-4),
-// so the compositions column is centred half that far right of the page centre.
-const RESULTS_SHIFT = "calc((18rem + 2.5rem + 1rem) / 2)";
+/** The galaxy is the first thing a player learns, so it opens the flow, ahead of step 1; sets without galaxies skip it. */
+const HAS_GALAXY = catalog.galaxies.length > 0;
 
 export function RouterApp() {
   const { state, ranking, hits } = useRanking(BRANCHES + EXTRA);
@@ -50,61 +51,62 @@ export function RouterApp() {
       <div className="mx-auto mb-6 max-w-2xl text-center">
         <h1 className="text-3xl font-semibold text-gold">What are you holding?</h1>
         <p className="mt-2 text-sm text-muted">
-          Start with your item components and anything already built. Dao TFT builds the path from there: your
-          board, your augment, then the compositions worth playing.
+          {HAS_GALAXY
+            ? "Start with the galaxy, then your item components and anything already built."
+            : "Start with your item components and anything already built."}{" "}
+          Dao TFT builds the path from there: your board, your augment, then the compositions worth playing.
         </p>
       </div>
 
+      {HAS_GALAXY && (
+        <>
+          <GalaxyPicker />
+          <Split n={2} />
+        </>
+      )}
+
       <Merge into={showBoard}>
-        <ComponentPicker />
-        <HeldItemsPicker />
+        <ComponentPicker step={1} />
+        <HeldItemsPicker step={1} />
       </Merge>
 
       {showBoard && (
         <Merge into={showAugment}>
-          <EconomyPicker />
-          <BoardPicker />
+          <EconomyPicker step={2} />
+          <BoardPicker step={2} />
         </Merge>
       )}
 
-      {showAugment && <AugmentPanel />}
+      {showAugment && <AugmentPanel step={3} />}
 
       {showResults && (
         <>
           <h2 className="sr-only">Your options</h2>
-          <ElbowConnector shift={RESULTS_SHIFT} />
+          <Connector />
 
-          {/* Opponents feed into the recommendations: contested comps rank lower. */}
-          <div className="grid items-start gap-4 lg:grid-cols-[auto_minmax(0,1fr)]">
-            <div className="animate-pop flex flex-col items-center lg:flex-row">
-              <div className="w-full max-w-2xl lg:w-72">
-                <ScoutPanel />
-              </div>
-              <SideArrow />
-            </div>
+          <div className="min-w-0">
+            <FlowLabel>Compositions you can play</FlowLabel>
+            <Branch>
+              {Array.from({ length: BRANCHES }, (_, i) => (
+                <div key={ranking[i].comp.slug}>{card(i)}</div>
+              ))}
+            </Branch>
 
-            <div className="min-w-0">
-              <FlowLabel>Compositions you can play</FlowLabel>
-              <Branch>
-                {Array.from({ length: BRANCHES }, (_, i) => (
-                  <div key={ranking[i].comp.slug}>{card(i)}</div>
+            <details className="mt-6 rounded-lg border border-line bg-panel/60 p-4">
+              <summary className="cursor-pointer text-sm text-muted hover:text-gold-bright">
+                {extra.length} more option{extra.length === 1 ? "" : "s"}
+              </summary>
+              <div className="mt-4 grid gap-4 md:grid-cols-2">
+                {extra.map((rec, i) => (
+                  <div key={rec.comp.slug}>{card(BRANCHES + i)}</div>
                 ))}
-              </Branch>
-
-              <details className="mt-6 rounded-lg border border-line bg-panel/60 p-4">
-                <summary className="cursor-pointer text-sm text-muted hover:text-gold-bright">
-                  {extra.length} more option{extra.length === 1 ? "" : "s"}
-                </summary>
-                <div className="mt-4 grid gap-4 md:grid-cols-2">
-                  {extra.map((rec, i) => (
-                    <div key={rec.comp.slug}>{card(BRANCHES + i)}</div>
-                  ))}
-                </div>
-              </details>
-            </div>
+              </div>
+            </details>
           </div>
         </>
       )}
+
+      <OpponentsWidget />
     </main>
   );
 }

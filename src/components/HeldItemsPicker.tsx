@@ -18,7 +18,7 @@ const KINDS: { kind: Kind | "all"; label: string }[] = [
 ];
 const KIND_LABEL: Record<Kind, string> = { item: "Item", artifact: "Artifact", emblem: "Emblem" };
 
-export function HeldItemsPicker() {
+export function HeldItemsPicker({ step }: { step: number }) {
   const [query, setQuery] = useState("");
   const [kind, setKind] = useState<Kind | "all">("all");
   const items = useGame((s) => s.items);
@@ -47,7 +47,7 @@ export function HeldItemsPicker() {
 
   return (
     <FlowNode
-      step={1}
+      step={step}
       title="Completed items, artifacts & emblems"
       hint={items.length ? `${items.length} held · click one to remove it` : "Search for anything already built"}
     >
