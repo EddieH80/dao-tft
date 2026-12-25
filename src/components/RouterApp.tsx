@@ -3,7 +3,7 @@
 import { bagSize } from "@/engine/catalog";
 import { catalog } from "@/data";
 import { initial, useGame } from "@/store/useGame";
-import { AugmentPanel } from "./AugmentPanel";
+import { AugmentDock } from "./AugmentPanel";
 import { BoardPicker } from "./BoardPicker";
 import { ComponentPicker } from "./ComponentPicker";
 import { EconomyPicker } from "./EconomyPicker";
@@ -24,14 +24,13 @@ export function RouterApp() {
   const { state, ranking, hits } = useRanking(BRANCHES + EXTRA);
   const { components, items, board, augments, scout, stage, gold } = state;
   const boardSkipped = useGame((s) => s.boardSkipped);
-  const augmentSkipped = useGame((s) => s.augmentSkipped);
 
   // Each step appears once the one before it has an answer.
   // A game started from the quick bar may have no components yet, so anything entered opens the board step.
   const showBoard =
     bagSize(components) > 0 || items.length > 0 || board.length > 0 || augments.length > 0 || stage !== initial.stage || gold !== initial.gold;
-  const showAugment = showBoard && (board.length > 0 || boardSkipped);
-  const showResults = showAugment && (augments.length > 0 || augmentSkipped);
+  // Augments sit in their own panel (AugmentDock), outside the flow, so the results follow the board step.
+  const showResults = showBoard && (board.length > 0 || boardSkipped);
 
   const extra = ranking.slice(BRANCHES, BRANCHES + EXTRA);
 
@@ -54,7 +53,8 @@ export function RouterApp() {
           {HAS_GALAXY
             ? "Start with the galaxy, then your item components and anything already built."
             : "Start with your item components and anything already built."}{" "}
-          Dao TFT builds the path from there: your board, your augment, then the compositions worth playing.
+          Dao TFT builds the path from there: your board, then the compositions worth playing. Your augments go in the
+          panel at the top left, at any point.
         </p>
       </div>
 
@@ -71,13 +71,11 @@ export function RouterApp() {
       </Merge>
 
       {showBoard && (
-        <Merge into={showAugment}>
+        <Merge into={showResults}>
           <EconomyPicker step={2} />
           <BoardPicker step={2} />
         </Merge>
       )}
-
-      {showAugment && <AugmentPanel step={3} />}
 
       {showResults && (
         <>
@@ -106,6 +104,7 @@ export function RouterApp() {
         </>
       )}
 
+      <AugmentDock />
       <OpponentsWidget />
     </main>
   );

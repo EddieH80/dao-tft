@@ -5,13 +5,15 @@ import { augmentStages, catalog, comps, engine } from "@/data";
 import { AUGMENT_STRENGTH_BONUS, type AugmentTier } from "@/data/schema";
 import type { Recommendation } from "@/engine/types";
 import { useGame, useScout } from "@/store/useGame";
-import { FlowNode } from "./flow";
+import { collapseOnBarClick, useFloating } from "./floating";
 import { Icon } from "./Icon";
 import { CollapsibleGroup, TagPill } from "./ui";
 
 /** Augments some comp is built around or strongly wants; highlighted and listed first. */
 const relevant = new Set(
-  comps.flatMap((c) => c.augmentModifiers.filter((m) => m.bonus >= AUGMENT_STRENGTH_BONUS.strong).map((m) => m.augment)),
+  comps.flatMap((c) =>
+    c.augmentModifiers.filter((m) => m.bonus >= AUGMENT_STRENGTH_BONUS.strong).map((m) => m.augment),
+  ),
 );
 
 const TIERS: AugmentTier[] = ["silver", "gold", "prismatic"];
@@ -33,34 +35,105 @@ function augmentLabel(id: string): string {
   return (nameCounts.get(name) ?? 0) > 1 ? `${name} (${id.split("_").pop()})` : name;
 }
 
-export function AugmentPanel({ step }: { step: number }) {
+/**
+ * The augments, docked at the top left like the augment icons beside the board in-game. Collapsed, it's a
+ * rail of the three selections; expanded, the pickers. It sits outside the flowchart, so augments can be
+ * set at any point, and the recommendations follow them.
+ */
+export function AugmentDock() {
+  const open = useFloating((s) => s.open.augments);
+  const show = useFloating((s) => s.show);
+  const hide = useFloating((s) => s.hide);
   const augments = useGame((s) => s.augments);
-  const skipped = useGame((s) => s.augmentSkipped);
-  const skip = useGame((s) => s.skipAugment);
+  // Which selection's search to focus on opening: the one clicked, or the next open one.
+  const [focus, setFocus] = useState(0);
+
+  const expand = (selection: number) => {
+    setFocus(Math.min(selection, augments.length, augmentStages.length - 1));
+    show("augments");
+  };
+  const collapse = () => hide("augments");
+
+  if (!open) {
+    const summary = augmentStages
+      .map((pool, i) => `${pool.stage} ${augments[i] ? augmentLabel(augments[i]) : "not picked"}`)
+      .join(", ");
+    return (
+      // The whole rail is one button. A click on a slot focuses that round's search; anywhere else, the next open one.
+      <button
+        type="button"
+        onClick={(e) => {
+          const slot = (e.target as HTMLElement).closest<HTMLElement>("[data-slot]")?.dataset.slot;
+          expand(slot === undefined ? augments.length : Number(slot));
+        }}
+        aria-label={`Open augments (${summary})`}
+        title="Open augments"
+        className="group fixed top-20 left-3 z-30 flex cursor-pointer flex-col items-center gap-[7px] rounded-lg border border-gold/40 bg-panel/95 p-[7px] shadow-lg shadow-black/40 hover:border-gold print:hidden"
+      >
+        <span className="text-[10px] font-semibold tracking-normal text-gold uppercase">Augments</span>
+        {augmentStages.map((pool, i) => {
+          const picked = augments[i];
+          const locked = i > augments.length;
+          return (
+            <span
+              key={pool.stage}
+              data-slot={i}
+              title={picked ? `${pool.stage}: ${augmentLabel(picked)}` : `${pool.stage}: pick your augment`}
+              className={`flex h-[45px] w-[45px] items-center justify-center rounded-md border text-[11px] font-semibold ${
+                picked
+                  ? "border-gold bg-panel-2"
+                  : `border-dashed border-line text-muted hover:border-gold hover:text-gold-bright ${locked ? "opacity-50" : ""}`
+              }`}
+            >
+              {picked ? <Icon src={catalog.augmentIcon(picked)} label={augmentLabel(picked)} size={38} /> : pool.stage}
+            </span>
+          );
+        })}
+        <span aria-hidden className="text-base leading-none text-muted group-hover:text-gold-bright">
+          ›
+        </span>
+      </button>
+    );
+  }
 
   return (
-    <FlowNode
-      step={step}
-      wide
-      title="Your augments"
-      hint={`Click the augment you took at each selection, in order · patch ${augmentStages[0].patch}`}
+    <section
+      aria-label="Augments"
+      onKeyDown={(e) => e.key === "Escape" && collapse()}
+      className="fixed inset-x-0 top-14 bottom-0 z-40 flex flex-col border-line bg-panel shadow-2xl shadow-black/50 sm:inset-x-auto sm:top-20 sm:bottom-20 sm:left-3 sm:w-[360px] sm:rounded-lg sm:border print:hidden"
     >
-      <div className="grid items-start gap-3 md:grid-cols-3">
+      <header
+        onClick={collapseOnBarClick(collapse)}
+        title="Click to collapse"
+        className="flex cursor-pointer items-center gap-2 border-b border-line px-3 py-2"
+      >
+        <h2 className="text-sm font-semibold tracking-wider text-gold uppercase">Augments</h2>
+        <span className="text-xs text-muted">
+          {augments.length}/{augmentStages.length}
+        </span>
+        <button
+          type="button"
+          onClick={collapse}
+          className="ml-auto rounded px-2 py-0.5 text-lg leading-none text-muted hover:text-gold-bright"
+          aria-label="Collapse the augments"
+          title="Collapse (Esc)"
+        >
+          ‹
+        </button>
+      </header>
+      <p className="px-3 pt-2 text-xs text-muted">
+        Click the augment you took at each selection, in order. The recommendations follow them.
+      </p>
+      <div className="min-h-0 flex-1 space-y-3 overflow-y-auto px-3 pt-2 pb-3">
         {augmentStages.map((pool, i) => (
-          <StagePanel key={pool.stage} selection={i} />
+          <StagePanel key={pool.stage} selection={i} autoFocus={i === focus} />
         ))}
       </div>
-
-      {augments.length === 0 && !skipped && (
-        <button onClick={skip} className="mt-3 text-sm text-muted underline decoration-line hover:text-gold-bright">
-          No augment yet — show my options
-        </button>
-      )}
-    </FlowNode>
+    </section>
   );
 }
 
-function StagePanel({ selection }: { selection: number }) {
+function StagePanel({ selection, autoFocus }: { selection: number; autoFocus: boolean }) {
   const [filter, setFilter] = useState("");
   const [openTiers, setOpenTiers] = useState<Set<AugmentTier>>(new Set());
   const components = useGame((s) => s.components);
@@ -142,9 +215,14 @@ function StagePanel({ selection }: { selection: number }) {
               // Enter takes the first match, skipping the augment already picked here.
               const first = groups.flatMap((g) => g.augments).find((a) => a.id !== picked);
               if (e.key === "Enter" && first) choose(first.id);
-              if (e.key === "Escape") setFilter("");
+              // Esc clears a search first; with none, it collapses the panel.
+              if (e.key === "Escape" && filter) {
+                e.stopPropagation();
+                setFilter("");
+              }
             }}
             placeholder="Search augments you are offered"
+            autoFocus={autoFocus}
             aria-label={`Search ${pool.stage} augments`}
             className="mb-2 w-full rounded-md border border-line bg-ink px-3 py-1.5 text-sm placeholder:text-muted"
           />

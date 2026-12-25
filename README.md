@@ -23,9 +23,10 @@ At the top, a **Galaxy** dropdown (Set 19): the galaxy announced at the start of
 2. **Economy** and **Current Board**, side by side. These are meant to be kept up to date as you play.
    - *Economy*: your level, stage (starting at 2-1), and optionally gold and HP. Each field has − and + buttons; the stage buttons step one round at a time. **Next round →** (top right, beside the level) moves to the next round and adds a round's income (5 gold plus interest, none on a carousel), like the quick bar's `n`; the gold is marked `~` as an estimate until corrected. Once gold is in, the panel lists which comp styles are realistic, a stretch, or not realistic at that economy.
    - *Current Board*: units with star levels, with active traits shown as you go. Your level caps the board, and each held Tactician's Cape, Crown or Shield adds a slot (the count, top right of the panel, reads e.g. `8/8 units` with `+1 from Tactician's` under it). Lowering your level or removing a Tactician's item drops the units added last.
-3. **Augments**: the augment you took at 2-1, 3-2 and 4-2. Each picker lists only what that selection can offer, and shows how each offer would move the ranking before you take it.
 
-Then the results: the top three compositions (two more are collapsed below). An **Opponents** button in the bottom-left corner opens a small window, at any point in the flow, where you search for and pick each opponent's comp; contested comps rank lower, and the cards re-rank as you pick. Each card shows:
+**Augments** sit outside the numbered flow, in a panel docked at the top left, like the augment icons beside the board in-game. Collapsed, it's a rail of three slots (2-1, 3-2, 4-2) showing what you took; click anywhere on it to expand the pickers (a slot opens that round's search), and click the panel's top bar, `‹` or Esc to collapse it. Set them at any point: the recommendations follow. Each picker lists only what that selection can offer, and shows how each offer would move the ranking before you take it.
+
+Once the board is in (or skipped), the results: the top three compositions (two more are collapsed below). An **Opponents** button in the bottom-left corner opens a small window, at any point in the flow, where you search for and pick each opponent's comp; contested comps rank lower, and the cards re-rank as you pick. Each card shows:
 
 - **Slam now**: the completed items worth crafting.
 - **Hit next**: which component (carousel, creep round) moves the comp furthest.

@@ -3,8 +3,14 @@
 import type React from "react";
 import { create } from "zustand";
 
-/** The floating windows: the assistant (bottom right) and the opponents (bottom left, Guided page). */
-export type FloatingWindow = "assistant" | "opponents";
+/**
+ * The floating windows: the assistant (bottom right), and on the Guided page the opponents (bottom left)
+ * and the augments (docked top left, like the augment icons beside the board in-game).
+ */
+export type FloatingWindow = "assistant" | "opponents" | "augments";
+
+/** The two left-hand windows would overlap, so opening one closes the other. */
+const LEFT: FloatingWindow[] = ["opponents", "augments"];
 
 /** Below Tailwind's `sm`, both windows are full-screen sheets, so only one opens at a time. */
 const NARROW = "(max-width: 639.98px)";
@@ -17,11 +23,15 @@ interface Floating {
 
 /** Which floating windows are open. In memory, so they stay open or collapsed across pages. */
 export const useFloating = create<Floating>()((set) => ({
-  open: { assistant: false, opponents: false },
+  open: { assistant: false, opponents: false, augments: false },
   show: (w) =>
     set((s) => {
       const narrow = typeof window !== "undefined" && window.matchMedia(NARROW).matches;
-      return { open: narrow ? { assistant: false, opponents: false, [w]: true } : { ...s.open, [w]: true } };
+      const open = { ...s.open };
+      for (const other of Object.keys(open) as FloatingWindow[]) {
+        if (other !== w && (narrow || (LEFT.includes(w) && LEFT.includes(other)))) open[other] = false;
+      }
+      return { open: { ...open, [w]: true } };
     }),
   hide: (w) => set((s) => ({ open: { ...s.open, [w]: false } })),
 }));
