@@ -1,7 +1,7 @@
 {
   "source": "https://tftacademy.com/tierlist/comps",
   "patch": "19.2b",
-  "fetchedAt": "2026-12-24",
+  "fetchedAt": "2026-12-25",
   "comps": [
     {
       "slug": "renegade-reroll",
@@ -530,6 +530,128 @@
       ]
     },
     {
+      "slug": "backstage-access",
+      "name": "Backstage Access",
+      "tier": "A",
+      "style": "fast-8",
+      "summary": "A 4-Cost Fast 8 comp carried by Aurora, with Alistar tanking.",
+      "playWhen": [
+        "You can reach level 8 on time with enough gold to roll for Aurora",
+        "You have components for Jeweled Gauntlet"
+      ],
+      "carries": [
+        "DA_Aurora19"
+      ],
+      "frontline": [
+        "DA_Galio19",
+        "DA_Swain19",
+        "DA_Locke19",
+        "DA_Alistar19"
+      ],
+      "endBoard": [
+        "DA_Galio19",
+        "DA_Swain19",
+        "DA_Locke19",
+        "DA_Alistar19",
+        "DA_Aurora19",
+        "DA_Bard19",
+        "DA_Mel19",
+        "DA_Pyke19"
+      ],
+      "targetItems": [
+        {
+          "item": "DA_JeweledGauntlet",
+          "unit": "DA_Aurora19",
+          "weight": 3
+        },
+        {
+          "item": "DA_StrikersFlail",
+          "unit": "DA_Aurora19",
+          "weight": 3
+        },
+        {
+          "item": "DA_SpearOfShojin",
+          "unit": "DA_Aurora19",
+          "weight": 3
+        },
+        {
+          "item": "DA_ThiefsGloves",
+          "unit": "DA_Locke19",
+          "weight": 2
+        },
+        {
+          "item": "DA_ProtectorsVow",
+          "unit": "DA_Alistar19",
+          "weight": 2
+        },
+        {
+          "item": "DA_SpiritVisage",
+          "unit": "DA_Alistar19",
+          "weight": 2
+        },
+        {
+          "item": "DA_VoidStaff",
+          "unit": "DA_Bard19",
+          "weight": 2
+        },
+        {
+          "item": "DA_Morellonomicon",
+          "unit": "DA_Bard19",
+          "weight": 2
+        },
+        {
+          "item": "DA_EdgeOfNight",
+          "unit": "DA_Pyke19",
+          "weight": 2
+        }
+      ],
+      "opener": {
+        "units": [
+          "DA_Taric19",
+          "DA_Zoe19",
+          "DA_Annie19",
+          "DA_Renekton19"
+        ],
+        "note": "Slam all relevant AP items and play for win streak."
+      },
+      "slams": [],
+      "stages": [
+        {
+          "stage": "Stage 2",
+          "tip": "Slam all relevant AP items and play for win streak. Since no one or two cost units are relevant for end game, you can start from any upgraded opener."
+        },
+        {
+          "stage": "Stage 3",
+          "tip": "Save up gold to unlock Pyke. You can also unlock Alistar on PvE rounds if you can't get an easy vest unlock during player combat."
+        },
+        {
+          "stage": "Stage 4",
+          "tip": "Unlock Pyke as the main priority before your Level 8 roll down. You should be stable on upgraded tank + Locke 2 + Aurora 2. Then go 9 for 5 costs."
+        }
+      ],
+      "frontlineAlternatives": [],
+      "keyItems": [
+        {
+          "item": "DA_Artifact_HorizonFocus",
+          "unit": "DA_Alistar19"
+        },
+        {
+          "item": "DA_Artifact_Manazane",
+          "unit": "DA_Aurora19"
+        }
+      ],
+      "academyAugments": [
+        "da_promisedprotection",
+        "da_cyberneticuplink_gold",
+        "da_glasscannon_silver",
+        "da_glasscannon_gold",
+        "da_buriedtreasuresiii",
+        "da_commercecore",
+        "da_wandoverflow",
+        "da_pandorasitemsiiplus"
+      ]
+    },
+    {
       "slug": "vayne-graves",
       "name": "Vayne Graves",
       "tier": "A",
@@ -674,128 +796,6 @@
       ]
     },
     {
-      "slug": "backstage-access",
-      "name": "Backstage Access",
-      "tier": "A",
-      "style": "fast-8",
-      "summary": "A 4-Cost Fast 8 comp carried by Aurora, with Alistar tanking.",
-      "playWhen": [
-        "You can reach level 8 on time with enough gold to roll for Aurora",
-        "You have components for Jeweled Gauntlet"
-      ],
-      "carries": [
-        "DA_Aurora19"
-      ],
-      "frontline": [
-        "DA_Galio19",
-        "DA_Swain19",
-        "DA_Locke19",
-        "DA_Alistar19"
-      ],
-      "endBoard": [
-        "DA_Galio19",
-        "DA_Swain19",
-        "DA_Bard19",
-        "DA_Mel19",
-        "DA_Locke19",
-        "DA_Alistar19",
-        "DA_Aurora19",
-        "DA_Pyke19"
-      ],
-      "targetItems": [
-        {
-          "item": "DA_JeweledGauntlet",
-          "unit": "DA_Aurora19",
-          "weight": 3
-        },
-        {
-          "item": "DA_StrikersFlail",
-          "unit": "DA_Aurora19",
-          "weight": 3
-        },
-        {
-          "item": "DA_SpearOfShojin",
-          "unit": "DA_Aurora19",
-          "weight": 3
-        },
-        {
-          "item": "DA_VoidStaff",
-          "unit": "DA_Bard19",
-          "weight": 2
-        },
-        {
-          "item": "DA_Morellonomicon",
-          "unit": "DA_Bard19",
-          "weight": 2
-        },
-        {
-          "item": "DA_ThiefsGloves",
-          "unit": "DA_Locke19",
-          "weight": 2
-        },
-        {
-          "item": "DA_ProtectorsVow",
-          "unit": "DA_Alistar19",
-          "weight": 2
-        },
-        {
-          "item": "DA_SpiritVisage",
-          "unit": "DA_Alistar19",
-          "weight": 2
-        },
-        {
-          "item": "DA_EdgeOfNight",
-          "unit": "DA_Pyke19",
-          "weight": 2
-        }
-      ],
-      "opener": {
-        "units": [
-          "DA_Taric19",
-          "DA_Zoe19",
-          "DA_Annie19",
-          "DA_Renekton19"
-        ],
-        "note": "Slam all relevant AP items and play for win streak."
-      },
-      "slams": [],
-      "stages": [
-        {
-          "stage": "Stage 2",
-          "tip": "Slam all relevant AP items and play for win streak. Since no one or two cost units are relevant for end game, you can start from any upgraded opener."
-        },
-        {
-          "stage": "Stage 3",
-          "tip": "Save up gold to unlock Pyke. You can also unlock Alistar on PvE rounds if you can't get an easy vest unlock during player combat."
-        },
-        {
-          "stage": "Stage 4",
-          "tip": "Unlock Pyke as the main priority before your Level 8 roll down. You should be stable on upgraded tank + Locke 2 + Aurora 2. Then go 9 for 5 costs."
-        }
-      ],
-      "frontlineAlternatives": [],
-      "keyItems": [
-        {
-          "item": "DA_Artifact_HorizonFocus",
-          "unit": "DA_Alistar19"
-        },
-        {
-          "item": "DA_Artifact_Manazane",
-          "unit": "DA_Aurora19"
-        }
-      ],
-      "academyAugments": [
-        "da_promisedprotection",
-        "da_cyberneticuplink_gold",
-        "da_glasscannon_silver",
-        "da_glasscannon_gold",
-        "da_buriedtreasuresiii",
-        "da_commercecore",
-        "da_wandoverflow",
-        "da_pandorasitemsiiplus"
-      ]
-    },
-    {
       "slug": "ahri-yuumi",
       "name": "Ahri Yuumi",
       "tier": "A",
@@ -894,128 +894,6 @@
         "da_wandoverflow",
         "da_crymeariver",
         "da_holdtheline"
-      ]
-    },
-    {
-      "slug": "ashe-lulu",
-      "name": "Ashe Lulu",
-      "tier": "A",
-      "style": "reroll-2",
-      "summary": "A 2-Cost Reroll comp carried by Ashe and Lulu, with Annie tanking.",
-      "playWhen": [
-        "You find early copies of Ashe and can slow roll at level 6",
-        "You have components for Deathblade"
-      ],
-      "carries": [
-        "DA_Ashe19",
-        "DA_Lulu19"
-      ],
-      "frontline": [
-        "DA_Taric19",
-        "DA_Annie19"
-      ],
-      "endBoard": [
-        "DA_Taric19",
-        "DA_Ziggs19",
-        "DA_Annie19",
-        "DA_Ashe19",
-        "DA_Lulu19",
-        "DA_Syndra19"
-      ],
-      "targetItems": [
-        {
-          "item": "DA_Deathblade",
-          "unit": "DA_Ashe19",
-          "weight": 3
-        },
-        {
-          "item": "DA_LastWhisper",
-          "unit": "DA_Ashe19",
-          "weight": 3
-        },
-        {
-          "item": "DA_InfinityEdge",
-          "unit": "DA_Ashe19",
-          "weight": 3
-        },
-        {
-          "item": "DA_GargoyleStoneplate",
-          "unit": "DA_Annie19",
-          "weight": 2
-        },
-        {
-          "item": "DA_Crownguard",
-          "unit": "DA_Annie19",
-          "weight": 2
-        },
-        {
-          "item": "DA_SpearOfShojin",
-          "unit": "DA_Lulu19",
-          "weight": 2
-        },
-        {
-          "item": "DA_ArchangelsStaff",
-          "unit": "DA_Lulu19",
-          "weight": 2
-        },
-        {
-          "item": "DA_BlueBuff",
-          "unit": "DA_Lulu19",
-          "weight": 2
-        }
-      ],
-      "opener": {
-        "units": [
-          "DA_Ziggs19",
-          "DA_Lulu19",
-          "DA_Annie19",
-          "DA_Ashe19"
-        ],
-        "note": "You can unlock Kobuko / Ashe in Stage 1 PvE."
-      },
-      "slams": [],
-      "stages": [
-        {
-          "stage": "Stage 2",
-          "tip": "You can unlock Kobuko / Ashe in Stage 1 PvE. Prioritize Tank items + Lulu items because Lulu items = more Annie tank + Ashe DPS."
-        },
-        {
-          "stage": "Stage 3",
-          "tip": "Level to 6 and roll for your 2* upgrades to stabilize and win streak Stage 3. Econ up and slow roll above 50g for 3*."
-        },
-        {
-          "stage": "Stage 4",
-          "tip": "Finish your 3* units then push for more Juggernauts. Take an item augment so you can have 3x Ashe, 3x Annie, 3x Lulu items by end of stage."
-        }
-      ],
-      "frontlineAlternatives": [],
-      "keyItems": [
-        {
-          "item": "DA_Choreographer19_Emblem",
-          "unit": "DA_Ashe19"
-        },
-        {
-          "item": "DA_Artifact_GoldCollector",
-          "unit": "DA_Ashe19"
-        },
-        {
-          "item": "DA_Artifact_GamblersBlade",
-          "unit": "DA_Ashe19"
-        },
-        {
-          "item": "DA_Artifact_NavoriFlickerblade",
-          "unit": "DA_Ashe19"
-        }
-      ],
-      "academyAugments": [
-        "da_swiftstriker19_deathbyathousandcuts",
-        "da_tradesector",
-        "da_cyberneticuplink_gold",
-        "da_allthatshimmers",
-        "da_prismaticticket",
-        "da_soloplate",
-        "da_carveapath",
-        "da_flowingtears"
       ]
     },
     {
@@ -1146,6 +1024,128 @@
         "da_slammin",
         "da_beltoverflow",
         "da_18_fourcing"
+      ]
+    },
+    {
+      "slug": "ashe-lulu",
+      "name": "Ashe Lulu",
+      "tier": "B",
+      "style": "reroll-2",
+      "summary": "A 2-Cost Reroll comp carried by Ashe and Lulu, with Annie tanking.",
+      "playWhen": [
+        "You find early copies of Ashe and can slow roll at level 6",
+        "You have components for Deathblade"
+      ],
+      "carries": [
+        "DA_Ashe19",
+        "DA_Lulu19"
+      ],
+      "frontline": [
+        "DA_Taric19",
+        "DA_Annie19"
+      ],
+      "endBoard": [
+        "DA_Taric19",
+        "DA_Ziggs19",
+        "DA_Annie19",
+        "DA_Ashe19",
+        "DA_Lulu19",
+        "DA_Syndra19"
+      ],
+      "targetItems": [
+        {
+          "item": "DA_Deathblade",
+          "unit": "DA_Ashe19",
+          "weight": 3
+        },
+        {
+          "item": "DA_LastWhisper",
+          "unit": "DA_Ashe19",
+          "weight": 3
+        },
+        {
+          "item": "DA_InfinityEdge",
+          "unit": "DA_Ashe19",
+          "weight": 3
+        },
+        {
+          "item": "DA_GargoyleStoneplate",
+          "unit": "DA_Annie19",
+          "weight": 2
+        },
+        {
+          "item": "DA_Crownguard",
+          "unit": "DA_Annie19",
+          "weight": 2
+        },
+        {
+          "item": "DA_SpearOfShojin",
+          "unit": "DA_Lulu19",
+          "weight": 2
+        },
+        {
+          "item": "DA_ArchangelsStaff",
+          "unit": "DA_Lulu19",
+          "weight": 2
+        },
+        {
+          "item": "DA_BlueBuff",
+          "unit": "DA_Lulu19",
+          "weight": 2
+        }
+      ],
+      "opener": {
+        "units": [
+          "DA_Ziggs19",
+          "DA_Lulu19",
+          "DA_Annie19",
+          "DA_Ashe19"
+        ],
+        "note": "You can unlock Kobuko / Ashe in Stage 1 PvE."
+      },
+      "slams": [],
+      "stages": [
+        {
+          "stage": "Stage 2",
+          "tip": "You can unlock Kobuko / Ashe in Stage 1 PvE. Prioritize Tank items + Lulu items because Lulu items = more Annie tank + Ashe DPS."
+        },
+        {
+          "stage": "Stage 3",
+          "tip": "Level to 6 and roll for your 2* upgrades to stabilize and win streak Stage 3. Econ up and slow roll above 50g for 3*."
+        },
+        {
+          "stage": "Stage 4",
+          "tip": "Finish your 3* units then push for more Juggernauts. Take an item augment so you can have 3x Ashe, 3x Annie, 3x Lulu items by end of stage."
+        }
+      ],
+      "frontlineAlternatives": [],
+      "keyItems": [
+        {
+          "item": "DA_Choreographer19_Emblem",
+          "unit": "DA_Ashe19"
+        },
+        {
+          "item": "DA_Artifact_GoldCollector",
+          "unit": "DA_Ashe19"
+        },
+        {
+          "item": "DA_Artifact_GamblersBlade",
+          "unit": "DA_Ashe19"
+        },
+        {
+          "item": "DA_Artifact_NavoriFlickerblade",
+          "unit": "DA_Ashe19"
+        }
+      ],
+      "academyAugments": [
+        "da_swiftstriker19_deathbyathousandcuts",
+        "da_tradesector",
+        "da_cyberneticuplink_gold",
+        "da_allthatshimmers",
+        "da_prismaticticket",
+        "da_soloplate",
+        "da_carveapath",
+        "da_flowingtears"
       ]
     },
     {
@@ -2041,129 +2041,6 @@
       ]
     },
     {
-      "slug": "k-da-re-roll",
-      "name": "K/DA RE/ROLL",
-      "tier": "C",
-      "style": "reroll-1",
-      "summary": "A 1-Cost Reroll comp carried by Evelynn and Seraphine, with Gragas tanking.",
-      "playWhen": [
-        "You find early copies of Evelynn and can slow roll at level 5 or 6",
-        "You have components for Jeweled Gauntlet"
-      ],
-      "carries": [
-        "DA_Evelynn19",
-        "DA_Seraphine19_Indie"
-      ],
-      "frontline": [
-        "DA_Lillia19",
-        "DA_Gragas19",
-        "DA_Ekko19",
-        "DA_Leona19"
-      ],
-      "endBoard": [
-        "DA_Lillia19",
-        "DA_Neeko19",
-        "DA_Seraphine19_Indie",
-        "DA_Gragas19",
-        "DA_Ekko19",
-        "DA_KaiSa19",
-        "DA_Evelynn19",
-        "DA_Leona19"
-      ],
-      "targetItems": [
-        {
-          "item": "DA_JeweledGauntlet",
-          "unit": "DA_Evelynn19",
-          "weight": 3
-        },
-        {
-          "item": "DA_StrikersFlail",
-          "unit": "DA_Evelynn19",
-          "weight": 3
-        },
-        {
-          "item": "DA_RabadonsDeathcap",
-          "unit": "DA_Evelynn19",
-          "weight": 3
-        },
-        {
-          "item": "DA_VoidStaff",
-          "unit": "DA_Seraphine19_Indie",
-          "weight": 2
-        },
-        {
-          "item": "DA_Morellonomicon",
-          "unit": "DA_Seraphine19_Indie",
-          "weight": 2
-        },
-        {
-          "item": "DA_SpearOfShojin",
-          "unit": "DA_Seraphine19_Indie",
-          "weight": 2
-        },
-        {
-          "item": "DA_GargoyleStoneplate",
-          "unit": "DA_Gragas19",
-          "weight": 2
-        },
-        {
-          "item": "DA_SpiritVisage",
-          "unit": "DA_Gragas19",
-          "weight": 2
-        },
-        {
-          "item": "DA_Crownguard",
-          "unit": "DA_Gragas19",
-          "weight": 2
-        },
-        {
-          "item": "DA_KDA19_Emblem",
-          "unit": "DA_Seraphine19_Indie",
-          "weight": 1
-        }
-      ],
-      "opener": {
-        "units": [
-          "DA_Kennen19",
-          "DA_Lillia19",
-          "DA_Neeko19",
-          "DA_Seraphine19_Indie"
-        ],
-        "note": "Roll 4 times before Stage 2 carousel to unlock Seraphine and field her."
-      },
-      "slams": [],
-      "stages": [
-        {
-          "stage": "Stage 2",
-          "tip": "Roll 4 times before Stage 2 carousel to unlock Seraphine and field her. Slam items on Neeko and Lillia for win streak. Don't spend any gold into EXP."
-        },
-        {
-          "stage": "Stage 3",
-          "tip": "Slow roll above 50g on level 5 for your K/DA units and Seraphine. Once you finish 1 cost 3*, level to 6 and roll for the 2 costs."
-        },
-        {
-          "stage": "Stage 4",
-          "tip": "Once you finish Gragas 3, go to level 7 and roll for Eve 3*. Then level for 15 K/DA for more damage. Akali 2 with items cap your board."
-        }
-      ],
-      "frontlineAlternatives": [],
-      "keyItems": [
-        {
-          "item": "DA_KDA19_Emblem",
-          "unit": "DA_Seraphine19_Indie"
-        }
-      ],
-      "academyAugments": [
-        "da_deadliercaps",
-        "da_prismaticticket",
-        "da_pandorasbench",
-        "da_chaliceofpoweraugment",
-        "da_staffsmith",
-        "da_staffsmith1",
-        "da_noscoutnopivot"
-      ]
-    },
-    {
       "slug": "sad-senna",
       "name": "Sad Senna",
       "tier": "B",
@@ -2673,6 +2550,129 @@
         "da_heroicgrabbagplusplus",
         "da_prismaticticket",
         "da_champdeliveryplus"
+      ]
+    },
+    {
+      "slug": "k-da-re-roll",
+      "name": "K/DA RE/ROLL",
+      "tier": "C",
+      "style": "reroll-1",
+      "summary": "A 1-Cost Reroll comp carried by Evelynn and Seraphine, with Gragas tanking.",
+      "playWhen": [
+        "You find early copies of Evelynn and can slow roll at level 5 or 6",
+        "You have components for Jeweled Gauntlet"
+      ],
+      "carries": [
+        "DA_Evelynn19",
+        "DA_Seraphine19_Indie"
+      ],
+      "frontline": [
+        "DA_Lillia19",
+        "DA_Gragas19",
+        "DA_Ekko19",
+        "DA_Leona19"
+      ],
+      "endBoard": [
+        "DA_Lillia19",
+        "DA_Neeko19",
+        "DA_Seraphine19_Indie",
+        "DA_Gragas19",
+        "DA_Ekko19",
+        "DA_KaiSa19",
+        "DA_Evelynn19",
+        "DA_Leona19"
+      ],
+      "targetItems": [
+        {
+          "item": "DA_JeweledGauntlet",
+          "unit": "DA_Evelynn19",
+          "weight": 3
+        },
+        {
+          "item": "DA_StrikersFlail",
+          "unit": "DA_Evelynn19",
+          "weight": 3
+        },
+        {
+          "item": "DA_RabadonsDeathcap",
+          "unit": "DA_Evelynn19",
+          "weight": 3
+        },
+        {
+          "item": "DA_VoidStaff",
+          "unit": "DA_Seraphine19_Indie",
+          "weight": 2
+        },
+        {
+          "item": "DA_Morellonomicon",
+          "unit": "DA_Seraphine19_Indie",
+          "weight": 2
+        },
+        {
+          "item": "DA_SpearOfShojin",
+          "unit": "DA_Seraphine19_Indie",
+          "weight": 2
+        },
+        {
+          "item": "DA_GargoyleStoneplate",
+          "unit": "DA_Gragas19",
+          "weight": 2
+        },
+        {
+          "item": "DA_SpiritVisage",
+          "unit": "DA_Gragas19",
+          "weight": 2
+        },
+        {
+          "item": "DA_Crownguard",
+          "unit": "DA_Gragas19",
+          "weight": 2
+        },
+        {
+          "item": "DA_KDA19_Emblem",
+          "unit": "DA_Seraphine19_Indie",
+          "weight": 1
+        }
+      ],
+      "opener": {
+        "units": [
+          "DA_Kennen19",
+          "DA_Lillia19",
+          "DA_Neeko19",
+          "DA_Seraphine19_Indie"
+        ],
+        "note": "Roll 4 times before Stage 2 carousel to unlock Seraphine and field her."
+      },
+      "slams": [],
+      "stages": [
+        {
+          "stage": "Stage 2",
+          "tip": "Roll 4 times before Stage 2 carousel to unlock Seraphine and field her. Slam items on Neeko and Lillia for win streak. Don't spend any gold into EXP."
+        },
+        {
+          "stage": "Stage 3",
+          "tip": "Slow roll above 50g on level 5 for your K/DA units and Seraphine. Once you finish 1 cost 3*, level to 6 and roll for the 2 costs."
+        },
+        {
+          "stage": "Stage 4",
+          "tip": "Once you finish Gragas 3, go to level 7 and roll for Eve 3*. Then level for 15 K/DA for more damage. Akali 2 with items cap your board."
+        }
+      ],
+      "frontlineAlternatives": [],
+      "keyItems": [
+        {
+          "item": "DA_KDA19_Emblem",
+          "unit": "DA_Seraphine19_Indie"
+        }
+      ],
+      "academyAugments": [
+        "da_deadliercaps",
+        "da_prismaticticket",
+        "da_pandorasbench",
+        "da_chaliceofpoweraugment",
+        "da_staffsmith",
+        "da_staffsmith1",
+        "da_noscoutnopivot"
       ]
     },
     {
