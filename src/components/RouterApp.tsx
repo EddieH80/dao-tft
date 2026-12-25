@@ -9,6 +9,7 @@ import { ComponentPicker } from "./ComponentPicker";
 import { EconomyPicker } from "./EconomyPicker";
 import { GalaxyPicker } from "./GalaxyPicker";
 import { HeldItemsPicker } from "./HeldItemsPicker";
+import { ItemBench, holdsAnything } from "./ItemBench";
 import { Branch, Connector, FlowLabel, Merge, Split } from "./flow";
 import { RecommendationCard } from "./RecommendationCard";
 import { OpponentsWidget } from "./OpponentsWidget";
@@ -29,6 +30,7 @@ export function RouterApp() {
   // A game started from the quick bar may have no components yet, so anything entered opens the board step.
   const showBoard =
     bagSize(components) > 0 || items.length > 0 || board.length > 0 || augments.length > 0 || stage !== initial.stage || gold !== initial.gold;
+  const bench = holdsAnything(components, items);
   // Augments sit in their own panel (AugmentDock), outside the flow, so the results follow the board step.
   const showResults = showBoard && (board.length > 0 || boardSkipped);
 
@@ -65,10 +67,13 @@ export function RouterApp() {
         </>
       )}
 
-      <Merge into={showBoard}>
+      {/* Both pickers feed the bench below them, which shows everything held (and only once something is). */}
+      <Merge into={bench || showBoard}>
         <ComponentPicker step={1} />
         <HeldItemsPicker step={1} />
       </Merge>
+      {bench && <ItemBench />}
+      {bench && showBoard && <Connector />}
 
       {showBoard && (
         <Merge into={showResults}>
