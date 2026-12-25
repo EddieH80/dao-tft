@@ -15,8 +15,9 @@ const KINDS: { kind: Kind | "all"; label: string }[] = [
   { kind: "item", label: "Items" },
   { kind: "artifact", label: "Artifacts" },
   { kind: "emblem", label: "Emblems" },
+  { kind: "radiant", label: "Radiant" },
 ];
-const KIND_LABEL: Record<Kind, string> = { item: "Item", artifact: "Artifact", emblem: "Emblem" };
+const KIND_LABEL: Record<Kind, string> = { item: "Item", artifact: "Artifact", emblem: "Emblem", radiant: "Radiant" };
 
 export function HeldItemsPicker({ step }: { step: number }) {
   const [query, setQuery] = useState("");

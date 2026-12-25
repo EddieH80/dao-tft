@@ -31,8 +31,10 @@ function data(over: Partial<TacticsData> = {}): TacticsData {
       DA_TacticiansCrown: { id: 22, name: "Tacticians Crown", from: [9, 9], tags: ["Other"] },
       DA_Jazz19_Emblem: { id: 23, name: "Jazz Emblem", from: [], tags: ["ElusiveEmblem"] },
       DA_Artifact_VoidGauntlet: { id: 24, name: "Void Gauntlet", from: [], tags: ["Artifact"] },
-      DA_InfinityEdgeRadiant: { id: 25, name: "Radiant Infinity Edge", from: [], tags: ["Radiant"] },
+      // Names can differ in case from their base item's (tactics.tools has "Hand Of Justice", "Radiant Hand of Justice").
+      DA_InfinityEdgeRadiant: { id: 25, name: "Radiant Infinity edge", from: [], tags: ["Radiant"] },
       DA_Reforger: { id: 26, name: "Reforger", from: [], tags: ["Consumable"] },
+      DA_RadiantLuckyItemChest: { id: 27, name: "Radiant Lucky Item Chest", from: [], tags: ["Radiant"] },
     },
     augments: {
       da_19_aimhigh: { name: "Aim High", rank: 2, picks: [false, false, true] },
@@ -101,6 +103,17 @@ describe("buildSnapshot", () => {
     expect(snapshot.uncraftables.map((u) => [u.id, u.kind])).toEqual([
       ["DA_Jazz19_Emblem", "emblem"],
       ["DA_Artifact_VoidGauntlet", "artifact"],
+    ]);
+  });
+
+  it("lists radiant items apart, each tied to the completed item it upgrades (case aside); one with no such item is left out", () => {
+    expect(snapshot.radiants).toEqual([
+      {
+        id: "DA_InfinityEdgeRadiant",
+        name: "Radiant Infinity edge",
+        base: "DA_InfinityEdge",
+        icon: expect.stringContaining("DA_InfinityEdgeRadiant"),
+      },
     ]);
   });
 

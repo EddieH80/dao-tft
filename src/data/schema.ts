@@ -180,6 +180,17 @@ export interface SnapshotUncraftable {
   kind: "artifact" | "emblem";
   icon: string;
 }
+/**
+ * A Radiant item: an upgraded completed item, held but never crafted. For now the engine values it
+ * exactly like its `base` item; the player plans to tune that later.
+ */
+export interface SnapshotRadiant {
+  id: string;
+  name: string;
+  /** The completed item it upgrades (a `items` id). */
+  base: string;
+  icon: string;
+}
 export interface SnapshotUnit {
   id: string;
   name: string;
@@ -206,6 +217,8 @@ export interface Snapshot {
   components: { id: string; name: string; icon: string }[];
   items: SnapshotItem[];
   uncraftables: SnapshotUncraftable[];
+  /** Absent from snapshots made before Radiant items were added (2026-12-25), such as the ML test sets' archives. */
+  radiants?: SnapshotRadiant[];
   units: SnapshotUnit[];
   traits: SnapshotTrait[];
   augments: { id: string; name: string; icon: string }[];

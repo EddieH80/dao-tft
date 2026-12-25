@@ -19,7 +19,7 @@ The page is a flowchart, and each step appears once the one before it is answere
 
 At the top, a **Galaxy** dropdown (Set 19): the galaxy announced at the start of the game. It's optional and blocks nothing.
 
-1. **Components** and **Held items**, side by side: the item components you hold, plus any completed items, artifacts or emblems.
+1. **Components** and **Held items**, side by side: the item components you hold, plus any completed items, artifacts, emblems or Radiant items. For now a Radiant item counts exactly like the completed item it upgrades (Radiant Infinity Edge as Infinity Edge).
 2. **Economy** and **Current Board**, side by side. These are meant to be kept up to date as you play.
    - *Economy*: your level, stage (starting at 2-1), and optionally gold and HP. Each field has − and + buttons; the stage buttons step one round at a time. **Next round →** (top right, beside the level) moves to the next round and adds a round's income (5 gold plus interest, none on a carousel), like the quick bar's `n`; the gold is marked `~` as an estimate until corrected. Once gold is in, the panel lists which comp styles are realistic, a stretch, or not realistic at that economy.
    - *Current Board*: units with star levels, with active traits shown as you go. Your level caps the board, and each held Tactician's Cape, Crown or Shield adds a slot (the count, top right of the panel, reads e.g. `8/8 units` with `+1 from Tactician's` under it). Lowering your level or removing a Tactician's item drops the units added last.
@@ -124,7 +124,7 @@ The engine runs entirely in the browser, so results are instant and the whole si
 
 | Source | File | Updated |
 |---|---|---|
-| [tactics.tools](https://tactics.tools/info/units): Set 19 units, traits, items, augments, icons (Community Dragon has no Set 19 yet) | `snapshot.json` | daily, automatically |
+| [tactics.tools](https://tactics.tools/info/units): Set 19 units, traits, items (Radiant items included, each tied to its base item by name), augments, icons (Community Dragon has no Set 19 yet) | `snapshot.json` | daily, automatically |
 | [TFT Academy tier list](https://tftacademy.com/tierlist/comps): boards, items, stage tips, recommended augments | `comps-tftacademy.json` | daily, automatically |
 | [tactics.tools](https://tactics.tools/): artifact and emblem holders, most-built items | `item-stats.json` | daily, automatically |
 | Hand-written comps | `comps/*.json` | by hand |
