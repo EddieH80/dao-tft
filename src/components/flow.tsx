@@ -8,6 +8,7 @@ export function FlowNode({
   title,
   hint,
   wide = false,
+  aside,
   children,
 }: {
   step: number;
@@ -15,6 +16,8 @@ export function FlowNode({
   hint?: string;
   /** Span the width of the item pickers instead of the narrow step column. */
   wide?: boolean;
+  /** Shown at the right end of the header. */
+  aside?: ReactNode;
   children: ReactNode;
 }) {
   return (
@@ -29,6 +32,7 @@ export function FlowNode({
           <h2 className="text-lg font-semibold leading-tight">{title}</h2>
           {hint && <p className="text-xs text-muted">{hint}</p>}
         </div>
+        {aside && <div className="ml-auto shrink-0 self-start text-right">{aside}</div>}
       </header>
       {children}
     </section>

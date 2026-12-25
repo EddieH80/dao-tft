@@ -20,6 +20,7 @@ export function EconomyPicker({ step }: { step: number }) {
   const setGold = useGame((s) => s.setGold);
   const setHp = useGame((s) => s.setHp);
   const setStage = useGame((s) => s.setStage);
+  const nextRound = useGame((s) => s.nextRound);
   const outlooks = useMemo(
     () => engine.styleOutlooks({ level, gold, hp, stage }, board, stars),
     [level, gold, hp, stage, board, stars],
@@ -48,9 +49,15 @@ export function EconomyPicker({ step }: { step: number }) {
             </button>
           ))}
         </div>
-        <span className="ml-auto text-xs text-muted">
-          {board.length}/{level} units
-        </span>
+        <button
+          type="button"
+          onClick={nextRound}
+          disabled={stage === LAST_STAGE}
+          title="Move to the next round and add a round's income: 5 gold plus interest (1 per 10 gold, up to 5), none on a carousel. The gold is marked ~ as an estimate until you correct it."
+          className="ml-auto rounded-md border border-gold/60 px-2.5 py-1 text-xs font-semibold text-gold-bright hover:bg-panel-2 disabled:opacity-40"
+        >
+          Next round →
+        </button>
       </div>
 
       <div className="mb-3 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm">

@@ -54,6 +54,15 @@ export function BoardPicker({ step }: { step: number }) {
       step={step}
       title="Current Board"
       hint="Keep this updated as you play; recommendations follow your units and their star levels"
+      aside={
+        <p
+          className={`text-xs ${full ? "text-gold-bright" : "text-muted"}`}
+          title={extra > 0 ? `Level ${level} + ${extra} from Tactician's ${extra === 1 ? "item" : "items"}` : undefined}
+        >
+          {board.length}/{size} units
+          {extra > 0 && <span className="block">+{extra} from Tactician&apos;s</span>}
+        </p>
+      }
     >
       {board.length > 0 && (
         <>
@@ -100,11 +109,6 @@ export function BoardPicker({ step }: { step: number }) {
           </p>
         </>
       )}
-
-      <p className="mb-1 text-xs text-muted">
-        {board.length}/{size} units
-        {extra > 0 && ` (level ${level} + ${extra} from Tactician's ${extra === 1 ? "item" : "items"})`}
-      </p>
 
       <BoardTraits board={board} stars={stars} />
 
