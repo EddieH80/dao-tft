@@ -1,7 +1,7 @@
 {
   "source": "https://tftacademy.com/tierlist/comps",
   "patch": "19.2b",
-  "fetchedAt": "2026-12-25",
+  "fetchedAt": "2026-12-26",
   "comps": [
     {
       "slug": "renegade-reroll",
@@ -1027,18 +1027,18 @@
       ]
     },
     {
-      "slug": "ashe-lulu",
-      "name": "Ashe Lulu",
+      "slug": "lulu-annie",
+      "name": "Lulu Annie",
       "tier": "B",
       "style": "reroll-2",
-      "summary": "A 2-Cost Reroll comp carried by Ashe and Lulu, with Annie tanking.",
+      "summary": "A 2-Cost Reroll comp carried by Lulu and Ashe, with Annie tanking.",
       "playWhen": [
-        "You find early copies of Ashe and can slow roll at level 6",
-        "You have components for Deathblade"
+        "You find early copies of Lulu and can slow roll at level 6",
+        "You have components for Spear of Shojin"
       ],
       "carries": [
-        "DA_Ashe19",
-        "DA_Lulu19"
+        "DA_Lulu19",
+        "DA_Ashe19"
       ],
       "frontline": [
         "DA_Taric19",
@@ -1054,18 +1054,18 @@
       ],
       "targetItems": [
         {
-          "item": "DA_Deathblade",
-          "unit": "DA_Ashe19",
+          "item": "DA_SpearOfShojin",
+          "unit": "DA_Lulu19",
           "weight": 3
         },
         {
-          "item": "DA_LastWhisper",
-          "unit": "DA_Ashe19",
+          "item": "DA_ArchangelsStaff",
+          "unit": "DA_Lulu19",
           "weight": 3
         },
         {
-          "item": "DA_InfinityEdge",
-          "unit": "DA_Ashe19",
+          "item": "DA_BlueBuff",
+          "unit": "DA_Lulu19",
           "weight": 3
         },
         {
@@ -1079,27 +1079,32 @@
           "weight": 2
         },
         {
-          "item": "DA_SpearOfShojin",
-          "unit": "DA_Lulu19",
+          "item": "DA_TitansResolve",
+          "unit": "DA_Annie19",
           "weight": 2
         },
         {
-          "item": "DA_ArchangelsStaff",
-          "unit": "DA_Lulu19",
+          "item": "DA_Deathblade",
+          "unit": "DA_Ashe19",
           "weight": 2
         },
         {
-          "item": "DA_BlueBuff",
-          "unit": "DA_Lulu19",
+          "item": "DA_LastWhisper",
+          "unit": "DA_Ashe19",
+          "weight": 2
+        },
+        {
+          "item": "DA_InfinityEdge",
+          "unit": "DA_Ashe19",
           "weight": 2
         }
       ],
       "opener": {
         "units": [
           "DA_Ziggs19",
+          "DA_Ashe19",
           "DA_Lulu19",
-          "DA_Annie19",
-          "DA_Ashe19"
+          "DA_Annie19"
         ],
         "note": "You can unlock Kobuko / Ashe in Stage 1 PvE."
       },
@@ -1125,16 +1130,16 @@
           "unit": "DA_Ashe19"
         },
         {
-          "item": "DA_Artifact_GoldCollector",
+          "item": "DA_Artifact_TitanicHydra",
           "unit": "DA_Ashe19"
         },
         {
-          "item": "DA_Artifact_GamblersBlade",
-          "unit": "DA_Ashe19"
+          "item": "DA_Artifact_Dawncore",
+          "unit": "DA_Lulu19"
         },
         {
-          "item": "DA_Artifact_NavoriFlickerblade",
-          "unit": "DA_Ashe19"
+          "item": "DA_Artifact_EternalPact",
+          "unit": "DA_Lulu19"
         }
       ],
       "academyAugments": [
@@ -3941,7 +3946,7 @@
       "name": "Dig On This Jazz",
       "tier": "C",
       "style": "reroll-3",
-      "summary": "A 3-Cost Reroll comp carried by Galio, Lucian and Bard.",
+      "summary": "A 3-Cost Reroll comp carried by Galio, Bard and Lucian.",
       "playWhen": [
         "You find early copies of Galio and can slow roll at level 7",
         "You have components for Gargoyle Stoneplate",
@@ -3949,20 +3954,20 @@
       ],
       "carries": [
         "DA_Galio19",
-        "DA_Lucian19",
-        "DA_Bard19"
+        "DA_Bard19",
+        "DA_Lucian19"
       ],
       "frontline": [
         "DA_Swain19"
       ],
       "endBoard": [
-        "DA_Ziggs19",
-        "DA_Ezreal19",
-        "DA_Tristana19",
-        "DA_Lucian19",
-        "DA_Swain19",
         "DA_Bard19",
-        "DA_Galio19"
+        "DA_Lucian19",
+        "DA_Galio19",
+        "DA_Swain19",
+        "DA_Ziggs19",
+        "DA_Tristana19",
+        "DA_Ezreal19"
       ],
       "targetItems": [
         {
@@ -3981,6 +3986,21 @@
           "weight": 3
         },
         {
+          "item": "DA_JeweledGauntlet",
+          "unit": "DA_Bard19",
+          "weight": 2
+        },
+        {
+          "item": "DA_SpearOfShojin",
+          "unit": "DA_Bard19",
+          "weight": 2
+        },
+        {
+          "item": "DA_VoidStaff",
+          "unit": "DA_Bard19",
+          "weight": 2
+        },
+        {
           "item": "DA_SpearOfShojin",
           "unit": "DA_Lucian19",
           "weight": 2
@@ -3996,18 +4016,8 @@
           "weight": 2
         },
         {
-          "item": "DA_JeweledGauntlet",
-          "unit": "DA_Bard19",
-          "weight": 2
-        },
-        {
-          "item": "DA_SpearOfShojin",
-          "unit": "DA_Bard19",
-          "weight": 2
-        },
-        {
-          "item": "DA_Morellonomicon",
-          "unit": "DA_Bard19",
+          "item": "DA_SunfireCape",
+          "unit": "DA_Swain19",
           "weight": 2
         }
       ],
