@@ -59,8 +59,8 @@ export function BoardEditor() {
       />
       {board.length > 0 && (
         <p className="-mt-1 mb-3 text-xs text-muted">
-          Click a unit to step its star level (1 → 2 → 3), drag it to another hex to move it; × removes it. A 2- or
-          3-star carry pulls toward its reroll comp.
+          Click a unit to step its star level (1 → 2 → 3), drag it to another hex to move it, or off the board (or ×) to
+          remove it. A 2- or 3-star carry pulls toward its reroll comp.
         </p>
       )}
 

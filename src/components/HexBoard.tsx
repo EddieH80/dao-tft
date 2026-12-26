@@ -56,7 +56,7 @@ const BADGE_FILL: Record<TraitStyle, string> = {
  * The in-game board, 4 rows of 7 hexes with every other row shifted half a hex right, and the
  * board's traits beside it. Units stand where they were dragged, or fill free hexes in the order added
  * (the engine doesn't use positions). Clicking a unit steps its star level 1 → 2 → 3 → 1, dragging it
- * moves it (onto another unit, the two swap), and the × removes it.
+ * moves it (onto another unit, the two swap), dragging it off the board removes it, and so does the ×.
  */
 export function HexBoard({
   board,
@@ -107,6 +107,16 @@ export function HexBoard({
     setDrag(null);
   };
 
+  /** Outside the hexes themselves: the box around the rows, not the grid, which stretches beside the traits. */
+  const offBoard = (grid: HTMLElement, x: number, y: number) => {
+    const rows = [...grid.children].map((r) => r.getBoundingClientRect());
+    if (!rows.length) return false;
+    const box = grid.getBoundingClientRect();
+    const top = Math.min(...rows.map((r) => r.top));
+    const bottom = Math.max(...rows.map((r) => r.bottom));
+    return x < box.left || x > box.right || y < top || y > bottom;
+  };
+
   const boardProps = {
     onPointerDown: (e: PointerEvent<HTMLElement>) => {
       const unit = (e.target as HTMLElement).closest<HTMLElement>("[data-unit]");
@@ -122,12 +132,16 @@ export function HexBoard({
       const dx = e.clientX - s.x;
       const dy = e.clientY - s.y;
       if (!drag && Math.hypot(dx, dy) < DRAG_START) return;
-      setDrag({ id: s.id, dx, dy, over: hexAt(e.currentTarget, e.clientX, e.clientY, s.hex) });
+      const over = hexAt(e.currentTarget, e.clientX, e.clientY, s.hex);
+      const off = over === null && offBoard(e.currentTarget, e.clientX, e.clientY);
+      setDrag({ id: s.id, dx, dy, over, off });
     },
+    // Dropped on a hex it moves (or swaps); dropped off the board it leaves the team; between hexes, nothing.
     onPointerUp: () => {
       if (drag) {
         dragged.current = true;
         if (drag.over !== null) onMove(drag.id, drag.over);
+        else if (drag.off) onRemove(drag.id);
       }
       end();
     },
@@ -239,7 +253,8 @@ function EmptyHex({ hex, target }: { hex: number; target: boolean }) {
   );
 }
 
-type DragState = { id: UnitId; dx: number; dy: number; over: number | null } | null;
+/** A unit being dragged: its offset, the hex under it, and whether it is off the board (a drop removes it). */
+type DragState = { id: UnitId; dx: number; dy: number; over: number | null; off: boolean } | null;
 
 function UnitHex({
   id,
@@ -266,7 +281,12 @@ function UnitHex({
     <div
       role="listitem"
       data-hex={hex}
-      className={`group relative shrink-0 ${moving ? "pointer-events-none z-20 opacity-60" : ""} ${
+      className={`group relative shrink-0 ${
+        moving
+          ? // Off the board, the unit dims to grey with a red glow: letting go removes it.
+            `pointer-events-none z-20 ${moving.off ? "opacity-70 grayscale drop-shadow-[0_0_8px_#d9626b]" : "opacity-60"}`
+          : ""
+      } ${
         // The unit a drop would swap with glows gold, visible through the half-transparent dragged unit.
         target ? "z-10 brightness-110 drop-shadow-[0_0_6px_#f0c060] [&>button]:!bg-[#f0c060]" : ""
       }`}
@@ -277,7 +297,7 @@ function UnitHex({
         data-unit={id}
         onClick={() => onStars(id, next)}
         aria-label={`${u.name}, ${stars}-star. Set ${next}-star`}
-        title={`${u.name} (${u.cost}-cost, ${stars}-star): click for ${next}-star, drag to move`}
+        title={`${u.name} (${u.cost}-cost, ${stars}-star): click for ${next}-star, drag to move, drag off the board to remove`}
         className={`absolute inset-0 touch-none select-none hover:brightness-110 ${moving ? "cursor-grabbing" : "cursor-grab"}`}
         style={{ clipPath: HEX, background: costColor(u.cost) }}
       >
