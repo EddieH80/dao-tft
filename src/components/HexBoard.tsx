@@ -2,8 +2,10 @@
 
 /* eslint-disable @next/next/no-img-element -- remote CDN icons; next/image optimisation adds nothing here */
 import {
+  useEffect,
   useMemo,
   useRef,
+  type Ref,
   useState,
   type KeyboardEvent,
   type MouseEvent,
@@ -71,8 +73,12 @@ export function HexBoard({
   onStars: (id: UnitId, stars: StarLevel) => void;
   onRemove: (id: UnitId) => void;
   onMove: (id: UnitId, hex: number) => void;
-  /** Shown left of the traits (the item bench). */
-  aside?: ReactNode;
+  /**
+   * Shown left of the traits (the item bench), given the height in px it may fill without making the board
+   * area taller: the taller of the hex board and the traits list. Null until measured, and when the layout
+   * stacks (the bench is then under the board).
+   */
+  aside?: (fitHeight: number | null) => ReactNode;
 }) {
   const hexes = useMemo(() => placeUnits(board, positions), [board, positions]);
   /*
@@ -140,16 +146,48 @@ export function HexBoard({
   const traits = useMemo(() => boardTraits(board, stars), [board, stars]);
   const byName = useMemo(() => new Map(traits.map((t) => [t.name, t])), [traits]);
 
+  // The room beside the board: the hex rows' own height (not the grid's, which stretches to the tallest
+  // neighbour, the bench included) or the traits list's, whichever is taller.
+  const gridRef = useRef<HTMLDivElement>(null);
+  const traitsRef = useRef<HTMLElement>(null);
+  const [fitHeight, setFitHeight] = useState<number | null>(null);
+  // The traits list is a <p> while empty and a <div> after, so it is observed again when that flips.
+  const hasTraits = traits.length > 0;
+  useEffect(() => {
+    const grid = gridRef.current;
+    const list = traitsRef.current;
+    if (!grid || !list) return;
+    const measure = () => {
+      const box = grid.getBoundingClientRect();
+      const traitsBox = list.getBoundingClientRect();
+      // Stacked (a narrow panel), the bench sits under the board, not beside it: no height to fit.
+      if (traitsBox.top >= box.bottom - 1) return setFitHeight(null);
+      const rows = grid.lastElementChild?.getBoundingClientRect();
+      const hexes = rows ? rows.bottom - box.top : 0;
+      setFitHeight(Math.round(Math.max(hexes, traitsBox.height)));
+    };
+    const observer = new ResizeObserver(measure);
+    observer.observe(grid);
+    observer.observe(list);
+    return () => observer.disconnect();
+  }, [hasTraits]);
+
   return (
     // The items and traits sit left of the board when the panel is wide, as in-game, and under it otherwise.
     // On a wide panel the board takes all the room the items and traits leave.
     <div className="@container/board mb-3 rounded-lg border border-line bg-panel-2/60 p-3">
       <div className="flex flex-col gap-4 @2xl/board:flex-row">
         <div className="order-last flex w-full min-w-0 items-start gap-4 @2xl/board:order-first @2xl/board:w-auto @2xl/board:shrink-0">
-          {aside}
-          <TraitList traits={traits} />
+          {aside?.(fitHeight)}
+          <TraitList ref={traitsRef} traits={traits} />
         </div>
-        <div {...boardProps} className="@container min-w-0 pt-[1.5%] @2xl/board:flex-1" role="list" aria-label="Board">
+        <div
+          ref={gridRef}
+          {...boardProps}
+          className="@container min-w-0 pt-[1.5%] @2xl/board:flex-1"
+          role="list"
+          aria-label="Board"
+        >
           {Array.from({ length: ROWS }, (_, row) => (
             <div
               key={row}
@@ -349,11 +387,14 @@ const TRAITS_PER_PAGE = 8;
  * The board's traits, eight at a time (highest style first). With more, a "+" button under the list shows
  * the next eight, and from the last page goes back to the first.
  */
-function TraitList({ traits }: { traits: BoardTrait[] }) {
+function TraitList({ traits, ref }: { traits: BoardTrait[]; ref: Ref<HTMLElement> }) {
   const [page, setPage] = useState(0);
   if (!traits.length) {
     return (
-      <p className="min-w-0 flex-1 text-[0.375rem] text-muted @2xl/board:w-20 @2xl/board:flex-none">
+      <p
+        ref={ref as Ref<HTMLParagraphElement>}
+        className="min-w-0 flex-1 text-[0.375rem] text-muted @2xl/board:w-20 @2xl/board:flex-none"
+      >
         Traits show here as you add units.
       </p>
     );
@@ -370,7 +411,7 @@ function TraitList({ traits }: { traits: BoardTrait[] }) {
   // A short last page is padded with empty rows, so the list (and the + button under it) keeps its height.
   const padding = pages > 1 ? TRAITS_PER_PAGE - shown.length : 0;
   return (
-    <div className="min-w-0 flex-1 @2xl/board:w-max @2xl/board:flex-none">
+    <div ref={ref as Ref<HTMLDivElement>} className="min-w-0 flex-1 @2xl/board:w-max @2xl/board:flex-none">
       {/*
        * Sizes the column to the widest trait on any page, not just this one, so paging never moves the board.
        * It has no height and isn't seen or read; only its width counts.

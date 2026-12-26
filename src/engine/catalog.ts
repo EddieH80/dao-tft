@@ -27,6 +27,8 @@ export class Catalog {
   private readonly traits: Map<string, SnapshotTrait>;
   private readonly componentNames: Map<string, string>;
   private readonly componentIcons: Map<string, string>;
+  /** The item two components make, keyed by the pair in either order. */
+  private readonly recipes: Map<string, string>;
   private readonly augmentNames: Map<string, string>;
   private readonly augmentIcons: Map<string, string>;
 
@@ -56,6 +58,7 @@ export class Catalog {
     this.traits = new Map(snapshot.traits.map((t) => [t.name, t]));
     this.componentNames = new Map(snapshot.components.map((c) => [c.id, c.name]));
     this.componentIcons = new Map(snapshot.components.map((c) => [c.id, c.icon]));
+    this.recipes = new Map(snapshot.items.map((i) => [recipeKey(...i.components), i.id]));
     this.augmentNames = new Map(snapshot.augments.map((a) => [a.id, a.name]));
     // Augments without art point at a shared TFT-logo placeholder; drop it so Icon shows letters instead.
     this.augmentIcons = new Map(
@@ -115,6 +118,10 @@ export class Catalog {
   trait(name: string): SnapshotTrait | undefined {
     return this.traits.get(name);
   }
+  /** The completed item (or emblem) two components craft into, or null if no item uses that pair. */
+  craft(a: ComponentId, b: ComponentId): string | null {
+    return this.recipes.get(recipeKey(a, b)) ?? null;
+  }
   componentName(id: ComponentId): string {
     return this.componentNames.get(id) ?? id;
   }
@@ -138,3 +145,5 @@ export function bagSize(bag: ComponentBag): number {
 export function withComponent(bag: ComponentBag, id: ComponentId, delta = 1): ComponentBag {
   return { ...bag, [id]: Math.max(0, (bag[id] ?? 0) + delta) };
 }
+
+const recipeKey = (a: ComponentId, b: ComponentId) => (a < b ? `${a}+${b}` : `${b}+${a}`);

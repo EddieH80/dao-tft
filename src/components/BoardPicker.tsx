@@ -77,7 +77,7 @@ export function BoardEditor() {
         onStars={setStars}
         onRemove={toggle}
         onMove={moveUnit}
-        aside={<ItemBench />}
+        aside={(fitHeight) => <ItemBench fitHeight={fitHeight} />}
       />
       {board.length > 0 && (
         <p className="-mt-1 mb-3 text-xs text-muted">

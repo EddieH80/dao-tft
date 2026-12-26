@@ -1,9 +1,10 @@
 import { useMemo } from "react";
 import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
-import { catalog, compBySlug, comps, economyModel } from "@/data";
+import { catalog, compBySlug, COMPONENT_ORDER, comps, economyModel } from "@/data";
 import { pickAugmentAt } from "@/engine/augments";
 import { fitBoard, starsOn, teamSize } from "@/engine/board";
+import { benchSlots, craftSlots, slotId, slotKind, swapSlots } from "@/engine/bench";
 import { moveUnit, positionsOn } from "@/engine/hexes";
 import { MAX_STREAK, advanceRound, type QuickState, type Streak } from "@/engine/quick";
 import { scoutFromOpponents } from "@/engine/scout";
@@ -35,6 +36,11 @@ interface Game extends Omit<GameState, "scout"> {
   streak: Streak;
   /** The hex each unit was dragged to on the board view (display only; units without one fill free hexes). */
   positions: Record<UnitId, number>;
+  /**
+   * The item bench's order as the player arranged it (`i:<item>` / `c:<component>` per slot). Entries for
+   * things no longer held are skipped, and anything new goes after them (see `benchSlots`).
+   */
+  benchOrder: string[];
 }
 
 interface GameStore extends Game {
@@ -51,6 +57,11 @@ interface GameStore extends Game {
   addComponent: (id: ComponentId) => void;
   removeComponent: (id: ComponentId) => void;
   addItem: (id: ItemId) => void;
+  /**
+   * Drops bench slot `from` onto slot `to`. Component onto component crafts the item they make (both used up,
+   * the item in the target's slot); anything else swaps the two slots.
+   */
+  dropOnBench: (from: number, to: number) => void;
   removeItem: (id: ItemId) => void;
   toggleUnit: (id: UnitId) => void;
   /** Star level of a unit already on the board. */
@@ -90,6 +101,7 @@ export const initial: Game = {
   galaxy: null,
   streak: { kind: "win", count: 0 },
   positions: {},
+  benchOrder: [],
   boardSkipped: false,
   augmentSkipped: false,
   augments: [],
@@ -155,6 +167,25 @@ export const useGame = create<GameStore>()(
             return { components: next };
           }),
         addItem: (id) => change((s) => ({ items: [...s.items, id] })),
+        dropOnBench: (from, to) =>
+          change((s) => {
+            const slots = benchSlots(s.items, s.components, s.benchOrder, COMPONENT_ORDER);
+            const [a, b] = [slots[from], slots[to]];
+            if (!a || !b || from === to) return s;
+            if (slotKind(a) === "component" && slotKind(b) === "component") {
+              const item = catalog.craft(slotId(a), slotId(b));
+              const crafted = item && craftSlots(slots, from, to, item);
+              if (!crafted) return s;
+              const components = { ...s.components };
+              for (const id of [slotId(a), slotId(b)]) {
+                components[id] -= 1;
+                if (!components[id]) delete components[id];
+              }
+              return { components, items: [...s.items, item], benchOrder: crafted };
+            }
+            const swapped = swapSlots(slots, from, to);
+            return swapped ? { benchOrder: swapped } : s;
+          }),
         removeItem: (id) =>
           change((s) => {
             const i = s.items.lastIndexOf(id);

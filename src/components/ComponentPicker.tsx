@@ -1,6 +1,6 @@
 "use client";
 
-import { catalog } from "@/data";
+import { catalog, COMPONENT_ORDER } from "@/data";
 import { bagSize } from "@/engine/catalog";
 import { useGame } from "@/store/useGame";
 import { Icon } from "./Icon";
@@ -21,14 +21,7 @@ const SHORT_NAME: Record<string, string> = {
   TearOfTheGoddess: "Tear",
 };
 
-/** Snapshot order, with Spatula and Chain Vest swapped. */
-export const COMPONENT_ORDER = (() => {
-  const ids = [...catalog.componentIds];
-  const a = ids.indexOf("Spatula");
-  const b = ids.indexOf("ChainVest");
-  if (a >= 0 && b >= 0) [ids[a], ids[b]] = [ids[b], ids[a]];
-  return ids;
-})();
+export { COMPONENT_ORDER };
 
 export function ComponentPicker({ step }: { step: number }) {
   const components = useGame((s) => s.components);

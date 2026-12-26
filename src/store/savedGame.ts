@@ -8,6 +8,7 @@ type Saved = Pick<GameState, "components" | "items" | "board" | "stars" | "augme
   opponents: (string | null)[];
   streak: Streak;
   positions: Record<string, number>;
+  benchOrder: string[];
 };
 
 /**
@@ -29,6 +30,10 @@ export function knownOnly<T extends Partial<Saved>>(saved: T, catalog: Catalog, 
   }
   // Hexes for units no longer on the board, or not a hex, are dropped; those units fill free hexes.
   if (saved.positions) out.positions = positionsOn(out.board ?? [], saved.positions);
+  // The bench order only arranges what is held, so stale entries are harmless; anything not a string goes.
+  if (saved.benchOrder) {
+    out.benchOrder = Array.isArray(saved.benchOrder) ? saved.benchOrder.filter((e) => typeof e === "string") : [];
+  }
   if (saved.augments) {
     const unknown = saved.augments.findIndex((id) => !catalog.hasAugment(id));
     out.augments = unknown < 0 ? saved.augments : saved.augments.slice(0, unknown);
