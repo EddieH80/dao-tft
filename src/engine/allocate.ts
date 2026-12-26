@@ -109,22 +109,31 @@ function materialize(targets: TargetEntry[], bag: ComponentBag, picks: number[])
 export function claimHeld(
   targets: TargetEntry[],
   held: string[],
+  /** The completed item a held item counts as (a Radiant item's base item); itself by default. */
+  baseOf: (id: string) => string = (id) => id,
 ): { claimed: BuiltItem[]; rest: TargetEntry[]; spare: string[] } {
-  const spare = [...held];
-  const taken = new Set<number>();
+  const left = [...held];
+  const taken = new Map<number, string>();
   const order = targets.map((_, i) => i).sort((x, y) => targets[y].weight - targets[x].weight);
   for (const i of order) {
-    const k = spare.indexOf(targets[i].item);
+    // The item itself first, so a plain copy is used before a Radiant one.
+    let k = left.indexOf(targets[i].item);
+    if (k < 0) k = left.findIndex((id) => baseOf(id) === targets[i].item);
     if (k >= 0) {
-      spare.splice(k, 1);
-      taken.add(i);
+      taken.set(i, left[k]);
+      left.splice(k, 1);
     }
   }
   return {
-    claimed: targets.filter((_, i) => taken.has(i)).map((t) => ({ ...t, uses: [], held: true })),
+    claimed: targets
+      .filter((_, i) => taken.has(i))
+      .map((t) => {
+        const id = taken.get(targets.indexOf(t))!;
+        return { ...t, uses: [], held: true, ...(id !== t.item && { heldAs: id }) };
+      }),
     rest: targets.filter((_, i) => !taken.has(i)),
-    /** Held items no target claimed. */
-    spare,
+    /** Held items no target claimed, as the completed items they count as. */
+    spare: left.map(baseOf),
   };
 }
 

@@ -11,6 +11,7 @@ import { DOWNLOAD_MB, MODEL, modelId } from "@/assistant/model";
 import { QUICK_REASON_TEXT, answer, engineFailed } from "@/assistant/pipeline";
 import { useAssistantRuntime, type ModelStatus } from "@/assistant/runtime";
 import { quickStateOf, useGame } from "@/store/useGame";
+import { collapseOnBarClick, useFloating } from "./floating";
 
 /** Pages that show the widget. It stays mounted everywhere, so the conversation and model survive. */
 const PAGES = new Set(["/", "/quick"]);
@@ -21,19 +22,21 @@ const PAGES = new Set(["/", "/quick"]);
  */
 export function AssistantWidget() {
   const path = usePathname();
-  const [open, setOpen] = useState(false);
+  const open = useFloating((s) => s.open.assistant);
+  const showWindow = useFloating((s) => s.show);
+  const hide = useFloating((s) => s.hide);
   const wake = useAssistantRuntime((s) => s.wake);
   if (!PAGES.has(path)) return null;
 
   const show = () => {
-    setOpen(true);
+    showWindow("assistant");
     wake();
   };
 
   return (
     <div data-assistant className="print:hidden">
       {open ? (
-        <AssistantWindow onClose={() => setOpen(false)} />
+        <AssistantWindow onClose={() => hide("assistant")} />
       ) : (
         <button
           type="button"
@@ -80,7 +83,11 @@ function AssistantWindow({ onClose }: { onClose: () => void }) {
       onKeyDown={(e) => e.key === "Escape" && onClose()}
       className="fixed inset-x-0 top-14 bottom-0 z-40 flex flex-col border-line bg-panel shadow-2xl shadow-black/50 sm:inset-x-auto sm:top-auto sm:right-4 sm:bottom-4 sm:h-[560px] sm:max-h-[calc(100vh-5rem)] sm:w-[380px] sm:rounded-lg sm:border"
     >
-      <header className="flex items-center gap-2 border-b border-line px-3 py-2">
+      <header
+        onClick={collapseOnBarClick(onClose)}
+        title="Click to collapse"
+        className="flex cursor-pointer items-center gap-2 border-b border-line px-3 py-2"
+      >
         <h2 className="text-sm font-semibold tracking-wider text-gold uppercase">Assistant</h2>
         <BetaPill />
         <InstallButton />

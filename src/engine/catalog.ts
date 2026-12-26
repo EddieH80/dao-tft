@@ -2,6 +2,7 @@ import type {
   Galaxy,
   Snapshot,
   SnapshotItem,
+  SnapshotRadiant,
   SnapshotTrait,
   SnapshotUncraftable,
   SnapshotUnit,
@@ -11,7 +12,7 @@ import type { ComponentBag, ComponentId } from "./types";
 
 /** Anything a player can hold that is not a component. */
 export type HoldableItem = Pick<SnapshotItem, "id" | "name" | "icon"> & {
-  kind: SnapshotItem["kind"] | SnapshotUncraftable["kind"];
+  kind: SnapshotItem["kind"] | SnapshotUncraftable["kind"] | "radiant";
   components?: SnapshotItem["components"];
 };
 
@@ -21,10 +22,13 @@ export class Catalog {
   readonly holdables: HoldableItem[];
   private readonly holdableById: Map<string, HoldableItem>;
   private readonly items: Map<string, SnapshotItem>;
+  private readonly radiants: Map<string, SnapshotRadiant>;
   private readonly units: Map<string, SnapshotUnit>;
   private readonly traits: Map<string, SnapshotTrait>;
   private readonly componentNames: Map<string, string>;
   private readonly componentIcons: Map<string, string>;
+  /** The item two components make, keyed by the pair in either order. */
+  private readonly recipes: Map<string, string>;
   private readonly augmentNames: Map<string, string>;
   private readonly augmentIcons: Map<string, string>;
 
@@ -44,12 +48,17 @@ export class Catalog {
     this.galaxyNames = new Map(galaxies.map((g) => [g.id, g.name]));
     this.componentIds = snapshot.components.map((c) => c.id);
     this.items = new Map(snapshot.items.map((i) => [i.id, i]));
-    this.holdables = [...snapshot.items, ...snapshot.uncraftables].sort((a, b) => a.name.localeCompare(b.name));
+    this.radiants = new Map((snapshot.radiants ?? []).map((r) => [r.id, r]));
+    const radiants = (snapshot.radiants ?? []).map((r) => ({ id: r.id, name: r.name, icon: r.icon, kind: "radiant" as const }));
+    this.holdables = [...snapshot.items, ...snapshot.uncraftables, ...radiants].sort((a, b) =>
+      a.name.localeCompare(b.name),
+    );
     this.holdableById = new Map(this.holdables.map((h) => [h.id, h]));
     this.units = new Map(snapshot.units.map((u) => [u.id, u]));
     this.traits = new Map(snapshot.traits.map((t) => [t.name, t]));
     this.componentNames = new Map(snapshot.components.map((c) => [c.id, c.name]));
     this.componentIcons = new Map(snapshot.components.map((c) => [c.id, c.icon]));
+    this.recipes = new Map(snapshot.items.map((i) => [recipeKey(...i.components), i.id]));
     this.augmentNames = new Map(snapshot.augments.map((a) => [a.id, a.name]));
     // Augments without art point at a shared TFT-logo placeholder; drop it so Icon shows letters instead.
     this.augmentIcons = new Map(
@@ -59,6 +68,16 @@ export class Catalog {
 
   hasItem(id: string): boolean {
     return this.items.has(id);
+  }
+  /**
+   * The completed item a held item counts as: a Radiant item's base item, otherwise the id itself.
+   * For now a Radiant item is worth exactly its base item to the engine (the player will tune it later).
+   */
+  baseItem(id: string): string {
+    return this.radiants.get(id)?.base ?? id;
+  }
+  isRadiant(id: string): boolean {
+    return this.radiants.has(id);
   }
   hasUnit(id: string): boolean {
     return this.units.has(id);
@@ -99,6 +118,10 @@ export class Catalog {
   trait(name: string): SnapshotTrait | undefined {
     return this.traits.get(name);
   }
+  /** The completed item (or emblem) two components craft into, or null if no item uses that pair. */
+  craft(a: ComponentId, b: ComponentId): string | null {
+    return this.recipes.get(recipeKey(a, b)) ?? null;
+  }
   componentName(id: ComponentId): string {
     return this.componentNames.get(id) ?? id;
   }
@@ -122,3 +145,5 @@ export function bagSize(bag: ComponentBag): number {
 export function withComponent(bag: ComponentBag, id: ComponentId, delta = 1): ComponentBag {
   return { ...bag, [id]: Math.max(0, (bag[id] ?? 0) + delta) };
 }
+
+const recipeKey = (a: ComponentId, b: ComponentId) => (a < b ? `${a}+${b}` : `${b}+${a}`);

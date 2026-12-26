@@ -40,4 +40,29 @@ describe("knownOnly", () => {
     expect(knownOnly(saved, catalog, slugs)).toEqual(saved);
     expect(knownOnly({}, catalog, slugs)).toEqual({});
   });
+
+  it("keeps a saved streak within 0-20 and drops a malformed one, so the store's default takes over", () => {
+    const keep = { streak: { kind: "loss" as const, count: 20 } };
+    expect(knownOnly(keep, catalog, slugs)).toEqual(keep);
+    for (const streak of [
+      { kind: "loss" as const, count: 21 },
+      { kind: "win" as const, count: -1 },
+      { kind: "win" as const, count: 2.5 },
+      { kind: "draw" as unknown as "win", count: 3 },
+    ]) {
+      expect(knownOnly({ streak }, catalog, slugs)).toEqual({});
+    }
+  });
+
+  it("keeps hexes for units still on the board and drops the rest", () => {
+    const saved = {
+      board: ["DA_Gromp18_AP", "DA_Lillia19", "DA_Neeko19"],
+      positions: { DA_Gromp18_AP: 3, DA_Lillia19: 9, DA_Neeko19: 28 },
+    };
+    expect(knownOnly(saved, catalog, slugs)).toEqual({
+      board: ["DA_Lillia19", "DA_Neeko19"],
+      stars: {},
+      positions: { DA_Lillia19: 9 },
+    });
+  });
 });

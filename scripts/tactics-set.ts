@@ -13,7 +13,15 @@
  * the sets share; tiers (rank 1/2/3) agree with the hand-checked Set 18 pools; and an augment's
  * `picks` matches which of 2-1 / 3-2 / 4-2 the augments page shows as offered.
  */
-import type { AugmentTier, Snapshot, SnapshotItem, SnapshotTrait, SnapshotUncraftable, SnapshotUnit } from "../src/data/schema";
+import type {
+  AugmentTier,
+  Snapshot,
+  SnapshotItem,
+  SnapshotRadiant,
+  SnapshotTrait,
+  SnapshotUncraftable,
+  SnapshotUnit,
+} from "../src/data/schema";
 
 export const TACTICS_PAGES = { units: "https://tactics.tools/info/units", traits: "https://tactics.tools/info/traits" };
 export const dataUrl = (set: number) => `https://ap.tft.tools/static/s${set}/data.js`;
@@ -135,7 +143,7 @@ export function buildSnapshot(
   };
 
   // Craftable items and emblems, plus Tactician's Cape/Crown/Shield (held like emblems, as in
-  // fetch-cdragon.ts). Radiant items and consumables have no recipe and aren't held items here.
+  // fetch-cdragon.ts). Radiant items are listed apart, below; consumables aren't held items here.
   const crafted: SnapshotItem[] = items
     .filter(([, i]) => i.from.length === 2 && (i.tags.includes("Craftable") || i.tags.includes("CraftableEmblem") || i.tags.includes("Other")))
     .map(([key, i]) => ({
@@ -156,6 +164,18 @@ export function buildSnapshot(
       kind: i.tags.includes("Artifact") ? ("artifact" as const) : ("emblem" as const),
       icon: `${ASSETS}/img/items_s14/${key}.png`,
     }))
+    .sort((a, b) => a.name.localeCompare(b.name));
+
+  // Radiant items, each tied to the completed item it upgrades by name ("Radiant Infinity Edge"), ignoring
+  // case ("Hand Of Justice" but "Radiant Hand of Justice"); the ids don't follow one pattern. One with no
+  // completed item of that name (Radiant Lucky Item Chest) is left out.
+  const itemByName = new Map(crafted.filter((c) => c.kind === "item").map((c) => [c.name.toLowerCase(), c.id]));
+  const radiants: SnapshotRadiant[] = items
+    .filter(([, i]) => i.from.length === 0 && i.tags.includes("Radiant"))
+    .flatMap(([key, i]) => {
+      const base = itemByName.get(i.name.replace(/^Radiant /, "").toLowerCase());
+      return base ? [{ id: key, name: i.name, base, icon: `${ASSETS}/img/items_s14/${key}.png` }] : [];
+    })
     .sort((a, b) => a.name.localeCompare(b.name));
 
   // Breakpoints only style the board's trait list (src/engine/traits.ts), so a trait whose unit
@@ -252,6 +272,7 @@ export function buildSnapshot(
       components,
       items: crafted,
       uncraftables,
+      radiants,
       units,
       traits,
       augments,

@@ -44,6 +44,15 @@ if (unknownUntracked.length) {
 }
 export const catalog = new Catalog(snapshot, galaxies.galaxies, untrackedAugments.augments);
 
+/** Components in the order the pickers and the bench show them: snapshot order, Spatula and Chain Vest swapped. */
+export const COMPONENT_ORDER = (() => {
+  const ids = [...catalog.componentIds];
+  const a = ids.indexOf("Spatula");
+  const b = ids.indexOf("ChainVest");
+  if (a >= 0 && b >= 0) [ids[a], ids[b]] = [ids[b], ids[a]];
+  return ids;
+})();
+
 // Parsing here means a malformed comp fails `next build` instead of reaching a player.
 // Hand-written comps (src/data/comps/*.json) go here. None yet for Set 19: the Set 18 ones were
 // removed with the move, and TFT Academy's tier list fills in until comps are written by hand.

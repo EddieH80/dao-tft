@@ -352,7 +352,9 @@ export class TftEngine {
     bag: ComponentBag,
     held: string[],
   ): { allocation: Allocation; heldWeight: number; rest: TargetEntry[]; spare: string[] } {
-    const { claimed, rest: unclaimed, spare } = claimHeld(this.targets.get(comp.slug)!, held);
+    const { claimed, rest: unclaimed, spare } = claimHeld(this.targets.get(comp.slug)!, held, (id) =>
+      this.catalog.baseItem(id),
+    );
     let rest = unclaimed;
     const fills: BuiltItem[] = [];
     for (const { item, unit } of slotFillers(comp, spare, this.catalog, this.itemStats)) {

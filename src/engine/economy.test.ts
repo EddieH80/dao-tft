@@ -1,7 +1,18 @@
 import { describe, expect, it } from "vitest";
 import economyJson from "@/data/economy.json";
 import { COMP_STYLES, EconomyModelSchema, type CompStyle } from "@/data/schema";
-import { isCarousel, nextStage, roundIncome, stageIndex, stageLabel, stageLabels, styleOutlook, type Economy } from "./economy";
+import {
+  economyStages,
+  isCarousel,
+  nextStage,
+  roundIncome,
+  stageIndex,
+  stageLabel,
+  stageLabels,
+  streakGold,
+  styleOutlook,
+  type Economy,
+} from "./economy";
 
 const model = EconomyModelSchema.parse(economyJson);
 const verdicts = (economy: Economy) =>
@@ -87,5 +98,24 @@ describe("roundIncome", () => {
     expect(roundIncome(120, model)).toBe(10);
     expect(isCarousel(stageIndex("3-4", model), model)).toBe(true);
     expect(isCarousel(stageIndex("3-5", model), model)).toBe(false);
+  });
+
+  it("pays 4 base gold for moving on from 2-1, and 5 from every later round", () => {
+    expect(roundIncome(10, model, 0, "2-1")).toBe(5);
+    expect(roundIncome(10, model, 0, "2-2")).toBe(6);
+    expect(roundIncome(10, model)).toBe(6);
+  });
+
+  it("leaves the carousels out of the stages the economy offers, and steps over them", () => {
+    const stages = economyStages(model);
+    expect(stages.slice(0, 7)).toEqual(["2-1", "2-2", "2-3", "2-5", "2-6", "2-7", "3-1"]);
+    expect(stages.some((s) => s.endsWith("-4"))).toBe(false);
+    expect(nextStage("2-3", model)).toBe("2-5");
+    expect(nextStage("2-4", model)).toBe("2-5");
+  });
+
+  it("adds streak gold: 1 for a streak of 2-4, 2 for 5, 3 for 6 or more", () => {
+    expect([0, 1, 2, 3, 4, 5, 6, 7, 20].map((n) => streakGold(n, model))).toEqual([0, 0, 1, 1, 1, 2, 3, 3, 3]);
+    expect(roundIncome(34, model, 5)).toBe(10);
   });
 });

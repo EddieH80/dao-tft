@@ -1,7 +1,7 @@
 {
   "set": 19,
   "source": "https://ap.tft.tools/static/s19/data.js",
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-25",
   "components": [
     {
       "id": "BFSword",
@@ -834,6 +834,224 @@
       "name": "Zhonya's Paradox",
       "kind": "artifact",
       "icon": "https://ap.tft.tools/img/items_s14/DA_Artifact_ZhonyasParadox.png"
+    }
+  ],
+  "radiants": [
+    {
+      "id": "DA_AdaptiveHelm_Radiant",
+      "name": "Radiant Adaptive Helm",
+      "base": "DA_AdaptiveHelm",
+      "icon": "https://ap.tft.tools/img/items_s14/DA_AdaptiveHelm_Radiant.png"
+    },
+    {
+      "id": "DA_ArchangelsStaffRadiant",
+      "name": "Radiant Archangel's Staff",
+      "base": "DA_ArchangelsStaff",
+      "icon": "https://ap.tft.tools/img/items_s14/DA_ArchangelsStaffRadiant.png"
+    },
+    {
+      "id": "DA_BloodthirsterRadiant",
+      "name": "Radiant Bloodthirster",
+      "base": "DA_Bloodthirster",
+      "icon": "https://ap.tft.tools/img/items_s14/DA_BloodthirsterRadiant.png"
+    },
+    {
+      "id": "DA_BlueBuffRadiant",
+      "name": "Radiant Blue Buff",
+      "base": "DA_BlueBuff",
+      "icon": "https://ap.tft.tools/img/items_s14/DA_BlueBuffRadiant.png"
+    },
+    {
+      "id": "DA_BrambleVestRadiant",
+      "name": "Radiant Bramble Vest",
+      "base": "DA_BrambleVest",
+      "icon": "https://ap.tft.tools/img/items_s14/DA_BrambleVestRadiant.png"
+    },
+    {
+      "id": "DA_CrownguardRadiant",
+      "name": "Radiant Crownguard",
+      "base": "DA_Crownguard",
+      "icon": "https://ap.tft.tools/img/items_s14/DA_CrownguardRadiant.png"
+    },
+    {
+      "id": "DA_DeathbladeRadiant",
+      "name": "Radiant Deathblade",
+      "base": "DA_Deathblade",
+      "icon": "https://ap.tft.tools/img/items_s14/DA_DeathbladeRadiant.png"
+    },
+    {
+      "id": "DA_DragonsClawRadiant",
+      "name": "Radiant Dragon's Claw",
+      "base": "DA_DragonsClaw",
+      "icon": "https://ap.tft.tools/img/items_s14/DA_DragonsClawRadiant.png"
+    },
+    {
+      "id": "DA_EdgeOfNightRadiant",
+      "name": "Radiant Edge of Night",
+      "base": "DA_EdgeOfNight",
+      "icon": "https://ap.tft.tools/img/items_s14/DA_EdgeOfNightRadiant.png"
+    },
+    {
+      "id": "DA_EvenshroudRadiant",
+      "name": "Radiant Evenshroud",
+      "base": "DA_Evenshroud",
+      "icon": "https://ap.tft.tools/img/items_s14/DA_EvenshroudRadiant.png"
+    },
+    {
+      "id": "DA_GargoyleStoneplate_Radiant",
+      "name": "Radiant Gargoyle Stoneplate",
+      "base": "DA_GargoyleStoneplate",
+      "icon": "https://ap.tft.tools/img/items_s14/DA_GargoyleStoneplate_Radiant.png"
+    },
+    {
+      "id": "DA_GiantSlayer_Radiant",
+      "name": "Radiant Giant Slayer",
+      "base": "DA_GiantSlayer",
+      "icon": "https://ap.tft.tools/img/items_s14/DA_GiantSlayer_Radiant.png"
+    },
+    {
+      "id": "DA_GuinsoosRagebladeRadiant",
+      "name": "Radiant Guinsoo's Rageblade",
+      "base": "DA_GuinsoosRageblade",
+      "icon": "https://ap.tft.tools/img/items_s14/DA_GuinsoosRagebladeRadiant.png"
+    },
+    {
+      "id": "DA_HandOfJusticeRadiant",
+      "name": "Radiant Hand of Justice",
+      "base": "DA_HandOfJustice",
+      "icon": "https://ap.tft.tools/img/items_s14/DA_HandOfJusticeRadiant.png"
+    },
+    {
+      "id": "DA_HextechGunbladeRadiant",
+      "name": "Radiant Hextech Gunblade",
+      "base": "DA_HextechGunblade",
+      "icon": "https://ap.tft.tools/img/items_s14/DA_HextechGunbladeRadiant.png"
+    },
+    {
+      "id": "DA_InfinityEdgeRadiant",
+      "name": "Radiant Infinity Edge",
+      "base": "DA_InfinityEdge",
+      "icon": "https://ap.tft.tools/img/items_s14/DA_InfinityEdgeRadiant.png"
+    },
+    {
+      "id": "DA_IonicSparkRadiant",
+      "name": "Radiant Ionic Spark",
+      "base": "DA_IonicSpark",
+      "icon": "https://ap.tft.tools/img/items_s14/DA_IonicSparkRadiant.png"
+    },
+    {
+      "id": "DA_JeweledGauntletRadiant",
+      "name": "Radiant Jeweled Gauntlet",
+      "base": "DA_JeweledGauntlet",
+      "icon": "https://ap.tft.tools/img/items_s14/DA_JeweledGauntletRadiant.png"
+    },
+    {
+      "id": "DA_KrakensFury_Radiant",
+      "name": "Radiant Kraken's Fury",
+      "base": "DA_KrakensFury",
+      "icon": "https://ap.tft.tools/img/items_s14/DA_KrakensFury_Radiant.png"
+    },
+    {
+      "id": "DA_LastWhisperRadiant",
+      "name": "Radiant Last Whisper",
+      "base": "DA_LastWhisper",
+      "icon": "https://ap.tft.tools/img/items_s14/DA_LastWhisperRadiant.png"
+    },
+    {
+      "id": "DA_MorellonomiconRadiant",
+      "name": "Radiant Morellonomicon",
+      "base": "DA_Morellonomicon",
+      "icon": "https://ap.tft.tools/img/items_s14/DA_MorellonomiconRadiant.png"
+    },
+    {
+      "id": "DA_NashorsToothRadiant",
+      "name": "Radiant Nashor's Tooth",
+      "base": "DA_NashorsTooth",
+      "icon": "https://ap.tft.tools/img/items_s14/DA_NashorsToothRadiant.png"
+    },
+    {
+      "id": "DA_ProtectorsVowRadiant",
+      "name": "Radiant Protector's Vow",
+      "base": "DA_ProtectorsVow",
+      "icon": "https://ap.tft.tools/img/items_s14/DA_ProtectorsVowRadiant.png"
+    },
+    {
+      "id": "DA_QuicksilverRadiant",
+      "name": "Radiant Quicksilver",
+      "base": "DA_Quicksilver",
+      "icon": "https://ap.tft.tools/img/items_s14/DA_QuicksilverRadiant.png"
+    },
+    {
+      "id": "DA_RabadonsDeathcap_Radiant",
+      "name": "Radiant Rabadon's Deathcap",
+      "base": "DA_RabadonsDeathcap",
+      "icon": "https://ap.tft.tools/img/items_s14/DA_RabadonsDeathcap_Radiant.png"
+    },
+    {
+      "id": "DA_RedBuffRadiant",
+      "name": "Radiant Red Buff",
+      "base": "DA_RedBuff",
+      "icon": "https://ap.tft.tools/img/items_s14/DA_RedBuffRadiant.png"
+    },
+    {
+      "id": "DA_SpearOfShojinRadiant",
+      "name": "Radiant Spear of Shojin",
+      "base": "DA_SpearOfShojin",
+      "icon": "https://ap.tft.tools/img/items_s14/DA_SpearOfShojinRadiant.png"
+    },
+    {
+      "id": "DA_SpiritVisage_Radiant",
+      "name": "Radiant Spirit Visage",
+      "base": "DA_SpiritVisage",
+      "icon": "https://ap.tft.tools/img/items_s14/DA_SpiritVisage_Radiant.png"
+    },
+    {
+      "id": "DA_SteadfastHeartRadiant",
+      "name": "Radiant Steadfast Heart",
+      "base": "DA_SteadfastHeart",
+      "icon": "https://ap.tft.tools/img/items_s14/DA_SteadfastHeartRadiant.png"
+    },
+    {
+      "id": "DA_SteraksGageRadiant",
+      "name": "Radiant Sterak's Gage",
+      "base": "DA_SteraksGage",
+      "icon": "https://ap.tft.tools/img/items_s14/DA_SteraksGageRadiant.png"
+    },
+    {
+      "id": "DA_StrikersFlailRadiant",
+      "name": "Radiant Striker's Flail",
+      "base": "DA_StrikersFlail",
+      "icon": "https://ap.tft.tools/img/items_s14/DA_StrikersFlailRadiant.png"
+    },
+    {
+      "id": "DA_SunfireCape_Radiant",
+      "name": "Radiant Sunfire Cape",
+      "base": "DA_SunfireCape",
+      "icon": "https://ap.tft.tools/img/items_s14/DA_SunfireCape_Radiant.png"
+    },
+    {
+      "id": "DA_ThiefsGlovesRadiant",
+      "name": "Radiant Thief's Gloves",
+      "base": "DA_ThiefsGloves",
+      "icon": "https://ap.tft.tools/img/items_s14/DA_ThiefsGlovesRadiant.png"
+    },
+    {
+      "id": "DA_TitansResolve_Radiant",
+      "name": "Radiant Titan's Resolve",
+      "base": "DA_TitansResolve",
+      "icon": "https://ap.tft.tools/img/items_s14/DA_TitansResolve_Radiant.png"
+    },
+    {
+      "id": "DA_VoidStaffRadiant",
+      "name": "Radiant Void Staff",
+      "base": "DA_VoidStaff",
+      "icon": "https://ap.tft.tools/img/items_s14/DA_VoidStaffRadiant.png"
+    },
+    {
+      "id": "DA_WarmogsArmorRadiant",
+      "name": "Radiant Warmog's Armor",
+      "base": "DA_WarmogsArmor",
+      "icon": "https://ap.tft.tools/img/items_s14/DA_WarmogsArmorRadiant.png"
     }
   ],
   "units": [

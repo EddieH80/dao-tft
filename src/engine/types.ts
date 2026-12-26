@@ -52,6 +52,8 @@ export interface BuiltItem extends TargetEntry {
   held?: boolean;
   /** Set when a held artifact or emblem (`item`) fills this target's slot instead of its own item. */
   replaces?: ItemId;
+  /** Set when the held item is a Radiant version of `item` (its id), which counts as `item` for now. */
+  heldAs?: ItemId;
 }
 
 /** A target item that is not built: what is already in hand and what is still needed. */

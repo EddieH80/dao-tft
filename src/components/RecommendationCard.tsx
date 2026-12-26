@@ -215,7 +215,7 @@ export function RecommendationCard({ rec, rank, ranking, contested, hits, taken 
                 {held
                   .map(
                     (b) =>
-                      `${catalog.holdable(b.item)?.name ?? b.item} for ${catalog.unit(b.unit).name}` +
+                      `${catalog.holdable(b.heldAs ?? b.item)?.name ?? b.item} for ${catalog.unit(b.unit).name}` +
                       (b.replaces ? ` (in place of ${catalog.item(b.replaces).name})` : ""),
                   )
                   .join(", ")}

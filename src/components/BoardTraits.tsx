@@ -48,14 +48,14 @@ export function BoardTraits({
   );
 }
 
-const STYLE_CLASS: Record<TraitStyle, string> = {
+export const STYLE_CLASS: Record<TraitStyle, string> = {
   bronze: "border-[#b4774a] bg-[#b4774a]/15",
   silver: "border-slate-300 bg-slate-300/15",
   gold: "border-amber-400 bg-amber-400/15",
   prismatic: "border-fuchsia-300 bg-gradient-to-r from-sky-400/20 via-fuchsia-400/20 to-amber-300/20",
 };
 
-interface BoardTrait {
+export interface BoardTrait {
   name: string;
   icon: string;
   count: number;
@@ -68,7 +68,7 @@ interface BoardTrait {
 const STYLE_RANK: Record<TraitStyle, number> = { prismatic: 4, gold: 3, silver: 2, bronze: 1 };
 
 /** Traits on the board with their levels, highest style first. */
-function boardTraits(board: UnitId[], stars: Record<UnitId, StarLevel>): BoardTrait[] {
+export function boardTraits(board: UnitId[], stars: Record<UnitId, StarLevel>): BoardTrait[] {
   return [...traitCounts(catalog, board, stars)]
     .map(([name, count]) => {
       const trait = catalog.trait(name);
