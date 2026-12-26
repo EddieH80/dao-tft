@@ -2,6 +2,7 @@ import type {
   Galaxy,
   Snapshot,
   SnapshotItem,
+  SnapshotRadiant,
   SnapshotTrait,
   SnapshotUncraftable,
   SnapshotUnit,
@@ -11,7 +12,7 @@ import type { ComponentBag, ComponentId } from "./types";
 
 /** Anything a player can hold that is not a component. */
 export type HoldableItem = Pick<SnapshotItem, "id" | "name" | "icon"> & {
-  kind: SnapshotItem["kind"] | SnapshotUncraftable["kind"];
+  kind: SnapshotItem["kind"] | SnapshotUncraftable["kind"] | "radiant";
   components?: SnapshotItem["components"];
 };
 
@@ -21,6 +22,7 @@ export class Catalog {
   readonly holdables: HoldableItem[];
   private readonly holdableById: Map<string, HoldableItem>;
   private readonly items: Map<string, SnapshotItem>;
+  private readonly radiants: Map<string, SnapshotRadiant>;
   private readonly units: Map<string, SnapshotUnit>;
   private readonly traits: Map<string, SnapshotTrait>;
   private readonly componentNames: Map<string, string>;
@@ -44,7 +46,11 @@ export class Catalog {
     this.galaxyNames = new Map(galaxies.map((g) => [g.id, g.name]));
     this.componentIds = snapshot.components.map((c) => c.id);
     this.items = new Map(snapshot.items.map((i) => [i.id, i]));
-    this.holdables = [...snapshot.items, ...snapshot.uncraftables].sort((a, b) => a.name.localeCompare(b.name));
+    this.radiants = new Map((snapshot.radiants ?? []).map((r) => [r.id, r]));
+    const radiants = (snapshot.radiants ?? []).map((r) => ({ id: r.id, name: r.name, icon: r.icon, kind: "radiant" as const }));
+    this.holdables = [...snapshot.items, ...snapshot.uncraftables, ...radiants].sort((a, b) =>
+      a.name.localeCompare(b.name),
+    );
     this.holdableById = new Map(this.holdables.map((h) => [h.id, h]));
     this.units = new Map(snapshot.units.map((u) => [u.id, u]));
     this.traits = new Map(snapshot.traits.map((t) => [t.name, t]));
@@ -59,6 +65,16 @@ export class Catalog {
 
   hasItem(id: string): boolean {
     return this.items.has(id);
+  }
+  /**
+   * The completed item a held item counts as: a Radiant item's base item, otherwise the id itself.
+   * For now a Radiant item is worth exactly its base item to the engine (the player will tune it later).
+   */
+  baseItem(id: string): string {
+    return this.radiants.get(id)?.base ?? id;
+  }
+  isRadiant(id: string): boolean {
+    return this.radiants.has(id);
   }
   hasUnit(id: string): boolean {
     return this.units.has(id);

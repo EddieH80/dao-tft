@@ -4,7 +4,7 @@ import { createJSONStorage, persist } from "zustand/middleware";
 import { catalog, compBySlug, comps, economyModel } from "@/data";
 import { pickAugmentAt } from "@/engine/augments";
 import { fitBoard, starsOn, teamSize } from "@/engine/board";
-import { advanceRound, type QuickState } from "@/engine/quick";
+import { MAX_STREAK, advanceRound, type QuickState, type Streak } from "@/engine/quick";
 import { scoutFromOpponents } from "@/engine/scout";
 import { knownOnly } from "./savedGame";
 import type { AugmentId, ComponentId, GameState, ItemId, ScoutState, StarLevel, UnitId } from "@/engine/types";
@@ -16,6 +16,8 @@ export const LEVELS = [2, 3, 4, 5, 6, 7, 8, 9, 10];
 const HISTORY = 30;
 /** Keystrokes in one field this close together undo as one change. */
 const COALESCE_MS = 1000;
+export { MAX_STREAK };
+export type StreakKind = Streak["kind"];
 
 /** Everything about the game in progress: what is saved, and what undo restores. */
 interface Game extends Omit<GameState, "scout"> {
@@ -28,6 +30,8 @@ interface Game extends Omit<GameState, "scout"> {
   goldEstimated: boolean;
   /** The game's galaxy (Set 19), or null until named. */
   galaxy: string | null;
+  /** The current win or loss streak, 0 to MAX_STREAK rounds. It adds streak gold to each round's income. */
+  streak: Streak;
 }
 
 interface GameStore extends Game {
@@ -38,6 +42,9 @@ interface GameStore extends Game {
   setHp: (hp: number | null) => void;
   setStage: (stage: string | null) => void;
   setGalaxy: (galaxy: string | null) => void;
+  /** Switches between a win and a loss streak, keeping the count. */
+  toggleStreakKind: () => void;
+  setStreakCount: (count: number) => void;
   addComponent: (id: ComponentId) => void;
   removeComponent: (id: ComponentId) => void;
   addItem: (id: ItemId) => void;
@@ -55,9 +62,13 @@ interface GameStore extends Game {
   setOpponent: (index: number, slug: string | null) => void;
   /** Applies a state worked out by the quick bar (`runQuick`). */
   apply: (next: QuickState) => void;
-  /** Moves to the next round, adding a round's income to gold as an estimate. */
+  /** Moves to the next round, adding a round's income (base, interest, streak gold) to gold as an estimate. */
   nextRound: () => void;
+  /** After a player combat: the streak moves on, then the next round with its income (and a win's gold). */
+  combat: (result: "won" | "lost") => void;
   undo: () => void;
+  /** Undoes the last change only if it touched nothing outside the economy panel (see `canUndoEconomy`). */
+  undoEconomy: () => void;
   reset: () => void;
 }
 
@@ -72,6 +83,7 @@ export const initial: Game = {
   hp: 100,
   stage: "2-1",
   galaxy: null,
+  streak: { kind: "win", count: 0 },
   boardSkipped: false,
   augmentSkipped: false,
   augments: [],
@@ -79,6 +91,15 @@ export const initial: Game = {
 };
 const GAME_KEYS = Object.keys(initial) as (keyof Game)[];
 const gameOf = (s: Game): Game => Object.fromEntries(GAME_KEYS.map((k) => [k, s[k]])) as unknown as Game;
+
+/** What the economy panel sets: undoing one of these never touches items, board, augments or opponents. */
+const ECONOMY_KEYS = new Set<keyof Game>(["level", "gold", "goldEstimated", "hp", "stage", "streak"]);
+
+/** The last undoable change only touched economy fields (gold, HP, stage, level, streak). */
+export const canUndoEconomy = (s: GameStore): boolean => {
+  const prev = s.history.at(-1);
+  return prev !== undefined && GAME_KEYS.every((k) => ECONOMY_KEYS.has(k) || prev[k] === s[k]);
+};
 
 /** The quick bar's view of the game. */
 export const quickStateOf = (s: Game): QuickState => ({
@@ -93,6 +114,7 @@ export const quickStateOf = (s: Game): QuickState => ({
   hp: s.hp,
   stage: s.stage,
   galaxy: s.galaxy,
+  streak: s.streak,
 });
 
 let last = { key: "", at: 0 };
@@ -146,6 +168,13 @@ export const useGame = create<GameStore>()(
         setHp: (hp) => change((s) => (s.hp === hp ? s : { hp }), "hp"),
         setStage: (stage) => change((s) => (s.stage === stage ? s : { stage })),
         setGalaxy: (galaxy) => change((s) => (s.galaxy === galaxy ? s : { galaxy })),
+        toggleStreakKind: () =>
+          change((s) => ({ streak: { ...s.streak, kind: s.streak.kind === "win" ? "loss" : "win" } })),
+        setStreakCount: (count) =>
+          change((s) => {
+            const next = Math.max(0, Math.min(MAX_STREAK, Math.round(count)));
+            return s.streak.count === next ? s : { streak: { ...s.streak, count: next } };
+          }, "streak"),
         toggleUnit: (id) =>
           change((s) => {
             if (s.board.includes(id)) {
@@ -171,9 +200,16 @@ export const useGame = create<GameStore>()(
           change((s) => ({ opponents: s.opponents.map((o, i) => (i === index ? slug : o)) })),
         apply: (next) => change(() => next),
         nextRound: () => change((s) => advanceRound(quickStateOf(s), economyModel)),
+        combat: (result) => change((s) => advanceRound(quickStateOf(s), economyModel, result)),
         undo: () =>
           set((s) => {
             if (!s.history.length) return s;
+            last = { key: "", at: 0 };
+            return { ...s.history.at(-1)!, history: s.history.slice(0, -1) };
+          }),
+        undoEconomy: () =>
+          set((s) => {
+            if (!canUndoEconomy(s)) return s;
             last = { key: "", at: 0 };
             return { ...s.history.at(-1)!, history: s.history.slice(0, -1) };
           }),

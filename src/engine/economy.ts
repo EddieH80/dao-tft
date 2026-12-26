@@ -63,11 +63,21 @@ export function stageLabels(model: EconomyModel): string[] {
   return Array.from({ length: last }, (_, i) => stageLabel(i, model));
 }
 
-/** The round after `stage`, or 2-1 when the stage is unknown; the last round stays put. */
+/** Every round but the carousels, which don't count for the economy: what the stage field offers. */
+export function economyStages(model: EconomyModel): string[] {
+  return stageLabels(model).filter((_, i) => !isCarousel(i, model));
+}
+
+/**
+ * The round after `stage`, skipping the carousel (3-3 to 3-5), or 2-1 when the stage is unknown; the
+ * last round stays put.
+ */
 export function nextStage(stage: string | null, model: EconomyModel): string {
   const labels = stageLabels(model);
   if (stage === null) return labels[0];
-  return stageLabel(Math.min(stageIndex(stage, model) + 1, labels.length - 1), model);
+  let next = Math.min(stageIndex(stage, model) + 1, labels.length - 1);
+  if (isCarousel(next, model) && next < labels.length - 1) next++;
+  return stageLabel(next, model);
 }
 
 /** Whether `round` (rounds since 2-1) is a carousel, which pays no income. */
@@ -75,9 +85,22 @@ export function isCarousel(round: number, model: EconomyModel): boolean {
   return (round % model.rounds.perStage) + 1 === model.rounds.carousel;
 }
 
-/** Base income plus interest on `gold`, paid at the start of every round but the carousel. */
-export function roundIncome(gold: number, model: EconomyModel): number {
-  return model.income.base + Math.min(model.income.interestMax, Math.floor(gold / model.income.interestPer));
+/** Streak gold for a win or loss streak of `rounds`: 1 for 2-4, 2 for 5, 3 for 6+ (economy.json). */
+export function streakGold(rounds: number, model: EconomyModel): number {
+  return model.income.streak.reduce((gold, tier) => (rounds >= tier.from ? tier.gold : gold), 0);
+}
+
+/**
+ * Base income plus interest on `gold`, plus streak gold for a streak of `streak` rounds: what moving on from
+ * round `from` pays (moving on from 2-1 pays 4 base, later rounds 5). The economy outlooks leave the streak out.
+ */
+export function roundIncome(gold: number, model: EconomyModel, streak = 0, from?: string): number {
+  const base = (from !== undefined ? model.income.baseAt[from] : undefined) ?? model.income.base;
+  return (
+    base +
+    Math.min(model.income.interestMax, Math.floor(gold / model.income.interestPer)) +
+    streakGold(streak, model)
+  );
 }
 
 /** XP to climb from `from` to `to`, less what the player has likely banked toward the next level (the app does not ask). */
@@ -138,7 +161,7 @@ export function styleOutlook(style: CompStyle, economy: Economy, model: EconomyM
       };
     }
     if (!isCarousel(round, model)) {
-      gold += roundIncome(gold, model);
+      gold += roundIncome(gold, model, 0, stageLabel(round - 1, model));
       passive += model.passiveXp;
     }
   }

@@ -17,13 +17,16 @@ Both pages share one game, saved in the browser, so a reload keeps it. The heade
 
 The page is a flowchart, and each step appears once the one before it is answered. When two panels sit side by side, lines from each join and lead down to the next step.
 
-1. **Components** and **Held items**, side by side: the item components you hold, plus any completed items, artifacts or emblems.
-2. **Economy** and **Current Board**, side by side. These are meant to be kept up to date as you play.
-   - *Economy*: your level, stage (starting at 2-1), and optionally gold and HP. Each field has − and + buttons; the stage buttons step one round at a time. Once gold is in, the panel lists which comp styles are realistic, a stretch, or not realistic at that economy.
-   - *Current Board*: units with star levels, with active traits shown as you go. Your level caps the board, and each held Tactician's Cape, Crown or Shield adds a slot (the count reads e.g. `8/8 units (level 7 + 1 from Tactician's item)`). Lowering your level or removing a Tactician's item drops the units added last.
-3. **Augments**: the augment you took at 2-1, 3-2 and 4-2. Each picker lists only what that selection can offer, and shows how each offer would move the ranking before you take it.
+At the top, a **Galaxy** dropdown (Set 19): the galaxy announced at the start of the game. It's optional and blocks nothing.
 
-Then the results: search for and pick each opponent's comp on the left, and the top three compositions appear on the right (two more are collapsed below). Each card shows:
+1. **Components** and **Held items**, side by side: the item components you hold, plus any completed items, artifacts, emblems or Radiant items. For now a Radiant item counts exactly like the completed item it upgrades (Radiant Infinity Edge as Infinity Edge). Between them, **Your items** appears once you hold something and shows all of it on an upright bench, like the item bench beside the board in-game: completed items first, then components, a slot per pick down a column, a second column after ten, up to 20. Click a slot to remove that one; past 20, the rest are counted.
+2. **Economy** and **Current Board**, side by side. These are meant to be kept up to date as you play.
+   - *Economy*: your level, stage (starting at 2-1), and optionally gold and HP, plus your streak: click **Win streak** / **Loss streak** to switch between them, and set its length (0 to 20 rounds) with − and +. **Won combat** / **Lost combat**, beside the streak, are for player combat rounds: the streak grows by one (or a new one starts at 1), a win adds 1 gold, then the round moves on as with Next round. **↶ Undo**, after them, steps back one economy change (a round, combat, or gold, HP, stage, level or streak edit); it is greyed out when the last change was elsewhere (items, board, augments, opponents), so it never undoes those. Every round's income includes streak gold: 1 for a streak of 2-4, 2 for 5, 3 for 6 or more (`income.streak` in `economy.json`). Recommendations don't use the streak. Each field has − and + buttons; the stage buttons step one round at a time, over the carousels (2-4, 3-4, …), which don't count for the economy and aren't offered. **Next round →** (top right, beside the level) moves to the next round, past the carousel, and adds a round's income (5 base gold, or 4 moving on from 2-1, plus interest and streak gold), like the quick bar's `n`; the gold is marked `~` as an estimate until corrected. Once gold is in, the panel lists which comp styles are realistic, a stretch, or not realistic at that economy.
+   - *Current Board*: units with star levels, with active traits shown as you go. Your level caps the board, and each held Tactician's Cape, Crown or Shield adds a slot (the count, top right of the panel, reads e.g. `8/8 units` with `+1 from Tactician's` under it). Lowering your level or removing a Tactician's item drops the units added last.
+
+**Augments** sit outside the numbered flow, in a panel docked at the top left, like the augment icons beside the board in-game. Collapsed, it's a rail of three slots (2-1, 3-2, 4-2) showing what you took; click anywhere on it to expand the pickers (a slot opens that round's search), and click the panel's top bar, `‹` or Esc to collapse it. Set them at any point: the recommendations follow. Each picker lists only what that selection can offer, and shows how each offer would move the ranking before you take it.
+
+Once the board is in (or skipped), the results: the top three compositions (two more are collapsed below). An **Opponents** button in the bottom-left corner opens a small window, at any point in the flow, where you search for and pick each opponent's comp; contested comps rank lower, and the cards re-rank as you pick. Each card shows:
 
 - **Slam now**: the completed items worth crafting.
 - **Hit next**: which component (carousel, creep round) moves the comp furthest.
@@ -39,7 +42,7 @@ One text bar for updating the game between fights. It sticks just under the head
 
 | Type | Does |
 |---|---|
-| Enter on an empty bar, or `n` | next round: the round moves on and gold gets a round's income, shown as `~` until you type the real figure |
+| Enter on an empty bar, or `n` | next round: the round moves on and gold gets a round's income (streak gold included), shown as `~` until you type the real figure |
 | `38`, `l7`, `h64`, `4-2` | gold, level, HP, round |
 | `jinx`, `bow`, `ie`, `unrivaled` | add a unit, component, item or augment by name, prefix or shorthand. An augment fills the next selection (2-1, 3-2, 4-2), and only if that selection offers it |
 | `jinx2`, `kha zix3` | a unit at a star level, or change its level if it is already on the board (`jinx1` resets it). A full board (level plus one per Tactician's item) refuses new units |
@@ -77,7 +80,7 @@ The score is shown as a fit grade: S ≥ 0.85, A ≥ 0.65, B ≥ 0.45, C ≥ 0.2
 | Input | Effect |
 |---|---|
 | **Augments** ([`comp-augments.json`](src/data/comp-augments.json)) | Each comp lists augments with a strength: `core` +0.3, `strong` +0.2, `good` +0.1, `avoid` −0.1, or `unplayable` (graded D, listed last). Bonuses add up to at most +0.5. |
-| **Galaxy** ([`galaxy-rules.json`](src/data/galaxy-rules.json)) | Set 19's galaxy for the game, picked in the Economy step or typed in the quick bar. Each galaxy's rules favor comps by style, unit, hero augment tier or emblems: `favored` +0.15, `slight` +0.08, `tiny` +0.04 (set in the file), or `unplayable` (graded D, listed last). A comp gets its galaxy's strongest matching rule once. |
+| **Galaxy** ([`galaxy-rules.json`](src/data/galaxy-rules.json)) | Set 19's galaxy for the game, picked at the top of the guided flow or typed in the quick bar. Each galaxy's rules favor comps by style, unit, hero augment tier or emblems: `favored` +0.15, `slight` +0.08, `tiny` +0.04 (set in the file), or `unplayable` (graded D, listed last). A comp gets its galaxy's strongest matching rule once. |
 | **Held artifacts and emblems** ([`items.ts`](src/engine/items.ts)) | One fills an item slot on the unit that wears it (TFT Academy's holder, or tactics.tools' best carry). It also adds +0.2 if TFT Academy builds it in the comp, plus the placement gain tactics.tools measures (×0.6 on the carry, ×0.3 on another unit), or +0.08 for an emblem of a trait the comp runs. Capped at 0.4 per item and 0.45 for all. |
 | **Items with no holder** | A held item that no unit in the comp would use well costs 1.5 grades. Item roles (tank, AD, AP, hybrid) decide when no guide does, so Deathblade sinks an AP comp and Sunfire Cape sinks nothing. Tactician's items ([`board.ts`](src/engine/board.ts)) never count against a comp, since an extra board slot helps every comp. |
 | **Board** | Up to +0.05 at levels 3–6, +0.1 at 7, +0.15 from 8. A unit the comp plays counts fully; one sharing a trait counts half. Early boards are cheap to replace; items are not. |
@@ -122,7 +125,7 @@ The engine runs entirely in the browser, so results are instant and the whole si
 
 | Source | File | Updated |
 |---|---|---|
-| [tactics.tools](https://tactics.tools/info/units): Set 19 units, traits, items, augments, icons (Community Dragon has no Set 19 yet) | `snapshot.json` | daily, automatically |
+| [tactics.tools](https://tactics.tools/info/units): Set 19 units, traits, items (Radiant items included, each tied to its base item by name), augments, icons (Community Dragon has no Set 19 yet) | `snapshot.json` | daily, automatically |
 | [TFT Academy tier list](https://tftacademy.com/tierlist/comps): boards, items, stage tips, recommended augments | `comps-tftacademy.json` | daily, automatically |
 | [tactics.tools](https://tactics.tools/): artifact and emblem holders, most-built items | `item-stats.json` | daily, automatically |
 | Hand-written comps | `comps/*.json` | by hand |

@@ -13,7 +13,7 @@ import { CollapsibleGroup } from "./ui";
 /** Every unit cost in the set, ascending: 1 to 5, plus Set 19's 7-cost unlockables. */
 const COSTS = [...new Set(catalog.snapshot.units.map((u) => u.cost))].sort((a, b) => a - b);
 
-export function BoardPicker() {
+export function BoardPicker({ step }: { step: number }) {
   const [filter, setFilter] = useState("");
   const [openCosts, setOpenCosts] = useState<Set<number>>(new Set());
   const board = useGame((s) => s.board);
@@ -51,9 +51,18 @@ export function BoardPicker() {
 
   return (
     <FlowNode
-      step={2}
+      step={step}
       title="Current Board"
       hint="Keep this updated as you play; recommendations follow your units and their star levels"
+      aside={
+        <p
+          className={`text-xs ${full ? "text-gold-bright" : "text-muted"}`}
+          title={extra > 0 ? `Level ${level} + ${extra} from Tactician's ${extra === 1 ? "item" : "items"}` : undefined}
+        >
+          {board.length}/{size} units
+          {extra > 0 && <span className="block">+{extra} from Tactician&apos;s</span>}
+        </p>
+      }
     >
       {board.length > 0 && (
         <>
@@ -100,11 +109,6 @@ export function BoardPicker() {
           </p>
         </>
       )}
-
-      <p className="mb-1 text-xs text-muted">
-        {board.length}/{size} units
-        {extra > 0 && ` (level ${level} + ${extra} from Tactician's ${extra === 1 ? "item" : "items"})`}
-      </p>
 
       <BoardTraits board={board} stars={stars} />
 

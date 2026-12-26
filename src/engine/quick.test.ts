@@ -185,9 +185,40 @@ describe("next round", () => {
     expect(run("n 50", { stage: "3-2", gold: 34 }).state).toMatchObject({ stage: "3-3", gold: 50, goldEstimated: false });
   });
 
-  it("pays nothing on the carousel or without a known gold", () => {
-    expect(advanceRound({ ...start, stage: "3-3", gold: 34 }, economyModel)).toMatchObject({ stage: "3-4", gold: 34 });
+  it("skips the carousel, which doesn't count for the economy, and pays nothing without a known gold", () => {
+    expect(advanceRound({ ...start, stage: "3-3", gold: 34 }, economyModel)).toMatchObject({ stage: "3-5", gold: 42 });
     expect(advanceRound({ ...start, stage: "3-2" }, economyModel).gold).toBeNull();
+  });
+
+  it("pays 4 base gold moving on from 2-1, and 5 from 2-2 on", () => {
+    expect(advanceRound({ ...start, stage: "2-1", gold: 10 }, economyModel)).toMatchObject({ stage: "2-2", gold: 15 });
+    expect(advanceRound({ ...start, stage: "2-2", gold: 10 }, economyModel)).toMatchObject({ stage: "2-3", gold: 16 });
+  });
+
+  it("adds streak gold for the current streak, which a plain next round leaves as it is", () => {
+    const next = advanceRound({ ...start, stage: "3-2", gold: 34, streak: { kind: "loss", count: 3 } }, economyModel);
+    expect(next).toMatchObject({ gold: 43, streak: { kind: "loss", count: 3 } });
+    expect(advanceRound({ ...start, stage: "3-2", gold: 34 }, economyModel)).not.toHaveProperty("streak");
+  });
+
+  it("after a won combat: the win streak grows (or starts at 1), +1 gold, then the income pays the new streak", () => {
+    const on = { ...start, stage: "3-2", gold: 34, streak: { kind: "win" as const, count: 4 } };
+    // 34 + 5 base + 3 interest + 2 for a 5-streak + 1 for the win.
+    expect(advanceRound(on, economyModel, "won")).toMatchObject({ stage: "3-3", gold: 45, streak: { kind: "win", count: 5 } });
+    const off = { ...on, streak: { kind: "loss" as const, count: 6 } };
+    expect(advanceRound(off, economyModel, "won")).toMatchObject({ gold: 43, streak: { kind: "win", count: 1 } });
+    expect(advanceRound({ ...on, streak: undefined }, economyModel, "won").streak).toEqual({ kind: "win", count: 1 });
+  });
+
+  it("after a lost combat: the loss streak grows (or starts at 1), with no win gold, and stops at 20", () => {
+    const on = { ...start, stage: "3-2", gold: 34, streak: { kind: "loss" as const, count: 1 } };
+    expect(advanceRound(on, economyModel, "lost")).toMatchObject({ gold: 43, streak: { kind: "loss", count: 2 } });
+    const off = { ...on, streak: { kind: "win" as const, count: 3 } };
+    expect(advanceRound(off, economyModel, "lost")).toMatchObject({ gold: 42, streak: { kind: "loss", count: 1 } });
+    expect(advanceRound({ ...on, streak: { kind: "loss", count: 20 } }, economyModel, "lost").streak).toEqual({
+      kind: "loss",
+      count: 20,
+    });
   });
 
   it("sets a unit's star level with a trailing 1, 2 or 3, adding or upgrading it", () => {

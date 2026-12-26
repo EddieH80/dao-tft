@@ -1,64 +1,57 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { compBySlug, comps } from "@/data";
-import { useGame } from "@/store/useGame";
-import { Panel } from "./ui";
 
-const byName = [...comps].sort((a, b) => a.name.localeCompare(b.name));
-
-export function ScoutPanel() {
-  const opponents = useGame((s) => s.opponents);
-  const setOpponent = useGame((s) => s.setOpponent);
-
-  return (
-    <Panel title="Opponent Compositions" hint="Contested comps rank lower">
-      <ul className="space-y-2">
-        {opponents.map((slug, i) => {
-          const label = `Opponent ${i + 1}`;
-          return (
-            <li key={i} className="flex items-center gap-2">
-              <label htmlFor={`opponent-${i}`} className="w-20 shrink-0 text-sm text-muted">
-                {label}
-              </label>
-              <CompCombobox id={`opponent-${i}`} value={slug} onChange={(next) => setOpponent(i, next)} />
-            </li>
-          );
-        })}
-      </ul>
-    </Panel>
-  );
+export interface ComboOption {
+  value: string;
+  label: string;
 }
 
-/** A text box that searches the comps as you type, with the full list a click away. */
-function CompCombobox({
+/**
+ * A text box that searches a list as you type, with the full list a click away (focus, or the arrow keys).
+ * The first option is always "none" (`emptyLabel`), which clears the choice. Used for opponents' comps and
+ * the galaxy.
+ */
+export function Combobox({
   id,
+  options: all,
   value,
   onChange,
+  emptyLabel,
+  dropUp = false,
+  className = "",
 }: {
   id: string;
+  /** In display order. */
+  options: readonly ComboOption[];
   value: string | null;
-  onChange: (slug: string | null) => void;
+  onChange: (value: string | null) => void;
+  emptyLabel: string;
+  /** Open the list upward on wide screens, for a box near the bottom of the screen. */
+  dropUp?: boolean;
+  /** Width and layout for the wrapper. */
+  className?: string;
 }) {
-  // While the box has focus this holds its text; otherwise it shows the chosen comp.
+  // While the box has focus this holds its text; otherwise it shows the chosen option.
   const [query, setQuery] = useState<string | null>(null);
-  // The list stays unfiltered until something is typed, so focusing shows every comp.
+  // The list stays unfiltered until something is typed, so focusing shows every option.
   const [typed, setTyped] = useState(false);
   const [active, setActive] = useState(0);
   const open = query !== null;
-  const name = value ? (compBySlug(value)?.name ?? "") : "";
+  const labels = useMemo(() => new Map(all.map((o) => [o.value, o.label])), [all]);
+  const name = value ? (labels.get(value) ?? "") : "";
 
-  // Comps whose name starts with the search come first, then any that contain it.
+  // Names that start with the search come first, then any that contain it.
   const options = useMemo(() => {
     const q = typed ? (query ?? "").trim().toLowerCase() : "";
-    if (!q) return [null, ...byName.map((c) => c.slug)];
-    const starts = byName.filter((c) => c.name.toLowerCase().startsWith(q));
-    const contains = byName.filter((c) => !c.name.toLowerCase().startsWith(q) && c.name.toLowerCase().includes(q));
-    return [...starts, ...contains].map((c) => c.slug);
-  }, [query, typed]);
+    if (!q) return [null, ...all.map((o) => o.value)];
+    const starts = all.filter((o) => o.label.toLowerCase().startsWith(q));
+    const contains = all.filter((o) => !o.label.toLowerCase().startsWith(q) && o.label.toLowerCase().includes(q));
+    return [...starts, ...contains].map((o) => o.value);
+  }, [all, query, typed]);
 
-  const choose = (slug: string | null) => {
-    onChange(slug);
+  const choose = (next: string | null) => {
+    onChange(next);
     setQuery(null);
   };
 
@@ -66,7 +59,7 @@ function CompCombobox({
   const optionId = (i: number) => `${id}-option-${i}`;
 
   return (
-    <div className="relative min-w-0 flex-1">
+    <div className={`relative min-w-0 ${className}`}>
       <input
         id={id}
         role="combobox"
@@ -76,7 +69,7 @@ function CompCombobox({
         aria-activedescendant={open && options.length ? optionId(active) : undefined}
         autoComplete="off"
         value={query ?? name}
-        placeholder="Unknown"
+        placeholder={emptyLabel}
         onFocus={(e) => {
           setQuery(name);
           setTyped(false);
@@ -106,7 +99,9 @@ function CompCombobox({
           } else if (e.key === "Enter" && open && options.length) {
             e.preventDefault();
             choose(options[active]);
-          } else if (e.key === "Escape") {
+          } else if (e.key === "Escape" && open) {
+            // Closes the list only; a second Esc collapses the window.
+            e.stopPropagation();
             setQuery(null);
           }
         }}
@@ -120,21 +115,21 @@ function CompCombobox({
           role="listbox"
           // Keep focus in the box while clicking an option.
           onMouseDown={(e) => e.preventDefault()}
-          className="absolute z-20 mt-1 max-h-60 w-full overflow-y-auto rounded-md border border-line bg-panel-2 py-1 text-sm shadow-lg shadow-black/40"
+          className={`absolute z-20 mt-1 max-h-60 w-full overflow-y-auto rounded-md border border-line bg-panel-2 py-1 text-sm shadow-lg shadow-black/40 ${dropUp ? "sm:bottom-full sm:mt-0 sm:mb-1" : ""}`}
         >
-          {options.map((slug, i) => (
+          {options.map((option, i) => (
             <li
-              key={slug ?? "unknown"}
+              key={option ?? "none"}
               id={optionId(i)}
               role="option"
               aria-selected={i === active}
               onMouseEnter={() => setActive(i)}
-              onClick={() => choose(slug)}
+              onClick={() => choose(option)}
               className={`cursor-pointer px-2 py-1 ${i === active ? "bg-gold/20 text-gold-bright" : ""} ${
-                slug === value ? "font-semibold text-gold" : slug ? "" : "text-muted"
+                option === value ? "font-semibold text-gold" : option ? "" : "text-muted"
               }`}
             >
-              {slug ? compBySlug(slug)?.name : "Unknown"}
+              {option ? labels.get(option) : emptyLabel}
             </li>
           ))}
           {!options.length && <li className="px-2 py-1 text-muted">No match.</li>}

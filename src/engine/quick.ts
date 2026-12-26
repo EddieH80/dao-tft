@@ -18,6 +18,19 @@ import type { AugmentId, ComponentBag, ItemId, StarLevel, UnitId } from "./types
  */
 
 /** The parts of the game state the quick bar reads and writes. */
+/** A win or loss streak of `count` rounds. */
+export interface Streak {
+  kind: "win" | "loss";
+  count: number;
+}
+export const MAX_STREAK = 20;
+
+/** The streak after a player combat: one longer if it continues, else a new streak of 1. */
+export function streakAfter(streak: Streak | undefined, combat: "won" | "lost"): Streak {
+  const kind = combat === "won" ? "win" : "loss";
+  return streak?.kind === kind ? { kind, count: Math.min(MAX_STREAK, streak.count + 1) } : { kind, count: 1 };
+}
+
 export interface QuickState {
   components: ComponentBag;
   items: ItemId[];
@@ -32,6 +45,8 @@ export interface QuickState {
   stage: string | null;
   /** Set 19's galaxy for this game (src/data/galaxies.json), once named; absent or null before. */
   galaxy?: string | null;
+  /** The current streak, which adds streak gold to a round's income; absent counts as none. */
+  streak?: Streak;
 }
 
 export interface QuickContext {
@@ -331,12 +346,25 @@ export function parseQuick(input: string, lexicon: QuickLexicon): Action[] {
   return actions;
 }
 
-/** The round after this one: stage +1, and gold plus a round's income, flagged as an estimate. */
-export function advanceRound(state: QuickState, model: EconomyModel): QuickState {
+/**
+ * The round after this one (past the carousel: 3-3 to 3-5), and gold plus a round's income (base, 4 when
+ * moving on from 2-1, interest and streak gold), flagged as an estimate. After a player `combat`, the streak moves first (streakAfter), so the income
+ * pays the new streak, and a win adds its gold.
+ */
+export function advanceRound(state: QuickState, model: EconomyModel, combat?: "won" | "lost"): QuickState {
   const stage = nextStage(state.stage, model);
+  const streak = combat ? streakAfter(state.streak, combat) : state.streak;
   const paid = state.stage !== null && state.gold !== null && !isCarousel(stageIndex(stage, model), model);
-  const gold = paid ? Math.min(MAX_GOLD, state.gold! + roundIncome(state.gold!, model)) : state.gold;
-  return { ...state, stage, gold, goldEstimated: state.goldEstimated || paid };
+  const won = combat === "won" && state.gold !== null ? model.income.combatWin : 0;
+  const income = paid ? roundIncome(state.gold!, model, streak?.count ?? 0, state.stage!) : 0;
+  const gold = state.gold === null ? null : Math.min(MAX_GOLD, state.gold + income + won);
+  return {
+    ...state,
+    stage,
+    gold,
+    goldEstimated: state.goldEstimated || paid || won > 0,
+    ...(streak && { streak }),
+  };
 }
 
 /**

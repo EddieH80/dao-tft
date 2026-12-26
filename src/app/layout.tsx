@@ -44,7 +44,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <div className="flex-1">{children}</div>
         {/* Mounted here so the conversation and the loaded model survive moving between pages. */}
         <AssistantWidget />
-        <footer className="border-t border-line px-4 py-6 text-center text-xs text-muted">
+        {/* The bottom padding keeps the text clear of the floating Assistant and Opponents launchers. */}
+        <footer className="border-t border-line px-4 pt-6 pb-20 text-center text-xs text-muted">
           Dao TFT is an independent portfolio project and is not endorsed by Riot Games. Teamfight Tactics and Riot
           Games are trademarks of Riot Games, Inc. Game data and icons from Community Dragon.
         </footer>

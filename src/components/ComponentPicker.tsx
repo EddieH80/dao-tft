@@ -22,7 +22,7 @@ const SHORT_NAME: Record<string, string> = {
 };
 
 /** Snapshot order, with Spatula and Chain Vest swapped. */
-const ORDER = (() => {
+export const COMPONENT_ORDER = (() => {
   const ids = [...catalog.componentIds];
   const a = ids.indexOf("Spatula");
   const b = ids.indexOf("ChainVest");
@@ -30,7 +30,7 @@ const ORDER = (() => {
   return ids;
 })();
 
-export function ComponentPicker() {
+export function ComponentPicker({ step }: { step: number }) {
   const components = useGame((s) => s.components);
   const add = useGame((s) => s.addComponent);
   const remove = useGame((s) => s.removeComponent);
@@ -38,12 +38,12 @@ export function ComponentPicker() {
 
   return (
     <FlowNode
-      step={1}
+      step={step}
       title="Your item components"
       hint={total ? `${total} component${total === 1 ? "" : "s"} · right-click to remove one` : "Click each component you are holding"}
     >
       <ul className="grid grid-cols-5 gap-2">
-        {ORDER.map((id) => {
+        {COMPONENT_ORDER.map((id) => {
           const count = components[id] ?? 0;
           const name = catalog.componentName(id);
           return (

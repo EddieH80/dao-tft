@@ -10,7 +10,7 @@
   "passiveXp": 2,
   "bankedXpShare": 0.5,
   "buyXp": {"gold": 4, "xp": 4},
-  "income": {"base": 5, "interestPer": 10, "interestMax": 5},
+  "income": {"base": 5, "baseAt": {"2-1": 4}, "interestPer": 10, "interestMax": 5, "streak": [{"from": 2, "gold": 1}, {"from": 5, "gold": 2}, {"from": 6, "gold": 3}], "combatWin": 1},
   "rounds": {"perStage": 7, "carousel": 4, "pve": 7},
   "lossDamage": {"2": 5, "3": 7, "4": 10, "5": 13, "6": 16, "7": 18},
   "lossRate": 0.75,
