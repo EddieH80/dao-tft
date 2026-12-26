@@ -20,7 +20,7 @@ export function GalaxyPicker() {
       <label htmlFor={id} className="text-xs font-semibold tracking-wider text-gold uppercase">
         Galaxy
       </label>
-      <Combobox id={id} options={GALAXIES} value={galaxy} onChange={setGalaxy} emptyLabel="Not set" className="w-56" />
+      <Combobox id={id} options={GALAXIES} value={galaxy} onChange={setGalaxy} emptyLabel="No Encounter" className="w-56" />
     </div>
   );
 }
