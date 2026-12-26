@@ -5,16 +5,17 @@ import { useGame } from "@/store/useGame";
 import { COMPONENT_ORDER } from "./ComponentPicker";
 import { Icon } from "./Icon";
 
-/** At most this many slots, ten to a row, like the item bench beside the board in-game. */
+/** At most this many slots, ten to a column, like the item bench beside the board in-game. */
 const MAX_SLOTS = 20;
-const PER_ROW = 10;
+const PER_COLUMN = 10;
 
 type Slot = { kind: "item" | "component"; id: string; name: string; icon: string };
 
 /**
  * Everything the player holds, at a glance: completed items, artifacts, emblems and Radiant items first, then
- * components. Hidden while nothing is held; it grows a slot at a time as they're picked, up to 20, and stays
- * centred. Click a slot to remove that one.
+ * components. It sits between the two item pickers, upright: hidden while nothing is held, it grows a slot at
+ * a time down a column as they're picked, starts a second column after ten, and stops at 20. Click a slot to
+ * remove that one.
  */
 export function ItemBench() {
   const components = useGame((s) => s.components);
@@ -44,16 +45,21 @@ export function ItemBench() {
   return (
     <section
       aria-label="Your items"
-      className="animate-pop mx-auto w-fit max-w-full rounded-xl border border-gold/40 bg-panel p-3 shadow-lg shadow-black/30"
+      title="Click an item to remove it"
+      className="animate-pop mx-auto w-fit rounded-xl border border-gold/40 bg-panel p-2.5 shadow-lg shadow-black/30"
     >
-      <h2 className="mb-2 flex flex-wrap items-baseline justify-center gap-x-3 text-xs">
-        <span className="font-semibold tracking-wider text-gold uppercase">Your items</span>
-        <span className="text-muted">{held.length} held · click one to remove it</span>
+      <h2 className="mb-2 text-center text-[10px] leading-tight">
+        <span className="block font-semibold tracking-wider text-gold uppercase">Your items</span>
+        <span className="text-muted">{held.length} held</span>
       </h2>
-      {/* Ten to a row at any width; a narrow phone scrolls the bench sideways rather than reflowing it. */}
+      {/* Down a column first, ten to a column. */}
       <ul
-        className="grid justify-center gap-1.5 overflow-x-auto"
-        style={{ gridTemplateColumns: `repeat(${Math.min(shown.length, PER_ROW)}, 2.75rem)` }}
+        className="grid justify-center gap-1.5"
+        style={{
+          gridAutoFlow: "column",
+          gridTemplateRows: `repeat(${Math.min(shown.length, PER_COLUMN)}, 2.75rem)`,
+          gridAutoColumns: "2.75rem",
+        }}
       >
         {shown.map((slot, i) => {
           return (
@@ -73,7 +79,7 @@ export function ItemBench() {
           );
         })}
       </ul>
-      {hidden > 0 && <p className="mt-2 text-center text-xs text-muted">+{hidden} more not shown</p>}
+      {hidden > 0 && <p className="mt-2 text-center text-[10px] text-muted">+{hidden} more</p>}
     </section>
   );
 }

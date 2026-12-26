@@ -88,44 +88,55 @@ export function Branch({ children }: { children: ReactNode }) {
  * the next node at page centre. Lines only draw once `into` is set, i.e. the next node
  * is showing. When the layout stacks, a single straight connector follows the last node.
  */
-export function Merge({ into, children }: { into: boolean; children: ReactNode }) {
+export function Merge({
+  into,
+  columns,
+  children,
+}: {
+  into: boolean;
+  /**
+   * Column widths on wide screens (a grid-template-columns value); equal columns by default. Keep it
+   * symmetric so the joined lines meet at the page centre, where the next arrow starts.
+   */
+  columns?: string;
+  children: ReactNode;
+}) {
   const items = Children.toArray(children);
   const n = items.length;
-  const gap = 1; // rem, matches gap-4
-  const inset = `calc((100% - ${(n - 1) * gap}rem) / ${2 * n})`;
   return (
     <div className="mx-auto max-w-5xl">
       <div
-        className="grid gap-4 lg:grid-cols-[repeat(var(--n),minmax(0,1fr))]"
-        style={{ "--n": n } as CSSProperties}
+        className="grid gap-4 lg:grid-cols-[var(--cols)]"
+        style={{ "--cols": columns ?? `repeat(${n}, minmax(0, 1fr))` } as CSSProperties}
       >
         {/* Columns stretch to the tallest node, so each drop line reaches the same bar. */}
         {items.map((child, i) => (
           <div key={i} className="flex min-w-0 flex-col">
             {child}
-            {into && <div aria-hidden className={`animate-pop mx-auto hidden min-h-5 w-px flex-1 lg:block ${LINE}`} />}
+            {into && (
+              <>
+                <div aria-hidden className={`animate-pop mx-auto hidden min-h-5 w-px flex-1 lg:block ${LINE}`} />
+                {/* The bar, drawn a column at a time: from this column's middle to its neighbours', across the gap. */}
+                <div aria-hidden className="animate-pop relative hidden h-px lg:block">
+                  {i > 0 && <span className={`absolute inset-y-0 right-1/2 left-0 ${LINE}`} />}
+                  {i < n - 1 && <span className={`absolute inset-y-0 left-1/2 -right-4 ${LINE}`} />}
+                </div>
+              </>
+            )}
           </div>
         ))}
       </div>
-      {into && (
-        <>
-          <div aria-hidden className="animate-pop relative hidden h-px lg:block">
-            <span className={`absolute inset-y-0 ${LINE}`} style={{ left: inset, right: inset }} />
-          </div>
-          <Connector />
-        </>
-      )}
+      {into && <Connector />}
     </div>
   );
 }
 
 /**
- * One centred node splitting into `n` side-by-side nodes below it (a `Merge` row): a stem,
- * a bar, and an arrow into the middle of each. Straight when the layout stacks.
+ * One centred node splitting into the side-by-side nodes of the `Merge` row below it: a stem, a bar, and an
+ * arrow into the middle of each. `columns` matches that row's; columns in `skip` get no arrow (the bar
+ * passes over them). Straight when the layout stacks.
  */
-export function Split({ n }: { n: number }) {
-  const gap = 1; // rem, matches Merge's gap-4
-  const inset = `calc((100% - ${(n - 1) * gap}rem) / ${2 * n})`;
+export function Split({ n, columns, skip = [] }: { n: number; columns?: string; skip?: number[] }) {
   return (
     <>
       <div className="lg:hidden">
@@ -133,14 +144,20 @@ export function Split({ n }: { n: number }) {
       </div>
       <div aria-hidden className="animate-pop mx-auto hidden max-w-5xl lg:block">
         <div className={`mx-auto h-5 w-px ${LINE}`} />
-        <div className="relative h-px">
-          <span className={`absolute inset-y-0 ${LINE}`} style={{ left: inset, right: inset }} />
-        </div>
-        <div className="grid gap-4" style={{ gridTemplateColumns: `repeat(${n}, minmax(0, 1fr))` }}>
+        <div className="grid gap-4" style={{ gridTemplateColumns: columns ?? `repeat(${n}, minmax(0, 1fr))` }}>
           {Array.from({ length: n }, (_, i) => (
-            <div key={i} className="flex h-5 flex-col items-center">
-              <div className={`w-px flex-1 ${LINE}`} />
-              <div className="h-0 w-0 border-x-[5px] border-t-[7px] border-x-transparent border-t-gold/70" />
+            <div key={i} className="flex flex-col items-center">
+              {/* The bar, a column at a time, as in Merge. */}
+              <div className="relative h-px w-full">
+                {i > 0 && <span className={`absolute inset-y-0 right-1/2 left-0 ${LINE}`} />}
+                {i < n - 1 && <span className={`absolute inset-y-0 left-1/2 -right-4 ${LINE}`} />}
+              </div>
+              {!skip.includes(i) && (
+                <div className="flex h-5 flex-col items-center">
+                  <div className={`w-px flex-1 ${LINE}`} />
+                  <div className="h-0 w-0 border-x-[5px] border-t-[7px] border-x-transparent border-t-gold/70" />
+                </div>
+              )}
             </div>
           ))}
         </div>
