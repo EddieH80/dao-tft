@@ -3,17 +3,18 @@
 import { useMemo, useState } from "react";
 import { catalog } from "@/data";
 import { extraSlots } from "@/engine/board";
-import { STAR_LEVELS } from "@/engine/types";
 import { useGame } from "@/store/useGame";
-import { FlowNode } from "./flow";
-import { BoardTraits } from "./BoardTraits";
+import { SectionHeading } from "./EconomyPicker";
+import { HexBoard } from "./HexBoard";
+import { ItemBench } from "./ItemBench";
 import { Icon } from "./Icon";
 import { CollapsibleGroup } from "./ui";
 
 /** Every unit cost in the set, ascending: 1 to 5, plus Set 19's 7-cost unlockables. */
 const COSTS = [...new Set(catalog.snapshot.units.map((u) => u.cost))].sort((a, b) => a - b);
 
-export function BoardPicker({ step }: { step: number }) {
+/** The board: units on the hex board with their traits, and the unit search to add them. */
+export function BoardEditor() {
   const [filter, setFilter] = useState("");
   const [openCosts, setOpenCosts] = useState<Set<number>>(new Set());
   const board = useGame((s) => s.board);
@@ -22,6 +23,8 @@ export function BoardPicker({ step }: { step: number }) {
   const toggle = useGame((s) => s.toggleUnit);
   const stars = useGame((s) => s.stars);
   const setStars = useGame((s) => s.setStars);
+  const positions = useGame((s) => s.positions);
+  const moveUnit = useGame((s) => s.moveUnit);
   const size = level + extra;
   const full = board.length >= size;
   const skip = useGame((s) => s.skipBoard);
@@ -50,67 +53,38 @@ export function BoardPicker({ step }: { step: number }) {
     });
 
   return (
-    <FlowNode
-      step={step}
-      title="Current Board"
-      hint="Keep this updated as you play; recommendations follow your units and their star levels"
-      aside={
-        <p
-          className={`text-xs ${full ? "text-gold-bright" : "text-muted"}`}
-          title={extra > 0 ? `Level ${level} + ${extra} from Tactician's ${extra === 1 ? "item" : "items"}` : undefined}
-        >
-          {board.length}/{size} units
-          {extra > 0 && <span className="block">+{extra} from Tactician&apos;s</span>}
-        </p>
-      }
-    >
-      {board.length > 0 && (
-        <>
-          <ul className="mb-1 flex flex-wrap gap-2">
-            {board.map((id) => {
-              const u = catalog.unit(id);
-              const level = stars[id] ?? 1;
-              return (
-                <li
-                  key={id}
-                  className="flex items-center gap-1.5 rounded-full border border-gold bg-panel-2 py-0.5 pl-0.5 pr-1 text-sm"
-                >
-                  <Icon src={u.icon} label={u.name} size={24} rounded="full" />
-                  {u.name}
-                  <span role="radiogroup" aria-label={`${u.name} star level`} className="flex">
-                    {STAR_LEVELS.map((n) => (
-                      <button
-                        key={n}
-                        role="radio"
-                        aria-checked={level === n}
-                        aria-label={`${n}-star`}
-                        title={`${n}-star`}
-                        onClick={() => setStars(id, n)}
-                        className={`px-px leading-none ${n <= level ? "text-gold-bright" : "text-line hover:text-muted"}`}
-                      >
-                        ★
-                      </button>
-                    ))}
-                  </span>
-                  <button
-                    onClick={() => toggle(id)}
-                    className="rounded-full px-1 text-muted hover:text-bad"
-                    aria-label={`Remove ${u.name}`}
-                    title={`Remove ${u.name}`}
-                  >
-                    ×
-                  </button>
-                </li>
-              );
-            })}
-          </ul>
-          <p className="mb-3 text-xs text-muted">
-            Click the stars to set a unit&apos;s star level. A 2- or 3-star carry pulls toward its reroll comp.
+    <section aria-labelledby="board-heading">
+      <SectionHeading
+        id="board-heading"
+        aside={
+          <p
+            className={`text-xs ${full ? "text-gold-bright" : "text-muted"}`}
+            title={
+              extra > 0 ? `Level ${level} + ${extra} from Tactician's ${extra === 1 ? "item" : "items"}` : undefined
+            }
+          >
+            {board.length}/{size} units
+            {extra > 0 && <span className="block">+{extra} from Tactician&apos;s</span>}
           </p>
-        </>
+        }
+      >
+        Board
+      </SectionHeading>
+      <HexBoard
+        board={board}
+        stars={stars}
+        positions={positions}
+        onStars={setStars}
+        onRemove={toggle}
+        onMove={moveUnit}
+        aside={<ItemBench />}
+      />
+      {board.length > 0 && (
+        <p className="-mt-1 mb-3 text-xs text-muted">
+          Click a unit to step its star level (1 → 2 → 3), drag it to another hex to move it; × removes it. A 2- or
+          3-star carry pulls toward its reroll comp.
+        </p>
       )}
-
-      <BoardTraits board={board} stars={stars} />
 
       <input
         value={filter}
@@ -135,7 +109,7 @@ export function BoardPicker({ step }: { step: number }) {
               open={searching || openCosts.has(cost)}
               onToggle={() => toggleCost(cost)}
             >
-              <ul className="grid grid-cols-2 gap-1.5 sm:grid-cols-3">
+              <ul className="grid grid-cols-2 gap-1.5 sm:grid-cols-3 lg:grid-cols-5">
                 {units.map((u) => {
                   const on = board.includes(u.id);
                   return (
@@ -167,6 +141,6 @@ export function BoardPicker({ step }: { step: number }) {
           I have no units yet — continue
         </button>
       )}
-    </FlowNode>
+    </section>
   );
 }

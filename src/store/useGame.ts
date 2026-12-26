@@ -4,6 +4,7 @@ import { createJSONStorage, persist } from "zustand/middleware";
 import { catalog, compBySlug, comps, economyModel } from "@/data";
 import { pickAugmentAt } from "@/engine/augments";
 import { fitBoard, starsOn, teamSize } from "@/engine/board";
+import { moveUnit, positionsOn } from "@/engine/hexes";
 import { MAX_STREAK, advanceRound, type QuickState, type Streak } from "@/engine/quick";
 import { scoutFromOpponents } from "@/engine/scout";
 import { knownOnly } from "./savedGame";
@@ -32,6 +33,8 @@ interface Game extends Omit<GameState, "scout"> {
   galaxy: string | null;
   /** The current win or loss streak, 0 to MAX_STREAK rounds. It adds streak gold to each round's income. */
   streak: Streak;
+  /** The hex each unit was dragged to on the board view (display only; units without one fill free hexes). */
+  positions: Record<UnitId, number>;
 }
 
 interface GameStore extends Game {
@@ -52,6 +55,8 @@ interface GameStore extends Game {
   toggleUnit: (id: UnitId) => void;
   /** Star level of a unit already on the board. */
   setStars: (id: UnitId, stars: StarLevel) => void;
+  /** Drags a board unit to a hex: it moves there, or swaps with the unit standing on it. */
+  moveUnit: (id: UnitId, hex: number) => void;
   skipBoard: () => void;
   skipAugment: () => void;
   /**
@@ -67,7 +72,7 @@ interface GameStore extends Game {
   /** After a player combat: the streak moves on, then the next round with its income (and a win's gold). */
   combat: (result: "won" | "lost") => void;
   undo: () => void;
-  /** Undoes the last change only if it touched nothing outside the economy panel (see `canUndoEconomy`). */
+  /** Undoes the last change only if it touched nothing outside the economy controls (see `canUndoEconomy`). */
   undoEconomy: () => void;
   reset: () => void;
 }
@@ -84,6 +89,7 @@ export const initial: Game = {
   stage: "2-1",
   galaxy: null,
   streak: { kind: "win", count: 0 },
+  positions: {},
   boardSkipped: false,
   augmentSkipped: false,
   augments: [],
@@ -92,7 +98,7 @@ export const initial: Game = {
 const GAME_KEYS = Object.keys(initial) as (keyof Game)[];
 const gameOf = (s: Game): Game => Object.fromEntries(GAME_KEYS.map((k) => [k, s[k]])) as unknown as Game;
 
-/** What the economy panel sets: undoing one of these never touches items, board, augments or opponents. */
+/** What the economy controls set: undoing one of these never touches items, board, augments or opponents. */
 const ECONOMY_KEYS = new Set<keyof Game>(["level", "gold", "goldEstimated", "hp", "stage", "streak"]);
 
 /** The last undoable change only touched economy fields (gold, HP, stage, level, streak). */
@@ -179,7 +185,7 @@ export const useGame = create<GameStore>()(
           change((s) => {
             if (s.board.includes(id)) {
               const board = s.board.filter((u) => u !== id);
-              return { board, stars: starsOn(board, s.stars) };
+              return { board, stars: starsOn(board, s.stars), positions: positionsOn(board, s.positions) };
             }
             return s.board.length < teamSize(s.level, s.items) ? { board: [...s.board, id] } : s;
           }),
@@ -189,6 +195,11 @@ export const useGame = create<GameStore>()(
               ? s
               : { stars: starsOn(s.board, { ...s.stars, [id]: stars }) },
           ),
+        moveUnit: (id, hex) =>
+          change((s) => {
+            const positions = moveUnit(s.board, s.positions, id, hex);
+            return positions ? { positions } : s;
+          }),
         skipBoard: () => change((s) => (s.boardSkipped ? s : { boardSkipped: true })),
         skipAugment: () => change((s) => (s.augmentSkipped ? s : { augmentSkipped: true })),
         pickAugment: (selection, id) =>

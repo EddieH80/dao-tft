@@ -18,7 +18,7 @@ describe("undoEconomy", () => {
     expect(canUndoEconomy(game())).toBe(false);
   });
 
-  it("does nothing when the last change was outside the economy panel", () => {
+  it("does nothing when the last change was outside the economy controls", () => {
     game().nextRound();
     game().addComponent("sword");
     expect(canUndoEconomy(game())).toBe(false);

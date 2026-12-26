@@ -5,10 +5,9 @@ import { economyModel, engine } from "@/data";
 import { COMP_STYLES } from "@/data/schema";
 import { economyStages, stageLabels, type Verdict } from "@/engine/economy";
 import { LEVELS, MAX_STREAK, canUndoEconomy, useGame, type StreakKind } from "@/store/useGame";
-import { FlowNode } from "./flow";
 
-/** Level, stage, gold and HP, and which comp styles that economy can reach. */
-export function EconomyPicker({ step }: { step: number }) {
+/** Level, stage, gold, HP and streak, round and combat buttons, and which comp styles that economy can reach. */
+export function EconomyControls() {
   const board = useGame((s) => s.board);
   const stars = useGame((s) => s.stars);
   const level = useGame((s) => s.level);
@@ -34,11 +33,8 @@ export function EconomyPicker({ step }: { step: number }) {
   );
 
   return (
-    <FlowNode
-      step={step}
-      title="Economy"
-      hint="Keep this updated as you play; recommendations follow your level, gold, HP and stage"
-    >
+    <section aria-labelledby="economy-heading">
+      <SectionHeading id="economy-heading">Economy</SectionHeading>
       <div className="mb-3 flex flex-wrap items-center gap-2 text-sm">
         <span className="text-muted">Level</span>
         <div role="radiogroup" aria-label="Player level" className="flex flex-wrap gap-1">
@@ -98,7 +94,7 @@ export function EconomyPicker({ step }: { step: number }) {
             title={
               canUndo
                 ? "Undo the last economy change (a round, combat, gold, HP, stage, level or streak edit)."
-                : "Nothing to undo here: the last change was outside the economy panel (use u in the quick bar for that)."
+                : "Nothing to undo here: the last change was to the board, items, augments or opponents (use u in the quick bar for that)."
             }
             className="rounded-md border border-line px-2.5 py-1 text-xs font-semibold text-muted hover:border-muted hover:bg-panel-2 disabled:opacity-40"
           >
@@ -107,7 +103,7 @@ export function EconomyPicker({ step }: { step: number }) {
         </div>
       </div>
       {outlooks.size > 0 ? (
-        <p className="mb-3 text-xs text-muted" aria-live="polite">
+        <p className="text-xs text-muted" aria-live="polite">
           At this economy:{" "}
           {VERDICTS.map(({ verdict, label, style }) => {
             const styles = COMP_STYLES.filter((s) => outlooks.get(s)?.verdict === verdict);
@@ -120,12 +116,24 @@ export function EconomyPicker({ step }: { step: number }) {
           })}
         </p>
       ) : (
-        <p className="mb-3 text-xs text-muted">
+        <p className="text-xs text-muted">
           Add your {[stage === null && "stage", gold === null && "gold"].filter(Boolean).join(" and ")} to see which
           comp styles (reroll, fast 8, fast 9…) you can reach.
         </p>
       )}
-    </FlowNode>
+    </section>
+  );
+}
+
+/** A small heading for one part of the Economy & Board panel, with anything else on its line to the right. */
+export function SectionHeading({ id, children, aside }: { id: string; children: ReactNode; aside?: ReactNode }) {
+  return (
+    <div className="mb-2 flex items-baseline gap-3">
+      <h3 id={id} className="text-xs font-semibold uppercase tracking-wider text-gold">
+        {children}
+      </h3>
+      {aside && <div className="ml-auto text-right">{aside}</div>}
+    </div>
   );
 }
 
@@ -157,7 +165,8 @@ function StageField({ value, onChange }: { value: string | null; onChange: (stag
   // Steps from the saved round, between the rounds offered; with none yet, + starts at the first round.
   // From a carousel set elsewhere, − and + go to the rounds either side of it.
   const offered = value !== null && STAGES.has(value);
-  const before = value === null ? 0 : STAGE_LIST.filter((s) => ALL_STAGES.indexOf(s) < ALL_STAGES.indexOf(value)).length;
+  const before =
+    value === null ? 0 : STAGE_LIST.filter((s) => ALL_STAGES.indexOf(s) < ALL_STAGES.indexOf(value)).length;
   const at = value === null ? -1 : offered ? before : before - 0.5;
   const step = (by: number) => {
     if (at === -1 && by < 0) return;
@@ -243,7 +252,10 @@ function NumberField({
   const set = (n: number) => onChange(Math.max(0, Math.min(max, Math.round(n))));
   const step = (by: number) => set((value ?? 0) + by);
   return (
-    <div className="flex items-center gap-2" title={estimated ? "Estimated from last round's income; correct it" : undefined}>
+    <div
+      className="flex items-center gap-2"
+      title={estimated ? "Estimated from last round's income; correct it" : undefined}
+    >
       <label htmlFor={id} className="text-muted">
         {label}
         {estimated && <span className="text-warn"> ~</span>}

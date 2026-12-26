@@ -4,12 +4,10 @@ import { bagSize } from "@/engine/catalog";
 import { catalog } from "@/data";
 import { initial, useGame } from "@/store/useGame";
 import { AugmentDock } from "./AugmentPanel";
-import { BoardPicker } from "./BoardPicker";
 import { ComponentPicker } from "./ComponentPicker";
-import { EconomyPicker } from "./EconomyPicker";
+import { EconomyBoardPanel } from "./EconomyBoardPanel";
 import { GalaxyPicker } from "./GalaxyPicker";
 import { HeldItemsPicker } from "./HeldItemsPicker";
-import { ItemBench, holdsAnything } from "./ItemBench";
 import { Branch, Connector, FlowLabel, Merge, Split } from "./flow";
 import { RecommendationCard } from "./RecommendationCard";
 import { OpponentsWidget } from "./OpponentsWidget";
@@ -30,9 +28,6 @@ export function RouterApp() {
   // A game started from the quick bar may have no components yet, so anything entered opens the board step.
   const showBoard =
     bagSize(components) > 0 || items.length > 0 || board.length > 0 || augments.length > 0 || stage !== initial.stage || gold !== initial.gold;
-  const bench = holdsAnything(components, items);
-  // With the bench, step 1 is three columns: the pickers, and the bench between them at its own width.
-  const benchColumns = bench ? "minmax(0, 1fr) auto minmax(0, 1fr)" : undefined;
   // Augments sit in their own panel (AugmentDock), outside the flow, so the results follow the board step.
   const showResults = showBoard && (board.length > 0 || boardSkipped);
 
@@ -65,23 +60,16 @@ export function RouterApp() {
       {HAS_GALAXY && (
         <>
           <GalaxyPicker />
-          <Split n={bench ? 3 : 2} columns={benchColumns} skip={bench ? [1] : []} />
+          <Split n={2} />
         </>
       )}
 
-      {/* The bench between the pickers shows everything held, once something is. */}
-      <Merge into={showBoard} columns={benchColumns}>
+      <Merge into={showBoard}>
         <ComponentPicker step={1} />
-        {bench && <ItemBench />}
         <HeldItemsPicker step={1} />
       </Merge>
 
-      {showBoard && (
-        <Merge into={showResults}>
-          <EconomyPicker step={2} />
-          <BoardPicker step={2} />
-        </Merge>
-      )}
+      {showBoard && <EconomyBoardPanel step={2} />}
 
       {showResults && (
         <>

@@ -1,11 +1,13 @@
 import { starsOn } from "@/engine/board";
 import type { Catalog } from "@/engine/catalog";
+import { positionsOn } from "@/engine/hexes";
 import { MAX_STREAK, type Streak } from "@/engine/quick";
 import type { GameState } from "@/engine/types";
 
 type Saved = Pick<GameState, "components" | "items" | "board" | "stars" | "augments" | "galaxy"> & {
   opponents: (string | null)[];
   streak: Streak;
+  positions: Record<string, number>;
 };
 
 /**
@@ -25,6 +27,8 @@ export function knownOnly<T extends Partial<Saved>>(saved: T, catalog: Catalog, 
     out.board = saved.board.filter((id) => catalog.hasUnit(id));
     out.stars = starsOn(out.board, saved.stars ?? {});
   }
+  // Hexes for units no longer on the board, or not a hex, are dropped; those units fill free hexes.
+  if (saved.positions) out.positions = positionsOn(out.board ?? [], saved.positions);
   if (saved.augments) {
     const unknown = saved.augments.findIndex((id) => !catalog.hasAugment(id));
     out.augments = unknown < 0 ? saved.augments : saved.augments.slice(0, unknown);

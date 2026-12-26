@@ -5,17 +5,22 @@ import { useGame } from "@/store/useGame";
 import { COMPONENT_ORDER } from "./ComponentPicker";
 import { Icon } from "./Icon";
 
-/** At most this many slots, ten to a column, like the item bench beside the board in-game. */
+/**
+ * At most this many slots, five to a column, like the item bench beside the board in-game. Five keeps the
+ * bench shorter than the board beside it, so a growing bench never pushes the unit search down.
+ */
 const MAX_SLOTS = 20;
-const PER_COLUMN = 10;
+const PER_COLUMN = 5;
+/** Slot size: 2.0625rem (33px), with a 28px icon. */
+const SLOT = "2.0625rem";
 
 type Slot = { kind: "item" | "component"; id: string; name: string; icon: string };
 
 /**
  * Everything the player holds, at a glance: completed items, artifacts, emblems and Radiant items first, then
- * components. It sits between the two item pickers, upright: hidden while nothing is held, it grows a slot at
- * a time down a column as they're picked, starts a second column after ten, and stops at 20. Click a slot to
- * remove that one.
+ * components. It sits on the board, left of the traits, upright: hidden while nothing is held, it grows a slot
+ * at a time down a column as they're picked, starts a new column after every five, and stops at 20 (four columns). Click a slot
+ * to remove that one.
  */
 export function ItemBench() {
   const components = useGame((s) => s.components);
@@ -46,19 +51,19 @@ export function ItemBench() {
     <section
       aria-label="Your items"
       title="Click an item to remove it"
-      className="animate-pop mx-auto w-fit rounded-xl border border-gold/40 bg-panel p-2.5 shadow-lg shadow-black/30"
+      className="animate-pop w-fit shrink-0 rounded-lg border border-gold/40 bg-panel p-2"
     >
-      <h2 className="mb-2 text-center text-[10px] leading-tight">
+      <h4 className="mb-2 text-center text-[10px] leading-tight">
         <span className="block font-semibold tracking-wider text-gold uppercase">Your items</span>
         <span className="text-muted">{held.length} held</span>
-      </h2>
+      </h4>
       {/* Down a column first, ten to a column. */}
       <ul
         className="grid justify-center gap-1.5"
         style={{
           gridAutoFlow: "column",
-          gridTemplateRows: `repeat(${Math.min(shown.length, PER_COLUMN)}, 2.75rem)`,
-          gridAutoColumns: "2.75rem",
+          gridTemplateRows: `repeat(${Math.min(shown.length, PER_COLUMN)}, ${SLOT})`,
+          gridAutoColumns: SLOT,
         }}
       >
         {shown.map((slot, i) => {
@@ -69,11 +74,11 @@ export function ItemBench() {
                 onClick={() => (slot.kind === "item" ? removeItem(slot.id) : removeComponent(slot.id))}
                 title={`${slot.name} · click to remove`}
                 aria-label={`Remove ${slot.name}`}
-                className={`flex h-11 w-11 items-center justify-center rounded-md border bg-panel-2 hover:border-bad ${
+                className={`flex h-full w-full items-center justify-center rounded-md border bg-panel-2 hover:border-bad ${
                   slot.kind === "item" ? "border-gold" : "border-line"
                 }`}
               >
-                <Icon src={slot.icon} label={slot.name} size={38} />
+                <Icon src={slot.icon} label={slot.name} size={28} />
               </button>
             </li>
           );
@@ -84,6 +89,3 @@ export function ItemBench() {
   );
 }
 
-/** Whether the bench shows: anything held, component or item. */
-export const holdsAnything = (components: Record<string, number>, items: string[]) =>
-  items.length > 0 || Object.values(components).some((n) => n > 0);

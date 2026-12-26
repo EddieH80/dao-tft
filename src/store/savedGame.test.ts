@@ -53,4 +53,16 @@ describe("knownOnly", () => {
       expect(knownOnly({ streak }, catalog, slugs)).toEqual({});
     }
   });
+
+  it("keeps hexes for units still on the board and drops the rest", () => {
+    const saved = {
+      board: ["DA_Gromp18_AP", "DA_Lillia19", "DA_Neeko19"],
+      positions: { DA_Gromp18_AP: 3, DA_Lillia19: 9, DA_Neeko19: 28 },
+    };
+    expect(knownOnly(saved, catalog, slugs)).toEqual({
+      board: ["DA_Lillia19", "DA_Neeko19"],
+      stars: {},
+      positions: { DA_Lillia19: 9 },
+    });
+  });
 });
