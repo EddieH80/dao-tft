@@ -70,8 +70,6 @@ export function ItemBench({ fitHeight = null }: { fitHeight?: number | null }) {
   // Dragging a slot (mouse, pen or touch) onto another crafts two components, or swaps anything else. The
   // dragged slot follows the pointer; the slot under it previews the crafted item, or is ringed for a swap.
   const start = useRef<{ slot: number; id: string; x: number; y: number } | null>(null);
-  /** Set when a drag ends, so the click that follows the pointerup doesn't also remove the slot. */
-  const dragged = useRef(false);
   const [drag, setDrag] = useState<{ slot: number; dx: number; dy: number; over: number | null } | null>(null);
 
   if (!visible) return null;
@@ -96,6 +94,7 @@ export function ItemBench({ fitHeight = null }: { fitHeight?: number | null }) {
     }
     return null;
   };
+  const remove = (slot: Slot) => (slot.kind === "item" ? removeItem(slot.id) : removeComponent(slot.id));
   const end = () => {
     start.current = null;
     setDrag(null);
@@ -107,7 +106,6 @@ export function ItemBench({ fitHeight = null }: { fitHeight?: number | null }) {
       if (e.button !== 0 || !li || !shown[i]) return;
       li.setPointerCapture(e.pointerId);
       start.current = { slot: i, id: shown[i].id, x: e.clientX, y: e.clientY };
-      dragged.current = false;
     },
     onPointerMove: (e: PointerEvent<HTMLUListElement>) => {
       const s = start.current;
@@ -117,22 +115,20 @@ export function ItemBench({ fitHeight = null }: { fitHeight?: number | null }) {
       if (!drag && Math.hypot(dx, dy) < DRAG_START) return;
       setDrag({ slot: s.slot, dx, dy, over: slotAt(e.currentTarget, e.clientX, e.clientY, s.slot) });
     },
+    // A press that never became a drag is a click: it removes the slot. Handled here rather than by the
+    // button's click, which some browsers send to the capturing slot instead of the button.
     onPointerUp: () => {
-      if (drag && start.current) {
-        dragged.current = true;
+      const s = start.current;
+      if (drag) {
         if (drag.over !== null) dropOnBench(drag.slot, drag.over);
+      } else if (s && shown[s.slot]) {
+        remove(shown[s.slot]);
       }
       end();
     },
     onPointerCancel: end,
     // The icons are images; the browser's own image dragging would cancel the pointer drag.
     onDragStart: (e: MouseEvent) => e.preventDefault(),
-    // The click that ends a drag isn't a removal.
-    onClickCapture: (e: MouseEvent) => {
-      if (!dragged.current) return;
-      dragged.current = false;
-      e.stopPropagation();
-    },
   };
   const dragging = drag ? shown[drag.slot] : null;
   const target = drag && drag.over !== null ? shown[drag.over] : null;
@@ -179,7 +175,8 @@ export function ItemBench({ fitHeight = null }: { fitHeight?: number | null }) {
             >
               <button
                 type="button"
-                onClick={() => (slot.kind === "item" ? removeItem(slot.id) : removeComponent(slot.id))}
+                // Pointer clicks remove the slot on pointerup; this is the keyboard's (Enter or Space, detail 0).
+                onClick={(e) => e.detail === 0 && remove(slot)}
                 title={
                   preview
                     ? `${dragging!.name} + ${slot.name} → ${preview.name}`
