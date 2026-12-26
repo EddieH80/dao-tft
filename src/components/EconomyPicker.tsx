@@ -3,8 +3,8 @@
 import { useId, useMemo, useState, type ReactNode } from "react";
 import { economyModel, engine } from "@/data";
 import { COMP_STYLES } from "@/data/schema";
-import { stageLabels, type Verdict } from "@/engine/economy";
-import { LEVELS, useGame } from "@/store/useGame";
+import { economyStages, stageLabels, type Verdict } from "@/engine/economy";
+import { LEVELS, MAX_STREAK, canUndoEconomy, useGame, type StreakKind } from "@/store/useGame";
 import { FlowNode } from "./flow";
 
 /** Level, stage, gold and HP, and which comp styles that economy can reach. */
@@ -21,6 +21,13 @@ export function EconomyPicker({ step }: { step: number }) {
   const setHp = useGame((s) => s.setHp);
   const setStage = useGame((s) => s.setStage);
   const nextRound = useGame((s) => s.nextRound);
+  const streak = useGame((s) => s.streak);
+  const toggleStreakKind = useGame((s) => s.toggleStreakKind);
+  const setStreakCount = useGame((s) => s.setStreakCount);
+  const combat = useGame((s) => s.combat);
+  const canUndo = useGame(canUndoEconomy);
+  const undoEconomy = useGame((s) => s.undoEconomy);
+  const last = stage === LAST_STAGE;
   const outlooks = useMemo(
     () => engine.styleOutlooks({ level, gold, hp, stage }, board, stars),
     [level, gold, hp, stage, board, stars],
@@ -52,8 +59,8 @@ export function EconomyPicker({ step }: { step: number }) {
         <button
           type="button"
           onClick={nextRound}
-          disabled={stage === LAST_STAGE}
-          title="Move to the next round and add a round's income: 5 gold plus interest (1 per 10 gold, up to 5), none on a carousel. The gold is marked ~ as an estimate until you correct it."
+          disabled={last}
+          title={`Move to the next round (past the carousel) and add a round's income: 5 base gold (4 moving on from 2-1), interest (1 per 10 gold, up to 5) and streak gold (1 for a 2-4 streak, 2 for 5, 3 for 6+). The gold is marked ~ as an estimate until you correct it.`}
           className="ml-auto rounded-md border border-gold/60 px-2.5 py-1 text-xs font-semibold text-gold-bright hover:bg-panel-2 disabled:opacity-40"
         >
           Next round →
@@ -64,6 +71,40 @@ export function EconomyPicker({ step }: { step: number }) {
         <StageField value={stage} onChange={setStage} />
         <NumberField label="Gold" value={gold} onChange={setGold} max={200} estimated={goldEstimated} />
         <NumberField label="HP" value={hp} onChange={setHp} max={100} />
+        <StreakField kind={streak.kind} count={streak.count} onToggle={toggleStreakKind} onChange={setStreakCount} />
+        <div className="flex gap-1.5">
+          <button
+            type="button"
+            onClick={() => combat("won")}
+            disabled={last}
+            title="After a player combat you won: the win streak grows by 1 (or a new one starts at 1), +1 gold for the win, then the next round with its income and streak gold."
+            className="rounded-md border border-good/60 px-2.5 py-1 text-xs font-semibold text-good hover:bg-panel-2 disabled:opacity-40"
+          >
+            Won combat
+          </button>
+          <button
+            type="button"
+            onClick={() => combat("lost")}
+            disabled={last}
+            title="After a player combat you lost: the loss streak grows by 1 (or a new one starts at 1), then the next round with its income and streak gold."
+            className="rounded-md border border-bad/60 px-2.5 py-1 text-xs font-semibold text-bad hover:bg-panel-2 disabled:opacity-40"
+          >
+            Lost combat
+          </button>
+          <button
+            type="button"
+            onClick={undoEconomy}
+            disabled={!canUndo}
+            title={
+              canUndo
+                ? "Undo the last economy change (a round, combat, gold, HP, stage, level or streak edit)."
+                : "Nothing to undo here: the last change was outside the economy panel (use u in the quick bar for that)."
+            }
+            className="rounded-md border border-line px-2.5 py-1 text-xs font-semibold text-muted hover:border-muted hover:bg-panel-2 disabled:opacity-40"
+          >
+            ↶ Undo
+          </button>
+        </div>
       </div>
       {outlooks.size > 0 ? (
         <p className="mb-3 text-xs text-muted" aria-live="polite">
@@ -88,8 +129,10 @@ export function EconomyPicker({ step }: { step: number }) {
   );
 }
 
-/** Every round from 2-1 to 7-7, in order. */
-const STAGE_LIST = stageLabels(economyModel);
+/** Every round from 2-1 to 7-7, in order, without the carousels (2-4, 3-4, ...), which don't count for the economy. */
+const STAGE_LIST = economyStages(economyModel);
+/** Every round, carousels included: a carousel set elsewhere (the quick bar) still shows, unmarked. */
+const ALL_STAGES = stageLabels(economyModel);
 const STAGES = new Set(STAGE_LIST);
 const FIRST_STAGE = "2-1";
 const LAST_STAGE = STAGE_LIST.at(-1)!;
@@ -109,12 +152,17 @@ function StageField({ value, onChange }: { value: string | null; onChange: (stag
     setDraft(value ?? "");
   }
   const text = draft.trim();
-  const invalid = text !== "" && !STAGES.has(text);
-  // Steps from the saved round; with none yet, + starts at the first round.
-  const at = value === null ? -1 : STAGE_LIST.indexOf(value);
+  // A typed carousel isn't saved (it doesn't count for the economy), but one set elsewhere shows as it is.
+  const invalid = text !== "" && !STAGES.has(text) && text !== value;
+  // Steps from the saved round, between the rounds offered; with none yet, + starts at the first round.
+  // From a carousel set elsewhere, − and + go to the rounds either side of it.
+  const offered = value !== null && STAGES.has(value);
+  const before = value === null ? 0 : STAGE_LIST.filter((s) => ALL_STAGES.indexOf(s) < ALL_STAGES.indexOf(value)).length;
+  const at = value === null ? -1 : offered ? before : before - 0.5;
   const step = (by: number) => {
     if (at === -1 && by < 0) return;
-    const next = STAGE_LIST[Math.max(0, Math.min(STAGE_LIST.length - 1, at + by))];
+    const target = by > 0 ? Math.floor(at) + 1 : Math.ceil(at) - 1;
+    const next = STAGE_LIST[Math.max(0, Math.min(STAGE_LIST.length - 1, target))];
     setDraft(next);
     onChange(next);
   };
@@ -157,13 +205,13 @@ function StageField({ value, onChange }: { value: string | null; onChange: (stag
           aria-describedby={invalid ? "stage-error" : undefined}
           className="w-10 bg-transparent py-1 text-center text-sm outline-none placeholder:text-muted"
         />
-        <Stepper label="Next round" onClick={() => step(1)} disabled={at === STAGE_LIST.length - 1}>
+        <Stepper label="Next round" onClick={() => step(1)} disabled={at >= STAGE_LIST.length - 1}>
           +
         </Stepper>
       </div>
       {invalid && (
         <span id="stage-error" className="text-xs text-bad">
-          A round like 3-2, from {FIRST_STAGE} to {LAST_STAGE}
+          A round like 3-2, from {FIRST_STAGE} to {LAST_STAGE}; carousels (3-4) don&apos;t count
         </span>
       )}
     </div>
@@ -220,6 +268,65 @@ function NumberField({
           className="w-10 appearance-none bg-transparent py-1 text-center text-sm outline-none placeholder:text-muted [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none [-moz-appearance:textfield]"
         />
         <Stepper label={`Increase ${label}`} onClick={() => step(1)} disabled={value === max}>
+          +
+        </Stepper>
+      </div>
+    </div>
+  );
+}
+
+const STREAK_LABEL: Record<StreakKind, { text: string; style: string }> = {
+  win: { text: "Win streak", style: "border-good/60 text-good" },
+  loss: { text: "Loss streak", style: "border-bad/60 text-bad" },
+};
+
+/**
+ * The current streak: a button that switches between a win and a loss streak, and its length in rounds,
+ * 0 to MAX_STREAK, with − and + like the other fields.
+ */
+function StreakField({
+  kind,
+  count,
+  onToggle,
+  onChange,
+}: {
+  kind: StreakKind;
+  count: number;
+  onToggle: () => void;
+  onChange: (count: number) => void;
+}) {
+  const id = useId();
+  const label = STREAK_LABEL[kind];
+  return (
+    <div className="flex items-center gap-2">
+      <button
+        type="button"
+        onClick={onToggle}
+        aria-label={`${label.text}; switch to a ${kind === "win" ? "loss" : "win"} streak`}
+        title={`Switch to a ${kind === "win" ? "loss" : "win"} streak`}
+        className={`h-7 rounded-md border px-2 text-xs font-semibold hover:bg-panel-2 ${label.style}`}
+      >
+        {label.text}
+      </button>
+      <div className="flex items-stretch overflow-hidden rounded-md border border-line bg-ink focus-within:border-gold">
+        <Stepper label="Shorter streak" onClick={() => onChange(count - 1)} disabled={count === 0}>
+          −
+        </Stepper>
+        <input
+          id={id}
+          type="number"
+          inputMode="numeric"
+          min={0}
+          max={MAX_STREAK}
+          value={count}
+          onChange={(e) => {
+            const n = e.target.valueAsNumber;
+            onChange(Number.isNaN(n) ? 0 : n);
+          }}
+          aria-label={`${label.text} length, 0 to ${MAX_STREAK} rounds`}
+          className="w-10 appearance-none bg-transparent py-1 text-center text-sm outline-none [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none [-moz-appearance:textfield]"
+        />
+        <Stepper label="Longer streak" onClick={() => onChange(count + 1)} disabled={count === MAX_STREAK}>
           +
         </Stepper>
       </div>

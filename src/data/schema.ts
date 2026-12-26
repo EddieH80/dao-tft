@@ -133,6 +133,12 @@ export const EconomyModelSchema = z.object({
     base: z.number().int().nonnegative(),
     interestPer: z.number().int().positive(),
     interestMax: z.number().int().nonnegative(),
+    /** Base income for leaving these rounds instead of `base` (2-1 pays 4). */
+    baseAt: z.record(z.string(), z.number().int().nonnegative()),
+    /** Win or loss streak gold per round: the highest tier whose `from` the streak has reached (none below the first). */
+    streak: z.array(z.object({ from: z.number().int().positive(), gold: z.number().int().nonnegative() })),
+    /** Gold for winning a player combat. */
+    combatWin: z.number().int().nonnegative(),
   }),
   rounds: z.object({
     perStage: z.number().int().positive(),

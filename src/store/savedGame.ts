@@ -1,9 +1,11 @@
 import { starsOn } from "@/engine/board";
 import type { Catalog } from "@/engine/catalog";
+import { MAX_STREAK, type Streak } from "@/engine/quick";
 import type { GameState } from "@/engine/types";
 
 type Saved = Pick<GameState, "components" | "items" | "board" | "stars" | "augments" | "galaxy"> & {
   opponents: (string | null)[];
+  streak: Streak;
 };
 
 /**
@@ -28,6 +30,12 @@ export function knownOnly<T extends Partial<Saved>>(saved: T, catalog: Catalog, 
     out.augments = unknown < 0 ? saved.augments : saved.augments.slice(0, unknown);
   }
   if (saved.galaxy && !catalog.hasGalaxy(saved.galaxy)) out.galaxy = null;
+  // A game saved before the streak tracker has none, and gets the store's default; a malformed one is dropped.
+  if (saved.streak) {
+    const { kind, count } = saved.streak;
+    const ok = (kind === "win" || kind === "loss") && Number.isInteger(count) && count >= 0 && count <= MAX_STREAK;
+    if (!ok) delete out.streak;
+  }
   if (saved.opponents) out.opponents = saved.opponents.map((slug) => (slug && compSlugs.has(slug) ? slug : null));
   return out;
 }
