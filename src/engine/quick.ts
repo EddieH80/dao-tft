@@ -349,7 +349,8 @@ export function parseQuick(input: string, lexicon: QuickLexicon): Action[] {
 /**
  * The round after this one (past the carousel: 3-3 to 3-5), and gold plus a round's income (base, 4 when
  * moving on from 2-1, interest and streak gold), flagged as an estimate. After a player `combat`, the streak moves first (streakAfter), so the income
- * pays the new streak, and a win adds its gold.
+ * pays the new streak, and a win adds its gold. A loss takes the stage's base damage off HP (`stageDamage`, for the
+ * stage the combat was in): the units it was lost by aren't known, so that's the least it could have cost.
  */
 export function advanceRound(state: QuickState, model: EconomyModel, combat?: "won" | "lost"): QuickState {
   const stage = nextStage(state.stage, model);
@@ -358,13 +359,22 @@ export function advanceRound(state: QuickState, model: EconomyModel, combat?: "w
   const won = combat === "won" && state.gold !== null ? model.income.combatWin : 0;
   const income = paid ? roundIncome(state.gold!, model, streak?.count ?? 0, state.stage!) : 0;
   const gold = state.gold === null ? null : Math.min(MAX_GOLD, state.gold + income + won);
+  const hp = combat === "lost" ? hpAfterLoss(state, model) : state.hp;
   return {
     ...state,
     stage,
     gold,
+    hp,
     goldEstimated: state.goldEstimated || paid || won > 0,
     ...(streak && { streak }),
   };
+}
+
+/** HP after losing a combat at the state's stage: its base damage off, down to 0. Unknown HP or stage stays as is. */
+function hpAfterLoss(state: QuickState, model: EconomyModel): number | null {
+  if (state.hp === null || state.stage === null) return state.hp;
+  const damage = model.stageDamage[state.stage.split("-")[0]] ?? 0;
+  return Math.max(0, state.hp - damage);
 }
 
 /**

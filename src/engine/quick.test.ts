@@ -221,6 +221,21 @@ describe("next round", () => {
     });
   });
 
+  it("after a lost combat: takes the stage's base damage off HP, never below 0; a win or next round doesn't", () => {
+    const at = (stage: string, hp: number | null) => ({ ...start, stage, gold: 10, hp });
+    // The damage is for the stage the combat was in, not the one it moves on to (3-7 → 4-1 still takes stage 3's 6).
+    expect(advanceRound(at("2-5", 80), economyModel, "lost").hp).toBe(78);
+    expect(advanceRound(at("3-7", 80), economyModel, "lost")).toMatchObject({ stage: "4-1", hp: 74 });
+    expect(advanceRound(at("4-2", 80), economyModel, "lost").hp).toBe(73);
+    expect(advanceRound(at("5-1", 80), economyModel, "lost").hp).toBe(70);
+    expect(advanceRound(at("6-1", 80), economyModel, "lost").hp).toBe(68);
+    expect(advanceRound(at("7-1", 80), economyModel, "lost").hp).toBe(63);
+    expect(advanceRound(at("6-1", 5), economyModel, "lost").hp).toBe(0);
+    expect(advanceRound(at("4-2", null), economyModel, "lost").hp).toBeNull();
+    expect(advanceRound(at("4-2", 80), economyModel, "won").hp).toBe(80);
+    expect(advanceRound(at("4-2", 80), economyModel).hp).toBe(80);
+  });
+
   it("sets a unit's star level with a trailing 1, 2 or 3, adding or upgrading it", () => {
     const added = run("kha zix2 ahri");
     expect(added.ok).toBe(true);
