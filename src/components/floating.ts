@@ -19,11 +19,16 @@ interface Floating {
   open: Record<FloatingWindow, boolean>;
   show: (w: FloatingWindow) => void;
   hide: (w: FloatingWindow) => void;
+  /** The collapsed augments rail is tucked against the left edge as a slim tab, clear of the page. */
+  augmentsTucked: boolean;
+  setAugmentsTucked: (tucked: boolean) => void;
 }
 
 /** Which floating windows are open. In memory, so they stay open or collapsed across pages. */
 export const useFloating = create<Floating>()((set) => ({
   open: { assistant: false, opponents: false, augments: false },
+  augmentsTucked: false,
+  setAugmentsTucked: (augmentsTucked) => set({ augmentsTucked }),
   show: (w) =>
     set((s) => {
       const narrow = typeof window !== "undefined" && window.matchMedia(NARROW).matches;

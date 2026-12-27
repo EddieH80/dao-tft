@@ -45,6 +45,8 @@ export function AugmentDock() {
   const show = useFloating((s) => s.show);
   const hide = useFloating((s) => s.hide);
   const augments = useGame((s) => s.augments);
+  const tucked = useFloating((s) => s.augmentsTucked);
+  const setTucked = useFloating((s) => s.setAugmentsTucked);
   // Which selection's search to focus on opening: the one clicked, or the next open one.
   const [focus, setFocus] = useState(0);
 
@@ -54,55 +56,94 @@ export function AugmentDock() {
   };
   const collapse = () => hide("augments");
 
+  if (!open && tucked) {
+    // Tucked: a slim tab on the left edge, so the rail covers nothing while scrolling. A click brings the rail back.
+    return (
+      <button
+        type="button"
+        onClick={() => setTucked(false)}
+        aria-label={`Show the augments rail (${augments.length} of ${augmentStages.length} picked)`}
+        title="Show augments"
+        className="group fixed top-20 left-0 z-30 flex cursor-pointer flex-col items-center gap-1.5 rounded-r-md border border-l-0 border-gold/40 bg-panel/95 px-1 py-2 shadow-lg shadow-black/40 hover:border-gold print:hidden"
+      >
+        <span className="rotate-180 text-[10px] font-semibold text-gold uppercase [writing-mode:vertical-rl]">
+          Augments
+        </span>
+        <span className="text-[10px] text-muted">
+          {augments.length}/{augmentStages.length}
+        </span>
+        <span aria-hidden className="text-sm leading-none text-muted group-hover:text-gold-bright">
+          ›
+        </span>
+      </button>
+    );
+  }
+
   if (!open) {
     const summary = augmentStages
       .map((pool, i) => `${pool.stage} ${augments[i] ? augmentLabel(augments[i]) : "not picked"}`)
       .join(", ");
     return (
-      // The whole rail is one button. A click on a slot focuses that round's search; anywhere else, the next open one.
-      <button
-        type="button"
-        onClick={(e) => {
-          const slot = (e.target as HTMLElement).closest<HTMLElement>("[data-slot]")?.dataset.slot;
-          expand(slot === undefined ? augments.length : Number(slot));
-        }}
-        aria-label={`Open augments (${summary})`}
-        title="Open augments"
-        className="group fixed top-20 left-3 z-30 flex cursor-pointer flex-col items-center gap-[7px] rounded-lg border border-gold/40 bg-panel/95 p-[7px] shadow-lg shadow-black/40 hover:border-gold print:hidden"
-      >
-        <span className="text-[10px] font-semibold tracking-normal text-gold uppercase">Augments</span>
-        {augmentStages.map((pool, i) => {
-          const picked = augments[i];
-          const locked = i > augments.length;
-          return (
-            <span
-              key={pool.stage}
-              data-slot={i}
-              title={picked ? `${pool.stage}: ${augmentLabel(picked)}` : `${pool.stage}: pick your augment`}
-              className="flex w-16 flex-col items-center gap-0.5"
-            >
+      <div className="fixed top-20 left-3 z-30 print:hidden">
+        {/* The whole rail is one button. A click on a slot focuses that round's search; anywhere else, the next open one. */}
+        <button
+          type="button"
+          onClick={(e) => {
+            const slot = (e.target as HTMLElement).closest<HTMLElement>("[data-slot]")?.dataset.slot;
+            expand(slot === undefined ? augments.length : Number(slot));
+          }}
+          aria-label={`Open augments (${summary})`}
+          title="Open augments"
+          className="group flex cursor-pointer flex-col items-center gap-[7px] rounded-lg border border-gold/40 bg-panel/95 p-[7px] shadow-lg shadow-black/40 hover:border-gold"
+        >
+          <span className="text-[10px] font-semibold tracking-normal text-gold uppercase">Augments</span>
+          {augmentStages.map((pool, i) => {
+            const picked = augments[i];
+            const locked = i > augments.length;
+            return (
               <span
-                className={`flex h-[45px] w-[45px] items-center justify-center rounded-md border text-[11px] font-semibold ${
-                  picked
-                    ? "border-gold bg-panel-2"
-                    : `border-dashed border-line text-muted hover:border-gold hover:text-gold-bright ${locked ? "opacity-50" : ""}`
-                }`}
+                key={pool.stage}
+                data-slot={i}
+                title={picked ? `${pool.stage}: ${augmentLabel(picked)}` : `${pool.stage}: pick your augment`}
+                className="flex w-16 flex-col items-center gap-0.5"
               >
-                {picked ? <Icon src={catalog.augmentIcon(picked)} label={augmentLabel(picked)} size={38} /> : pool.stage}
-              </span>
-              {/* The name, up to two lines; the full name is in the tooltip. */}
-              {picked && (
-                <span className="line-clamp-2 w-full text-center text-[9px] leading-tight text-gold-bright">
-                  {augmentLabel(picked)}
+                <span
+                  className={`flex h-[45px] w-[45px] items-center justify-center rounded-md border text-[11px] font-semibold ${
+                    picked
+                      ? "border-gold bg-panel-2"
+                      : `border-dashed border-line text-muted hover:border-gold hover:text-gold-bright ${locked ? "opacity-50" : ""}`
+                  }`}
+                >
+                  {picked ? (
+                    <Icon src={catalog.augmentIcon(picked)} label={augmentLabel(picked)} size={38} />
+                  ) : (
+                    pool.stage
+                  )}
                 </span>
-              )}
-            </span>
-          );
-        })}
-        <span aria-hidden className="text-base leading-none text-muted group-hover:text-gold-bright">
-          ›
-        </span>
-      </button>
+                {/* The name, up to two lines; the full name is in the tooltip. */}
+                {picked && (
+                  <span className="line-clamp-2 w-full text-center text-[9px] leading-tight text-gold-bright">
+                    {augmentLabel(picked)}
+                  </span>
+                )}
+              </span>
+            );
+          })}
+          <span aria-hidden className="text-base leading-none text-muted group-hover:text-gold-bright">
+            ›
+          </span>
+        </button>
+        {/* Tucks the rail away to the left edge, out of the page's way. */}
+        <button
+          type="button"
+          onClick={() => setTucked(true)}
+          aria-label="Tuck the augments rail away"
+          title="Tuck away"
+          className="absolute top-1/2 -right-3 flex h-8 w-3 -translate-y-1/2 items-center justify-center rounded-r-md border border-l-0 border-gold/40 bg-panel text-xs leading-none text-muted hover:border-gold hover:text-gold-bright"
+        >
+          ‹
+        </button>
+      </div>
     );
   }
 
