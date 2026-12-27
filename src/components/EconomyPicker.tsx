@@ -107,7 +107,7 @@ export function EconomyControls() {
               onClick={() => combat("won")}
               disabled={last}
               title="After a player combat you won: the win streak grows by 1 (or a new one starts at 1), +1 gold for the win, then the next round with its income and streak gold."
-              className="rounded-md border border-good/60 px-2.5 py-1 text-xs font-semibold text-good hover:bg-panel-2 disabled:opacity-40"
+              className="rounded-md border border-streak-win/60 px-2.5 py-1 text-xs font-semibold text-streak-win hover:bg-panel-2 disabled:opacity-40"
             >
               Won combat
             </button>
@@ -116,7 +116,7 @@ export function EconomyControls() {
               onClick={() => combat("lost")}
               disabled={last}
               title="After a player combat you lost: the stage's base damage comes off your HP (2 in stage 2, 6 in 3, 7 in 4, 10 in 5, 12 in 6, 17 in 7; the damage for the units you lost by isn't known, so correct HP if you know it), the loss streak grows by 1 (or a new one starts at 1), then the next round with its income and streak gold."
-              className="rounded-md border border-bad/60 px-2.5 py-1 text-xs font-semibold text-bad hover:bg-panel-2 disabled:opacity-40"
+              className="rounded-md border border-streak-loss/60 px-2.5 py-1 text-xs font-semibold text-streak-loss hover:bg-panel-2 disabled:opacity-40"
             >
               Lost combat
             </button>
@@ -309,8 +309,8 @@ function NumberField({
 }
 
 const STREAK_LABEL: Record<StreakKind, { text: string; style: string }> = {
-  win: { text: "Win streak", style: "border-good/60 text-good" },
-  loss: { text: "Loss streak", style: "border-bad/60 text-bad" },
+  win: { text: "Win streak", style: "border-streak-win/60 text-streak-win" },
+  loss: { text: "Loss streak", style: "border-streak-loss/60 text-streak-loss" },
 };
 
 /**
