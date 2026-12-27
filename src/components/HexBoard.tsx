@@ -12,7 +12,7 @@ import {
   type PointerEvent,
   type ReactNode,
 } from "react";
-import { catalog } from "@/data";
+import { catalog, snapshot } from "@/data";
 import { HEX_COLS as COLS, HEX_ROWS as ROWS, placeUnits } from "@/engine/hexes";
 import type { TraitStyle } from "@/engine/traits";
 import type { StarLevel, UnitId } from "@/engine/types";
@@ -165,8 +165,6 @@ export function HexBoard({
   const gridRef = useRef<HTMLDivElement>(null);
   const traitsRef = useRef<HTMLElement>(null);
   const [fitHeight, setFitHeight] = useState<number | null>(null);
-  // The traits list is a <p> while empty and a <div> after, so it is observed again when that flips.
-  const hasTraits = traits.length > 0;
   useEffect(() => {
     const grid = gridRef.current;
     const list = traitsRef.current;
@@ -184,7 +182,7 @@ export function HexBoard({
     observer.observe(grid);
     observer.observe(list);
     return () => observer.disconnect();
-  }, [hasTraits]);
+  }, []);
 
   return (
     // The items and traits sit left of the board when the panel is wide, as in-game, and under it otherwise.
@@ -400,6 +398,15 @@ const target = (t: BoardTrait) => t.breakpoints.find((b) => b >= t.count) ?? t.b
 const LIST_BADGE = 1.92;
 const LIST_BADGE_HEIGHT = (LIST_BADGE * 2) / Math.sqrt(3);
 
+/**
+ * Every trait in the set at a two-digit level, the widest any label can be. The traits column is sized to
+ * these, not to the board's own traits, so adding or removing units never changes the board's size.
+ */
+const SIZER_TRAITS: BoardTrait[] = snapshot.traits.map((t) => {
+  const count = Math.max(10, ...t.breakpoints);
+  return { name: t.name, icon: "", count, breakpoints: [count], countsStars: !!t.countsStars, style: null };
+});
+
 /** Traits listed at a time; the rest are a click of "+" away. */
 const TRAITS_PER_PAGE = 8;
 
@@ -409,17 +416,7 @@ const TRAITS_PER_PAGE = 8;
  */
 function TraitList({ traits, ref }: { traits: BoardTrait[]; ref: Ref<HTMLElement> }) {
   const [page, setPage] = useState(0);
-  if (!traits.length) {
-    return (
-      <p
-        ref={ref as Ref<HTMLParagraphElement>}
-        className="min-w-0 flex-1 text-[0.375rem] text-muted @2xl/board:w-20 @2xl/board:flex-none"
-      >
-        Traits show here as you add units.
-      </p>
-    );
-  }
-  const pages = Math.ceil(traits.length / TRAITS_PER_PAGE);
+  const pages = Math.max(1, Math.ceil(traits.length / TRAITS_PER_PAGE));
   // Fewer traits than when the page was picked (a unit removed) can leave it past the end.
   const at = page % pages;
   const shown = traits.slice(at * TRAITS_PER_PAGE, (at + 1) * TRAITS_PER_PAGE);
@@ -433,37 +430,40 @@ function TraitList({ traits, ref }: { traits: BoardTrait[]; ref: Ref<HTMLElement
   return (
     <div ref={ref as Ref<HTMLDivElement>} className="min-w-0 flex-1 @2xl/board:w-max @2xl/board:flex-none">
       {/*
-       * Sizes the column to the widest trait on any page, not just this one, so paging never moves the board.
+       * Sizes the column to the widest trait in the set, so neither paging nor adding units moves the board.
        * It has no height and isn't seen or read; only its width counts.
        */}
       <div aria-hidden className="invisible h-0 overflow-hidden">
-        {traits.map((t) => (
+        {SIZER_TRAITS.map((t) => (
           <div key={t.name} className="flex items-center gap-1.5 whitespace-nowrap text-[0.4375rem]">
             <span className="shrink-0" style={{ width: `${LIST_BADGE}rem` }} />
             <TraitLabel trait={t} />
           </div>
         ))}
       </div>
-      <ul
-        aria-label="Board traits"
-        className="grid min-w-0 grid-cols-2 gap-x-3 gap-y-1.5 @md/board:grid-cols-3 @2xl/board:flex @2xl/board:flex-col"
-      >
-        {shown.map((t) => (
-          <li
-            key={t.name}
-            className={`flex min-w-0 items-center gap-1.5 text-[0.4375rem] ${t.style ? "" : "text-muted"}`}
-            title={`${t.name}: ${t.count}${t.countsStars ? " stars" : ""} (breakpoints ${t.breakpoints.join(" / ")})${
-              t.style ? `, ${t.style}` : ", inactive"
-            }`}
-          >
-            <TraitBadge trait={t} name={t.name} size={LIST_BADGE} unit="rem" />
-            <TraitLabel trait={t} />
-          </li>
-        ))}
-        {Array.from({ length: padding }, (_, i) => (
-          <li key={`pad-${i}`} aria-hidden className="invisible" style={{ height: `${LIST_BADGE_HEIGHT}rem` }} />
-        ))}
-      </ul>
+      {!traits.length && <p className="text-[0.375rem] text-muted">Traits show here as you add units.</p>}
+      {traits.length > 0 && (
+        <ul
+          aria-label="Board traits"
+          className="grid min-w-0 grid-cols-2 gap-x-3 gap-y-1.5 @md/board:grid-cols-3 @2xl/board:flex @2xl/board:flex-col"
+        >
+          {shown.map((t) => (
+            <li
+              key={t.name}
+              className={`flex min-w-0 items-center gap-1.5 text-[0.4375rem] ${t.style ? "" : "text-muted"}`}
+              title={`${t.name}: ${t.count}${t.countsStars ? " stars" : ""} (breakpoints ${t.breakpoints.join(" / ")})${
+                t.style ? `, ${t.style}` : ", inactive"
+              }`}
+            >
+              <TraitBadge trait={t} name={t.name} size={LIST_BADGE} unit="rem" />
+              <TraitLabel trait={t} />
+            </li>
+          ))}
+          {Array.from({ length: padding }, (_, i) => (
+            <li key={`pad-${i}`} aria-hidden className="invisible" style={{ height: `${LIST_BADGE_HEIGHT}rem` }} />
+          ))}
+        </ul>
+      )}
       {pages > 1 && (
         <div className="mt-1.5 flex items-center gap-1.5">
           <button
