@@ -1,7 +1,7 @@
 {
   "source": "https://tftacademy.com/tierlist/comps",
   "patch": "19.2b",
-  "fetchedAt": "2026-12-26",
+  "fetchedAt": "2026-12-27",
   "comps": [
     {
       "slug": "renegade-reroll",
@@ -121,20 +121,28 @@
       "frontlineAlternatives": [],
       "keyItems": [
         {
-          "item": "DA_KDA19_Emblem",
-          "unit": "DA_Qiyana19"
-        },
-        {
           "item": "DA_Artifact_GoldCollector",
-          "unit": "DA_Qiyana19"
-        },
-        {
-          "item": "DA_Artifact_Fishbones",
           "unit": "DA_Qiyana19"
         },
         {
           "item": "DA_Artifact_SilvermereDawn",
           "unit": "DA_Qiyana19"
+        },
+        {
+          "item": "DA_KDA19_Emblem",
+          "unit": "DA_Qiyana19"
+        },
+        {
+          "item": "DA_Artifact_Dawncore",
+          "unit": "DA_Evelynn19"
+        },
+        {
+          "item": "DA_Artifact_Manazane",
+          "unit": "DA_Evelynn19"
+        },
+        {
+          "item": "DA_Artifact_LichBane",
+          "unit": "DA_Evelynn19"
         }
       ],
       "academyAugments": [
@@ -516,6 +524,22 @@
         {
           "item": "DA_Artifact_StatikkShiv",
           "unit": "DA_Kayle19"
+        },
+        {
+          "item": "DA_Artifact_NavoriFlickerblade",
+          "unit": "DA_Kayle19"
+        },
+        {
+          "item": "DA_Artifact_LichBane",
+          "unit": "DA_Locke19"
+        },
+        {
+          "item": "DA_Artifact_SeekersArmguard",
+          "unit": "DA_Locke19"
+        },
+        {
+          "item": "DA_Artifact_ZhonyasParadox",
+          "unit": "DA_Locke19"
         }
       ],
       "academyAugments": [
@@ -1154,6 +1178,115 @@
       ]
     },
     {
+      "slug": "ionic-spark",
+      "name": "Ionic Spark",
+      "tier": "B",
+      "style": "fast-8",
+      "summary": "A 4-Cost Fast 8 comp carried by Gwen and Jinx, with Shyvana tanking.",
+      "playWhen": [
+        "You can reach level 8 on time with enough gold to roll for Gwen",
+        "You have components for Morellonomicon"
+      ],
+      "carries": [
+        "DA_Gwen19",
+        "DA_Jinx19"
+      ],
+      "frontline": [
+        "DA_Shyvana19",
+        "DA_KSante19",
+        "DA_Tibbers19"
+      ],
+      "endBoard": [
+        "DA_Jinx19",
+        "DA_MissFortune19",
+        "DA_Shyvana19",
+        "DA_Gwen19",
+        "DA_KSante19",
+        "DA_Aurora19",
+        "DA_Annie19",
+        "DA_Elise19",
+        "DA_Tibbers19"
+      ],
+      "targetItems": [
+        {
+          "item": "DA_Morellonomicon",
+          "unit": "DA_Gwen19",
+          "weight": 3
+        },
+        {
+          "item": "DA_JeweledGauntlet",
+          "unit": "DA_Gwen19",
+          "weight": 3
+        },
+        {
+          "item": "DA_HandOfJustice",
+          "unit": "DA_Gwen19",
+          "weight": 3
+        },
+        {
+          "item": "DA_GuinsoosRageblade",
+          "unit": "DA_Jinx19",
+          "weight": 2
+        },
+        {
+          "item": "DA_LastWhisper",
+          "unit": "DA_Jinx19",
+          "weight": 2
+        },
+        {
+          "item": "DA_InfinityEdge",
+          "unit": "DA_Jinx19",
+          "weight": 2
+        },
+        {
+          "item": "DA_SpiritVisage",
+          "unit": "DA_Shyvana19",
+          "weight": 2
+        },
+        {
+          "item": "DA_GargoyleStoneplate",
+          "unit": "DA_Shyvana19",
+          "weight": 2
+        }
+      ],
+      "opener": {
+        "units": [
+          "DA_Sett19",
+          "DA_Elise19",
+          "DA_Yunara19",
+          "DA_Annie19"
+        ],
+        "note": "Open with upgraded Ionic Spark and slam items on Yunara for Jinx."
+      },
+      "slams": [],
+      "stages": [
+        {
+          "stage": "Stage 2",
+          "tip": "Open with upgraded Ionic Spark and slam items on Yunara for Jinx.  If you have Rageblade, prioritize 2 Frontman on 4 -> 2 Swiftstriker on 5."
+        },
+        {
+          "stage": "Stage 3",
+          "tip": "If you are far ahead, you can level to 7 early to unlock Jinx. You can also go for 7 Ionic Spark on level 7 to get consumables."
+        },
+        {
+          "stage": "Stage 4",
+          "tip": "Level to 8 and look for Jinx 2 and Shyvana 2. Aurora holds items until you unlock Gwen. Once 9, drop down to 5 Ionic Spark for 5 cost value."
+        }
+      ],
+      "frontlineAlternatives": [],
+      "keyItems": [],
+      "academyAugments": [
+        "da_ionicspark19_lightupthesky",
+        "da_verticalityii",
+        "da_allthatshimmers",
+        "da_buriedtreasuresiii",
+        "da_spreadingrootsplus",
+        "da_spiritofredemption",
+        "da_ionicspark19_ourheartsaligned",
+        "da_19_ionicsparkcrown"
+      ]
+    },
+    {
       "slug": "jazz-jinx-yuumi",
       "name": "Jazz Jinx Yuumi",
       "tier": "B",
@@ -1289,115 +1422,6 @@
       ]
     },
     {
-      "slug": "ionic-spark",
-      "name": "Ionic Spark",
-      "tier": "B",
-      "style": "fast-8",
-      "summary": "A 4-Cost Fast 8 comp carried by Gwen and Jinx, with Shyvana tanking.",
-      "playWhen": [
-        "You can reach level 8 on time with enough gold to roll for Gwen",
-        "You have components for Morellonomicon"
-      ],
-      "carries": [
-        "DA_Gwen19",
-        "DA_Jinx19"
-      ],
-      "frontline": [
-        "DA_Shyvana19",
-        "DA_KSante19",
-        "DA_Tibbers19"
-      ],
-      "endBoard": [
-        "DA_Jinx19",
-        "DA_MissFortune19",
-        "DA_Shyvana19",
-        "DA_Gwen19",
-        "DA_KSante19",
-        "DA_Aurora19",
-        "DA_Annie19",
-        "DA_Elise19",
-        "DA_Tibbers19"
-      ],
-      "targetItems": [
-        {
-          "item": "DA_Morellonomicon",
-          "unit": "DA_Gwen19",
-          "weight": 3
-        },
-        {
-          "item": "DA_JeweledGauntlet",
-          "unit": "DA_Gwen19",
-          "weight": 3
-        },
-        {
-          "item": "DA_HandOfJustice",
-          "unit": "DA_Gwen19",
-          "weight": 3
-        },
-        {
-          "item": "DA_GuinsoosRageblade",
-          "unit": "DA_Jinx19",
-          "weight": 2
-        },
-        {
-          "item": "DA_LastWhisper",
-          "unit": "DA_Jinx19",
-          "weight": 2
-        },
-        {
-          "item": "DA_InfinityEdge",
-          "unit": "DA_Jinx19",
-          "weight": 2
-        },
-        {
-          "item": "DA_SpiritVisage",
-          "unit": "DA_Shyvana19",
-          "weight": 2
-        },
-        {
-          "item": "DA_GargoyleStoneplate",
-          "unit": "DA_Shyvana19",
-          "weight": 2
-        }
-      ],
-      "opener": {
-        "units": [
-          "DA_Sett19",
-          "DA_Elise19",
-          "DA_Yunara19",
-          "DA_Annie19"
-        ],
-        "note": "Open with upgraded Ionic Spark and slam items on Yunara for Jinx."
-      },
-      "slams": [],
-      "stages": [
-        {
-          "stage": "Stage 2",
-          "tip": "Open with upgraded Ionic Spark and slam items on Yunara for Jinx.  If you have Rageblade, prioritize 2 Frontman on 4 -> 2 Swiftstriker on 5."
-        },
-        {
-          "stage": "Stage 3",
-          "tip": "If you are far ahead, you can level to 7 early to unlock Jinx. You can also go for 7 Ionic Spark on level 7 to get consumables."
-        },
-        {
-          "stage": "Stage 4",
-          "tip": "Level to 8 and look for Jinx 2 and Shyvana 2. Aurora holds items until you unlock Gwen. Once 9, drop down to 5 Ionic Spark for 5 cost value."
-        }
-      ],
-      "frontlineAlternatives": [],
-      "keyItems": [],
-      "academyAugments": [
-        "da_ionicspark19_lightupthesky",
-        "da_verticalityii",
-        "da_allthatshimmers",
-        "da_buriedtreasuresiii",
-        "da_spreadingrootsplus",
-        "da_spiritofredemption",
-        "da_ionicspark19_ourheartsaligned",
-        "da_19_ionicsparkcrown"
-      ]
-    },
-    {
       "slug": "xayah-flex",
       "name": "Xayah Flex",
       "tier": "B",
@@ -1522,26 +1546,28 @@
       "name": "Jazz Jhin",
       "tier": "B",
       "style": "fast-8",
-      "summary": "A 4-Cost Fast 8 comp carried by Jhin, with Thresh tanking.",
+      "summary": "A 4-Cost Fast 8 comp carried by Jhin and Vladimir, with Thresh tanking.",
       "playWhen": [
         "You can reach level 8 on time with enough gold to roll for Jhin",
         "You have components for Deathblade"
       ],
       "carries": [
-        "DA_Jhin19"
+        "DA_Jhin19",
+        "DA_Vladimir19"
       ],
       "frontline": [
-        "DA_Thresh19"
+        "DA_Thresh19",
+        "DA_KSante19"
       ],
       "endBoard": [
         "DA_Lucian19",
         "DA_Nasus19",
-        "DA_Galio19",
-        "DA_KSante19",
         "DA_Mel19",
         "DA_Jhin19",
         "DA_Thresh19",
-        "DA_Vladimir19"
+        "DA_Vladimir19",
+        "DA_KSante19",
+        "DA_Galio19"
       ],
       "targetItems": [
         {
@@ -1581,6 +1607,11 @@
         },
         {
           "item": "DA_Morellonomicon",
+          "unit": "DA_Vladimir19",
+          "weight": 2
+        },
+        {
+          "item": "DA_VoidStaff",
           "unit": "DA_Vladimir19",
           "weight": 2
         },
@@ -1945,8 +1976,8 @@
       "endBoard": [
         "DA_Neeko19",
         "DA_Lux19",
-        "DA_Braum19",
         "DA_Ekko19",
+        "DA_Braum19",
         "DA_Amumu19",
         "DA_Malzahar19",
         "DA_Alune19",
@@ -2027,6 +2058,10 @@
       "keyItems": [
         {
           "item": "TFT_Emblem_CHANGEME",
+          "unit": "DA_Amumu19"
+        },
+        {
+          "item": "DA_Artifact_HorizonFocus",
           "unit": "DA_Amumu19"
         },
         {
@@ -2166,6 +2201,10 @@
         {
           "item": "DA_Artifact_Fishbones",
           "unit": "DA_Senna19"
+        },
+        {
+          "item": "DA_Artifact_HorizonFocus",
+          "unit": "DA_Amumu19"
         }
       ],
       "academyAugments": [
