@@ -5,7 +5,7 @@
     "https://noxutft.com/guide/leveling",
     "https://bunnymuffins.lol/tft-leveling-guide/"
   ],
-  "note": "Hand-edited estimates used to judge which comp styles a player's gold, level, HP and stage can still reach. xpToLevel is the XP needed to reach each level from the one below; the player is assumed to have banked bankedXpShare of the next level's XP, since the app does not ask. lossDamage is a typical loss by stage, and lossRate is how often a player greeding toward a style is assumed to lose. Each style rolls at rollLevel and needs rollGold to roll once there; it should get there by ideal and must by deadline.",
+  "note": "Hand-edited estimates used to judge which comp styles a player's gold, level, HP and stage can still reach. xpToLevel is the XP needed to reach each level from the one below; the player is assumed to have banked bankedXpShare of the next level's XP, since the app does not ask. lossDamage is a typical loss by stage (base and unit damage), stageDamage is the base damage alone a lost combat deals at each stage (Lost combat takes it off HP, as the units it is lost by are unknown), and lossRate is how often a player greeding toward a style is assumed to lose. Each style rolls at rollLevel and needs rollGold to roll once there; it should get there by ideal and must by deadline.",
   "xpToLevel": {"3": 2, "4": 6, "5": 10, "6": 20, "7": 36, "8": 60, "9": 68, "10": 68},
   "passiveXp": 2,
   "bankedXpShare": 0.5,
@@ -13,6 +13,7 @@
   "income": {"base": 5, "baseAt": {"2-1": 4}, "interestPer": 10, "interestMax": 5, "streak": [{"from": 2, "gold": 1}, {"from": 5, "gold": 2}, {"from": 6, "gold": 3}], "combatWin": 1},
   "rounds": {"perStage": 7, "carousel": 4, "pve": 7},
   "lossDamage": {"2": 5, "3": 7, "4": 10, "5": 13, "6": 16, "7": 18},
+  "stageDamage": {"1": 0, "2": 2, "3": 6, "4": 7, "5": 10, "6": 12, "7": 17, "8": 150},
   "lossRate": 0.75,
   "styles": {
     "reroll-1": {"label": "1-cost reroll", "rollLevel": 5, "rollGold": 30, "ideal": "3-1", "deadline": "4-1"},

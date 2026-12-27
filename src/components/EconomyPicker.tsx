@@ -35,71 +35,92 @@ export function EconomyControls() {
   return (
     <section aria-labelledby="economy-heading">
       <SectionHeading id="economy-heading">Economy</SectionHeading>
-      <div className="mb-3 flex flex-wrap items-center gap-2 text-sm">
-        <span className="text-muted">Level</span>
-        <div role="radiogroup" aria-label="Player level" className="flex flex-wrap gap-1">
-          {LEVELS.map((l) => (
-            <button
-              key={l}
-              role="radio"
-              aria-checked={level === l}
-              onClick={() => setLevel(l)}
-              className={`h-7 w-7 rounded-md border text-xs font-semibold ${
-                level === l ? "border-gold bg-panel-2 text-gold-bright" : "border-line text-muted hover:border-muted"
-              }`}
-            >
-              {l}
-            </button>
-          ))}
-        </div>
-        <button
-          type="button"
-          onClick={nextRound}
-          disabled={last}
-          title={`Move to the next round (past the carousel) and add a round's income: 5 base gold (4 moving on from 2-1), interest (1 per 10 gold, up to 5) and streak gold (1 for a 2-4 streak, 2 for 5, 3 for 6+). The gold is marked ~ as an estimate until you correct it.`}
-          className="ml-auto rounded-md border border-gold/60 px-2.5 py-1 text-xs font-semibold text-gold-bright hover:bg-panel-2 disabled:opacity-40"
-        >
-          Next round →
-        </button>
-      </div>
+      <div className="mb-3 flex flex-wrap items-center gap-3">
+        <div className="flex min-w-0 flex-col gap-3">
+          <div className="flex flex-wrap items-center gap-2 text-sm">
+            <span className="text-muted">Level</span>
+            <div role="radiogroup" aria-label="Player level" className="flex flex-wrap gap-1">
+              {LEVELS.map((l) => (
+                <button
+                  key={l}
+                  role="radio"
+                  aria-checked={level === l}
+                  onClick={() => setLevel(l)}
+                  className={`h-7 w-7 rounded-md border text-xs font-semibold ${
+                    level === l
+                      ? "border-gold bg-panel-2 text-gold-bright"
+                      : "border-line text-muted hover:border-muted"
+                  }`}
+                >
+                  {l}
+                </button>
+              ))}
+            </div>
+          </div>
 
-      <div className="mb-3 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm">
-        <StageField value={stage} onChange={setStage} />
-        <NumberField label="Gold" value={gold} onChange={setGold} max={200} estimated={goldEstimated} />
-        <NumberField label="HP" value={hp} onChange={setHp} max={100} />
-        <StreakField kind={streak.kind} count={streak.count} onToggle={toggleStreakKind} onChange={setStreakCount} />
-        <div className="flex gap-1.5">
-          <button
-            type="button"
-            onClick={() => combat("won")}
-            disabled={last}
-            title="After a player combat you won: the win streak grows by 1 (or a new one starts at 1), +1 gold for the win, then the next round with its income and streak gold."
-            className="rounded-md border border-good/60 px-2.5 py-1 text-xs font-semibold text-good hover:bg-panel-2 disabled:opacity-40"
-          >
-            Won combat
-          </button>
-          <button
-            type="button"
-            onClick={() => combat("lost")}
-            disabled={last}
-            title="After a player combat you lost: the loss streak grows by 1 (or a new one starts at 1), then the next round with its income and streak gold."
-            className="rounded-md border border-bad/60 px-2.5 py-1 text-xs font-semibold text-bad hover:bg-panel-2 disabled:opacity-40"
-          >
-            Lost combat
-          </button>
-          <button
-            type="button"
-            onClick={undoEconomy}
-            disabled={!canUndo}
-            title={
-              canUndo
-                ? "Undo the last economy change (a round, combat, gold, HP, stage, level or streak edit)."
-                : "Nothing to undo here: the last change was to the board, items, augments or opponents (use u in the quick bar for that)."
-            }
-            className="rounded-md border border-line px-2.5 py-1 text-xs font-semibold text-muted hover:border-muted hover:bg-panel-2 disabled:opacity-40"
-          >
-            ↶ Undo
-          </button>
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm">
+            <StageField value={stage} onChange={setStage} />
+            <NumberField label="Gold" value={gold} onChange={setGold} max={200} estimated={goldEstimated} />
+            <NumberField label="HP" value={hp} onChange={setHp} max={100} />
+            <StreakField
+              kind={streak.kind}
+              count={streak.count}
+              onToggle={toggleStreakKind}
+              onChange={setStreakCount}
+            />
+          </div>
+        </div>
+        {/* Everything that moves the game on a round, together, with the undo for it. */}
+        <div
+          role="group"
+          aria-labelledby="advance-round-heading"
+          className="flex flex-col gap-1.5 rounded-lg border border-line bg-panel-2/40 px-2 py-1.5 sm:ml-auto"
+        >
+          <span id="advance-round-heading" className="text-[10px] font-semibold tracking-wider text-gold uppercase">
+            Advance round
+          </span>
+          <div className="grid grid-cols-2 gap-1.5">
+            <button
+              type="button"
+              onClick={nextRound}
+              disabled={last}
+              title={`Move to the next round (past the carousel) and add a round's income: 5 base gold (4 moving on from 2-1), interest (1 per 10 gold, up to 5) and streak gold (1 for a 2-4 streak, 2 for 5, 3 for 6+). The gold is marked ~ as an estimate until you correct it.`}
+              className="rounded-md border border-gold/60 px-2.5 py-1 text-xs font-semibold text-gold-bright hover:bg-panel-2 disabled:opacity-40"
+            >
+              Next round →
+            </button>
+            <button
+              type="button"
+              onClick={undoEconomy}
+              disabled={!canUndo}
+              title={
+                canUndo
+                  ? "Undo the last round (Next round, Won or Lost combat), or whatever economy change came after it: a gold, HP, stage, level or streak edit."
+                  : "Nothing to undo here: the last change was to the board, items, augments or opponents (use u in the quick bar for that)."
+              }
+              className="rounded-md border border-line px-2.5 py-1 text-xs font-semibold text-muted hover:border-muted hover:bg-panel-2 disabled:opacity-40"
+            >
+              ↶ Undo last round
+            </button>
+            <button
+              type="button"
+              onClick={() => combat("won")}
+              disabled={last}
+              title="After a player combat you won: the win streak grows by 1 (or a new one starts at 1), +1 gold for the win, then the next round with its income and streak gold."
+              className="rounded-md border border-streak-win/60 px-2.5 py-1 text-xs font-semibold text-streak-win hover:bg-panel-2 disabled:opacity-40"
+            >
+              Won combat
+            </button>
+            <button
+              type="button"
+              onClick={() => combat("lost")}
+              disabled={last}
+              title="After a player combat you lost: the stage's base damage comes off your HP (2 in stage 2, 6 in 3, 7 in 4, 10 in 5, 12 in 6, 17 in 7; the damage for the units you lost by isn't known, so correct HP if you know it), the loss streak grows by 1 (or a new one starts at 1), then the next round with its income and streak gold."
+              className="rounded-md border border-streak-loss/60 px-2.5 py-1 text-xs font-semibold text-streak-loss hover:bg-panel-2 disabled:opacity-40"
+            >
+              Lost combat
+            </button>
+          </div>
         </div>
       </div>
       {outlooks.size > 0 ? (
@@ -288,8 +309,8 @@ function NumberField({
 }
 
 const STREAK_LABEL: Record<StreakKind, { text: string; style: string }> = {
-  win: { text: "Win streak", style: "border-good/60 text-good" },
-  loss: { text: "Loss streak", style: "border-bad/60 text-bad" },
+  win: { text: "Win streak", style: "border-streak-win/60 text-streak-win" },
+  loss: { text: "Loss streak", style: "border-streak-loss/60 text-streak-loss" },
 };
 
 /**

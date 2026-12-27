@@ -11,6 +11,9 @@
   --color-good: #4fb286;
   --color-warn: #e0a64a;
   --color-bad: #d9626b;
+  /* The in-game streak flames, sampled from the HUD: orange for a win streak and Won combat, blue for a loss streak and Lost combat. */
+  --color-streak-win: #e78546;
+  --color-streak-loss: #56bbe7;
   --font-sans: var(--font-geist-sans), system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
 }

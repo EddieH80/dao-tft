@@ -146,6 +146,8 @@ export const EconomyModelSchema = z.object({
     pve: z.number().int().positive(),
   }),
   lossDamage: z.record(z.string(), z.number().nonnegative()),
+  /** Base damage a lost player combat deals, by stage, before the damage for the units it was lost by. */
+  stageDamage: z.record(z.string(), z.number().int().nonnegative()),
   lossRate: z.number().min(0).max(1),
   styles: z.record(
     z.enum(COMP_STYLES),
