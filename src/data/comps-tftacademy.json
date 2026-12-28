@@ -1,7 +1,7 @@
 {
   "source": "https://tftacademy.com/tierlist/comps",
   "patch": "19.2b",
-  "fetchedAt": "2026-12-27",
+  "fetchedAt": "2026-12-28",
   "comps": [
     {
       "slug": "renegade-reroll",
@@ -824,13 +824,14 @@
       "name": "Ahri Yuumi",
       "tier": "A",
       "style": "fast-8",
-      "summary": "A 4-Cost Fast 8 comp carried by Ahri, with Garen tanking.",
+      "summary": "A 4-Cost Fast 8 comp carried by Ahri and Yuumi, with Garen tanking.",
       "playWhen": [
         "You can reach level 8 on time with enough gold to roll for Ahri",
         "You have components for Spear of Shojin"
       ],
       "carries": [
-        "DA_19_Ahri"
+        "DA_19_Ahri",
+        "DA_Yuumi19"
       ],
       "frontline": [
         "DA_Garen19"
@@ -873,6 +874,11 @@
           "weight": 2
         },
         {
+          "item": "DA_SpearOfShojin",
+          "unit": "DA_Yuumi19",
+          "weight": 2
+        },
+        {
           "item": "DA_GargoyleStoneplate",
           "unit": "DA_Garen19",
           "weight": 2
@@ -887,8 +893,8 @@
         "units": [
           "DA_Taric19",
           "DA_Zoe19",
-          "DA_Renekton19",
-          "DA_Annie19"
+          "DA_Annie19",
+          "DA_Renekton19"
         ],
         "note": "Open with any upgraded AP opener and slam items for Ahri / Mel."
       },
@@ -908,7 +914,24 @@
         }
       ],
       "frontlineAlternatives": [],
-      "keyItems": [],
+      "keyItems": [
+        {
+          "item": "DA_Artifact_Dawncore",
+          "unit": "DA_19_Ahri"
+        },
+        {
+          "item": "DA_Artifact_EternalPact",
+          "unit": "DA_19_Ahri"
+        },
+        {
+          "item": "DA_Artifact_Manazane",
+          "unit": "DA_19_Ahri"
+        },
+        {
+          "item": "DA_Artifact_LichBane",
+          "unit": "DA_Yuumi19"
+        }
+      ],
       "academyAugments": [
         "da_glasscannon_gold",
         "da_staffsmith",
@@ -1002,6 +1025,11 @@
           "item": "DA_Frontman19_Emblem",
           "unit": "DA_Leona19",
           "weight": 1
+        },
+        {
+          "item": "DA_Mosher19_Emblem",
+          "unit": "DA_Aphelios19",
+          "weight": 1
         }
       ],
       "opener": {
@@ -1036,6 +1064,10 @@
         },
         {
           "item": "DA_Artifact_GoldCollector",
+          "unit": "DA_Aphelios19"
+        },
+        {
+          "item": "DA_Mosher19_Emblem",
           "unit": "DA_Aphelios19"
         }
       ],
@@ -2369,6 +2401,110 @@
       ]
     },
     {
+      "slug": "sad-sax",
+      "name": "Sad Sax",
+      "tier": "B",
+      "style": "reroll-3",
+      "summary": "A 3-Cost Reroll comp carried by Bard, with Amumu tanking.",
+      "playWhen": [
+        "You find early copies of Bard and can slow roll at level 7",
+        "You have components for Jeweled Gauntlet"
+      ],
+      "carries": [
+        "DA_Bard19"
+      ],
+      "frontline": [
+        "DA_Amumu19"
+      ],
+      "endBoard": [
+        "DA_Jax19",
+        "DA_Galio19",
+        "DA_KSante19",
+        "DA_Swain19",
+        "DA_Amumu19",
+        "DA_Bard19",
+        "DA_Mel19"
+      ],
+      "targetItems": [
+        {
+          "item": "DA_JeweledGauntlet",
+          "unit": "DA_Bard19",
+          "weight": 3
+        },
+        {
+          "item": "DA_StrikersFlail",
+          "unit": "DA_Bard19",
+          "weight": 3
+        },
+        {
+          "item": "DA_NashorsTooth",
+          "unit": "DA_Bard19",
+          "weight": 3
+        },
+        {
+          "item": "DA_GargoyleStoneplate",
+          "unit": "DA_Amumu19",
+          "weight": 2
+        },
+        {
+          "item": "DA_Crownguard",
+          "unit": "DA_Amumu19",
+          "weight": 2
+        },
+        {
+          "item": "DA_SpiritVisage",
+          "unit": "DA_Amumu19",
+          "weight": 2
+        },
+        {
+          "item": "DA_Morellonomicon",
+          "unit": "DA_Mel19",
+          "weight": 2
+        },
+        {
+          "item": "DA_VoidStaff",
+          "unit": "DA_Mel19",
+          "weight": 2
+        }
+      ],
+      "opener": {
+        "units": [
+          "DA_Sett19",
+          "DA_Yunara19",
+          "DA_Elise19",
+          "DA_Bard19"
+        ],
+        "note": "Ideally play around a Bard opener that can win streak."
+      },
+      "slams": [],
+      "stages": [
+        {
+          "stage": "Stage 2",
+          "tip": "Ideally play around a Bard opener that can win streak. Tank any upgraded unit in the front until you find Amumu."
+        },
+        {
+          "stage": "Stage 3",
+          "tip": "Add Jazz and frontline as you go. Finish Bard items by end of stage. If you are very rich, you can level to 7 early on 3-5 and roll for upgrades."
+        },
+        {
+          "stage": "Stage 4",
+          "tip": "Aim to have Bard 2 and Amumu 2* by 4-1. Then econ up and slow roll for 3*. Once you finish, push levels for 5 costs."
+        }
+      ],
+      "frontlineAlternatives": [],
+      "keyItems": [],
+      "academyAugments": [
+        "da_legionofthrees",
+        "da_jazz19_digonthis",
+        "da_19_jazzcirclet",
+        "da_soloplate",
+        "da_fighterapprentice",
+        "da_heroicgrabbagplusplus",
+        "da_prismaticticket",
+        "da_champdeliveryplus"
+      ]
+    },
+    {
       "slug": "sona-max-cap",
       "name": "Sona Max Cap",
       "tier": "B",
@@ -2490,110 +2626,6 @@
         "da_lategamescaling",
         "da_knowledgedownloadii",
         "da_19_pyramidscheme"
-      ]
-    },
-    {
-      "slug": "sad-sax",
-      "name": "Sad Sax",
-      "tier": "B",
-      "style": "reroll-3",
-      "summary": "A 3-Cost Reroll comp carried by Bard, with Amumu tanking.",
-      "playWhen": [
-        "You find early copies of Bard and can slow roll at level 7",
-        "You have components for Jeweled Gauntlet"
-      ],
-      "carries": [
-        "DA_Bard19"
-      ],
-      "frontline": [
-        "DA_Amumu19"
-      ],
-      "endBoard": [
-        "DA_Jax19",
-        "DA_Galio19",
-        "DA_KSante19",
-        "DA_Swain19",
-        "DA_Amumu19",
-        "DA_Bard19",
-        "DA_Mel19"
-      ],
-      "targetItems": [
-        {
-          "item": "DA_JeweledGauntlet",
-          "unit": "DA_Bard19",
-          "weight": 3
-        },
-        {
-          "item": "DA_StrikersFlail",
-          "unit": "DA_Bard19",
-          "weight": 3
-        },
-        {
-          "item": "DA_NashorsTooth",
-          "unit": "DA_Bard19",
-          "weight": 3
-        },
-        {
-          "item": "DA_GargoyleStoneplate",
-          "unit": "DA_Amumu19",
-          "weight": 2
-        },
-        {
-          "item": "DA_Crownguard",
-          "unit": "DA_Amumu19",
-          "weight": 2
-        },
-        {
-          "item": "DA_SpiritVisage",
-          "unit": "DA_Amumu19",
-          "weight": 2
-        },
-        {
-          "item": "DA_Morellonomicon",
-          "unit": "DA_Mel19",
-          "weight": 2
-        },
-        {
-          "item": "DA_VoidStaff",
-          "unit": "DA_Mel19",
-          "weight": 2
-        }
-      ],
-      "opener": {
-        "units": [
-          "DA_Sett19",
-          "DA_Yunara19",
-          "DA_Elise19",
-          "DA_Bard19"
-        ],
-        "note": "Ideally play around a Bard opener that can win streak."
-      },
-      "slams": [],
-      "stages": [
-        {
-          "stage": "Stage 2",
-          "tip": "Ideally play around a Bard opener that can win streak. Tank any upgraded unit in the front until you find Amumu."
-        },
-        {
-          "stage": "Stage 3",
-          "tip": "Add Jazz and frontline as you go. Finish Bard items by end of stage. If you are very rich, you can level to 7 early on 3-5 and roll for upgrades."
-        },
-        {
-          "stage": "Stage 4",
-          "tip": "Aim to have Bard 2 and Amumu 2* by 4-1. Then econ up and slow roll for 3*. Once you finish, push levels for 5 costs."
-        }
-      ],
-      "frontlineAlternatives": [],
-      "keyItems": [],
-      "academyAugments": [
-        "da_legionofthrees",
-        "da_jazz19_digonthis",
-        "da_19_jazzcirclet",
-        "da_soloplate",
-        "da_fighterapprentice",
-        "da_heroicgrabbagplusplus",
-        "da_prismaticticket",
-        "da_champdeliveryplus"
       ]
     },
     {
