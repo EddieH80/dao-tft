@@ -47,7 +47,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         {/* The bottom padding keeps the text clear of the floating Assistant and Opponents launchers. */}
         <footer className="border-t border-line px-4 pt-6 pb-20 text-center text-xs text-muted">
           Dao TFT is an independent portfolio project and is not endorsed by Riot Games. Teamfight Tactics and Riot
-          Games are trademarks of Riot Games, Inc. Game data and icons from Community Dragon.
+          Games are trademarks of Riot Games, Inc. Game data and icons from tactics.tools; comps from TFT Academy.
         </footer>
       </body>
     </html>

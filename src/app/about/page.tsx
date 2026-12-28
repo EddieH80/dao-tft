@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Panel } from "@/components/ui";
-import { comps, snapshot } from "@/data";
+import { comps, patch, snapshot } from "@/data";
 
 export const metadata: Metadata = { title: "Dao TFT - About" };
 
@@ -86,13 +86,12 @@ export default function About() {
       <Panel title="Data and limits">
         <ul className="list-disc space-y-2 pl-5 text-sm text-muted">
           <li>
-            Units, traits, items and augments come from Community Dragon (Set {snapshot.set}, fetched {snapshot.fetchedAt}).
+            Units, traits, items and augments come from tactics.tools (Set {snapshot.set}, fetched {snapshot.fetchedAt}).
             CI checks every comp against that snapshot, so a renamed or removed unit fails the build.
           </li>
           <li>
-            The {comps.length} comps come from two places: a hand-curated set informed by the BunnyMuffins Patch 18.3b
-            guide, with tiers updated to TFT Academy&apos;s 18.4b list, and the rest converted from that tier list (its
-            Situational comps are listed as C tier). Treat tiers as editorial judgement, not statistics.
+            The {comps.length} comps are converted from TFT Academy&apos;s tier list for patch {patch} (its Situational
+            comps are listed as C tier). Treat tiers as editorial judgement, not statistics.
           </li>
           <li>Opener, slam and stage notes are short drafts. They are not a replacement for reading the full guides.</li>
           <li>Not yet built: patch history, a live overlay, and automatic scouting through the Riot API.</li>
