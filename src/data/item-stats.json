@@ -1,22 +1,22 @@
 {
   "source": "https://tactics.tools/items",
-  "statsUpdated": "2026-12-28",
-  "fetchedAt": "2026-12-28",
+  "statsUpdated": "2026-12-29",
+  "fetchedAt": "2026-12-29",
   "holders": {
     "DA_Juggernaut19_Emblem": [
       {
         "unit": "DA_Mordekaiser19",
-        "delta": -0.19
+        "delta": -0.18
       },
       {
         "unit": "DA_Graves19",
-        "delta": -0.04
+        "delta": -0.05
       }
     ],
     "DA_Swiftstriker19_Emblem": [
       {
         "unit": "DA_Mordekaiser19",
-        "delta": -0.16
+        "delta": -0.17
       },
       {
         "unit": "DA_Lulu19",
@@ -24,63 +24,63 @@
       },
       {
         "unit": "DA_Vi19",
-        "delta": -0.06
+        "delta": -0.08
       },
       {
         "unit": "DA_Mel19",
-        "delta": -0.03
+        "delta": -0.04
       }
     ],
     "DA_Artifact_EternalPact": [
       {
         "unit": "DA_19_Ahri",
-        "delta": -0.1
+        "delta": -0.11
       },
       {
         "unit": "DA_Seraphine19_Indie",
-        "delta": -0.04
+        "delta": -0.08
       }
     ],
     "DA_Choreographer19_Emblem": [
       {
         "unit": "DA_Nunu19",
-        "delta": -0.15
+        "delta": -0.14
       }
     ],
     "DA_IllBeats19_Emblem": [
       {
         "unit": "DA_KaiSa19",
-        "delta": -0.26
+        "delta": -0.27
       },
       {
         "unit": "DA_Taliyah19",
-        "delta": -0.02
+        "delta": -0.03
       }
     ],
     "DA_Heartsteel19_Emblem": [
       {
-        "unit": "DA_Nunu19",
+        "unit": "DA_DrMundo19",
         "delta": -0.13
       },
       {
-        "unit": "DA_DrMundo19",
+        "unit": "DA_Nunu19",
         "delta": -0.13
       }
     ],
     "DA_Artifact_ForbiddenIdol": [
       {
         "unit": "DA_Shyvana19",
-        "delta": -0.12
+        "delta": -0.13
       }
     ],
     "DA_Artifact_HellfireHatchet": [
       {
         "unit": "DA_KaiSa19",
-        "delta": -0.29
+        "delta": -0.32
       },
       {
         "unit": "DA_Graves19",
-        "delta": -0.14
+        "delta": -0.15
       }
     ],
     "DA_TrueDamage19_Emblem": [
@@ -90,7 +90,7 @@
       },
       {
         "unit": "DA_Xayah19",
-        "delta": -0.04
+        "delta": -0.05
       }
     ],
     "DA_Artifact_Fishbones": [
@@ -100,39 +100,33 @@
       },
       {
         "unit": "DA_Ashe19",
-        "delta": -0.17
+        "delta": -0.14
       },
       {
         "unit": "DA_Qiyana19",
         "delta": -0.14
       }
     ],
-    "DA_Artifact_ZhonyasParadox": [
-      {
-        "unit": "DA_Mordekaiser19",
-        "delta": -0.01
-      }
-    ],
     "DA_Manager19_Emblem": [
       {
-        "unit": "DA_Rakan19",
+        "unit": "DA_Yuumi19",
         "delta": -0.25
       },
       {
-        "unit": "DA_Yuumi19",
-        "delta": -0.23
+        "unit": "DA_Rakan19",
+        "delta": -0.24
       }
     ],
     "DA_Artifact_RapidFireCannon": [
       {
         "unit": "DA_Mordekaiser19",
-        "delta": -0.17
+        "delta": -0.15
       }
     ],
     "DA_Artifact_HorizonFocus": [
       {
         "unit": "DA_Alistar19",
-        "delta": -0.33
+        "delta": -0.32
       },
       {
         "unit": "DA_Amumu19",
@@ -142,7 +136,7 @@
     "DA_Mosher19_Emblem": [
       {
         "unit": "DA_Jhin19",
-        "delta": -0.48
+        "delta": -0.51
       },
       {
         "unit": "DA_Vladimir19",
@@ -150,41 +144,41 @@
       },
       {
         "unit": "DA_Yuumi19",
-        "delta": -0.25
+        "delta": -0.26
       },
       {
         "unit": "DA_Mordekaiser19",
-        "delta": -0.22
+        "delta": -0.23
       },
       {
-        "unit": "DA_19_Ahri",
-        "delta": -0.18
+        "unit": "DA_Rakan19",
+        "delta": -0.2
       }
     ],
     "TFT_Emblem_CHANGEME": [
       {
         "unit": "DA_Amumu19",
-        "delta": -0.21
+        "delta": -0.19
       },
       {
         "unit": "DA_BaronNashor19",
-        "delta": -0.03
+        "delta": -0.01
       }
     ],
     "DA_Virtuosos19_Emblem": [
       {
         "unit": "DA_Smeech19",
-        "delta": -0.07
+        "delta": -0.06
       }
     ],
     "DA_Artifact_LichBane": [
       {
         "unit": "DA_Jax19",
-        "delta": -0.32
+        "delta": -0.33
       },
       {
         "unit": "DA_Evelynn19",
-        "delta": -0.11
+        "delta": -0.12
       }
     ],
     "DA_Artifact_MogulsMail": [
@@ -197,11 +191,11 @@
         "delta": -0.13
       },
       {
-        "unit": "DA_Amumu19",
-        "delta": -0.11
+        "unit": "DA_Zac19",
+        "delta": -0.08
       },
       {
-        "unit": "DA_Zac19",
+        "unit": "DA_Amumu19",
         "delta": -0.08
       },
       {
@@ -216,19 +210,19 @@
       },
       {
         "unit": "DA_KaiSa19",
-        "delta": -0.18
+        "delta": -0.2
       },
       {
         "unit": "DA_Kayle19",
-        "delta": -0.07
+        "delta": -0.06
       },
       {
         "unit": "DA_Jinx19",
-        "delta": -0.05
+        "delta": -0.03
       },
       {
         "unit": "DA_Aphelios19",
-        "delta": -0.05
+        "delta": -0.01
       }
     ],
     "DA_Hitmaker19_Emblem": [
@@ -238,27 +232,27 @@
       },
       {
         "unit": "DA_Jhin19",
-        "delta": -0.28
+        "delta": -0.27
       },
       {
         "unit": "DA_LeeSin19",
-        "delta": -0.1
+        "delta": -0.13
       },
       {
         "unit": "DA_Yasuo19",
-        "delta": -0.03
+        "delta": -0.04
       }
     ],
     "DA_Artifact_Mittens": [
       {
         "unit": "DA_Mordekaiser19",
-        "delta": -0.1
+        "delta": -0.09
       }
     ],
     "DA_Artifact_BlightingJewel": [
       {
         "unit": "DA_Seraphine19_Indie",
-        "delta": -0.33
+        "delta": -0.34
       }
     ],
     "DA_Artifact_Dawncore": [
@@ -268,7 +262,7 @@
       },
       {
         "unit": "DA_Lulu19",
-        "delta": -0.3
+        "delta": -0.29
       },
       {
         "unit": "DA_19_Ahri",
@@ -276,33 +270,33 @@
       },
       {
         "unit": "DA_Evelynn19",
-        "delta": -0.18
+        "delta": -0.16
       }
     ],
     "DA_Artifact_StatikkShiv": [
       {
         "unit": "DA_Kayle19",
-        "delta": -0.17
+        "delta": -0.18
       }
     ],
     "DA_Artifact_SeekersArmguard": [
       {
-        "unit": "DA_Jax19",
-        "delta": -0.24
+        "unit": "DA_Mordekaiser19",
+        "delta": -0.23
       },
       {
-        "unit": "DA_Mordekaiser19",
-        "delta": -0.2
+        "unit": "DA_Jax19",
+        "delta": -0.22
       }
     ],
     "DA_Artifact_WitsEnd": [
       {
         "unit": "DA_Jax19",
-        "delta": -0.13
+        "delta": -0.15
       },
       {
         "unit": "DA_Mordekaiser19",
-        "delta": -0.11
+        "delta": -0.05
       }
     ],
     "DA_Frontman19_Emblem": [
@@ -314,17 +308,17 @@
     "DA_Bodyguard19_Emblem": [
       {
         "unit": "DA_Vi19",
-        "delta": -0.39
+        "delta": -0.41
       },
       {
         "unit": "DA_Seraphine19_Indie",
-        "delta": -0.19
+        "delta": -0.21
       }
     ],
     "DA_KDA19_Emblem": [
       {
         "unit": "DA_Qiyana19",
-        "delta": -0.18
+        "delta": -0.17
       },
       {
         "unit": "DA_Seraphine19_Indie",
@@ -334,25 +328,29 @@
     "DA_Artifact_SilvermereDawn": [
       {
         "unit": "DA_Senna19",
-        "delta": -0.41
+        "delta": -0.42
       },
       {
         "unit": "DA_Draven19",
-        "delta": -0.22
+        "delta": -0.25
       },
       {
         "unit": "DA_Qiyana19",
-        "delta": -0.14
+        "delta": -0.12
       }
     ],
     "DA_Renegade19_Emblem": [
       {
         "unit": "DA_Akali_TrueDamage19",
-        "delta": -0.49
+        "delta": -0.51
       },
       {
         "unit": "DA_AkaliKDA19",
-        "delta": -0.16
+        "delta": -0.15
+      },
+      {
+        "unit": "DA_Taliyah19",
+        "delta": -0.07
       },
       {
         "unit": "DA_Ekko19",
@@ -360,25 +358,21 @@
       },
       {
         "unit": "DA_Locke19",
-        "delta": -0.06
-      },
-      {
-        "unit": "DA_Taliyah19",
-        "delta": -0.04
+        "delta": -0.07
       }
     ],
     "DA_IonicSpark19_Emblem": [
       {
         "unit": "DA_Xayah19",
-        "delta": -0.14
+        "delta": -0.13
       },
       {
         "unit": "DA_MissFortune19",
-        "delta": -0.07
+        "delta": -0.06
       },
       {
         "unit": "DA_Nunu19",
-        "delta": -0.03
+        "delta": -0.02
       }
     ],
     "DA_Oceansong19_Emblem": [
@@ -394,57 +388,53 @@
     "DA_Artifact_GamblersBlade": [
       {
         "unit": "DA_KaiSa19",
-        "delta": -0.4
+        "delta": -0.41
       },
       {
         "unit": "DA_Jinx19",
-        "delta": -0.16
+        "delta": -0.17
       },
       {
         "unit": "DA_Kayle19",
         "delta": -0.1
       },
       {
-        "unit": "DA_Vayne19",
-        "delta": -0.06
+        "unit": "DA_TwistedFate19",
+        "delta": -0.08
       },
       {
-        "unit": "DA_TwistedFate19",
+        "unit": "DA_Vayne19",
         "delta": -0.06
       }
     ],
     "DA_Artifact_Manazane": [
       {
         "unit": "DA_19_Ahri",
-        "delta": -0.13
+        "delta": -0.11
       }
     ],
     "DA_Artifact_TitanicHydra": [
       {
         "unit": "DA_KaiSa19",
-        "delta": -0.56
+        "delta": -0.58
       },
       {
         "unit": "DA_Ashe19",
-        "delta": -0.32
+        "delta": -0.3
       },
       {
         "unit": "DA_Graves19",
-        "delta": -0.17
+        "delta": -0.18
       }
     ],
     "DA_Pentakill19_Emblem": [
       {
         "unit": "DA_Rakan19",
-        "delta": -0.31
+        "delta": -0.29
       },
       {
         "unit": "DA_Nidalee19",
-        "delta": -0.22
-      },
-      {
-        "unit": "DA_Locke19",
-        "delta": 0
+        "delta": -0.23
       }
     ],
     "DA_Artifact_GoldCollector": [
@@ -454,14 +444,14 @@
       },
       {
         "unit": "DA_Jhin19",
-        "delta": -0.3
-      },
-      {
-        "unit": "DA_Qiyana19",
-        "delta": -0.25
+        "delta": -0.29
       },
       {
         "unit": "DA_Draven19",
+        "delta": -0.24
+      },
+      {
+        "unit": "DA_Qiyana19",
         "delta": -0.24
       },
       {
@@ -471,6 +461,55 @@
     ]
   },
   "topItems": {
+    "DA_BaronNashor19": [
+      "DA_RedBuff",
+      "DA_SteraksGage",
+      "DA_SpearOfShojin",
+      "DA_InfinityEdge",
+      "DA_Bloodthirster"
+    ],
+    "DA_Pyke19": [
+      "DA_SteraksGage",
+      "DA_StrikersFlail",
+      "DA_GiantSlayer",
+      "DA_Bloodthirster",
+      "DA_EdgeOfNight"
+    ],
+    "DA_Aphelios19": [
+      "DA_InfinityEdge",
+      "DA_StrikersFlail",
+      "DA_KrakensFury",
+      "DA_GuinsoosRageblade",
+      "DA_LastWhisper"
+    ],
+    "DA_Draven19": [
+      "DA_StrikersFlail",
+      "DA_LastWhisper",
+      "DA_InfinityEdge",
+      "DA_GiantSlayer",
+      "DA_SpearOfShojin"
+    ],
+    "DA_Mel19": [
+      "DA_VoidStaff",
+      "DA_RedBuff",
+      "DA_SpearOfShojin",
+      "DA_HextechGunblade",
+      "DA_RabadonsDeathcap"
+    ],
+    "DA_Zeri19": [
+      "DA_ThiefsGloves",
+      "DA_GiantSlayer",
+      "DA_KrakensFury",
+      "DA_StrikersFlail",
+      "DA_SpearOfShojin"
+    ],
+    "DA_Neeko19": [
+      "DA_SpearOfShojin",
+      "DA_RabadonsDeathcap",
+      "DA_StrikersFlail",
+      "DA_GiantSlayer",
+      "DA_NashorsTooth"
+    ],
     "DA_Yunara19": [
       "DA_KrakensFury",
       "DA_GuinsoosRageblade",
@@ -478,482 +517,34 @@
       "DA_GiantSlayer",
       "DA_StrikersFlail"
     ],
-    "DA_Graves19": [
-      "DA_GiantSlayer",
-      "DA_LastWhisper",
-      "DA_StrikersFlail",
-      "DA_SteraksGage",
-      "DA_InfinityEdge"
-    ],
-    "DA_Katarina19": [
-      "DA_EdgeOfNight",
-      "DA_VoidStaff",
-      "DA_RabadonsDeathcap",
-      "DA_NashorsTooth",
-      "DA_StrikersFlail"
-    ],
-    "DA_Zac19": [
-      "DA_WarmogsArmor",
-      "DA_SteraksGage"
-    ],
-    "DA_Zoe19": [
-      "DA_NashorsTooth",
-      "DA_RabadonsDeathcap",
-      "DA_SpearOfShojin",
-      "DA_GiantSlayer",
-      "DA_StrikersFlail"
-    ],
-    "DA_AkaliKDA19": [
-      "DA_SteraksGage",
-      "DA_GiantSlayer",
-      "DA_EdgeOfNight",
-      "DA_SpearOfShojin",
-      "DA_InfinityEdge"
-    ],
-    "DA_Thresh19": [
-      "DA_WarmogsArmor",
-      "DA_TitansResolve"
-    ],
-    "DA_Lucian19": [
-      "DA_SpearOfShojin",
+    "DA_Olaf19": [
+      "DA_GuinsoosRageblade",
       "DA_InfinityEdge",
-      "DA_LastWhisper",
-      "DA_StrikersFlail",
-      "DA_GiantSlayer"
+      "DA_KrakensFury",
+      "DA_SteraksGage",
+      "DA_WarmogsArmor"
     ],
-    "DA_Nidalee19": [
-      "DA_RabadonsDeathcap",
-      "DA_GiantSlayer",
-      "DA_StrikersFlail",
-      "DA_VoidStaff",
-      "DA_SpearOfShojin"
-    ],
-    "DA_Neeko19": [
-      "DA_StrikersFlail",
-      "DA_RabadonsDeathcap",
-      "DA_SpearOfShojin",
-      "DA_GiantSlayer",
-      "DA_NashorsTooth"
-    ],
-    "DA_Tristana19": [
+    "DA_Graves19": [
       "DA_LastWhisper",
       "DA_GiantSlayer",
-      "DA_RedBuff",
-      "DA_HextechGunblade",
-      "DA_KrakensFury"
-    ],
-    "DA_Aurora19": [
-      "DA_NashorsTooth",
-      "DA_RedBuff",
       "DA_StrikersFlail",
-      "DA_SpearOfShojin",
-      "DA_RabadonsDeathcap"
-    ],
-    "DA_Swain19": [
-      "DA_WarmogsArmor",
-      "DA_ThiefsGloves"
-    ],
-    "DA_Elise19": [
-      "DA_StrikersFlail",
-      "DA_Bloodthirster",
-      "DA_WarmogsArmor",
-      "DA_ThiefsGloves"
+      "DA_SteraksGage",
+      "DA_InfinityEdge"
     ],
     "DA_Amumu19": [
       "DA_TitansResolve",
       "DA_WarmogsArmor"
     ],
-    "DA_Lux19": [
-      "DA_GiantSlayer",
-      "DA_HextechGunblade",
-      "DA_StrikersFlail",
-      "DA_RabadonsDeathcap",
-      "DA_RedBuff"
-    ],
-    "DA_Braum19": [
-      "DA_WarmogsArmor",
-      "DA_ThiefsGloves"
-    ],
-    "DA_Nunu19": [
-      "DA_Bloodthirster",
-      "DA_VoidStaff",
-      "DA_RabadonsDeathcap",
-      "DA_RedBuff",
-      "DA_ThiefsGloves"
-    ],
-    "DA_Aphelios19": [
-      "DA_InfinityEdge",
-      "DA_KrakensFury",
-      "DA_GuinsoosRageblade",
-      "DA_StrikersFlail",
-      "DA_LastWhisper"
-    ],
-    "DA_Yorick19": [
-      "DA_WarmogsArmor",
-      "DA_ThiefsGloves"
-    ],
-    "DA_Jax19": [
-      "DA_SpearOfShojin",
-      "DA_TitansResolve",
-      "DA_Bloodthirster",
-      "DA_HextechGunblade",
-      "DA_EdgeOfNight"
-    ],
-    "DA_Gwen19": [
-      "DA_VoidStaff",
-      "DA_RedBuff",
-      "DA_RabadonsDeathcap",
-      "DA_Bloodthirster",
-      "DA_EdgeOfNight"
-    ],
-    "DA_Lulu19": [
-      "DA_RabadonsDeathcap",
-      "DA_SpearOfShojin",
-      "DA_NashorsTooth",
-      "DA_GuinsoosRageblade",
-      "DA_VoidStaff"
-    ],
-    "DA_Malzahar19": [
-      "DA_StrikersFlail",
-      "DA_RabadonsDeathcap",
-      "DA_HextechGunblade",
-      "DA_GiantSlayer",
-      "DA_NashorsTooth"
-    ],
-    "DA_Sett19": [
-      "DA_InfinityEdge",
-      "DA_StrikersFlail",
-      "DA_SteraksGage",
-      "DA_WarmogsArmor",
-      "DA_ThiefsGloves"
-    ],
-    "DA_Rakan19": [
-      "DA_VoidStaff",
-      "DA_RedBuff",
-      "DA_EdgeOfNight",
-      "DA_RabadonsDeathcap",
-      "DA_SpearOfShojin"
-    ],
-    "DA_Rell19": [
-      "DA_WarmogsArmor",
-      "DA_ThiefsGloves"
-    ],
-    "DA_Garen19": [
-      "DA_SteraksGage",
-      "DA_WarmogsArmor",
-      "DA_TitansResolve",
-      "DA_ThiefsGloves"
-    ],
-    "DA_Nasus19": [
-      "DA_TitansResolve",
-      "DA_WarmogsArmor"
-    ],
-    "DA_Syndra19": [
-      "DA_LastWhisper",
-      "DA_HextechGunblade",
-      "DA_RedBuff",
-      "DA_NashorsTooth",
-      "DA_GiantSlayer"
-    ],
-    "DA_Leona19": [
-      "DA_WarmogsArmor",
-      "DA_ThiefsGloves"
-    ],
-    "DA_Vi19": [
-      "DA_GiantSlayer",
-      "DA_SteraksGage",
-      "DA_EdgeOfNight",
-      "DA_TitansResolve",
-      "DA_Bloodthirster"
-    ],
-    "DA_Ekko19": [
-      "DA_WarmogsArmor",
-      "DA_ThiefsGloves"
-    ],
-    "DA_Evelynn19": [
-      "DA_SpearOfShojin",
-      "DA_NashorsTooth",
-      "DA_StrikersFlail",
-      "DA_GiantSlayer",
-      "DA_RabadonsDeathcap"
-    ],
-    "DA_Kennen19": [
-      "DA_WarmogsArmor",
-      "DA_SteraksGage",
-      "DA_TitansResolve",
-      "DA_ThiefsGloves"
-    ],
-    "DA_Kayle19": [
-      "DA_StrikersFlail",
-      "DA_RabadonsDeathcap",
-      "DA_VoidStaff",
-      "DA_GuinsoosRageblade",
-      "DA_GiantSlayer"
-    ],
-    "DA_Seraphine19_Indie": [
-      "DA_VoidStaff",
-      "DA_SpearOfShojin",
-      "DA_RabadonsDeathcap",
-      "DA_RedBuff",
-      "DA_HextechGunblade"
-    ],
-    "DA_Briar19": [
-      "DA_InfinityEdge",
-      "DA_SteraksGage",
-      "DA_TitansResolve",
-      "DA_LastWhisper",
-      "DA_GiantSlayer"
-    ],
-    "DA_Renekton19": [
-      "DA_InfinityEdge",
-      "DA_TitansResolve",
-      "DA_SteraksGage",
-      "DA_Bloodthirster",
-      "DA_WarmogsArmor"
-    ],
-    "DA_Taric19": [
-      "DA_WarmogsArmor",
-      "DA_ThiefsGloves"
-    ],
-    "DA_Kobuko19": [
-      "DA_WarmogsArmor",
-      "DA_SteraksGage",
-      "DA_TitansResolve"
-    ],
-    "DA_TwistedFate19": [
-      "DA_LastWhisper",
-      "DA_VoidStaff",
-      "DA_GiantSlayer",
-      "DA_HextechGunblade",
-      "DA_RabadonsDeathcap"
-    ],
-    "DA_Mordekaiser19": [
-      "DA_GuinsoosRageblade",
-      "DA_EdgeOfNight",
-      "DA_Bloodthirster",
-      "DA_TitansResolve",
-      "DA_HextechGunblade"
-    ],
-    "DA_Qiyana19": [
-      "DA_EdgeOfNight",
-      "DA_InfinityEdge",
-      "DA_StrikersFlail",
-      "DA_GiantSlayer",
-      "DA_LastWhisper"
-    ],
-    "DA_Olaf19": [
-      "DA_GuinsoosRageblade",
-      "DA_InfinityEdge",
-      "DA_KrakensFury",
-      "DA_WarmogsArmor",
-      "DA_SteraksGage"
-    ],
-    "DA_Vayne19": [
-      "DA_RedBuff",
-      "DA_LastWhisper",
-      "DA_GiantSlayer",
-      "DA_KrakensFury",
-      "DA_InfinityEdge"
-    ],
-    "DA_Xayah19": [
-      "DA_LastWhisper",
-      "DA_GiantSlayer",
-      "DA_InfinityEdge",
-      "DA_StrikersFlail",
-      "DA_SpearOfShojin"
-    ],
-    "DA_Viego19": [
-      "DA_InfinityEdge",
-      "DA_StrikersFlail",
-      "DA_GiantSlayer",
-      "DA_EdgeOfNight",
-      "DA_SteraksGage"
-    ],
     "DA_Alistar19": [
       "DA_WarmogsArmor",
       "DA_SteraksGage"
     ],
-    "DA_Ashe19": [
-      "DA_InfinityEdge",
-      "DA_LastWhisper",
-      "DA_KrakensFury",
-      "DA_GiantSlayer",
-      "DA_StrikersFlail"
-    ],
-    "DA_Tibbers19": [
-      "DA_WarmogsArmor",
-      "DA_SteraksGage",
-      "DA_ThiefsGloves"
-    ],
-    "DA_Mel19": [
-      "DA_VoidStaff",
-      "DA_RedBuff",
-      "DA_SpearOfShojin",
-      "DA_RabadonsDeathcap",
-      "DA_HextechGunblade"
-    ],
     "DA_Yasuo19": [
       "DA_GiantSlayer",
-      "DA_LastWhisper",
       "DA_SteraksGage",
+      "DA_LastWhisper",
       "DA_InfinityEdge",
       "DA_RedBuff"
-    ],
-    "DA_LeeSin19": [
-      "DA_Bloodthirster",
-      "DA_SteraksGage",
-      "DA_GiantSlayer",
-      "DA_EdgeOfNight",
-      "DA_TitansResolve"
-    ],
-    "DA_19_Ahri": [
-      "DA_SpearOfShojin",
-      "DA_NashorsTooth",
-      "DA_RabadonsDeathcap",
-      "DA_StrikersFlail",
-      "DA_VoidStaff"
-    ],
-    "DA_Yone19": [
-      "DA_SteraksGage",
-      "DA_GiantSlayer",
-      "DA_TitansResolve",
-      "DA_LastWhisper",
-      "DA_RedBuff"
-    ],
-    "DA_Gnar19": [
-      "DA_RedBuff",
-      "DA_LastWhisper",
-      "DA_GiantSlayer",
-      "DA_HextechGunblade",
-      "DA_InfinityEdge"
-    ],
-    "DA_Zeri19": [
-      "DA_ThiefsGloves",
-      "DA_GiantSlayer",
-      "DA_StrikersFlail",
-      "DA_SpearOfShojin",
-      "DA_RedBuff"
-    ],
-    "DA_Vladimir19": [
-      "DA_SpearOfShojin",
-      "DA_HextechGunblade",
-      "DA_VoidStaff",
-      "DA_RedBuff",
-      "DA_NashorsTooth"
-    ],
-    "DA_KSante19": [
-      "DA_WarmogsArmor",
-      "DA_SteraksGage",
-      "DA_ThiefsGloves"
-    ],
-    "DA_Janna19": [
-      "DA_RedBuff",
-      "DA_SpearOfShojin",
-      "DA_NashorsTooth",
-      "DA_VoidStaff",
-      "DA_RabadonsDeathcap"
-    ],
-    "DA_Yuumi19": [
-      "DA_SpearOfShojin",
-      "DA_VoidStaff",
-      "DA_RedBuff",
-      "DA_RabadonsDeathcap",
-      "DA_HextechGunblade"
-    ],
-    "DA_Wukong19": [
-      "DA_WarmogsArmor",
-      "DA_SteraksGage"
-    ],
-    "DA_Jhin19": [
-      "DA_InfinityEdge",
-      "DA_LastWhisper",
-      "DA_StrikersFlail",
-      "DA_GuinsoosRageblade",
-      "DA_GiantSlayer"
-    ],
-    "DA_MissFortune19": [
-      "DA_LastWhisper",
-      "DA_RedBuff",
-      "DA_GiantSlayer",
-      "DA_ThiefsGloves",
-      "DA_KrakensFury"
-    ],
-    "DA_Ziggs19": [
-      "DA_RedBuff",
-      "DA_GiantSlayer",
-      "DA_HextechGunblade",
-      "DA_RabadonsDeathcap",
-      "DA_StrikersFlail"
-    ],
-    "DA_RenataGlasc19": [
-      "DA_HextechGunblade",
-      "DA_SpearOfShojin",
-      "DA_VoidStaff",
-      "DA_RedBuff",
-      "DA_NashorsTooth"
-    ],
-    "DA_BaronNashor19": [
-      "DA_RedBuff",
-      "DA_SteraksGage",
-      "DA_SpearOfShojin",
-      "DA_InfinityEdge",
-      "DA_GiantSlayer"
-    ],
-    "DA_Varus19": [
-      "DA_SpearOfShojin",
-      "DA_InfinityEdge",
-      "DA_LastWhisper",
-      "DA_GiantSlayer",
-      "DA_StrikersFlail"
-    ],
-    "DA_Akali_TrueDamage19": [
-      "DA_VoidStaff",
-      "DA_GiantSlayer",
-      "DA_HextechGunblade",
-      "DA_RedBuff",
-      "DA_Bloodthirster"
-    ],
-    "DA_Kayn19": [
-      "DA_SteraksGage",
-      "DA_InfinityEdge",
-      "DA_Bloodthirster",
-      "DA_TitansResolve",
-      "DA_EdgeOfNight"
-    ],
-    "DA_Taliyah19": [
-      "DA_StrikersFlail",
-      "DA_RabadonsDeathcap",
-      "DA_NashorsTooth",
-      "DA_VoidStaff",
-      "DA_GiantSlayer"
-    ],
-    "DA_Bard19": [
-      "DA_RedBuff",
-      "DA_VoidStaff",
-      "DA_SpearOfShojin",
-      "DA_NashorsTooth",
-      "DA_RabadonsDeathcap"
-    ],
-    "DA_Camille19": [
-      "DA_InfinityEdge",
-      "DA_SteraksGage",
-      "DA_LastWhisper",
-      "DA_GiantSlayer",
-      "DA_TitansResolve"
-    ],
-    "DA_Jinx19": [
-      "DA_LastWhisper",
-      "DA_GuinsoosRageblade",
-      "DA_InfinityEdge",
-      "DA_KrakensFury",
-      "DA_StrikersFlail"
-    ],
-    "DA_Draven19": [
-      "DA_StrikersFlail",
-      "DA_LastWhisper",
-      "DA_InfinityEdge",
-      "DA_SpearOfShojin",
-      "DA_GiantSlayer"
     ],
     "DA_Alune19": [
       "DA_RedBuff",
@@ -962,60 +553,131 @@
       "DA_HextechGunblade",
       "DA_SpearOfShojin"
     ],
-    "DA_KaiSa19": [
-      "DA_KrakensFury",
-      "DA_LastWhisper",
+    "DA_Mordekaiser19": [
       "DA_GuinsoosRageblade",
-      "DA_GiantSlayer",
-      "DA_RedBuff"
+      "DA_EdgeOfNight",
+      "DA_Bloodthirster",
+      "DA_TitansResolve",
+      "DA_HextechGunblade"
     ],
-    "DA_Senna19": [
-      "DA_SpearOfShojin",
-      "DA_InfinityEdge",
-      "DA_GiantSlayer",
-      "DA_LastWhisper",
-      "DA_StrikersFlail"
-    ],
-    "DA_Karthus19": [
-      "DA_GiantSlayer",
-      "DA_StrikersFlail",
+    "DA_Seraphine19_Indie": [
+      "DA_VoidStaff",
       "DA_SpearOfShojin",
       "DA_RabadonsDeathcap",
+      "DA_RedBuff",
       "DA_NashorsTooth"
     ],
-    "DA_Smeech19": [
-      "DA_GiantSlayer",
-      "DA_SteraksGage",
+    "DA_Galio19": [
+      "DA_WarmogsArmor",
+      "DA_ThiefsGloves"
+    ],
+    "DA_Briar19": [
       "DA_InfinityEdge",
-      "DA_Bloodthirster",
-      "DA_EdgeOfNight"
-    ],
-    "DA_Samira19": [
-      "DA_SpearOfShojin",
-      "DA_RedBuff",
-      "DA_StrikersFlail",
+      "DA_SteraksGage",
+      "DA_TitansResolve",
       "DA_GiantSlayer",
-      "DA_LastWhisper"
+      "DA_Bloodthirster"
     ],
-    "DA_DrMundo19": [
-      "DA_WarmogsArmor",
-      "DA_SteraksGage",
-      "DA_ThiefsGloves"
+    "DA_Vayne19": [
+      "DA_RedBuff",
+      "DA_LastWhisper",
+      "DA_GiantSlayer",
+      "DA_KrakensFury",
+      "DA_InfinityEdge"
     ],
-    "DA_Illaoi19": [
-      "DA_WarmogsArmor",
-      "DA_SteraksGage",
-      "DA_ThiefsGloves"
-    ],
-    "DA_Teemo19": [
-      "DA_RabadonsDeathcap",
-      "DA_StrikersFlail",
-      "DA_NashorsTooth",
+    "DA_Vladimir19": [
+      "DA_HextechGunblade",
       "DA_SpearOfShojin",
+      "DA_VoidStaff",
+      "DA_NashorsTooth",
+      "DA_RedBuff"
+    ],
+    "DA_Gwen19": [
+      "DA_VoidStaff",
+      "DA_RabadonsDeathcap",
+      "DA_RedBuff",
+      "DA_EdgeOfNight",
+      "DA_Bloodthirster"
+    ],
+    "DA_Camille19": [
+      "DA_InfinityEdge",
+      "DA_TitansResolve",
+      "DA_SteraksGage",
+      "DA_LastWhisper",
       "DA_GiantSlayer"
     ],
-    "DA_Gragas19": [
-      "DA_WarmogsArmor"
+    "DA_Rakan19": [
+      "DA_VoidStaff",
+      "DA_RedBuff",
+      "DA_EdgeOfNight",
+      "DA_RabadonsDeathcap",
+      "DA_SpearOfShojin"
+    ],
+    "DA_Yuumi19": [
+      "DA_SpearOfShojin",
+      "DA_RedBuff",
+      "DA_VoidStaff",
+      "DA_RabadonsDeathcap",
+      "DA_HextechGunblade"
+    ],
+    "DA_Evelynn19": [
+      "DA_SpearOfShojin",
+      "DA_NashorsTooth",
+      "DA_StrikersFlail",
+      "DA_GiantSlayer",
+      "DA_RabadonsDeathcap"
+    ],
+    "DA_AkaliKDA19": [
+      "DA_SteraksGage",
+      "DA_GiantSlayer",
+      "DA_EdgeOfNight",
+      "DA_SpearOfShojin",
+      "DA_InfinityEdge"
+    ],
+    "DA_Kayle19": [
+      "DA_StrikersFlail",
+      "DA_RabadonsDeathcap",
+      "DA_GuinsoosRageblade",
+      "DA_VoidStaff",
+      "DA_GiantSlayer"
+    ],
+    "DA_Ashe19": [
+      "DA_InfinityEdge",
+      "DA_LastWhisper",
+      "DA_KrakensFury",
+      "DA_GiantSlayer",
+      "DA_HextechGunblade"
+    ],
+    "DA_Garen19": [
+      "DA_SteraksGage",
+      "DA_WarmogsArmor",
+      "DA_TitansResolve",
+      "DA_ThiefsGloves"
+    ],
+    "DA_Xayah19": [
+      "DA_LastWhisper",
+      "DA_GiantSlayer",
+      "DA_InfinityEdge",
+      "DA_SpearOfShojin",
+      "DA_StrikersFlail"
+    ],
+    "DA_LeeSin19": [
+      "DA_SteraksGage",
+      "DA_Bloodthirster",
+      "DA_GiantSlayer",
+      "DA_EdgeOfNight",
+      "DA_TitansResolve"
+    ],
+    "DA_Lulu19": [
+      "DA_SpearOfShojin",
+      "DA_RabadonsDeathcap",
+      "DA_NashorsTooth",
+      "DA_GuinsoosRageblade",
+      "DA_RedBuff"
+    ],
+    "DA_Taric19": [
+      "DA_WarmogsArmor",
+      "DA_ThiefsGloves"
     ],
     "DA_Ezreal19": [
       "DA_SpearOfShojin",
@@ -1024,37 +686,365 @@
       "DA_StrikersFlail",
       "DA_GiantSlayer"
     ],
-    "DA_Shyvana19": [
+    "DA_19_Ahri": [
+      "DA_SpearOfShojin",
+      "DA_NashorsTooth",
+      "DA_RabadonsDeathcap",
+      "DA_StrikersFlail",
+      "DA_VoidStaff"
+    ],
+    "DA_Thresh19": [
       "DA_WarmogsArmor",
-      "DA_SteraksGage"
+      "DA_TitansResolve"
+    ],
+    "DA_Karthus19": [
+      "DA_StrikersFlail",
+      "DA_GiantSlayer",
+      "DA_SpearOfShojin",
+      "DA_RabadonsDeathcap",
+      "DA_NashorsTooth"
+    ],
+    "DA_KaiSa19": [
+      "DA_KrakensFury",
+      "DA_LastWhisper",
+      "DA_GuinsoosRageblade",
+      "DA_GiantSlayer",
+      "DA_RedBuff"
+    ],
+    "DA_Kobuko19": [
+      "DA_WarmogsArmor",
+      "DA_SteraksGage",
+      "DA_TitansResolve"
+    ],
+    "DA_RenataGlasc19": [
+      "DA_HextechGunblade",
+      "DA_SpearOfShojin",
+      "DA_VoidStaff",
+      "DA_RedBuff",
+      "DA_NashorsTooth"
     ],
     "DA_Annie19": [
       "DA_TitansResolve",
       "DA_WarmogsArmor",
       "DA_ThiefsGloves"
     ],
-    "DA_Pyke19": [
-      "DA_SteraksGage",
-      "DA_StrikersFlail",
-      "DA_Bloodthirster",
+    "DA_Ekko19": [
+      "DA_WarmogsArmor",
+      "DA_ThiefsGloves"
+    ],
+    "DA_Qiyana19": [
       "DA_EdgeOfNight",
-      "DA_GiantSlayer"
+      "DA_StrikersFlail",
+      "DA_InfinityEdge",
+      "DA_GiantSlayer",
+      "DA_LastWhisper"
     ],
-    "DA_Galio19": [
-      "DA_WarmogsArmor",
-      "DA_ThiefsGloves"
-    ],
-    "DA_Lillia19": [
-      "DA_TitansResolve",
-      "DA_WarmogsArmor",
-      "DA_ThiefsGloves"
+    "DA_Ziggs19": [
+      "DA_RedBuff",
+      "DA_GiantSlayer",
+      "DA_HextechGunblade",
+      "DA_RabadonsDeathcap",
+      "DA_StrikersFlail"
     ],
     "DA_Locke19": [
       "DA_RabadonsDeathcap",
       "DA_EdgeOfNight",
+      "DA_HextechGunblade",
+      "DA_Bloodthirster",
+      "DA_NashorsTooth"
+    ],
+    "DA_Bard19": [
+      "DA_RedBuff",
+      "DA_VoidStaff",
+      "DA_SpearOfShojin",
+      "DA_NashorsTooth",
+      "DA_RabadonsDeathcap"
+    ],
+    "DA_Jhin19": [
+      "DA_InfinityEdge",
+      "DA_LastWhisper",
+      "DA_GuinsoosRageblade",
+      "DA_StrikersFlail",
+      "DA_GiantSlayer"
+    ],
+    "DA_Sett19": [
+      "DA_InfinityEdge",
+      "DA_StrikersFlail",
+      "DA_SteraksGage",
+      "DA_WarmogsArmor",
+      "DA_ThiefsGloves"
+    ],
+    "DA_Nasus19": [
+      "DA_TitansResolve",
+      "DA_WarmogsArmor"
+    ],
+    "DA_Gragas19": [
+      "DA_WarmogsArmor"
+    ],
+    "DA_Vi19": [
+      "DA_GiantSlayer",
+      "DA_SteraksGage",
+      "DA_TitansResolve",
+      "DA_EdgeOfNight",
+      "DA_Bloodthirster"
+    ],
+    "DA_Nunu19": [
+      "DA_Bloodthirster",
+      "DA_VoidStaff",
+      "DA_RabadonsDeathcap",
+      "DA_RedBuff",
+      "DA_ThiefsGloves"
+    ],
+    "DA_Taliyah19": [
+      "DA_StrikersFlail",
+      "DA_RabadonsDeathcap",
+      "DA_NashorsTooth",
+      "DA_VoidStaff",
+      "DA_SpearOfShojin"
+    ],
+    "DA_Gnar19": [
+      "DA_RedBuff",
+      "DA_LastWhisper",
+      "DA_GiantSlayer",
+      "DA_KrakensFury",
+      "DA_InfinityEdge"
+    ],
+    "DA_Zoe19": [
+      "DA_NashorsTooth",
+      "DA_RabadonsDeathcap",
+      "DA_SpearOfShojin",
+      "DA_GiantSlayer",
+      "DA_StrikersFlail"
+    ],
+    "DA_Braum19": [
+      "DA_WarmogsArmor",
+      "DA_ThiefsGloves"
+    ],
+    "DA_Kayn19": [
+      "DA_SteraksGage",
+      "DA_InfinityEdge",
+      "DA_Bloodthirster",
+      "DA_TitansResolve",
+      "DA_EdgeOfNight"
+    ],
+    "DA_Lux19": [
+      "DA_GiantSlayer",
+      "DA_StrikersFlail",
+      "DA_HextechGunblade",
+      "DA_RedBuff",
+      "DA_RabadonsDeathcap"
+    ],
+    "DA_Varus19": [
+      "DA_SpearOfShojin",
+      "DA_InfinityEdge",
+      "DA_LastWhisper",
+      "DA_GiantSlayer",
+      "DA_RedBuff"
+    ],
+    "DA_Aurora19": [
+      "DA_NashorsTooth",
+      "DA_RedBuff",
+      "DA_SpearOfShojin",
+      "DA_StrikersFlail",
+      "DA_RabadonsDeathcap"
+    ],
+    "DA_TwistedFate19": [
+      "DA_LastWhisper",
+      "DA_HextechGunblade",
+      "DA_RabadonsDeathcap",
+      "DA_VoidStaff",
+      "DA_GiantSlayer"
+    ],
+    "DA_DrMundo19": [
+      "DA_WarmogsArmor",
+      "DA_SteraksGage",
+      "DA_ThiefsGloves"
+    ],
+    "DA_Renekton19": [
+      "DA_InfinityEdge",
+      "DA_TitansResolve",
+      "DA_SteraksGage",
+      "DA_Bloodthirster",
+      "DA_WarmogsArmor"
+    ],
+    "DA_Janna19": [
+      "DA_RedBuff",
+      "DA_SpearOfShojin",
+      "DA_NashorsTooth",
+      "DA_VoidStaff",
+      "DA_RabadonsDeathcap"
+    ],
+    "DA_Kennen19": [
+      "DA_WarmogsArmor",
+      "DA_SteraksGage",
+      "DA_TitansResolve",
+      "DA_ThiefsGloves"
+    ],
+    "DA_Yorick19": [
+      "DA_WarmogsArmor",
+      "DA_ThiefsGloves"
+    ],
+    "DA_Shyvana19": [
+      "DA_WarmogsArmor",
+      "DA_SteraksGage"
+    ],
+    "DA_Jax19": [
+      "DA_SpearOfShojin",
+      "DA_TitansResolve",
       "DA_Bloodthirster",
       "DA_HextechGunblade",
+      "DA_EdgeOfNight"
+    ],
+    "DA_Tibbers19": [
+      "DA_WarmogsArmor",
+      "DA_SteraksGage",
+      "DA_ThiefsGloves"
+    ],
+    "DA_Rell19": [
+      "DA_WarmogsArmor",
+      "DA_ThiefsGloves"
+    ],
+    "DA_Lucian19": [
+      "DA_SpearOfShojin",
+      "DA_InfinityEdge",
+      "DA_LastWhisper",
+      "DA_StrikersFlail",
+      "DA_GiantSlayer"
+    ],
+    "DA_Illaoi19": [
+      "DA_WarmogsArmor",
+      "DA_SteraksGage",
+      "DA_ThiefsGloves"
+    ],
+    "DA_Jinx19": [
+      "DA_LastWhisper",
+      "DA_GuinsoosRageblade",
+      "DA_InfinityEdge",
+      "DA_KrakensFury",
+      "DA_StrikersFlail"
+    ],
+    "DA_Senna19": [
+      "DA_SpearOfShojin",
+      "DA_InfinityEdge",
+      "DA_GiantSlayer",
+      "DA_LastWhisper",
+      "DA_StrikersFlail"
+    ],
+    "DA_Elise19": [
+      "DA_StrikersFlail",
+      "DA_Bloodthirster",
+      "DA_WarmogsArmor",
+      "DA_ThiefsGloves"
+    ],
+    "DA_Lillia19": [
+      "DA_WarmogsArmor",
+      "DA_TitansResolve",
+      "DA_ThiefsGloves"
+    ],
+    "DA_Katarina19": [
+      "DA_EdgeOfNight",
+      "DA_VoidStaff",
+      "DA_NashorsTooth",
+      "DA_RabadonsDeathcap",
+      "DA_Bloodthirster"
+    ],
+    "DA_Malzahar19": [
+      "DA_StrikersFlail",
+      "DA_RabadonsDeathcap",
+      "DA_HextechGunblade",
+      "DA_GiantSlayer",
       "DA_NashorsTooth"
+    ],
+    "DA_Smeech19": [
+      "DA_GiantSlayer",
+      "DA_SteraksGage",
+      "DA_InfinityEdge",
+      "DA_EdgeOfNight",
+      "DA_Bloodthirster"
+    ],
+    "DA_Zac19": [
+      "DA_WarmogsArmor",
+      "DA_SteraksGage"
+    ],
+    "DA_Syndra19": [
+      "DA_LastWhisper",
+      "DA_HextechGunblade",
+      "DA_RedBuff",
+      "DA_NashorsTooth",
+      "DA_VoidStaff"
+    ],
+    "DA_Viego19": [
+      "DA_InfinityEdge",
+      "DA_StrikersFlail",
+      "DA_GiantSlayer",
+      "DA_EdgeOfNight",
+      "DA_SteraksGage"
+    ],
+    "DA_Swain19": [
+      "DA_WarmogsArmor",
+      "DA_ThiefsGloves"
+    ],
+    "DA_Wukong19": [
+      "DA_WarmogsArmor",
+      "DA_SteraksGage"
+    ],
+    "DA_MissFortune19": [
+      "DA_LastWhisper",
+      "DA_RedBuff",
+      "DA_GiantSlayer",
+      "DA_SpearOfShojin",
+      "DA_ThiefsGloves"
+    ],
+    "DA_Yone19": [
+      "DA_SteraksGage",
+      "DA_GiantSlayer",
+      "DA_LastWhisper",
+      "DA_RedBuff",
+      "DA_TitansResolve"
+    ],
+    "DA_Teemo19": [
+      "DA_StrikersFlail",
+      "DA_NashorsTooth",
+      "DA_RabadonsDeathcap",
+      "DA_SpearOfShojin",
+      "DA_GiantSlayer"
+    ],
+    "DA_Tristana19": [
+      "DA_LastWhisper",
+      "DA_RedBuff",
+      "DA_GiantSlayer",
+      "DA_HextechGunblade",
+      "DA_GuinsoosRageblade"
+    ],
+    "DA_Samira19": [
+      "DA_SpearOfShojin",
+      "DA_RedBuff",
+      "DA_GiantSlayer",
+      "DA_StrikersFlail",
+      "DA_LastWhisper"
+    ],
+    "DA_Akali_TrueDamage19": [
+      "DA_GiantSlayer",
+      "DA_VoidStaff",
+      "DA_RedBuff",
+      "DA_HextechGunblade",
+      "DA_Bloodthirster"
+    ],
+    "DA_Leona19": [
+      "DA_WarmogsArmor",
+      "DA_ThiefsGloves"
+    ],
+    "DA_KSante19": [
+      "DA_WarmogsArmor",
+      "DA_SteraksGage",
+      "DA_ThiefsGloves"
+    ],
+    "DA_Nidalee19": [
+      "DA_RabadonsDeathcap",
+      "DA_GiantSlayer",
+      "DA_VoidStaff",
+      "DA_StrikersFlail",
+      "DA_SpearOfShojin"
     ]
   }
 }

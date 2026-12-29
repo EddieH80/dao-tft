@@ -1,7 +1,7 @@
 {
   "source": "https://tftacademy.com/tierlist/comps",
   "patch": "19.2b",
-  "fetchedAt": "2026-12-28",
+  "fetchedAt": "2026-12-29",
   "comps": [
     {
       "slug": "renegade-reroll",
@@ -550,7 +550,7 @@
         "da_ascension",
         "da_speedydoublekill",
         "da_shimmerscaleessence",
-        "da_tacticianskitchen"
+        "da_swiftstriker19_deathbyathousandcuts"
       ]
     },
     {
