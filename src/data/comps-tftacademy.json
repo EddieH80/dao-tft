@@ -1,7 +1,7 @@
 {
   "source": "https://tftacademy.com/tierlist/comps",
   "patch": "19.2b",
-  "fetchedAt": "2026-12-29",
+  "fetchedAt": "2026-12-30",
   "comps": [
     {
       "slug": "renegade-reroll",
@@ -297,6 +297,128 @@
       ]
     },
     {
+      "slug": "backstage-access",
+      "name": "Backstage Access",
+      "tier": "A",
+      "style": "fast-8",
+      "summary": "A 4-Cost Fast 8 comp carried by Aurora, with Alistar tanking.",
+      "playWhen": [
+        "You can reach level 8 on time with enough gold to roll for Aurora",
+        "You have components for Jeweled Gauntlet"
+      ],
+      "carries": [
+        "DA_Aurora19"
+      ],
+      "frontline": [
+        "DA_Galio19",
+        "DA_Swain19",
+        "DA_Locke19",
+        "DA_Alistar19"
+      ],
+      "endBoard": [
+        "DA_Galio19",
+        "DA_Swain19",
+        "DA_Locke19",
+        "DA_Alistar19",
+        "DA_Aurora19",
+        "DA_Bard19",
+        "DA_Mel19",
+        "DA_Pyke19"
+      ],
+      "targetItems": [
+        {
+          "item": "DA_JeweledGauntlet",
+          "unit": "DA_Aurora19",
+          "weight": 3
+        },
+        {
+          "item": "DA_StrikersFlail",
+          "unit": "DA_Aurora19",
+          "weight": 3
+        },
+        {
+          "item": "DA_SpearOfShojin",
+          "unit": "DA_Aurora19",
+          "weight": 3
+        },
+        {
+          "item": "DA_ThiefsGloves",
+          "unit": "DA_Locke19",
+          "weight": 2
+        },
+        {
+          "item": "DA_ProtectorsVow",
+          "unit": "DA_Alistar19",
+          "weight": 2
+        },
+        {
+          "item": "DA_SpiritVisage",
+          "unit": "DA_Alistar19",
+          "weight": 2
+        },
+        {
+          "item": "DA_VoidStaff",
+          "unit": "DA_Bard19",
+          "weight": 2
+        },
+        {
+          "item": "DA_Morellonomicon",
+          "unit": "DA_Bard19",
+          "weight": 2
+        },
+        {
+          "item": "DA_EdgeOfNight",
+          "unit": "DA_Pyke19",
+          "weight": 2
+        }
+      ],
+      "opener": {
+        "units": [
+          "DA_Taric19",
+          "DA_Zoe19",
+          "DA_Annie19",
+          "DA_Renekton19"
+        ],
+        "note": "Slam all relevant AP items and play for win streak."
+      },
+      "slams": [],
+      "stages": [
+        {
+          "stage": "Stage 2",
+          "tip": "Slam all relevant AP items and play for win streak. Since no one or two cost units are relevant for end game, you can start from any upgraded opener."
+        },
+        {
+          "stage": "Stage 3",
+          "tip": "Save up gold to unlock Pyke. You can also unlock Alistar on PvE rounds if you can't get an easy vest unlock during player combat."
+        },
+        {
+          "stage": "Stage 4",
+          "tip": "Unlock Pyke as the main priority before your Level 8 roll down. You should be stable on upgraded tank + Locke 2 + Aurora 2. Then go 9 for 5 costs."
+        }
+      ],
+      "frontlineAlternatives": [],
+      "keyItems": [
+        {
+          "item": "DA_Artifact_HorizonFocus",
+          "unit": "DA_Alistar19"
+        },
+        {
+          "item": "DA_Artifact_Manazane",
+          "unit": "DA_Aurora19"
+        }
+      ],
+      "academyAugments": [
+        "da_promisedprotection",
+        "da_cyberneticuplink_gold",
+        "da_glasscannon_silver",
+        "da_glasscannon_gold",
+        "da_buriedtreasuresiii",
+        "da_commercecore",
+        "da_wandoverflow",
+        "da_pandorasitemsiiplus"
+      ]
+    },
+    {
       "slug": "jaxdd",
       "name": "JAXDD",
       "tier": "A",
@@ -554,78 +676,72 @@
       ]
     },
     {
-      "slug": "backstage-access",
-      "name": "Backstage Access",
+      "slug": "ahri-yuumi",
+      "name": "Ahri Yuumi",
       "tier": "A",
       "style": "fast-8",
-      "summary": "A 4-Cost Fast 8 comp carried by Aurora, with Alistar tanking.",
+      "summary": "A 4-Cost Fast 8 comp carried by Ahri and Yuumi, with Garen tanking.",
       "playWhen": [
-        "You can reach level 8 on time with enough gold to roll for Aurora",
-        "You have components for Jeweled Gauntlet"
+        "You can reach level 8 on time with enough gold to roll for Ahri",
+        "You have components for Spear of Shojin"
       ],
       "carries": [
-        "DA_Aurora19"
+        "DA_19_Ahri",
+        "DA_Yuumi19"
       ],
       "frontline": [
-        "DA_Galio19",
-        "DA_Swain19",
-        "DA_Locke19",
-        "DA_Alistar19"
+        "DA_Garen19"
       ],
       "endBoard": [
+        "DA_Illaoi19",
+        "DA_Lucian19",
         "DA_Galio19",
-        "DA_Swain19",
-        "DA_Locke19",
-        "DA_Alistar19",
-        "DA_Aurora19",
-        "DA_Bard19",
-        "DA_Mel19",
-        "DA_Pyke19"
+        "DA_KSante19",
+        "DA_Leona19",
+        "DA_Yuumi19",
+        "DA_19_Ahri",
+        "DA_Garen19",
+        "DA_Smeech19"
       ],
       "targetItems": [
         {
-          "item": "DA_JeweledGauntlet",
-          "unit": "DA_Aurora19",
-          "weight": 3
-        },
-        {
-          "item": "DA_StrikersFlail",
-          "unit": "DA_Aurora19",
-          "weight": 3
-        },
-        {
           "item": "DA_SpearOfShojin",
-          "unit": "DA_Aurora19",
+          "unit": "DA_19_Ahri",
           "weight": 3
         },
         {
-          "item": "DA_ThiefsGloves",
-          "unit": "DA_Locke19",
-          "weight": 2
+          "item": "DA_RabadonsDeathcap",
+          "unit": "DA_19_Ahri",
+          "weight": 3
         },
         {
-          "item": "DA_ProtectorsVow",
-          "unit": "DA_Alistar19",
-          "weight": 2
-        },
-        {
-          "item": "DA_SpiritVisage",
-          "unit": "DA_Alistar19",
-          "weight": 2
+          "item": "DA_JeweledGauntlet",
+          "unit": "DA_19_Ahri",
+          "weight": 3
         },
         {
           "item": "DA_VoidStaff",
-          "unit": "DA_Bard19",
+          "unit": "DA_Yuumi19",
           "weight": 2
         },
         {
           "item": "DA_Morellonomicon",
-          "unit": "DA_Bard19",
+          "unit": "DA_Yuumi19",
           "weight": 2
         },
         {
-          "item": "DA_EdgeOfNight",
-          "unit": "DA_Pyke19",
+          "item": "DA_SpearOfShojin",
+          "unit": "DA_Yuumi19",
+          "weight": 2
+        },
+        {
+          "item": "DA_GargoyleStoneplate",
+          "unit": "DA_Garen19",
+          "weight": 2
+        },
+        {
+          "item": "DA_SteraksGage",
+          "unit": "DA_Garen19",
           "weight": 2
         }
       ],
@@ -636,43 +752,51 @@
           "DA_Annie19",
           "DA_Renekton19"
         ],
-        "note": "Slam all relevant AP items and play for win streak."
+        "note": "Open with any upgraded AP opener and slam items for Ahri / Mel."
       },
       "slams": [],
       "stages": [
         {
           "stage": "Stage 2",
-          "tip": "Slam all relevant AP items and play for win streak. Since no one or two cost units are relevant for end game, you can start from any upgraded opener."
+          "tip": "Open with any upgraded AP opener and slam items for Ahri / Mel. If good Ahri or Mel collab, it may be worth fielding for Sona later."
         },
         {
           "stage": "Stage 3",
-          "tip": "Save up gold to unlock Pyke. You can also unlock Alistar on PvE rounds if you can't get an easy vest unlock during player combat."
+          "tip": "Add more Arcanists and frontline as you level up. This comp doesn't need any 1 or 2 costs end game so you can slam flexibly and sell them later."
         },
         {
           "stage": "Stage 4",
-          "tip": "Unlock Pyke as the main priority before your Level 8 roll down. You should be stable on upgraded tank + Locke 2 + Aurora 2. Then go 9 for 5 costs."
+          "tip": "Level to 8 and roll for Ahri 2, A 2 star frontliner and Yuumi 2. Once stable, push 9 for Smeech."
         }
       ],
       "frontlineAlternatives": [],
       "keyItems": [
         {
-          "item": "DA_Artifact_HorizonFocus",
-          "unit": "DA_Alistar19"
+          "item": "DA_Artifact_Dawncore",
+          "unit": "DA_19_Ahri"
+        },
+        {
+          "item": "DA_Artifact_EternalPact",
+          "unit": "DA_19_Ahri"
         },
         {
           "item": "DA_Artifact_Manazane",
-          "unit": "DA_Aurora19"
+          "unit": "DA_19_Ahri"
+        },
+        {
+          "item": "DA_Artifact_LichBane",
+          "unit": "DA_Yuumi19"
         }
       ],
       "academyAugments": [
-        "da_promisedprotection",
-        "da_cyberneticuplink_gold",
-        "da_glasscannon_silver",
         "da_glasscannon_gold",
-        "da_buriedtreasuresiii",
+        "da_staffsmith",
+        "da_casterapprentice",
+        "da_cyberneticuplink_gold",
         "da_commercecore",
         "da_wandoverflow",
-        "da_pandorasitemsiiplus"
+        "da_crymeariver",
+        "da_holdtheline"
       ]
     },
     {
@@ -817,130 +941,6 @@
         "da_thatsthatespresso",
         "da_buriedtreasuresiii",
         "da_cheatcode"
-      ]
-    },
-    {
-      "slug": "ahri-yuumi",
-      "name": "Ahri Yuumi",
-      "tier": "A",
-      "style": "fast-8",
-      "summary": "A 4-Cost Fast 8 comp carried by Ahri and Yuumi, with Garen tanking.",
-      "playWhen": [
-        "You can reach level 8 on time with enough gold to roll for Ahri",
-        "You have components for Spear of Shojin"
-      ],
-      "carries": [
-        "DA_19_Ahri",
-        "DA_Yuumi19"
-      ],
-      "frontline": [
-        "DA_Garen19"
-      ],
-      "endBoard": [
-        "DA_Illaoi19",
-        "DA_Lucian19",
-        "DA_Galio19",
-        "DA_KSante19",
-        "DA_Leona19",
-        "DA_Yuumi19",
-        "DA_19_Ahri",
-        "DA_Garen19",
-        "DA_Smeech19"
-      ],
-      "targetItems": [
-        {
-          "item": "DA_SpearOfShojin",
-          "unit": "DA_19_Ahri",
-          "weight": 3
-        },
-        {
-          "item": "DA_RabadonsDeathcap",
-          "unit": "DA_19_Ahri",
-          "weight": 3
-        },
-        {
-          "item": "DA_JeweledGauntlet",
-          "unit": "DA_19_Ahri",
-          "weight": 3
-        },
-        {
-          "item": "DA_VoidStaff",
-          "unit": "DA_Yuumi19",
-          "weight": 2
-        },
-        {
-          "item": "DA_Morellonomicon",
-          "unit": "DA_Yuumi19",
-          "weight": 2
-        },
-        {
-          "item": "DA_SpearOfShojin",
-          "unit": "DA_Yuumi19",
-          "weight": 2
-        },
-        {
-          "item": "DA_GargoyleStoneplate",
-          "unit": "DA_Garen19",
-          "weight": 2
-        },
-        {
-          "item": "DA_SteraksGage",
-          "unit": "DA_Garen19",
-          "weight": 2
-        }
-      ],
-      "opener": {
-        "units": [
-          "DA_Taric19",
-          "DA_Zoe19",
-          "DA_Annie19",
-          "DA_Renekton19"
-        ],
-        "note": "Open with any upgraded AP opener and slam items for Ahri / Mel."
-      },
-      "slams": [],
-      "stages": [
-        {
-          "stage": "Stage 2",
-          "tip": "Open with any upgraded AP opener and slam items for Ahri / Mel. If good Ahri or Mel collab, it may be worth fielding for Sona later."
-        },
-        {
-          "stage": "Stage 3",
-          "tip": "Add more Arcanists and frontline as you level up. This comp doesn't need any 1 or 2 costs end game so you can slam flexibly and sell them later."
-        },
-        {
-          "stage": "Stage 4",
-          "tip": "Level to 8 and roll for Ahri 2, A 2 star frontliner and Yuumi 2. Once stable, push 9 for Smeech."
-        }
-      ],
-      "frontlineAlternatives": [],
-      "keyItems": [
-        {
-          "item": "DA_Artifact_Dawncore",
-          "unit": "DA_19_Ahri"
-        },
-        {
-          "item": "DA_Artifact_EternalPact",
-          "unit": "DA_19_Ahri"
-        },
-        {
-          "item": "DA_Artifact_Manazane",
-          "unit": "DA_19_Ahri"
-        },
-        {
-          "item": "DA_Artifact_LichBane",
-          "unit": "DA_Yuumi19"
-        }
-      ],
-      "academyAugments": [
-        "da_glasscannon_gold",
-        "da_staffsmith",
-        "da_casterapprentice",
-        "da_cyberneticuplink_gold",
-        "da_commercecore",
-        "da_wandoverflow",
-        "da_crymeariver",
-        "da_holdtheline"
       ]
     },
     {
@@ -1319,6 +1319,136 @@
       ]
     },
     {
+      "slug": "jazz-jhin",
+      "name": "Jazz Jhin",
+      "tier": "B",
+      "style": "fast-8",
+      "summary": "A 4-Cost Fast 8 comp carried by Jhin and Vladimir, with Thresh tanking.",
+      "playWhen": [
+        "You can reach level 8 on time with enough gold to roll for Jhin",
+        "You have components for Deathblade"
+      ],
+      "carries": [
+        "DA_Jhin19",
+        "DA_Vladimir19"
+      ],
+      "frontline": [
+        "DA_Thresh19",
+        "DA_KSante19"
+      ],
+      "endBoard": [
+        "DA_Lucian19",
+        "DA_Nasus19",
+        "DA_Mel19",
+        "DA_Jhin19",
+        "DA_Thresh19",
+        "DA_Vladimir19",
+        "DA_KSante19",
+        "DA_Galio19"
+      ],
+      "targetItems": [
+        {
+          "item": "DA_Deathblade",
+          "unit": "DA_Jhin19",
+          "weight": 3
+        },
+        {
+          "item": "DA_InfinityEdge",
+          "unit": "DA_Jhin19",
+          "weight": 3
+        },
+        {
+          "item": "DA_LastWhisper",
+          "unit": "DA_Jhin19",
+          "weight": 3
+        },
+        {
+          "item": "DA_SpiritVisage",
+          "unit": "DA_Thresh19",
+          "weight": 2
+        },
+        {
+          "item": "DA_Crownguard",
+          "unit": "DA_Thresh19",
+          "weight": 2
+        },
+        {
+          "item": "DA_GargoyleStoneplate",
+          "unit": "DA_Thresh19",
+          "weight": 2
+        },
+        {
+          "item": "DA_BlueBuff",
+          "unit": "DA_Vladimir19",
+          "weight": 2
+        },
+        {
+          "item": "DA_Morellonomicon",
+          "unit": "DA_Vladimir19",
+          "weight": 2
+        },
+        {
+          "item": "DA_VoidStaff",
+          "unit": "DA_Vladimir19",
+          "weight": 2
+        },
+        {
+          "item": "DA_Hitmaker19_Emblem",
+          "unit": "DA_Jhin19",
+          "weight": 1
+        }
+      ],
+      "opener": {
+        "units": [
+          "DA_Lillia19",
+          "DA_RenataGlasc19",
+          "DA_Nasus19",
+          "DA_Samira19"
+        ],
+        "note": "Play Classical ASAP, preferably around Renata and Nasus."
+      },
+      "slams": [],
+      "stages": [
+        {
+          "stage": "Stage 2",
+          "tip": "Play Classical ASAP, preferably around Renata and Nasus. Samira can hold Jhin items, but she isn't great until 2* so prioritize playing stronger board."
+        },
+        {
+          "stage": "Stage 3",
+          "tip": "Level and add in frontline for more stall. Econ up heavily. If all goes well, unlock Thresh by mid Stage 3. Itemize him immediately."
+        },
+        {
+          "stage": "Stage 4",
+          "tip": "Level to 8 at 4-1/4-2 with Thresh unlocked. Position to unlock Vladimir. Look for Jhin 2, Thresh 2, and Mel then go 9 for Smeech / 5 costs."
+        }
+      ],
+      "frontlineAlternatives": [],
+      "keyItems": [
+        {
+          "item": "DA_Artifact_GoldCollector",
+          "unit": "DA_Jhin19"
+        },
+        {
+          "item": "DA_Artifact_Fishbones",
+          "unit": "DA_Jhin19"
+        },
+        {
+          "item": "DA_Hitmaker19_Emblem",
+          "unit": "DA_Jhin19"
+        }
+      ],
+      "academyAugments": [
+        "da_swordsmith1",
+        "da_swordsmith",
+        "da_swordoverflow",
+        "da_19_virtuososcirclet",
+        "da_classical19_combataugment",
+        "da_epicrolldown",
+        "da_deadlierblades",
+        "da_focusedfire"
+      ]
+    },
+    {
       "slug": "jazz-jinx-yuumi",
       "name": "Jazz Jinx Yuumi",
       "tier": "B",
@@ -1574,263 +1704,6 @@
       ]
     },
     {
-      "slug": "jazz-jhin",
-      "name": "Jazz Jhin",
-      "tier": "B",
-      "style": "fast-8",
-      "summary": "A 4-Cost Fast 8 comp carried by Jhin and Vladimir, with Thresh tanking.",
-      "playWhen": [
-        "You can reach level 8 on time with enough gold to roll for Jhin",
-        "You have components for Deathblade"
-      ],
-      "carries": [
-        "DA_Jhin19",
-        "DA_Vladimir19"
-      ],
-      "frontline": [
-        "DA_Thresh19",
-        "DA_KSante19"
-      ],
-      "endBoard": [
-        "DA_Lucian19",
-        "DA_Nasus19",
-        "DA_Mel19",
-        "DA_Jhin19",
-        "DA_Thresh19",
-        "DA_Vladimir19",
-        "DA_KSante19",
-        "DA_Galio19"
-      ],
-      "targetItems": [
-        {
-          "item": "DA_Deathblade",
-          "unit": "DA_Jhin19",
-          "weight": 3
-        },
-        {
-          "item": "DA_InfinityEdge",
-          "unit": "DA_Jhin19",
-          "weight": 3
-        },
-        {
-          "item": "DA_LastWhisper",
-          "unit": "DA_Jhin19",
-          "weight": 3
-        },
-        {
-          "item": "DA_SpiritVisage",
-          "unit": "DA_Thresh19",
-          "weight": 2
-        },
-        {
-          "item": "DA_Crownguard",
-          "unit": "DA_Thresh19",
-          "weight": 2
-        },
-        {
-          "item": "DA_GargoyleStoneplate",
-          "unit": "DA_Thresh19",
-          "weight": 2
-        },
-        {
-          "item": "DA_BlueBuff",
-          "unit": "DA_Vladimir19",
-          "weight": 2
-        },
-        {
-          "item": "DA_Morellonomicon",
-          "unit": "DA_Vladimir19",
-          "weight": 2
-        },
-        {
-          "item": "DA_VoidStaff",
-          "unit": "DA_Vladimir19",
-          "weight": 2
-        },
-        {
-          "item": "DA_Hitmaker19_Emblem",
-          "unit": "DA_Jhin19",
-          "weight": 1
-        }
-      ],
-      "opener": {
-        "units": [
-          "DA_Lillia19",
-          "DA_RenataGlasc19",
-          "DA_Nasus19",
-          "DA_Samira19"
-        ],
-        "note": "Play Classical ASAP, preferably around Renata and Nasus."
-      },
-      "slams": [],
-      "stages": [
-        {
-          "stage": "Stage 2",
-          "tip": "Play Classical ASAP, preferably around Renata and Nasus. Samira can hold Jhin items, but she isn't great until 2* so prioritize playing stronger board."
-        },
-        {
-          "stage": "Stage 3",
-          "tip": "Level and add in frontline for more stall. Econ up heavily. If all goes well, unlock Thresh by mid Stage 3. Itemize him immediately."
-        },
-        {
-          "stage": "Stage 4",
-          "tip": "Level to 8 at 4-1/4-2 with Thresh unlocked. Position to unlock Vladimir. Look for Jhin 2, Thresh 2, and Mel then go 9 for Smeech / 5 costs."
-        }
-      ],
-      "frontlineAlternatives": [],
-      "keyItems": [
-        {
-          "item": "DA_Artifact_GoldCollector",
-          "unit": "DA_Jhin19"
-        },
-        {
-          "item": "DA_Artifact_Fishbones",
-          "unit": "DA_Jhin19"
-        },
-        {
-          "item": "DA_Hitmaker19_Emblem",
-          "unit": "DA_Jhin19"
-        }
-      ],
-      "academyAugments": [
-        "da_swordsmith1",
-        "da_swordsmith",
-        "da_swordoverflow",
-        "da_19_virtuososcirclet",
-        "da_classical19_combataugment",
-        "da_epicrolldown",
-        "da_deadlierblades",
-        "da_focusedfire"
-      ]
-    },
-    {
-      "slug": "goth-baddie",
-      "name": "Goth Baddie",
-      "tier": "B",
-      "style": "fast-9",
-      "summary": "A Fast 9 comp carried by Zeri, with Vi tanking.",
-      "playWhen": [
-        "You have the economy to reach level 9 and find Zeri",
-        "You have components for Spear of Shojin"
-      ],
-      "carries": [
-        "DA_Zeri19"
-      ],
-      "frontline": [
-        "DA_Jax19",
-        "DA_Galio19",
-        "DA_Leona19",
-        "DA_Vi19",
-        "DA_DrMundo19",
-        "DA_Nunu19",
-        "DA_Smeech19"
-      ],
-      "endBoard": [
-        "DA_Jax19",
-        "DA_Bard19",
-        "DA_Galio19",
-        "DA_Leona19",
-        "DA_Vi19",
-        "DA_DrMundo19",
-        "DA_Nunu19",
-        "DA_Zeri19",
-        "DA_Smeech19"
-      ],
-      "targetItems": [
-        {
-          "item": "DA_SpearOfShojin",
-          "unit": "DA_Zeri19",
-          "weight": 3
-        },
-        {
-          "item": "DA_InfinityEdge",
-          "unit": "DA_Zeri19",
-          "weight": 3
-        },
-        {
-          "item": "DA_LastWhisper",
-          "unit": "DA_Zeri19",
-          "weight": 3
-        },
-        {
-          "item": "DA_SteraksGage",
-          "unit": "DA_Vi19",
-          "weight": 2
-        },
-        {
-          "item": "DA_Bloodthirster",
-          "unit": "DA_Vi19",
-          "weight": 2
-        },
-        {
-          "item": "DA_WarmogsArmor",
-          "unit": "DA_DrMundo19",
-          "weight": 2
-        },
-        {
-          "item": "DA_DragonsClaw",
-          "unit": "DA_DrMundo19",
-          "weight": 2
-        },
-        {
-          "item": "DA_BrambleVest",
-          "unit": "DA_DrMundo19",
-          "weight": 2
-        },
-        {
-          "item": "DA_Morellonomicon",
-          "unit": "DA_Nunu19",
-          "weight": 2
-        },
-        {
-          "item": "DA_IonicSpark",
-          "unit": "DA_Nunu19",
-          "weight": 2
-        },
-        {
-          "item": "DA_AdaptiveHelm",
-          "unit": "DA_Nunu19",
-          "weight": 2
-        }
-      ],
-      "opener": {
-        "units": [
-          "DA_Elise19",
-          "DA_Sett19",
-          "DA_Lucian19",
-          "DA_Ezreal19"
-        ],
-        "note": "Ideally play for win streak around 2* upgraded units."
-      },
-      "slams": [],
-      "stages": [
-        {
-          "stage": "Stage 2",
-          "tip": "Ideally play for win streak around 2* upgraded units. Slam anything usable with a heavy priority on Sword components."
-        },
-        {
-          "stage": "Stage 3",
-          "tip": "Maintain your win streak. The goal will be to get to Stage 4 healthy and trade HP while skipping 8. Look for econ augments to early level or item augments."
-        },
-        {
-          "stage": "Stage 4",
-          "tip": "If healthy, you can sac Stage 4 and push level 9 by 5-1 / 5-2. Aim for around 70+ gold for the rolldown. Look for 9 traits to unlock Smeech."
-        }
-      ],
-      "frontlineAlternatives": [],
-      "keyItems": [],
-      "academyAugments": [
-        "da_carveapath",
-        "da_luxurysubscription",
-        "da_birthdayreunion",
-        "da_birthdaypresent",
-        "da_lategamespecialist",
-        "da_lategamescaling",
-        "da_duoqueue",
-        "da_levelup"
-      ]
-    },
-    {
       "slug": "beach-beats",
       "name": "Beach Beats",
       "tier": "B",
@@ -1990,129 +1863,6 @@
       ]
     },
     {
-      "slug": "malzahar-prodigy",
-      "name": "Malzahar Prodigy",
-      "tier": "B",
-      "style": "reroll-3",
-      "summary": "A 3-Cost Reroll comp carried by Malzahar, with Amumu tanking.",
-      "playWhen": [
-        "You find early copies of Malzahar and can slow roll at level 7",
-        "You have components for Rabadon's Deathcap"
-      ],
-      "carries": [
-        "DA_Malzahar19"
-      ],
-      "frontline": [
-        "DA_Amumu19"
-      ],
-      "endBoard": [
-        "DA_Neeko19",
-        "DA_Lux19",
-        "DA_Ekko19",
-        "DA_Braum19",
-        "DA_Amumu19",
-        "DA_Malzahar19",
-        "DA_Alune19",
-        "DA_DrMundo19"
-      ],
-      "targetItems": [
-        {
-          "item": "DA_RabadonsDeathcap",
-          "unit": "DA_Malzahar19",
-          "weight": 3
-        },
-        {
-          "item": "DA_JeweledGauntlet",
-          "unit": "DA_Malzahar19",
-          "weight": 3
-        },
-        {
-          "item": "DA_StrikersFlail",
-          "unit": "DA_Malzahar19",
-          "weight": 3
-        },
-        {
-          "item": "DA_GargoyleStoneplate",
-          "unit": "DA_Amumu19",
-          "weight": 2
-        },
-        {
-          "item": "DA_SpiritVisage",
-          "unit": "DA_Amumu19",
-          "weight": 2
-        },
-        {
-          "item": "DA_WarmogsArmor",
-          "unit": "DA_Amumu19",
-          "weight": 2
-        },
-        {
-          "item": "DA_Morellonomicon",
-          "unit": "DA_Alune19",
-          "weight": 2
-        },
-        {
-          "item": "DA_BlueBuff",
-          "unit": "DA_Alune19",
-          "weight": 2
-        },
-        {
-          "item": "TFT_Emblem_CHANGEME",
-          "unit": "DA_Amumu19",
-          "weight": 1
-        }
-      ],
-      "opener": {
-        "units": [
-          "DA_Kennen19",
-          "DA_Neeko19",
-          "DA_Lillia19",
-          "DA_Malzahar19"
-        ],
-        "note": "Ideally play around a Malzahar opener that can win streak."
-      },
-      "slams": [],
-      "stages": [
-        {
-          "stage": "Stage 2",
-          "tip": "Ideally play around a Malzahar opener that can win streak. This composition is very Rod hungry so take Rod augments / carousels."
-        },
-        {
-          "stage": "Stage 3",
-          "tip": "Add more Prodigy and frontline as you go. Finish Malzahar items by end of stage. If you are very rich, you can level to 7 early on 3-5 and roll for upgrades."
-        },
-        {
-          "stage": "Stage 4",
-          "tip": "Aim to have Malazahar 2 and upgraded frontline tank 2* by 4-1. Then econ up and slow roll for 3*. Once you finish, push levels for Managers or Baron Nashor."
-        }
-      ],
-      "frontlineAlternatives": [],
-      "keyItems": [
-        {
-          "item": "TFT_Emblem_CHANGEME",
-          "unit": "DA_Amumu19"
-        },
-        {
-          "item": "DA_Artifact_HorizonFocus",
-          "unit": "DA_Amumu19"
-        },
-        {
-          "item": "DA_Artifact_EternalPact",
-          "unit": "DA_Malzahar19"
-        }
-      ],
-      "academyAugments": [
-        "da_staffsmith1",
-        "da_staffsmith",
-        "da_cookingpot",
-        "da_deadliercaps",
-        "da_wandoverflow",
-        "da_chaliceofpoweraugment",
-        "da_soloplate",
-        "da_heroicgrabbagplusplus"
-      ]
-    },
-    {
       "slug": "sad-senna",
       "name": "Sad Senna",
       "tier": "B",
@@ -2248,6 +1998,129 @@
         "da_glasscannon_gold",
         "da_carveapath",
         "da_19_truedamagecrown"
+      ]
+    },
+    {
+      "slug": "malzahar-prodigy",
+      "name": "Malzahar Prodigy",
+      "tier": "B",
+      "style": "reroll-3",
+      "summary": "A 3-Cost Reroll comp carried by Malzahar, with Amumu tanking.",
+      "playWhen": [
+        "You find early copies of Malzahar and can slow roll at level 7",
+        "You have components for Rabadon's Deathcap"
+      ],
+      "carries": [
+        "DA_Malzahar19"
+      ],
+      "frontline": [
+        "DA_Amumu19"
+      ],
+      "endBoard": [
+        "DA_Neeko19",
+        "DA_Lux19",
+        "DA_Ekko19",
+        "DA_Braum19",
+        "DA_Amumu19",
+        "DA_Malzahar19",
+        "DA_Alune19",
+        "DA_DrMundo19"
+      ],
+      "targetItems": [
+        {
+          "item": "DA_RabadonsDeathcap",
+          "unit": "DA_Malzahar19",
+          "weight": 3
+        },
+        {
+          "item": "DA_JeweledGauntlet",
+          "unit": "DA_Malzahar19",
+          "weight": 3
+        },
+        {
+          "item": "DA_StrikersFlail",
+          "unit": "DA_Malzahar19",
+          "weight": 3
+        },
+        {
+          "item": "DA_GargoyleStoneplate",
+          "unit": "DA_Amumu19",
+          "weight": 2
+        },
+        {
+          "item": "DA_SpiritVisage",
+          "unit": "DA_Amumu19",
+          "weight": 2
+        },
+        {
+          "item": "DA_WarmogsArmor",
+          "unit": "DA_Amumu19",
+          "weight": 2
+        },
+        {
+          "item": "DA_Morellonomicon",
+          "unit": "DA_Alune19",
+          "weight": 2
+        },
+        {
+          "item": "DA_BlueBuff",
+          "unit": "DA_Alune19",
+          "weight": 2
+        },
+        {
+          "item": "TFT_Emblem_CHANGEME",
+          "unit": "DA_Amumu19",
+          "weight": 1
+        }
+      ],
+      "opener": {
+        "units": [
+          "DA_Kennen19",
+          "DA_Neeko19",
+          "DA_Lillia19",
+          "DA_Malzahar19"
+        ],
+        "note": "Ideally play around a Malzahar opener that can win streak."
+      },
+      "slams": [],
+      "stages": [
+        {
+          "stage": "Stage 2",
+          "tip": "Ideally play around a Malzahar opener that can win streak. This composition is very Rod hungry so take Rod augments / carousels."
+        },
+        {
+          "stage": "Stage 3",
+          "tip": "Add more Prodigy and frontline as you go. Finish Malzahar items by end of stage. If you are very rich, you can level to 7 early on 3-5 and roll for upgrades."
+        },
+        {
+          "stage": "Stage 4",
+          "tip": "Aim to have Malazahar 2 and upgraded frontline tank 2* by 4-1. Then econ up and slow roll for 3*. Once you finish, push levels for Managers or Baron Nashor."
+        }
+      ],
+      "frontlineAlternatives": [],
+      "keyItems": [
+        {
+          "item": "TFT_Emblem_CHANGEME",
+          "unit": "DA_Amumu19"
+        },
+        {
+          "item": "DA_Artifact_HorizonFocus",
+          "unit": "DA_Amumu19"
+        },
+        {
+          "item": "DA_Artifact_EternalPact",
+          "unit": "DA_Malzahar19"
+        }
+      ],
+      "academyAugments": [
+        "da_staffsmith1",
+        "da_staffsmith",
+        "da_cookingpot",
+        "da_deadliercaps",
+        "da_wandoverflow",
+        "da_chaliceofpoweraugment",
+        "da_soloplate",
+        "da_heroicgrabbagplusplus"
       ]
     },
     {
@@ -2502,6 +2375,133 @@
         "da_heroicgrabbagplusplus",
         "da_prismaticticket",
         "da_champdeliveryplus"
+      ]
+    },
+    {
+      "slug": "goth-baddie",
+      "name": "Goth Baddie",
+      "tier": "B",
+      "style": "fast-9",
+      "summary": "A Fast 9 comp carried by Zeri, with Vi tanking.",
+      "playWhen": [
+        "You have the economy to reach level 9 and find Zeri",
+        "You have components for Spear of Shojin"
+      ],
+      "carries": [
+        "DA_Zeri19"
+      ],
+      "frontline": [
+        "DA_Jax19",
+        "DA_Galio19",
+        "DA_Leona19",
+        "DA_Vi19",
+        "DA_DrMundo19",
+        "DA_Nunu19",
+        "DA_Smeech19"
+      ],
+      "endBoard": [
+        "DA_Jax19",
+        "DA_Bard19",
+        "DA_Galio19",
+        "DA_Leona19",
+        "DA_Vi19",
+        "DA_DrMundo19",
+        "DA_Nunu19",
+        "DA_Zeri19",
+        "DA_Smeech19"
+      ],
+      "targetItems": [
+        {
+          "item": "DA_SpearOfShojin",
+          "unit": "DA_Zeri19",
+          "weight": 3
+        },
+        {
+          "item": "DA_InfinityEdge",
+          "unit": "DA_Zeri19",
+          "weight": 3
+        },
+        {
+          "item": "DA_LastWhisper",
+          "unit": "DA_Zeri19",
+          "weight": 3
+        },
+        {
+          "item": "DA_SteraksGage",
+          "unit": "DA_Vi19",
+          "weight": 2
+        },
+        {
+          "item": "DA_Bloodthirster",
+          "unit": "DA_Vi19",
+          "weight": 2
+        },
+        {
+          "item": "DA_WarmogsArmor",
+          "unit": "DA_DrMundo19",
+          "weight": 2
+        },
+        {
+          "item": "DA_DragonsClaw",
+          "unit": "DA_DrMundo19",
+          "weight": 2
+        },
+        {
+          "item": "DA_BrambleVest",
+          "unit": "DA_DrMundo19",
+          "weight": 2
+        },
+        {
+          "item": "DA_Morellonomicon",
+          "unit": "DA_Nunu19",
+          "weight": 2
+        },
+        {
+          "item": "DA_IonicSpark",
+          "unit": "DA_Nunu19",
+          "weight": 2
+        },
+        {
+          "item": "DA_AdaptiveHelm",
+          "unit": "DA_Nunu19",
+          "weight": 2
+        }
+      ],
+      "opener": {
+        "units": [
+          "DA_Elise19",
+          "DA_Sett19",
+          "DA_Lucian19",
+          "DA_Ezreal19"
+        ],
+        "note": "Ideally play for win streak around 2* upgraded units."
+      },
+      "slams": [],
+      "stages": [
+        {
+          "stage": "Stage 2",
+          "tip": "Ideally play for win streak around 2* upgraded units. Slam anything usable with a heavy priority on Sword components."
+        },
+        {
+          "stage": "Stage 3",
+          "tip": "Maintain your win streak. The goal will be to get to Stage 4 healthy and trade HP while skipping 8. Look for econ augments to early level or item augments."
+        },
+        {
+          "stage": "Stage 4",
+          "tip": "If healthy, you can sac Stage 4 and push level 9 by 5-1 / 5-2. Aim for around 70+ gold for the rolldown. Look for 9 traits to unlock Smeech."
+        }
+      ],
+      "frontlineAlternatives": [],
+      "keyItems": [],
+      "academyAugments": [
+        "da_carveapath",
+        "da_luxurysubscription",
+        "da_birthdayreunion",
+        "da_birthdaypresent",
+        "da_lategamespecialist",
+        "da_lategamescaling",
+        "da_duoqueue",
+        "da_levelup"
       ]
     },
     {
