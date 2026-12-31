@@ -1,7 +1,7 @@
 {
   "source": "https://tftacademy.com/tierlist/comps",
   "patch": "19.2b",
-  "fetchedAt": "2026-12-30",
+  "fetchedAt": "2026-12-31",
   "comps": [
     {
       "slug": "renegade-reroll",
@@ -2274,6 +2274,138 @@
       ]
     },
     {
+      "slug": "slash-bros",
+      "name": "Slash Bros",
+      "tier": "C",
+      "style": "fast-8",
+      "summary": "A 4-Cost Fast 8 comp carried by Yasuo and Yone, with Garen tanking.",
+      "playWhen": [
+        "You can reach level 8 on time with enough gold to roll for Yasuo",
+        "You have components for Infinity Edge"
+      ],
+      "carries": [
+        "DA_Yasuo19",
+        "DA_Yone19"
+      ],
+      "frontline": [
+        "DA_KSante19",
+        "DA_Garen19"
+      ],
+      "endBoard": [
+        "DA_Kayn19",
+        "DA_KSante19",
+        "DA_Viego19",
+        "DA_Leona19",
+        "DA_Garen19",
+        "DA_Yone19",
+        "DA_Yasuo19"
+      ],
+      "targetItems": [
+        {
+          "item": "DA_InfinityEdge",
+          "unit": "DA_Yasuo19",
+          "weight": 3
+        },
+        {
+          "item": "DA_HandOfJustice",
+          "unit": "DA_Yasuo19",
+          "weight": 3
+        },
+        {
+          "item": "DA_SteraksGage",
+          "unit": "DA_Yasuo19",
+          "weight": 3
+        },
+        {
+          "item": "DA_SteraksGage",
+          "unit": "DA_Garen19",
+          "weight": 2
+        },
+        {
+          "item": "DA_Crownguard",
+          "unit": "DA_Garen19",
+          "weight": 2
+        },
+        {
+          "item": "DA_GargoyleStoneplate",
+          "unit": "DA_Garen19",
+          "weight": 2
+        },
+        {
+          "item": "DA_Bloodthirster",
+          "unit": "DA_Yone19",
+          "weight": 2
+        },
+        {
+          "item": "DA_TitansResolve",
+          "unit": "DA_Yone19",
+          "weight": 2
+        },
+        {
+          "item": "DA_LastWhisper",
+          "unit": "DA_Yone19",
+          "weight": 2
+        }
+      ],
+      "opener": {
+        "units": [
+          "DA_Elise19",
+          "DA_Katarina19",
+          "DA_Sett19",
+          "DA_Kayn19"
+        ],
+        "note": "Ideally play around a Kayn opener that can win streak."
+      },
+      "slams": [],
+      "stages": [
+        {
+          "stage": "Stage 2",
+          "tip": "Ideally play around a Kayn opener that can win streak. This composition is very Sword hungry so take Sword augments / carousels."
+        },
+        {
+          "stage": "Stage 3",
+          "tip": "If win streaking, you can level to 7 early to unlock Yasuo and transition items. Aim for 3 Heartsteel + 4 Slayer."
+        },
+        {
+          "stage": "Stage 4",
+          "tip": "Level to 8 and roll for Yasuo and Yone 2 + upgraded frontline. Garen and Leona are most common, but flexible if you hit other upgrades."
+        }
+      ],
+      "frontlineAlternatives": [],
+      "keyItems": [
+        {
+          "item": "DA_Mosher19_Emblem",
+          "unit": "DA_Nidalee19"
+        },
+        {
+          "item": "DA_Artifact_Mittens",
+          "unit": "DA_Yasuo19"
+        },
+        {
+          "item": "DA_Artifact_GoldCollector",
+          "unit": "DA_Yasuo19"
+        },
+        {
+          "item": "DA_Artifact_RapidFireCannon",
+          "unit": "DA_Yone19"
+        },
+        {
+          "item": "DA_Artifact_Fishbones",
+          "unit": "DA_Yone19"
+        }
+      ],
+      "academyAugments": [
+        "da_swordsmith",
+        "da_swordoverflow",
+        "da_cyberneticimplants_gold",
+        "da_celestialblessingii",
+        "da_celestialblessingi",
+        "da_submittothepit",
+        "da_jeweledlotus_i",
+        "da_ascension"
+      ]
+    },
+    {
       "slug": "sad-sax",
       "name": "Sad Sax",
       "tier": "B",
@@ -2375,6 +2507,240 @@
         "da_heroicgrabbagplusplus",
         "da_prismaticticket",
         "da_champdeliveryplus"
+      ]
+    },
+    {
+      "slug": "vlad-romance",
+      "name": "Vlad Romance",
+      "tier": "B",
+      "style": "fast-9",
+      "summary": "A Fast 9 comp carried by Vladimir, with Thresh tanking.",
+      "playWhen": [
+        "You have the economy to reach level 9 and find Vladimir",
+        "You have components for Jeweled Gauntlet"
+      ],
+      "carries": [
+        "DA_Vladimir19"
+      ],
+      "frontline": [
+        "DA_Thresh19"
+      ],
+      "endBoard": [
+        "DA_Jax19",
+        "DA_KSante19",
+        "DA_Bard19",
+        "DA_Mel19",
+        "DA_Thresh19",
+        "DA_Nunu19",
+        "DA_Vi19",
+        "DA_Vladimir19",
+        "DA_Smeech19"
+      ],
+      "targetItems": [
+        {
+          "item": "DA_JeweledGauntlet",
+          "unit": "DA_Vladimir19",
+          "weight": 3
+        },
+        {
+          "item": "DA_SpearOfShojin",
+          "unit": "DA_Vladimir19",
+          "weight": 3
+        },
+        {
+          "item": "DA_Morellonomicon",
+          "unit": "DA_Bard19",
+          "weight": 2
+        },
+        {
+          "item": "DA_VoidStaff",
+          "unit": "DA_Bard19",
+          "weight": 2
+        },
+        {
+          "item": "DA_GargoyleStoneplate",
+          "unit": "DA_Thresh19",
+          "weight": 2
+        },
+        {
+          "item": "DA_SpiritVisage",
+          "unit": "DA_Thresh19",
+          "weight": 2
+        },
+        {
+          "item": "DA_Crownguard",
+          "unit": "DA_Thresh19",
+          "weight": 2
+        },
+        {
+          "item": "DA_ThiefsGloves",
+          "unit": "DA_Vi19",
+          "weight": 2
+        }
+      ],
+      "opener": {
+        "units": [
+          "DA_Kobuko19",
+          "DA_Ziggs19",
+          "DA_Nasus19",
+          "DA_Jax19"
+        ],
+        "note": "Ideally play for win streak around 2* upgraded units."
+      },
+      "slams": [],
+      "stages": [
+        {
+          "stage": "Stage 2",
+          "tip": "Ideally play for win streak around 2* upgraded units. You don't need to have Classical in, but try to get some stacks before Vlad unlock. Heavily priority Vlad items."
+        },
+        {
+          "stage": "Stage 3",
+          "tip": "Start playing around some Classical if you can to get stacks. Hold Swain, Nasus, Galio with your Jax as frontline. Any Swiftstriker with Bard."
+        },
+        {
+          "stage": "Stage 4",
+          "tip": "Unlock Vlad on 8 and immediately transfer AP items. If healthy, you can sac Stage 4 and push level 9 by 5-1 / 5-2. Aim for around 70+ gold for the rolldown."
+        }
+      ],
+      "frontlineAlternatives": [],
+      "keyItems": [
+        {
+          "item": "DA_Artifact_Dawncore",
+          "unit": "DA_Vladimir19"
+        },
+        {
+          "item": "DA_Artifact_EternalPact",
+          "unit": "DA_Vladimir19"
+        }
+      ],
+      "academyAugments": [
+        "da_lategamescaling",
+        "da_duoqueue",
+        "da_levelup",
+        "da_buriedtreasuresiii",
+        "da_lategamespecialist",
+        "da_investedplusplus",
+        "da_upwardmobility",
+        "da_staffsmith"
+      ]
+    },
+    {
+      "slug": "chordekaiser",
+      "name": "Chordekaiser",
+      "tier": "B",
+      "style": "fast-8",
+      "summary": "A 4-Cost Fast 8 comp carried by Mordekaiser and Nidalee, with Garen tanking.",
+      "playWhen": [
+        "You can reach level 8 on time with enough gold to roll for Mordekaiser",
+        "You have components for Edge of Night"
+      ],
+      "carries": [
+        "DA_Mordekaiser19",
+        "DA_Nidalee19"
+      ],
+      "frontline": [
+        "DA_Olaf19",
+        "DA_Garen19",
+        "DA_Yorick19",
+        "DA_Viego19"
+      ],
+      "endBoard": [
+        "DA_Olaf19",
+        "DA_Garen19",
+        "DA_Mordekaiser19",
+        "DA_Nidalee19",
+        "DA_Yorick19",
+        "DA_Karthus19",
+        "DA_Viego19",
+        "DA_Mel19"
+      ],
+      "targetItems": [
+        {
+          "item": "DA_EdgeOfNight",
+          "unit": "DA_Mordekaiser19",
+          "weight": 3
+        },
+        {
+          "item": "DA_GuinsoosRageblade",
+          "unit": "DA_Mordekaiser19",
+          "weight": 3
+        },
+        {
+          "item": "DA_Bloodthirster",
+          "unit": "DA_Mordekaiser19",
+          "weight": 3
+        },
+        {
+          "item": "DA_Crownguard",
+          "unit": "DA_Garen19",
+          "weight": 2
+        },
+        {
+          "item": "DA_SteraksGage",
+          "unit": "DA_Garen19",
+          "weight": 2
+        },
+        {
+          "item": "DA_ProtectorsVow",
+          "unit": "DA_Garen19",
+          "weight": 2
+        },
+        {
+          "item": "DA_Morellonomicon",
+          "unit": "DA_Nidalee19",
+          "weight": 2
+        },
+        {
+          "item": "DA_VoidStaff",
+          "unit": "DA_Nidalee19",
+          "weight": 2
+        },
+        {
+          "item": "DA_JeweledGauntlet",
+          "unit": "DA_Nidalee19",
+          "weight": 2
+        },
+        {
+          "item": "DA_ThiefsGloves",
+          "unit": "DA_Viego19",
+          "weight": 2
+        }
+      ],
+      "opener": {
+        "units": [
+          "DA_Olaf19",
+          "DA_Gnar19",
+          "DA_Annie19",
+          "DA_Karthus19"
+        ],
+        "note": "Open with upgraded Pentakill and slam items on for Morde."
+      },
+      "slams": [],
+      "stages": [
+        {
+          "stage": "Stage 2",
+          "tip": "Open with upgraded Pentakill and slam items on for Morde. Gnar  can hold rageblade and viego can hold melee items. Without rageblade opener you will be weak so consider losestreak without it."
+        },
+        {
+          "stage": "Stage 3",
+          "tip": "Make sure you hold every copy up to 2star for the pentakill units, we need 9 star levels for Morde."
+        },
+        {
+          "stage": "Stage 4",
+          "tip": "Level to 8 and roll for Mordekaiser unlock and 4 cost frontliners. Once stable, go 9 for 5 costs / Choreographers."
+        }
+      ],
+      "frontlineAlternatives": [],
+      "keyItems": [],
+      "academyAugments": [
+        "da_speedydoublekill",
+        "da_pentakill19_gatheringstorm",
+        "da_clutteredmind",
+        "da_bodyguardtraining",
+        "da_comebackstory",
+        "da_baronslair",
+        "da_19_choreographercrown",
+        "da_calculatedloss"
       ]
     },
     {
@@ -2872,125 +3238,6 @@
         "da_ascension",
         "da_holdtheline",
         "da_cyberneticuplink_gold"
-      ]
-    },
-    {
-      "slug": "chordekaiser",
-      "name": "Chordekaiser",
-      "tier": "C",
-      "style": "fast-8",
-      "summary": "A 4-Cost Fast 8 comp carried by Mordekaiser and Nidalee, with Garen tanking.",
-      "playWhen": [
-        "You can reach level 8 on time with enough gold to roll for Mordekaiser",
-        "You have components for Edge of Night"
-      ],
-      "carries": [
-        "DA_Mordekaiser19",
-        "DA_Nidalee19"
-      ],
-      "frontline": [
-        "DA_Olaf19",
-        "DA_Garen19",
-        "DA_Yorick19",
-        "DA_Viego19"
-      ],
-      "endBoard": [
-        "DA_Olaf19",
-        "DA_Garen19",
-        "DA_Mordekaiser19",
-        "DA_Nidalee19",
-        "DA_Yorick19",
-        "DA_Karthus19",
-        "DA_Viego19",
-        "DA_Mel19"
-      ],
-      "targetItems": [
-        {
-          "item": "DA_EdgeOfNight",
-          "unit": "DA_Mordekaiser19",
-          "weight": 3
-        },
-        {
-          "item": "DA_GuinsoosRageblade",
-          "unit": "DA_Mordekaiser19",
-          "weight": 3
-        },
-        {
-          "item": "DA_Bloodthirster",
-          "unit": "DA_Mordekaiser19",
-          "weight": 3
-        },
-        {
-          "item": "DA_Crownguard",
-          "unit": "DA_Garen19",
-          "weight": 2
-        },
-        {
-          "item": "DA_SteraksGage",
-          "unit": "DA_Garen19",
-          "weight": 2
-        },
-        {
-          "item": "DA_ProtectorsVow",
-          "unit": "DA_Garen19",
-          "weight": 2
-        },
-        {
-          "item": "DA_Morellonomicon",
-          "unit": "DA_Nidalee19",
-          "weight": 2
-        },
-        {
-          "item": "DA_VoidStaff",
-          "unit": "DA_Nidalee19",
-          "weight": 2
-        },
-        {
-          "item": "DA_JeweledGauntlet",
-          "unit": "DA_Nidalee19",
-          "weight": 2
-        },
-        {
-          "item": "DA_ThiefsGloves",
-          "unit": "DA_Viego19",
-          "weight": 2
-        }
-      ],
-      "opener": {
-        "units": [
-          "DA_Olaf19",
-          "DA_Gnar19",
-          "DA_Annie19",
-          "DA_Karthus19"
-        ],
-        "note": "Open with upgraded Pentakill and slam items on for Morde."
-      },
-      "slams": [],
-      "stages": [
-        {
-          "stage": "Stage 2",
-          "tip": "Open with upgraded Pentakill and slam items on for Morde. Gnar  can hold rageblade and viego can hold melee items. Without rageblade opener you will be weak so consider losestreak without it."
-        },
-        {
-          "stage": "Stage 3",
-          "tip": "Make sure you hold every copy up to 2star for the pentakill units, we need 9 star levels for Morde."
-        },
-        {
-          "stage": "Stage 4",
-          "tip": "Level to 8 and roll for Mordekaiser unlock and 4 cost frontliners. Once stable, go 9 for 5 costs / Choreographers."
-        }
-      ],
-      "frontlineAlternatives": [],
-      "keyItems": [],
-      "academyAugments": [
-        "da_speedydoublekill",
-        "da_pentakill19_gatheringstorm",
-        "da_clutteredmind",
-        "da_bodyguardtraining",
-        "da_comebackstory",
-        "da_baronslair",
-        "da_19_choreographercrown",
-        "da_calculatedloss"
       ]
     },
     {
