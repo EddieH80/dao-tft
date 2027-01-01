@@ -1,7 +1,7 @@
 {
   "source": "https://tftacademy.com/tierlist/comps",
   "patch": "19.2b",
-  "fetchedAt": "2026-12-31",
+  "fetchedAt": "2027-01-01",
   "comps": [
     {
       "slug": "renegade-reroll",
@@ -294,6 +294,150 @@
         "da_soloplate",
         "da_legionofthrees",
         "da_livingforge"
+      ]
+    },
+    {
+      "slug": "draven-kaisa-striker",
+      "name": "Draven Kai'Sa Striker",
+      "tier": "A",
+      "style": "reroll-3",
+      "summary": "A 3-Cost Reroll comp carried by Draven and Kai'Sa, with Braum tanking.",
+      "playWhen": [
+        "You find early copies of Draven and can slow roll at level 7",
+        "You have components for Infinity Edge"
+      ],
+      "carries": [
+        "DA_Draven19",
+        "DA_KaiSa19"
+      ],
+      "frontline": [
+        "DA_Gragas19",
+        "DA_Illaoi19",
+        "DA_Galio19",
+        "DA_Braum19"
+      ],
+      "endBoard": [
+        "DA_Gragas19",
+        "DA_Illaoi19",
+        "DA_Bard19",
+        "DA_Galio19",
+        "DA_Braum19",
+        "DA_Draven19",
+        "DA_KaiSa19",
+        "DA_TwistedFate19"
+      ],
+      "targetItems": [
+        {
+          "item": "DA_InfinityEdge",
+          "unit": "DA_Draven19",
+          "weight": 3
+        },
+        {
+          "item": "DA_SpearOfShojin",
+          "unit": "DA_Draven19",
+          "weight": 3
+        },
+        {
+          "item": "DA_LastWhisper",
+          "unit": "DA_Draven19",
+          "weight": 3
+        },
+        {
+          "item": "DA_GargoyleStoneplate",
+          "unit": "DA_Braum19",
+          "weight": 2
+        },
+        {
+          "item": "DA_Crownguard",
+          "unit": "DA_Braum19",
+          "weight": 2
+        },
+        {
+          "item": "DA_ProtectorsVow",
+          "unit": "DA_Braum19",
+          "weight": 2
+        },
+        {
+          "item": "DA_GuinsoosRageblade",
+          "unit": "DA_KaiSa19",
+          "weight": 2
+        },
+        {
+          "item": "DA_KrakensFury",
+          "unit": "DA_KaiSa19",
+          "weight": 2
+        },
+        {
+          "item": "DA_Swiftstriker19_Emblem",
+          "unit": "DA_KaiSa19",
+          "weight": 2
+        },
+        {
+          "item": "DA_IllBeats19_Emblem",
+          "unit": "DA_KaiSa19",
+          "weight": 1
+        }
+      ],
+      "opener": {
+        "units": [
+          "DA_Gnar19",
+          "DA_Kobuko19",
+          "DA_Ziggs19",
+          "DA_KaiSa19"
+        ],
+        "note": "Play for win streak."
+      },
+      "slams": [],
+      "stages": [
+        {
+          "stage": "Stage 2",
+          "tip": "Play for win streak. Slam every item for Draven / Kai'Sa. Generally, gold chance drop % is bait but if you're guaranteed to win, you can greed."
+        },
+        {
+          "stage": "Stage 3",
+          "tip": "Add more Trickshot and Juggernaut frontline as you go. Try to focus on itemizing 1 of Draven / Viego first + tank before working on the other carry."
+        },
+        {
+          "stage": "Stage 4",
+          "tip": "Aim to have Kai'Sa 2 and Draven 2 with upgraded frontline tank 2* by 4-1. Then econ up and slow roll for 3*. Once you finish, push levels for 4 Trickshot."
+        }
+      ],
+      "frontlineAlternatives": [],
+      "keyItems": [
+        {
+          "item": "DA_Swiftstriker19_Emblem",
+          "unit": "DA_KaiSa19"
+        },
+        {
+          "item": "DA_Artifact_GoldCollector",
+          "unit": "DA_Draven19"
+        },
+        {
+          "item": "DA_Artifact_SilvermereDawn",
+          "unit": "DA_Draven19"
+        },
+        {
+          "item": "DA_Artifact_TitanicHydra",
+          "unit": "DA_KaiSa19"
+        },
+        {
+          "item": "DA_Artifact_GamblersBlade",
+          "unit": "DA_KaiSa19"
+        },
+        {
+          "item": "DA_IllBeats19_Emblem",
+          "unit": "DA_KaiSa19"
+        }
+      ],
+      "academyAugments": [
+        "da_allthatshimmers",
+        "da_shimmerscaleessence",
+        "da_swordoverflow",
+        "da_champdeliveryplus",
+        "da_soloplate",
+        "da_legionofthrees",
+        "da_livingforge",
+        "da_19_swiftstrikercirclet"
       ]
     },
     {
@@ -2288,17 +2432,17 @@
         "DA_Yone19"
       ],
       "frontline": [
-        "DA_KSante19",
+        "DA_Leona19",
         "DA_Garen19"
       ],
       "endBoard": [
-        "DA_Kayn19",
-        "DA_KSante19",
-        "DA_Viego19",
+        "DA_Yasuo19",
         "DA_Leona19",
         "DA_Garen19",
+        "DA_Kayn19",
         "DA_Yone19",
-        "DA_Yasuo19"
+        "DA_Viego19",
+        "DA_KSante19"
       ],
       "targetItems": [
         {
@@ -2368,7 +2512,7 @@
         },
         {
           "stage": "Stage 4",
-          "tip": "Level to 8 and roll for Yasuo and Yone 2 + upgraded frontline. Garen and Leona are most common, but flexible if you hit other upgrades."
+          "tip": "Level to 8 and do not stop rolling until Yasuo and Yone 2 + upgraded frontline. Prioritize positioning Yasuo to avoid enemy tanks."
         }
       ],
       "frontlineAlternatives": [],
